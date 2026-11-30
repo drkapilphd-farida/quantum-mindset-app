@@ -36,7 +36,7 @@ export default function Footer(): React.JSX.Element {
               <ul className="space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-[13.5px] leading-snug text-ink-dim transition-colors hover:text-ink">
+                    <Link href={link.href} {...(link.external === true ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-[13.5px] leading-snug text-ink-dim transition-colors hover:text-ink">
                       {link.label}
                     </Link>
                   </li>

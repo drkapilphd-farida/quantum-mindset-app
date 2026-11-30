@@ -1,5 +1,6 @@
 import { programs, contact } from './site.config'
 import { WHATSAPP_GENERAL_INQUIRY_LINK } from './whatsappSupportLink'
+import { settings } from '@/content/settings'
 
 // Site-wide navigation (header + footer), built from the programs registry
 // so URLs never drift from site.config.ts. Grouped by pillar, matching the
@@ -100,10 +101,11 @@ export function siteNavLinks(lang: Lang): NavLink[] {
   return [
     { label: 'Intuition Lab ₹999', href: hi ? '/intuition-lab?lang=hi' : '/intuition-lab' },
     { label: hi ? 'ऑनलाइन रिट्रीट' : 'Online Retreat', href: hi ? `${programs.onlineRetreat.url}?lang=hi` : programs.onlineRetreat.url },
+    // v7: the Mumbai workshop and the residential retreats; Contact and For Organisations moved to the footer.
+    { label: hi ? 'मुंबई वर्कशॉप' : 'Mumbai Workshop', href: hi ? '/mumbai-workshop?lang=hi' : '/mumbai-workshop' },
+    { label: hi ? 'Residential रिट्रीट' : 'Residential Retreats', href: hi ? '/residential-retreats?lang=hi' : '/residential-retreats' },
     { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
     { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
-    { label: hi ? 'संस्थाओं के लिए' : 'For Organisations', href: ORGANISATIONS_HREF },
-    { label: hi ? 'संपर्क' : 'Contact', href: '/contact' },
   ]
 }
 
@@ -122,8 +124,13 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
       links: [
         { label: 'Intuition Lab', href: hi ? '/intuition-lab?lang=hi' : '/intuition-lab' },
         { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: hi ? `${programs.onlineRetreat.url}?lang=hi` : programs.onlineRetreat.url },
+        { label: hi ? 'मुंबई वर्कशॉप' : 'Mumbai Workshop', href: hi ? '/mumbai-workshop?lang=hi' : '/mumbai-workshop' },
+        { label: hi ? 'Residential रिट्रीट' : 'Residential Retreats', href: hi ? '/residential-retreats?lang=hi' : '/residential-retreats' },
+        // v7: the ₹499 course store page until /overthinking-course is rebuilt (step 4).
+        { label: hi ? 'ओवरथिंकिंग कोर्स ₹499' : 'Overthinking Course ₹499', href: settings.pay.overthinkingCourse, external: true },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },
+        { label: hi ? 'स्कूलों के लिए Sharp Brain' : 'Sharp Brain for schools', href: schoolsUrl(lang) },
       ],
     },
     {
@@ -133,8 +140,6 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
         { label: hi ? 'गैलरी' : 'Gallery', href: '/gallery' },
         { label: hi ? 'मेरी कहानी' : 'My story', href: '/about' },
         { label: hi ? 'संस्थाओं के लिए' : 'For Organisations', href: ORGANISATIONS_HREF },
-        // v6: Sharp Brain stays only as this footer link.
-        { label: hi ? 'स्कूलों के लिए Sharp Brain' : 'Sharp Brain for schools', href: schoolsUrl(lang) },
         { label: hi ? 'संपर्क' : 'Contact', href: '/contact' },
       ],
     },

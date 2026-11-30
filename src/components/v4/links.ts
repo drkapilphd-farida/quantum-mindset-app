@@ -19,6 +19,11 @@ export function waLink(lang: Lang, page: PageName): string {
   return `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
+/** wa.me link with a custom prefill (e.g. "LONAVALA"). */
+export function waText(text: string): string {
+  return `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
 /** Razorpay Payment Page for this product, or WhatsApp when its env var is empty. */
 export function payLink(key: PayKey, lang: Lang, page: PageName): { href: string; external: boolean } {
   const url = settings.pay[key];

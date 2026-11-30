@@ -35,6 +35,21 @@ export const RETREAT = {
       weekend: { en: "Weekend: one recorded practice and your written plan for the next ninety days.", hi: "वीकेंड: एक रिकॉर्डेड अभ्यास और अगले नब्बे दिन का लिखा प्लान।" },
     },
   ],
+  // v7: taken from the 27 Nov page (owner's own copy; Hindi added). Facts stay the v5 ones.
+  whyJoin: {
+    eyebrow: { en: "Why people join", hi: "लोग क्यों जुड़ते हैं" },
+    heading: { en: "Which everyday struggles does this program address?", hi: "यह प्रोग्राम रोज़ की किन परेशानियों पर काम करता है?" },
+    cards: [
+      { title: { en: "Constant overthinking & mental noise", hi: "लगातार overthinking और मन का शोर" }, text: { en: "When thoughts keep looping at night or during work, focus drops and mental peace feels out of reach.", hi: "जब रात में या काम के बीच विचार घूमते रहते हैं, ध्यान टूटता है और मन की शांति दूर लगती है।" } },
+      { title: { en: "Emotional strain & misunderstood relationships", hi: "भावनात्मक बोझ और बिगड़ते रिश्ते" }, text: { en: "Unspoken tension, reactive stress and emotional heaviness make genuine connection harder at home and work.", hi: "अनकहा तनाव, झट से आने वाला गुस्सा और भावनात्मक भारीपन घर और काम पर सच्चा जुड़ाव मुश्किल बना देते हैं।" } },
+      { title: { en: "Scattered focus & lack of inner direction", hi: "बिखरा ध्यान और अंदर की दिशा की कमी" }, text: { en: "Surface-level tips or random apps give temporary relief, but deeper intuition, energy balance and stillness stay untouched.", hi: "ऊपरी टिप्स या ऐप्स कुछ देर राहत देते हैं, पर गहरी intuition, ऊर्जा का संतुलन और ठहराव अछूते रह जाते हैं।" } },
+    ],
+  },
+  stories: {
+    heading: { en: "Participant video stories", hi: "प्रतिभागियों की वीडियो कहानियाँ" },
+    sub: { en: "Past retreat participants, in their own words.", hi: "पिछले रिट्रीट के प्रतिभागी, उनके अपने शब्दों में।" },
+    photoAlt: { en: "From a retreat with Dr. Kapil", hi: "डॉ. कपिल के रिट्रीट से" },
+  },
   // PROMPT_v5 §3: "What changes in 21 days" — EN from the prompt, HI its faithful translation (as the prompt asks).
   benefits: {
     heading: { en: "What changes in 21 days", hi: "21 दिन में क्या बदलता है" },

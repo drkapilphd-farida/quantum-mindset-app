@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Lang } from "@/content/copy/global";
-import { reviewAlt, reviewCaption, reviewsByTag, YOUTUBE_CHANNEL, type Review } from "@/content/reviews";
+import { reviewAlt, reviewCaption, reviewThumb, reviewsByTag, YOUTUBE_CHANNEL, type Review } from "@/content/reviews";
 import { VideoCard } from "@/components/v4/VideoCard";
 
 // Telepathy workshop reviews (Reviews v5) in the old site's look.
@@ -21,7 +21,7 @@ function Card({ review, lang }: { review: Review; lang: Lang }): React.JSX.Eleme
   const vertical = review.kind === "short";
   return (
     <div className={`rounded-xl bg-white p-3 shadow-[0_18px_40px_-26px_rgba(19,32,59,0.4)] ${vertical ? "mx-auto w-full max-w-[300px]" : "w-full"}`}>
-      <VideoCard id={review.id} vertical={vertical} alt={reviewAlt(review)} caption={reviewCaption(review, lang)} lang={lang} sizes={vertical ? "300px" : "(min-width: 768px) 360px, 92vw"} />
+      <VideoCard id={review.id} vertical={vertical} alt={reviewAlt(review)} caption={reviewCaption(review, lang)} thumbSrc={reviewThumb(review)} lang={lang} sizes={vertical ? "300px" : "(min-width: 768px) 360px, 92vw"} />
     </div>
   );
 }
@@ -78,6 +78,17 @@ export function LiveShorts6({ lang }: { lang: Lang }): React.JSX.Element {
     <div className="grid max-w-[560px] grid-cols-2 gap-3">
       {reviewsByTag("live").map((review) => (
         <VideoCard key={review.id} id={review.id} vertical alt={reviewAlt(review)} lang={lang} sizes="(min-width: 768px) 270px, 45vw" />
+      ))}
+    </div>
+  );
+}
+
+/** Any list of reviews in the 3-column grid (Mumbai: the two Mumbai names first). */
+export function ReviewGrid6({ reviews, lang }: { reviews: readonly Review[]; lang: Lang }): React.JSX.Element {
+  return (
+    <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-3">
+      {reviews.map((review) => (
+        <Card key={review.id} review={review} lang={lang} />
       ))}
     </div>
   );

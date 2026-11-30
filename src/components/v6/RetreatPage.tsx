@@ -11,6 +11,12 @@ import { Shell6 } from "./Shell";
 import { Guide6 } from "./Guide";
 import { Faq6 } from "./blocks";
 import { Btn, CARD, H2, Section } from "./ui";
+import { VideoCard } from "@/components/v4/VideoCard";
+import { RETREAT_VIDEO_REVIEWS } from "@/config/retreatVideoReviews";
+import { reviewVideo } from "@/features/programs/reviewVideos";
+
+// v7: real photos from the 27 Nov page's gallery (its AI images and EEG pictures are not used).
+const RETREAT_PHOTOS = ["/gallery/retreats/retreat-meditation-hall.jpg", "/gallery/retreats/telepathy-card-circle.jpg", "/gallery/retreats/rishikesh-ganga-group.jpg"] as const;
 
 // /online-retreat — the 21-Day Online Retreat (PROMPT_v5 §3, content from
 // COPY_v4 "पेज 3") in the old site's design. Three tiers in separate seat
@@ -135,6 +141,20 @@ export function RetreatPage6({ lang }: { lang: Lang }): React.JSX.Element {
         </div>
       </section>
 
+      {/* v7 — Why people join (from the 27 Nov page) */}
+      <Section>
+        <Eyebrow color="text-teal">{RETREAT.whyJoin.eyebrow[lang]}</Eyebrow>
+        <h2 className={`${H2} mt-3`}>{RETREAT.whyJoin.heading[lang]}</h2>
+        <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {RETREAT.whyJoin.cards.map((card) => (
+            <li key={card.title.en} className={`${CARD} border border-line-strong border-t-[6px] border-t-[#2b57e8]`}>
+              <h3 className="text-[19px] font-extrabold leading-snug">{card.title[lang]}</h3>
+              <p className="mt-2 text-[15.5px] leading-relaxed text-ink-dim">{card.text[lang]}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       {/* What changes in 21 days */}
       <Section band="blue">
         <h2 className={H2}>{RETREAT.benefits.heading[lang]}</h2>
@@ -229,6 +249,30 @@ export function RetreatPage6({ lang }: { lang: Lang }): React.JSX.Element {
             </li>
           ))}
         </ul>
+      </Section>
+
+      {/* v7 — Participant video stories + real retreat photos (from the 27 Nov page) */}
+      <Section band="panel" id="stories">
+        <h2 className={H2}>{RETREAT.stories.heading[lang]}</h2>
+        <p className="mb-8 mt-2 text-[16.5px] text-ink-dim">{RETREAT.stories.sub[lang]}</p>
+        <div className="grid grid-cols-2 items-start gap-4 md:grid-cols-3">
+          {RETREAT_VIDEO_REVIEWS.map((review) => {
+            const video = reviewVideo(review.videoId);
+            const caption = video.caption[lang];
+            return (
+              <div key={review.videoId} className="rounded-xl bg-white p-3 shadow-[0_18px_40px_-26px_rgba(19,32,59,0.4)]">
+                <VideoCard id={review.videoId} vertical={video.type === "S"} alt={caption} caption={`“${caption}”`} lang={lang} sizes="(min-width: 768px) 360px, 45vw" {...(review.thumbnailSrc !== undefined ? { thumbSrc: review.thumbnailSrc } : {})} />
+              </div>
+            );
+          })}
+        </div>
+        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" data-photo-strip>
+          {RETREAT_PHOTOS.map((src) => (
+            <div key={src} className="relative aspect-[4/3] w-[260px] flex-none snap-start overflow-hidden rounded-xl md:w-[360px]">
+              <Image src={src} alt={RETREAT.stories.photoAlt[lang]} fill sizes="360px" className="object-cover" />
+            </div>
+          ))}
+        </div>
       </Section>
 
       {/* ⑥ Who it's wrong for + ⑦ refund, safety + ⑧ cadence */}

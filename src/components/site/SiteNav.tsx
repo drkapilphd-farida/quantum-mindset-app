@@ -72,9 +72,10 @@ export default function SiteNav({
           MIND UR MIND
         </Link>
 
-        <div className="hidden items-center gap-7 text-[13.5px] text-ink-dim lg:flex">
+        {/* v7: six programs in the nav — shown in one line from xl; the menu below that. */}
+        <div className="hidden items-center gap-5 text-[13.5px] text-ink-dim xl:flex">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="transition-colors hover:text-ink">
+            <Link key={link.href} href={link.href} className="whitespace-nowrap transition-colors hover:text-ink">
               {link.label}
             </Link>
           ))}
@@ -100,7 +101,7 @@ export default function SiteNav({
             aria-expanded={mobileOpen}
             aria-controls="nav-mobile"
             aria-label={mobileOpen ? labels.closeMenu : labels.openMenu}
-            className="flex h-9 w-9 items-center justify-center rounded-sm border border-line-strong text-ink lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-sm border border-line-strong text-ink xl:hidden"
           >
             {mobileOpen ? <X className="h-4.5 w-4.5" aria-hidden="true" /> : <Menu className="h-4.5 w-4.5" aria-hidden="true" />}
           </button>
@@ -108,7 +109,7 @@ export default function SiteNav({
       </nav>
 
       {mobileOpen && (
-        <div id="nav-mobile" className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-line bg-void px-4 pb-6 pt-4 sm:px-8 lg:hidden">
+        <div id="nav-mobile" className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-line bg-void px-4 pb-6 pt-4 sm:px-8 xl:hidden">
           <div className="flex flex-col">
             {links.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="py-2.5 text-[15px] text-ink-dim hover:text-ink">

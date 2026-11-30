@@ -17,7 +17,6 @@ const t = settings.retreat21.tiers
 const labDates = settings.lab.datesShort
 const retreatFrom = inr(t.week1.price)
 const retreatSeats = t.week1.seats + t.twoWeeks.seats + t.full.seats
-const wa = (text: string): string => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`
 
 export const homeV2 = {
   meta: {
@@ -118,9 +117,9 @@ export const homeV2 = {
   more: {
     heading: { hi: 'और भी', en: 'More ways to join' },
     items: [
-      { id: 'mumbai', title: { hi: 'मुंबई 2-दिन वर्कशॉप', en: 'Mumbai 2-day workshop' }, line: { hi: `${settings.mumbai.dates.hi} · ₹1,000 से सीट बुक`, en: `${settings.mumbai.dates.en} · book your seat from ₹1,000` }, price: '₹1,000', href: wa("Hi, I'd like to book the Mumbai 2-day workshop."), external: true },
-      { id: 'lonavala', title: { hi: 'लोनावला रिट्रीट', en: 'Lonavala Retreat' }, line: { hi: `${settings.lonavala.dates.hi} · 4 दिन · ${settings.lonavala.seats} सीट · रहना + खाना`, en: `${settings.lonavala.dates.en} · 4 days · ${settings.lonavala.seats} seats · stay + food` }, price: inr(settings.lonavala.price), href: wa("Hi, I'd like to book the Lonavala retreat."), external: true },
-      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: `${settings.rishikesh.dates.hi} · 5 दिन · ${settings.rishikesh.seats} सीट · रहना + खाना`, en: `${settings.rishikesh.dates.en} · 5 days · ${settings.rishikesh.seats} seats · stay + food` }, price: inr(settings.rishikesh.price), href: wa("Hi, I'd like to book the Rishikesh retreat."), external: true },
+      { id: 'mumbai', title: { hi: 'मुंबई 2-दिन वर्कशॉप', en: 'Mumbai 2-day workshop' }, line: { hi: `${settings.mumbai.dates.hi} · ₹1,000 से सीट बुक`, en: `${settings.mumbai.dates.en} · book your seat from ₹1,000` }, price: '₹1,000', href: '/mumbai-workshop', external: false },
+      { id: 'lonavala', title: { hi: 'लोनावला रिट्रीट', en: 'Lonavala Retreat' }, line: { hi: `${settings.lonavala.dates.hi} · 4 दिन · ${settings.lonavala.seats} सीट · रहना + खाना`, en: `${settings.lonavala.dates.en} · 4 days · ${settings.lonavala.seats} seats · stay + food` }, price: inr(settings.lonavala.price), href: '/residential-retreats', external: false },
+      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: `${settings.rishikesh.dates.hi} · 5 दिन · ${settings.rishikesh.seats} सीट · रहना + खाना`, en: `${settings.rishikesh.dates.en} · 5 days · ${settings.rishikesh.seats} seats · stay + food` }, price: inr(settings.rishikesh.price), href: '/residential-retreats', external: false },
       { id: 'organisations', title: { hi: 'संस्थाओं के लिए', en: 'For Organisations' }, line: { hi: 'कंपनियों और स्कूलों के लिए वर्कशॉप', en: 'Workshops for companies and schools' }, price: null, href: '/corporate', external: false },
     ] as { id: string; title: Bi; line: Bi; price: string | null; href: string; external: boolean }[],
     // BRIEF v4: the one place the offline cities are listed.

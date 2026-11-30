@@ -26,9 +26,29 @@ export const settings = {
       full: { price: 9999, seats: 20, left: 20 },
     },
   },
-  mumbai: { dates: { en: "19–20 December 2026", hi: "19–20 दिसंबर 2026" } },
-  lonavala: { dates: { en: "4–8 January 2027", hi: "4–8 जनवरी 2027" }, price: 24999, seats: 10, deposit: 5000 },
-  rishikesh: { dates: { en: "14–19 March 2027", hi: "14–19 मार्च 2027" }, price: 31000, seats: 10, deposit: 5000 },
+  mumbai: {
+    dates: { en: "19–20 December 2026", hi: "19–20 दिसंबर 2026" },
+    datesShort: { en: "19–20 Dec", hi: "19–20 दिसंबर" },
+    time: { en: "9:30 AM – 6:00 PM", hi: "सुबह 9:30 – शाम 6:00" },
+    fee: 5999, // owner (v7): placeholder until the fee is confirmed
+    deposit: 1000,
+    seats: 40,
+    payDeposit: process.env.NEXT_PUBLIC_RZP_MUMBAI_DEPOSIT, // ₹1,000 link — empty = WhatsApp
+  },
+  lonavala: {
+    dates: { en: "4–8 January 2027", hi: "4–8 जनवरी 2027" },
+    days: 4,
+    checkIn: { en: "Check-in 4 Jan", hi: "चेक-इन 4 जनवरी" },
+    checkOut: { en: "Check-out 8 Jan, 11 AM", hi: "चेक-आउट 8 जनवरी, सुबह 11 बजे" },
+    price: 24999, seats: 10, deposit: 5000,
+  },
+  rishikesh: {
+    dates: { en: "14–19 March 2027", hi: "14–19 मार्च 2027" },
+    days: 5,
+    checkIn: { en: "Check-in 14 Mar by 1 PM", hi: "चेक-इन 14 मार्च, दोपहर 1 बजे तक" },
+    checkOut: { en: "Check-out 19 Mar, 11 AM", hi: "चेक-आउट 19 मार्च, सुबह 11 बजे" },
+    price: 31000, seats: 10, deposit: 5000,
+  },
   reviewCount: null as number | null, // null = trust strip से वह item छिपा दो
   whatsapp: "919173943555",
   email: "info@mindurmind.org.in",
