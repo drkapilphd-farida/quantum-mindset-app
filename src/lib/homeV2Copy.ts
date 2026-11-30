@@ -163,6 +163,7 @@ export const homeV2 = {
   freeTest: {
     heading: { hi: 'क्या आप ज़्यादा सोचते हैं?', en: 'Overthinking?' },
     line: { hi: '3 मिनट में जानिए।', en: 'Find out where you stand.' },
+    strip: { hi: 'क्या आप ज़्यादा सोचते हैं? 3 मिनट का फ्री टेस्ट दीजिए', en: 'Overthinking? Start with the 3-minute free test' },
   },
   finalCta: {
     // Owner's heading is Hindi; the English page shows the same line in English.

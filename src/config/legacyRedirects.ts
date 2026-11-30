@@ -119,7 +119,8 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   { source: '/retreats', destination: '/online-retreat', statusCode: 301 },
   { source: '/retreats/online-11-day', destination: '/online-retreat', statusCode: 301 },
   { source: '/retreats/residential', destination: '/rishikesh-retreat', statusCode: 301 },
-  { source: '/mentoring/overthinking-course', destination: '/online-retreat', statusCode: 301 },
-  { source: '/mentoring/mind-reset-system', destination: '/online-retreat', statusCode: 301 },
+  // v7: the ₹499 course has its own page again.
+  { source: '/mentoring/overthinking-course', destination: '/overthinking-course', statusCode: 301 },
+  { source: '/mentoring/mind-reset-system', destination: '/overthinking-course', statusCode: 301 },
   { source: '/calm-mind', destination: '/online-retreat', statusCode: 301 },
 ]

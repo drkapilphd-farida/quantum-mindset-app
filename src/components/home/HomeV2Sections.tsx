@@ -154,6 +154,11 @@ export function HomePaths(): React.JSX.Element {
               </li>
             ))}
           </ul>
+          {/* v7: a thin strip to the free Overthinking Test. */}
+          <a href={lang === "hi" ? "/mind-assessment?lang=hi" : "/mind-assessment"} className="mt-6 flex items-center justify-between gap-4 rounded-sm border border-teal/40 bg-teal-soft px-5 py-3.5 text-[15.5px] font-semibold text-ink transition-colors hover:bg-white" data-home-test-strip>
+            <span>{say(homeV2.freeTest.strip, lang)}</span>
+            <span className="text-teal" aria-hidden="true">→</span>
+          </a>
           <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-ink-dim" data-home-cities>
             {say(homeV2.more.cities, lang)}
             <a href="#proof" className="font-semibold text-ink underline decoration-gold/60 underline-offset-4">

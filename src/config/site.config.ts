@@ -298,8 +298,8 @@ const programsData = {
       { label: '6-month access + 2 live sessions', amountInr: 999 },
     ],
     checkout: [{ label: 'Classplus', href: CLASSPLUS_OVERTHINKING_COURSE_LINK }],
-    url: '/online-retreat', // replaced by the 21-Day Online Retreat (Nov 2026)
-    status: 'closed',
+    url: '/overthinking-course', // v7: the ₹499 21-Day Mind Reset has its own page again
+    status: 'active',
     pillar: 'mind',
   },
   oneOnOneCoaching: {

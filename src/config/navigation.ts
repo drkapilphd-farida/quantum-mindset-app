@@ -1,6 +1,5 @@
 import { programs, contact } from './site.config'
 import { WHATSAPP_GENERAL_INQUIRY_LINK } from './whatsappSupportLink'
-import { settings } from '@/content/settings'
 
 // Site-wide navigation (header + footer), built from the programs registry
 // so URLs never drift from site.config.ts. Grouped by pillar, matching the
@@ -126,8 +125,7 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
         { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: hi ? `${programs.onlineRetreat.url}?lang=hi` : programs.onlineRetreat.url },
         { label: hi ? 'मुंबई वर्कशॉप' : 'Mumbai Workshop', href: hi ? '/mumbai-workshop?lang=hi' : '/mumbai-workshop' },
         { label: hi ? 'Residential रिट्रीट' : 'Residential Retreats', href: hi ? '/residential-retreats?lang=hi' : '/residential-retreats' },
-        // v7: the ₹499 course store page until /overthinking-course is rebuilt (step 4).
-        { label: hi ? 'ओवरथिंकिंग कोर्स ₹499' : 'Overthinking Course ₹499', href: settings.pay.overthinkingCourse, external: true },
+        { label: hi ? 'ओवरथिंकिंग कोर्स ₹499' : 'Overthinking Course ₹499', href: hi ? '/overthinking-course?lang=hi' : '/overthinking-course' },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },
         { label: hi ? 'स्कूलों के लिए Sharp Brain' : 'Sharp Brain for schools', href: schoolsUrl(lang) },
