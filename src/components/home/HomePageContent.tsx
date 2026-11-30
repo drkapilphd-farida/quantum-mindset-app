@@ -3,13 +3,13 @@ import { LanguageOverride } from '@/context/LanguageContext'
 import { buildOrganizationSchema } from '@/lib/seo/organizationSchema'
 import { buildPersonSchema } from '@/lib/seo/personSchema'
 import { buildFaqPageSchema } from '@/lib/seo/faqSchema'
-import { homeCopy } from '@/lib/homeCopy'
+import { FAQ } from '@/content/copy/faq'
 import SiteNav from '@/components/site/SiteNav'
 import HomeAnnouncementStrip from '@/components/HomeAnnouncementStrip'
 import HomeHero from '@/components/home/HomeHero'
 import HomePodcastFeature from '@/components/HomePodcastFeature'
 import HomeFaq from '@/components/home/HomeFaq'
-import { HomeFinalCta, HomeFranchiseStrip, HomeSchoolsCard, HomeFreeTools, HomeMeetKapil, HomePaths, HomeSharpBrainReviews, HomeTrustStrip } from '@/components/home/HomeV2Sections'
+import { HomeFinalCta, HomeFreeTools, HomeMeetKapil, HomePaths, HomeSharpBrainReviews, HomeTrustStrip } from '@/components/home/HomeV2Sections'
 import WhatsAppWidget from '@/components/WhatsAppWidget'
 import Footer from '@/components/Footer'
 
@@ -23,7 +23,8 @@ import Footer from '@/components/Footer'
 export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Element {
   const organizationSchema = buildOrganizationSchema()
   const personSchema = buildPersonSchema()
-  const faqSchema = buildFaqPageSchema(homeCopy.en.faq.items)
+  // v6: the home FAQ is COPY_v4's (first 8 questions).
+  const faqSchema = buildFaqPageSchema(FAQ.slice(0, 8).map((item) => ({ question: item.q[lang], answer: item.a[lang] })))
 
   return (
     <LanguageOverride lang={lang}>
@@ -43,8 +44,6 @@ export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Ele
           <HomePodcastFeature />
           <HomeFaq />
           <HomeFinalCta />
-          <HomeSchoolsCard />
-          <HomeFranchiseStrip />
         </main>
         <Footer />
         <WhatsAppWidget bottomClassName="bottom-24 sm:bottom-7" autoDismissBubbleMs={6000} revealAfterElementId="top" />

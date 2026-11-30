@@ -40,6 +40,8 @@ const WORDPRESS_REDIRECTS: Redirect[] = [
 ].map(([source, destination]) => ({ source: source as string, destination: destination as string, statusCode: 301 as const }))
 
 export const LEGACY_REDIRECTS: Redirect[] = [
+  // v6 (30 Nov 2026): the 21-day retreat lives at /online-retreat.
+  { source: '/retreat-21', destination: '/online-retreat', statusCode: 301 },
   // The ₹99 Starter / Habit Builder is closed to new buyers (2026-09-29):
   // its landing page now leads to the one Sharp Brain program.
   { source: '/programs/habit-builder', destination: '/programs/sharp-brain', statusCode: 301 },

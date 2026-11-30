@@ -89,11 +89,6 @@ export function navLabels(lang: Lang): {
 // Sessions. The telepathy workshop is on hold (heldPages.ts) and is no
 // longer linked from the header or footer.
 
-/** Sharp Brain in the visitor's language (its Hindi version is ?lang=hi). */
-function sharpBrainUrl(lang: Lang, hash = ''): string {
-  return lang === 'hi' ? `${programs.sharpBrain.url}?lang=hi${hash}` : `${programs.sharpBrain.url}${hash}`
-}
-
 /** /schools in the visitor's language (its Hindi version is ?lang=hi). */
 function schoolsUrl(lang: Lang): string {
   return lang === 'hi' ? `${SCHOOLS_HREF}?lang=hi` : SCHOOLS_HREF
@@ -103,7 +98,7 @@ function schoolsUrl(lang: Lang): string {
 export function siteNavLinks(lang: Lang): NavLink[] {
   const hi = lang === 'hi'
   return [
-    { label: 'Sharp Brain', href: sharpBrainUrl(lang) },
+    { label: 'Intuition Lab ₹999', href: hi ? '/intuition-lab?lang=hi' : '/intuition-lab' },
     { label: hi ? 'ऑनलाइन रिट्रीट' : 'Online Retreat', href: hi ? `${programs.onlineRetreat.url}?lang=hi` : programs.onlineRetreat.url },
     { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
     { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
@@ -114,7 +109,8 @@ export function siteNavLinks(lang: Lang): NavLink[] {
 
 /** The nav button on pages that don't pass their own: the Sharp Brain offers. */
 export function siteNavCta(lang: Lang): NavLink {
-  return { label: lang === 'hi' ? 'Sharp Brain से जुड़िए' : 'Join Sharp Brain', href: sharpBrainUrl(lang, '#enrol') }
+  // v6 (30 Nov 2026): the Intuition Lab replaces Sharp Brain as the main offer.
+  return { label: lang === 'hi' ? 'Intuition Lab बुक करें — ₹999' : 'Book Intuition Lab — ₹999', href: lang === 'hi' ? '/intuition-lab?lang=hi' : '/intuition-lab' }
 }
 
 /** Footer column 1 (programs) and column 2 (more). Hindi column headings only — the English copy has none. */
@@ -124,12 +120,10 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
     {
       heading: hi ? 'प्रोग्राम' : null,
       links: [
-        { label: 'Sharp Brain', href: sharpBrainUrl(lang) },
-        { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: programs.onlineRetreat.url },
+        { label: 'Intuition Lab', href: hi ? '/intuition-lab?lang=hi' : '/intuition-lab' },
+        { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: hi ? `${programs.onlineRetreat.url}?lang=hi` : programs.onlineRetreat.url },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },
-        { label: hi ? 'टेलीपैथी वर्कशॉप' : 'Telepathy Workshop', href: '/telepathy-online-workshop' },
-        { label: hi ? 'ऋषिकेश रिट्रीट' : 'Rishikesh Retreat', href: programs.residentialRetreat.url },
       ],
     },
     {
@@ -139,8 +133,8 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
         { label: hi ? 'गैलरी' : 'Gallery', href: '/gallery' },
         { label: hi ? 'मेरी कहानी' : 'My story', href: '/about' },
         { label: hi ? 'संस्थाओं के लिए' : 'For Organisations', href: ORGANISATIONS_HREF },
-        { label: hi ? 'स्कूलों के लिए' : 'For Schools', href: schoolsUrl(lang) },
-        { label: hi ? 'पार्टनर बनिए' : 'Become a Partner', href: programs.franchise.url },
+        // v6: Sharp Brain stays only as this footer link.
+        { label: hi ? 'स्कूलों के लिए Sharp Brain' : 'Sharp Brain for schools', href: schoolsUrl(lang) },
         { label: hi ? 'संपर्क' : 'Contact', href: '/contact' },
       ],
     },

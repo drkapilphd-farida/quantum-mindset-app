@@ -60,7 +60,9 @@ describe('no stale numbers (page copy and every WhatsApp text, both languages)',
   it('no ₹500, ₹6,500, 200+, "3 cities" or the old Razorpay link', () => {
     expect(all).not.toMatch(/₹ ?500\b|6,500|6500|200\+|3 cities|3 शहर|sNVbKv9/)
     expect(telepathyCopy.trust.find((t) => t.label.en === 'cities')?.value.en).toBe('4')
-    expect(telepathyCopy.trust.find((t) => t.label.en === 'video reviews')?.value.en).toBe('300+')
+    // v6 (30 Nov 2026): no "300+" review count anywhere until the owner gives the real number.
+    expect(telepathyCopy.trust.find((t) => t.label.en === 'video reviews')).toBeUndefined()
+    expect(all).not.toMatch(/300\+/)
   })
 })
 

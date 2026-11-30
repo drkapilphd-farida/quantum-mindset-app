@@ -15,16 +15,17 @@ describe('homepage upgrade', () => {
       '1-on-1 sessions + a meditation recording after every session.',
     ])
     expect(homeV2.howSessions.button.en).toBe('Book Clarity Session — ₹1,100')
-    expect(homeV2.reviews.sessionsHeading.en).toBe("Personal Sessions — in clients' own words")
+    expect(homeV2.reviews.heading.en).toBe('What participants say')
+    expect(homeV2.reviews.caption.en).toBe('Real people from our Telepathy workshops. Their words, unedited.')
     expect(homeV2.meet.lines.map((l) => l.en)).toEqual([
       '15 years as a professor (PhD, English Literature).',
       '2016: a full year of sadhana in the Himalayas.',
-      'Since 2015: Sharp Brain; 12+ years of 1-on-1 mind coaching.',
+      'Since 2014: 500+ workshops, 10,000+ people; 12+ years of 1-on-1 mind coaching.',
     ])
     expect(homeV2.meet.story.en).toBe('My story →')
     expect(homeV2.finalCta.heading.hi).toBe('आपका पहला कदम आज।')
     expect(homeV2.finalCta.clarity.en).toBe('Book Clarity Session — ₹1,100')
-    expect(homeV2.finalCta.sharpBrain.en).toBe('Explore Sharp Brain')
+    expect(homeV2.finalCta.lab.en).toBe('Intuition Lab — ₹999')
   })
 
   it('puts the Clarity Session question first in the FAQ, in both languages', () => {

@@ -14,7 +14,7 @@ export const tradersCopy = {
     },
   },
   hero: {
-    strip: { en: 'For traders · Telepathy Workshop since 2017 · 300+ video reviews', hi: 'ट्रेडर्स के लिए · 2017 से टेलीपैथी वर्कशॉप · 300+ वीडियो रिव्यू' },
+    strip: { en: 'For traders · Telepathy Workshop since 2017 · video reviews', hi: 'ट्रेडर्स के लिए · 2017 से टेलीपैथी वर्कशॉप · वीडियो रिव्यू' },
     h1: { en: "Your chart doesn't take the trade. Your mind does.", hi: 'ट्रेड चार्ट नहीं लेता — आपका दिमाग़ लेता है।' },
     sub: {
       en: 'A 2-day live workshop to catch fear and greed before they act — with intuition, heart-brain coherence and a calm mind you can watch on an EEG screen. No tips. No investment advice. Only the mind.',

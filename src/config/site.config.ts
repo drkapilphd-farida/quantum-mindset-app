@@ -29,7 +29,7 @@ type Widen<T> = T extends string
 // "PhD in English Literature · 15 years as a professor · 12+ years of mind coaching" (EXPERIENCE_LINE).
 const YEARS_TOTAL = '12+'
 const YEARS_PROFESSOR = 15
-const SKILLS_TRAINING_SINCE = 2015
+const SKILLS_TRAINING_SINCE = 2014
 const FOUNDED = 2014
 const LEARNERS = '10,000+'
 const WORKSHOPS = '500+'

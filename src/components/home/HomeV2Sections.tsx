@@ -4,18 +4,16 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { programs } from "@/config/site.config";
 import { SCHOOLS_HREF } from "@/config/navigation";
-import { SHARP_BRAIN_REVIEW_GRID_CLASS, sharpBrainReviewCards } from "@/config/sharpBrainVideoReviews";
-import { HOME_SESSION_REVIEW_IDS, homeV2, say, sharpBrainHref } from "@/lib/homeV2Copy";
+import { homeV2, say } from "@/lib/homeV2Copy";
+import { HomeReviews6 } from "@/components/v6/Reviews";
+import { YOUTUBE_CHANNEL } from "@/content/reviews";
 import { GROUPS } from "@/features/programs/common";
-import { reviewVideo } from "@/features/programs/reviewVideos";
 import { CALM_COPY } from "@/features/calm-batch/copy";
-import { reviewFrameSrc } from "@/lib/video/reviewFrames";
-import { BookOpen, Brain, CalendarClock, Headphones, Route } from "lucide-react";
+import { Brain, CalendarClock, Headphones, Route } from "lucide-react";
 import { FreeTestButton } from "../FreeTestButton";
 import type { GroupId } from "@/features/programs/types";
 
 const GROUP_ORDER: GroupId[] = ["mind", "rel", "perf", "spirit", "deep"];
-import VideoReviewGrid from "../VideoReviewGrid";
 import { Eyebrow } from "../ui";
 import { Tilt } from "../fx/Tilt";
 
@@ -35,7 +33,7 @@ const CARD = "flex h-full flex-col rounded-xl bg-white p-6 shadow-[0_18px_40px_-
 export function HomePaths(): React.JSX.Element {
   const { lang } = useLanguage();
   const c = homeV2.paths;
-  const sb = c.sharpBrain;
+  const lab = c.lab;
   const rt = c.retreat;
   const ps = c.sessions;
   const hiQ = (href: string): string => (lang === "hi" ? `${href}?lang=hi` : href);
@@ -47,23 +45,26 @@ export function HomePaths(): React.JSX.Element {
         </h2>
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
           <Tilt className="h-full rounded-xl" max={5}>
-          <article className={`${CARD} border-2 border-[#2b57e8]/35 border-t-[6px] border-t-[#2b57e8]`} data-home-path="sharp-brain">
-            <Eyebrow color="text-[#2b57e8]">{say(sb.eyebrow, lang)}</Eyebrow>
-            <h3 className="mt-3 text-[24px] font-extrabold leading-snug">{say(sb.title, lang)}</h3>
-            <p className="mt-2 text-[15.5px] leading-relaxed text-ink-dim">{say(sb.line, lang)}</p>
-            <div className="mt-5 grid grid-cols-2 gap-2.5" data-home-sb-prices>
-              {sb.prices.map((item) => (
-                <div key={item.price} className="rounded-sm border border-line-strong bg-void px-3 py-2.5 text-center">
-                  <p className="text-[12.5px] leading-tight text-ink-dim">{say(item.label, lang)}</p>
-                  <p className="mt-0.5 text-[20px] font-extrabold">{item.price}</p>
-                </div>
+          <article className={`${CARD} border-2 border-[#2b57e8]/35 border-t-[6px] border-t-[#2b57e8]`} data-home-path="intuition-lab">
+            <Eyebrow color="text-[#2b57e8]">{say(lab.eyebrow, lang)}</Eyebrow>
+            <h3 className="mt-3 text-[24px] font-extrabold leading-snug">{say(lab.title, lang)}</h3>
+            <p className="mt-2 text-[15.5px] leading-relaxed text-ink-dim">{say(lab.line, lang)}</p>
+            <ul className="mt-3 space-y-2 text-[15.5px] leading-relaxed">
+              {lab.benefits.map((point) => (
+                <li key={point.en} className="flex items-start gap-2.5">
+                  <span className="font-bold text-[#2b57e8]" aria-hidden="true">✓</span>
+                  {say(point, lang)}
+                </li>
               ))}
+            </ul>
+            <div className="mt-5 rounded-sm border border-[#2b57e8]/30 bg-[#2b57e8]/5 px-4 py-3" data-home-lab-price>
+              <p className="text-[28px] font-extrabold">{lab.price}</p>
+              <p className="text-[13px] text-ink-dim">{say(lab.priceNote, lang)}</p>
             </div>
             <div className="mt-6 flex flex-col items-start gap-3 lg:mt-auto lg:pt-6">
-              <Link href={sharpBrainHref(lang, "#enrol")} className={`${GOLD} min-h-12 w-full`}>
-                {say(sb.button, lang)}
+              <Link href={hiQ("/intuition-lab")} className={`${GOLD} min-h-12 w-full`} data-home-lab>
+                {say(lab.button, lang)}
               </Link>
-              <FreeTestButton test="reading" lang={lang} />
             </div>
           </article>
           </Tilt>
@@ -80,13 +81,15 @@ export function HomePaths(): React.JSX.Element {
                 </li>
               ))}
             </ul>
-            <div className="mt-5 rounded-sm border border-teal/35 bg-teal-soft px-4 py-3" data-home-retreat-price>
-              <p className="flex items-baseline gap-2.5">
-                <span className="text-[28px] font-extrabold">{rt.price}</span>
-                <span className="text-[16px] font-semibold text-ink-faint line-through">{rt.regular}</span>
-              </p>
-              <p className="text-[13px] text-ink-dim">{say(rt.priceNote, lang)}</p>
+            <div className="mt-5 grid grid-cols-3 gap-2" data-home-retreat-price>
+              {rt.tiers.map((tier) => (
+                <div key={tier.price} className="rounded-sm border border-teal/35 bg-teal-soft px-2 py-2.5 text-center">
+                  <p className="text-[12.5px] leading-tight text-ink-dim">{say(tier.label, lang)}</p>
+                  <p className="mt-0.5 text-[18px] font-extrabold">{tier.price}</p>
+                </div>
+              ))}
             </div>
+            <p className="mt-2 text-[13px] text-ink-dim">{say(rt.priceNote, lang)}</p>
             <div className="mt-6 flex flex-col items-start gap-3 lg:mt-auto lg:pt-6">
               <Link href={hiQ(programs.onlineRetreat.url)} className={`${GOLD} min-h-12 w-full`} data-home-retreat>
                 {say(rt.button, lang)}
@@ -134,10 +137,10 @@ export function HomePaths(): React.JSX.Element {
 
         <div className="mt-10" data-home-more>
           <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.08em] text-ink-faint">{say(homeV2.more.heading, lang)}</p>
-          <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+          <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
             {homeV2.more.items.map((item) => (
               <li key={item.id}>
-                <Link href={hiQ(item.href)} className="group flex h-full items-center justify-between gap-4 rounded-sm border border-line-strong bg-void px-5 py-4 transition-colors hover:border-teal/50 hover:bg-panel" data-home-more-item={item.id}>
+                <Link href={item.external ? item.href : hiQ(item.href)} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex h-full items-center justify-between gap-4 rounded-sm border border-line-strong bg-void px-5 py-4 transition-colors hover:border-teal/50 hover:bg-panel" data-home-more-item={item.id}>
                   <span>
                     <span className="block text-[16.5px] font-extrabold text-ink">{say(item.title, lang)}</span>
                     <span className="mt-0.5 block text-[13.5px] text-ink-dim">{say(item.line, lang)}</span>
@@ -150,35 +153,33 @@ export function HomePaths(): React.JSX.Element {
               </li>
             ))}
           </ul>
+          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-ink-dim" data-home-cities>
+            {say(homeV2.more.cities, lang)}
+            <a href="#proof" className="font-semibold text-ink underline decoration-gold/60 underline-offset-4">
+              {say(homeV2.reviews.watch, lang)}
+            </a>
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-// 3. Video reviews: Sharp Brain (the same 7 Shorts as the Sharp Brain page), then Personal Sessions.
+// 3. Video reviews (v6): the Telepathy workshop reviews (content/reviews.ts) — no Sharp Brain ones.
 export function HomeSharpBrainReviews(): React.JSX.Element {
   const { lang } = useLanguage();
   const c = homeV2.reviews;
-  const sessionCards = HOME_SESSION_REVIEW_IDS.map((id) => {
-    const video = reviewVideo(id);
-    return { videoId: id, thumbnailSrc: reviewFrameSrc(id, video.thumbFrame), frameShape: video.type, title: `“${say(video.caption, lang)}”`, alt: say(video.caption, lang) };
-  });
   return (
     <section id="proof" className={`${SECTION} bg-panel`} aria-labelledby="home-reviews">
       <div className="mx-auto max-w-content">
         <h2 id="home-reviews" className="text-[26px] font-extrabold leading-tight sm:text-[34px]">
           {say(c.heading, lang)}
         </h2>
-        <VideoReviewGrid videos={sharpBrainReviewCards(lang)} aspectRatioClassName="aspect-[9/16]" gridClassName={SHARP_BRAIN_REVIEW_GRID_CLASS} className="mt-8" />
-        {/* Owner (homepage upgrade): a second row — Personal Sessions reviews (telepathy, meditation, mind), never Sharp Brain ones. */}
-        <h2 className="mt-14 text-[26px] font-extrabold leading-tight sm:text-[34px]" data-home-sessions-reviews>
-          {say(c.sessionsHeading, lang)}
-        </h2>
-        <VideoReviewGrid videos={sessionCards} aspectRatioClassName="aspect-[9/16]" gridClassName={SHARP_BRAIN_REVIEW_GRID_CLASS} className="mt-8" />
-        <Link href="/reviews" className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold text-ink underline decoration-gold/60 underline-offset-4">
+        <p className="mb-8 mt-2 text-[16.5px] text-ink-dim">{say(c.caption, lang)}</p>
+        <HomeReviews6 lang={lang} />
+        <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold text-ink underline decoration-gold/60 underline-offset-4">
           {say(c.more, lang)}
-        </Link>
+        </a>
       </div>
     </section>
   );
@@ -276,18 +277,12 @@ export function HomeFreeTools(): React.JSX.Element {
   const icon = "flex h-11 w-11 items-center justify-center rounded-full bg-[#DDF3EF] text-[#0F766E]";
   return (
     <section className={`${SECTION} band-mint`} data-home-free-tools>
-      <div className="mx-auto grid max-w-content grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+      <div className="mx-auto grid max-w-content grid-cols-1 gap-4 md:gap-5">
         <div className={card} data-free-tool="overthinking">
           <span className={icon} aria-hidden="true">
             <Brain className="h-5 w-5" strokeWidth={2} />
           </span>
           <FreeTestButton test="overthinking" lang={lang} />
-        </div>
-        <div className={card} data-free-tool="reading">
-          <span className={icon} aria-hidden="true">
-            <BookOpen className="h-5 w-5" strokeWidth={2} />
-          </span>
-          <FreeTestButton test="reading" lang={lang} />
         </div>
       </div>
     </section>
@@ -306,8 +301,8 @@ export function HomeFinalCta(): React.JSX.Element {
           <Link href={clarityHref(lang)} className={GOLD}>
             {say(c.clarity, lang)}
           </Link>
-          <Link href={sharpBrainHref(lang)} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
-            {say(c.sharpBrain, lang)}
+          <Link href={lang === "hi" ? "/intuition-lab?lang=hi" : "/intuition-lab"} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
+            {say(c.lab, lang)}
           </Link>
           <Link href={lang === "hi" ? "/online-retreat?lang=hi" : "/online-retreat"} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
             {say(c.retreat, lang)}

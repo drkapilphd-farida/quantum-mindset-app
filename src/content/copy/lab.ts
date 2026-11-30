@@ -3,7 +3,7 @@
 import type { FaqId } from "./faq";
 
 export const LAB = {
-  metaTitle: { en: "Intuition Lab — 3 Live Evenings with Dr. Kapil Dev Sharma · ₹999", hi: "Intuition Lab — 3 Live Evenings with Dr. Kapil Dev Sharma · ₹999" }, // TODO(copy): v5 gives no Hindi title, and it is over 60 characters.
+  metaTitle: { en: "Intuition Lab — 3 Live Evenings · ₹999 · Dr. Kapil", hi: "Intuition Lab — 3 Live Evenings · ₹999 · Dr. Kapil" },
   metaDesc: {
     en: "Decision clarity, heart-brain coherence, telepathy. Practised in pairs. 30 seats. Full refund after the first evening.",
     hi: "फैसले की स्पष्टता, heart-brain coherence, telepathy। जोड़ी में अभ्यास। 30 सीट। पहली शाम के बाद पूरी refund।",
@@ -42,7 +42,7 @@ export const LAB = {
 
   // ② Problem
   problem: {
-    heading: { en: "Does this sound like you?", hi: "Does this sound like you?" }, // TODO(copy): v5 gives no Hindi for this heading; English shown.
+    heading: { en: "Does this sound like you?", hi: "क्या यह आप हैं?" },
     cards: [
       { en: "You think ten times before every decision — and still doubt it.", hi: "हर फैसले से पहले दस बार सोचते हैं — फिर भी शक रहता है।" },
       { en: "Fear or nervousness freezes you right when it matters most.", hi: "सबसे ज़रूरी पल में डर या घबराहट आपको जकड़ लेती है।" },
@@ -59,7 +59,7 @@ export const LAB = {
 
   // ③ Benefits
   benefits: {
-    heading: { en: "What changes for you", hi: "What changes for you" }, // TODO(copy): v5 gives the section name in English only; English shown on the Hindi page.
+    heading: { en: "What changes for you", hi: "आपके लिए क्या बदलेगा" },
     cards: [
       { title: { en: "Decide with clarity", hi: "साफ़ फैसले" }, text: { en: "Learn to check your inner signal before a big decision, instead of overthinking.", hi: "बड़े फैसले से पहले ज़्यादा सोचने की जगह अंदर का संकेत जाँचना सीखें।" }, icon: "compass" },
       { title: { en: "Stay calm when it matters", hi: "ज़रूरी पल में शांति" }, text: { en: "A 20-minute heart-brain coherence practice that settles fear and nervousness.", hi: "20 मिनट का heart-brain coherence अभ्यास, जो डर और घबराहट को शांत करता है।" }, icon: "heart" },
@@ -72,9 +72,9 @@ export const LAB = {
 
   // ④ The 3 evenings
   evenings: {
-    heading: { en: "The 3 evenings", hi: "The 3 evenings" }, // TODO(copy): v5 gives the section name in English only; English shown on the Hindi page.
+    heading: { en: "The 3 evenings", hi: "तीन शाम" },
     feelLabel: { en: "You'll feel:", hi: "आप महसूस करेंगे:" },
-    fullSchedule: { en: "Full schedule", hi: "Full schedule" }, // TODO(copy): v5 gives no Hindi for "Full schedule".
+    fullSchedule: { en: "Full schedule", hi: "पूरा समय-क्रम" },
     cards: [
       {
         title: { en: "Evening 1 — Heart and mind on one rhythm", hi: "शाम 1 — दिल और दिमाग़ एक लय में" },
@@ -123,25 +123,28 @@ export const LAB = {
     heading: { en: "What participants say", hi: "प्रतिभागी क्या कहते हैं" },
     sub: { en: "Real people from our workshops. Their words, unedited.", hi: "हमारी वर्कशॉप के असली लोग। उनके शब्द, बिना एडिट।" },
     groupCaption: { en: "Many voices, one workshop", hi: "एक वर्कशॉप, कई आवाज़ें" },
-    more: { en: "Watch more reviews on YouTube →", hi: "Watch more reviews on YouTube →" }, // TODO(copy): no Hindi given.
+    more: { en: "Watch more reviews on YouTube →", hi: "YouTube पर और रिव्यू देखें →" },
     photoAlt: { en: "Participants at a Mind Ur Mind workshop", hi: "Mind Ur Mind वर्कशॉप में प्रतिभागी" },
   },
 
   // ⑦ Your guide
   guide: {
-    heading: { en: "Your guide — Dr. Kapil Dev Sharma", hi: "Your guide — डॉ. कपिल देव शर्मा" }, // TODO(copy): v5 gives the section name in English only; English shown on the Hindi page.
+    heading: { en: "Your guide — Dr. Kapil Dev Sharma", hi: "आपके मार्गदर्शक — डॉ. कपिल देव शर्मा" },
     text: {
       en: "For 15 years Dr. Kapil taught English literature as a professor. In 2016 he spent a full year in the Himalayas practising kriya yoga and prana. Since 2014 he has trained more than 10,000 people in 500+ workshops — always through practice, never just lectures.",
       hi: "डॉ. कपिल 15 साल प्रोफ़ेसर रहे और अंग्रेज़ी साहित्य पढ़ाया। 2016 में उन्होंने पूरा एक साल हिमालय में क्रिया योग और प्राण का अभ्यास किया। 2014 से अब तक वे 500+ वर्कशॉप में 10,000 से ज़्यादा लोगों को प्रशिक्षित कर चुके हैं — हमेशा अभ्यास से, सिर्फ़ भाषण से नहीं।",
     },
-    badges: ["PhD, English Literature", "15 years professor", "12 years mind coaching", "500+ workshops", "10,000+ people", "Himalayas, 2016"], // TODO(copy): badges given in English only.
+    badges: {
+      en: ["PhD, English Literature", "15 years professor", "12 years mind coaching", "500+ workshops", "10,000+ people", "Himalayas, 2016"],
+      hi: ["PhD, अंग्रेज़ी साहित्य", "15 साल प्रोफ़ेसर", "12 साल माइंड कोचिंग", "500+ वर्कशॉप", "10,000+ लोग", "हिमालय, 2016"],
+    },
     podcastTitle: { en: "Dr. Kapil Dev Sharma on Solomon Daniel's Podcast", hi: "डॉ. कपिल देव शर्मा — Solomon Daniel के पॉडकास्ट पर" },
     portraitAlt: { en: "Dr. Kapil Dev Sharma", hi: "डॉ. कपिल देव शर्मा" },
   },
 
   // ⑧ Everything you get
   get: {
-    heading: { en: "Everything you get", hi: "Everything you get" }, // TODO(copy): v5 gives the section name in English only; English shown on the Hindi page.
+    heading: { en: "Everything you get", hi: "आपको क्या-क्या मिलेगा" },
     items: [
       { en: "3 live evenings with Dr. Kapil — 7.5 hours", hi: "डॉ. कपिल के साथ 3 लाइव शाम — 7.5 घंटे" },
       { en: "Guided pair practice for telepathy and intuition", hi: "telepathy और intuition का guided जोड़ी अभ्यास" },
@@ -167,7 +170,7 @@ export const LAB = {
 
   // ⑩ Want to go deeper?
   deeper: {
-    heading: { en: "Want to go deeper?", hi: "Want to go deeper?" }, // TODO(copy): v5 gives the section name in English only; English shown on the Hindi page.
+    heading: { en: "Want to go deeper?", hi: "और गहराई में जाना चाहते हैं?" },
     before: {
       en: "Three evenings give you the first real experience. To make it a lasting skill — chakra activation, aura reading, holding telepathy under pressure, samadhi and kundalini — there is the",
       hi: "तीन शाम आपको पहला असली अनुभव देती हैं। इसे स्थायी स्किल बनाने के लिए — चक्र activation, aura reading, दबाव में telepathy, समाधि और कुंडलिनी — है",

@@ -17,7 +17,7 @@ export const vadodaraCopy = {
   },
   h1: { hi: 'वडोदरा में टेलीपैथी वर्कशॉप', en: 'Telepathy Workshop in Vadodara' },
   sub: { hi: '2 दिन। शहर में ही। 2017 से देश भर में चल रहा वर्कशॉप — अब वडोदरा में।', en: '2 days, right in the city. A workshop running across India since 2017 — now in Vadodara.' },
-  strip: { hi: 'वडोदरा · 2017 से · 300+ वीडियो रिव्यू', en: 'Since 2017 · 300+ video reviews' },
+  strip: { hi: 'वडोदरा · 2017 से · वीडियो रिव्यू', en: 'Since 2017 · video reviews' },
   batch: {
     dateLabel: { hi: 'तारीख:', en: 'Date:' },
     timeLabel: { hi: 'समय:', en: 'Time:' },

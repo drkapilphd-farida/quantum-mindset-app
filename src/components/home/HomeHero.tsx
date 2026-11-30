@@ -8,8 +8,8 @@ import { Tilt } from "@/components/fx/Tilt";
 import { useLanguage } from "@/context/LanguageContext";
 import { homeV2, say } from "@/lib/homeV2Copy";
 
-// 1. Hero: proof strip, H1, subtitle, two doors (Sharp Brain for students
-// and professionals; the 21-Day Online Retreat for stress and overthinking)
+// 1. Hero: proof strip, H1, subtitle, the Intuition Lab button, two doors
+// (v6: Intuition Lab; the 21-Day Online Retreat)
 // and the small price line. The page's only <h1>. Owner (Nov 2026): the intro page video replaces
 // the photo — under the headline on phones, beside it on desktop.
 /** Owner (Nov 2026): the homepage caption, the same in both languages. */
@@ -35,6 +35,13 @@ export default function HomeHero(): React.JSX.Element {
         <PageVideo video={PAGE_VIDEOS.intro} lang={lang} tone="dark" priority caption={HERO_VIDEO_CAPTION} className="order-last lg:order-none lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:!max-w-[250px] lg:self-center" />
         <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
           <p className="max-w-xl text-[16.5px] leading-relaxed text-ink-dim sm:text-[18px] lg:mt-5">{say(c.sub, lang)}</p>
+          {/* v6: the Intuition Lab button and its date. */}
+          <div className="mt-6 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4" data-home-lab-cta>
+            <Link href={lang === "hi" ? "/intuition-lab?lang=hi" : "/intuition-lab"} className="inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-gold px-7 py-3 text-[15.5px] font-semibold text-[#1B1508] transition-transform hover:-translate-y-0.5 hover:bg-gold-dim sm:w-auto">
+              {say(c.cta, lang)}
+            </Link>
+            <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-[#7ee0d4]">{say(c.ctaDate, lang)}</span>
+          </div>
           {/* Owner (23 Nov 2026): two doors — Sharp Brain and the 21-Day Online Retreat. */}
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" data-home-doors>
             {c.doors.map((door, i) => (

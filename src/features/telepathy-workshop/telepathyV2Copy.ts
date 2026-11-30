@@ -8,14 +8,14 @@ export const v2 = {
   meta: {
     title: { hi: 'टेलीपैथी वर्कशॉप — 2 दिन, लाइव | डॉ. कपिल देव शर्मा', en: 'Telepathy Workshop — 2 days, live | Dr. Kapil Dev Sharma' },
     description: {
-      hi: 'टेलीपैथी, कॉस्मिक फ्यूजन, हार्ट-ब्रेन कोहेरेंस, इनट्यूशन — 2 दिन का लाइव वर्कशॉप। 2017 से, 300+ वीडियो रिव्यू। ₹1,000 में सीट बुक।',
-      en: 'Telepathy, Cosmic Fusion, heart-brain coherence, intuition — a 2-day live workshop. Since 2017, 300+ video reviews. Book with ₹1,000.',
+      hi: 'टेलीपैथी, कॉस्मिक फ्यूजन, हार्ट-ब्रेन कोहेरेंस, इनट्यूशन — 2 दिन का लाइव वर्कशॉप। 2017 से। ₹1,000 में सीट बुक।',
+      en: 'Telepathy, Cosmic Fusion, heart-brain coherence, intuition — a 2-day live workshop. Since 2017. Book with ₹1,000.',
     },
   },
 
   // 1. Hero
   hero: {
-    strip: { hi: '2017 से · हज़ारों लोग · 300+ वीडियो रिव्यू · EEG पर लाइव सबूत', en: 'Since 2017 · Thousands of people · 300+ video reviews · Live proof on EEG' },
+    strip: { hi: '2017 से · हज़ारों लोग · वीडियो रिव्यू · EEG पर लाइव सबूत', en: 'Since 2017 · Thousands of people · video reviews · Live proof on EEG' },
     h1: { hi: 'जो दिल में है, वो बिना कहे पहुँचे — टेलीपैथी सीखिए, 2 दिन में', en: "Let what's in your heart reach them without words — learn telepathy in 2 days" },
     sub: {
       hi: 'टेलीपैथी, कॉस्मिक फ्यूजन, हार्ट-ब्रेन कोहेरेंस और इनट्यूशन — 2 दिन का लाइव वर्कशॉप, डॉ. कपिल देव शर्मा के साथ। सिर्फ सुनना नहीं — जोड़ी में असली अभ्यास। और दिमाग़ में जो बदलता है, वो EEG पर स्क्रीन पर दिखता है।',
@@ -159,10 +159,10 @@ export const v2 = {
   proof: {
     heading: { hi: 'इन्होंने करके देखा — कैमरे पर बताया', en: 'They did it — and said so on camera' },
     sub: {
-      hi: '2017 से हज़ारों लोग यह वर्कशॉप कर चुके हैं। 300+ ने कैमरे पर अपना अनुभव बताया — कोई स्क्रिप्ट नहीं।',
-      en: 'Thousands have done this workshop since 2017. 300+ shared their experience on camera — no script.',
+      hi: '2017 से हज़ारों लोग यह वर्कशॉप कर चुके हैं। कई लोगों ने कैमरे पर अपना अनुभव बताया — कोई स्क्रिप्ट नहीं।',
+      en: 'Thousands have done this workshop since 2017. Many shared their experience on camera — no script.',
     },
-    link: { hi: 'सब 300+ वीडियो देखिए →', en: 'Watch all 300+ videos →' },
+    link: { hi: 'सारे वीडियो देखिए →', en: 'Watch all the videos →' },
   },
 
   // 9. Offline or online
@@ -201,8 +201,8 @@ export const v2 = {
     {
       q: { hi: 'टेलीपैथी सच में होती है?', en: 'Is telepathy real?' },
       a: {
-        hi: 'हम विधि सिखाते हैं, और वर्कशॉप में जोड़ी में अभ्यास होता है। 2017 से हज़ारों लोग यह कर चुके हैं, 300+ ने कैमरे पर अनुभव बताया। आपको क्या महसूस होगा — इसका वादा नहीं करते।',
-        en: "We teach the method, and you practise it in pairs in the workshop. Thousands have done it since 2017; 300+ shared their experience on camera. We don't promise what you will feel.",
+        hi: 'हम विधि सिखाते हैं, और वर्कशॉप में जोड़ी में अभ्यास होता है। 2017 से हज़ारों लोग यह कर चुके हैं, कई लोगों ने कैमरे पर अनुभव बताया। आपको क्या महसूस होगा — इसका वादा नहीं करते।',
+        en: "We teach the method, and you practise it in pairs in the workshop. Thousands have done it since 2017; many shared their experience on camera. We don't promise what you will feel.",
       },
     },
     { q: { hi: 'क्या यह धार्मिक है?', en: 'Is this religious?' }, a: { hi: 'नहीं। किसी धर्म या मान्यता की ज़रूरत नहीं।', en: 'No. No religion or belief is needed.' } },

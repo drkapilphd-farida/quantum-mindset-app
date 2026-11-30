@@ -36,9 +36,9 @@ export const settings = {
     // Razorpay Payment Page URLs (.env). Empty → the button opens WhatsApp instead.
     labFull: process.env.NEXT_PUBLIC_RZP_LAB_FULL, // ₹999
     labSplit: process.env.NEXT_PUBLIC_RZP_LAB_SPLIT, // ₹500 (₹499 बाद में WhatsApp से)
-    week1: process.env.NEXT_PUBLIC_RZP_R21_WEEK1,
-    twoWeeks: process.env.NEXT_PUBLIC_RZP_R21_TWO,
-    full: process.env.NEXT_PUBLIC_RZP_R21_FULL,
+    week1: process.env.NEXT_PUBLIC_RZP_R21_WEEK1 || "https://rzp.io/rzp/1-week", // owner's Razorpay link (27 Nov work)
+    twoWeeks: process.env.NEXT_PUBLIC_RZP_R21_TWO || "https://rzp.io/rzp/1+2week", // owner's Razorpay link (27 Nov work)
+    full: process.env.NEXT_PUBLIC_RZP_R21_FULL || "https://rzp.io/rzp/3-weeks", // owner's Razorpay link (27 Nov work)
   },
 };
 

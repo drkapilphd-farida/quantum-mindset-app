@@ -82,6 +82,7 @@ export default function Footer(): React.JSX.Element {
               {link.label}
             </Link>
           ))}
+          <span>{lang === "hi" ? "कोचिंग और अभ्यास — इलाज नहीं।" : "Coaching and practice — not medical care."}</span>
           <span>{bottom.copyright}</span>
         </div>
       </div>

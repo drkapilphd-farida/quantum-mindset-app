@@ -106,7 +106,7 @@ export const translations = {
           },
           {
             title: "Sharp Brain™ Methodology",
-            desc: "The complete, structured curriculum developed and refined by Dr. Kapil Dev Sharma since 2015.",
+            desc: "The complete, structured curriculum developed and refined by Dr. Kapil Dev Sharma since 2014.",
           },
           {
             title: "Partner Ecosystem & Support",
@@ -1371,7 +1371,7 @@ export const translations = {
           },
           {
             title: "Sharp Brain™ मेथडोलॉजी",
-            desc: "डॉ. कपिल देव शर्मा द्वारा 2015 से विकसित और परिष्कृत की गई पूरी, structured कर्रिकुलम।",
+            desc: "डॉ. कपिल देव शर्मा द्वारा 2014 से विकसित और परिष्कृत की गई पूरी, structured कर्रिकुलम।",
           },
           {
             title: "पार्टनर इकोसिस्टम और सपोर्ट",

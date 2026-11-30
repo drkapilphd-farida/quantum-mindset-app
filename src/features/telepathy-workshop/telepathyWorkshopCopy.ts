@@ -20,8 +20,8 @@ export const telepathyCopy = {
       hi: 'Telepathy और Intuition वर्कशॉप — डॉ. कपिल देव शर्मा के साथ 2 दिन (ऑफ़लाइन) | Mind Ur Mind',
     },
     description: {
-      en: 'Learn Heart-Brain Coherence, Intuition, Telepathy and Cosmic Fusion in a 2-day offline workshop researched, developed and taught by Dr. Kapil Dev Sharma — to thousands of people since 2017, with 300+ video reviews. {price} (earlier {earlier}); book your seat for {deposit}. Mumbai, Ahmedabad, Vadodara, Pune. Limited seats.',
-      hi: '2 दिन की ऑफ़लाइन वर्कशॉप में Heart-Brain Coherence, Intuition, Telepathy और Cosmic Fusion सीखिए — डॉ. कपिल देव शर्मा की रिसर्च से बनी, 2017 से हज़ारों लोगों को सिखाई गई, 300+ वीडियो रिव्यू। फ़ीस {price} (पहले {earlier}); {deposit} देकर seat book करें। मुंबई, अहमदाबाद, वडोदरा, पुणे। सीमित seats।',
+      en: 'Learn Heart-Brain Coherence, Intuition, Telepathy and Cosmic Fusion in a 2-day offline workshop researched, developed and taught by Dr. Kapil Dev Sharma — to thousands of people since 2017. {price} (earlier {earlier}); book your seat for {deposit}. Mumbai, Ahmedabad, Vadodara, Pune. Limited seats.',
+      hi: '2 दिन की ऑफ़लाइन वर्कशॉप में Heart-Brain Coherence, Intuition, Telepathy और Cosmic Fusion सीखिए — डॉ. कपिल देव शर्मा की रिसर्च से बनी, 2017 से हज़ारों लोगों को सिखाई गई। फ़ीस {price} (पहले {earlier}); {deposit} देकर seat book करें। मुंबई, अहमदाबाद, वडोदरा, पुणे। सीमित seats।',
     },
   },
 
@@ -59,7 +59,6 @@ export const telepathyCopy = {
   trust: [
     { value: { en: 'Since 2017', hi: '2017 से' }, label: { en: 'workshops', hi: 'वर्कशॉप' } },
     { value: { en: 'Thousands', hi: 'हज़ारों' }, label: { en: 'people trained', hi: 'लोग प्रशिक्षित' } },
-    { value: { en: '300+', hi: '300+' }, label: { en: 'video reviews', hi: 'वीडियो रिव्यू' } },
     { value: { en: '4', hi: '4' }, label: { en: 'cities', hi: 'शहर' } },
   ],
 
@@ -217,9 +216,9 @@ export const telepathyCopy = {
   // ── H. Full video reviews ─────────────────────────────────────────
   reviews: {
     heading: { en: 'Hear it from them, in their own words', hi: 'उन्हीं से सुनिए, उन्हीं के शब्दों में' },
-    sub: { en: '300+ participants have shared their experience on camera.', hi: '300+ प्रतिभागियों ने कैमरे पर अपना अनुभव साझा किया है।' },
+    sub: { en: 'Participants have shared their experience on camera.', hi: 'प्रतिभागियों ने कैमरे पर अपना अनुभव साझा किया है।' },
     shortsLabel: { en: 'Short reviews', hi: 'छोटे रिव्यू' },
-    channel: { en: 'Watch 300+ video reviews on YouTube →', hi: 'YouTube पर 300+ वीडियो रिव्यू देखें →' },
+    channel: { en: 'Watch video reviews on YouTube →', hi: 'YouTube पर वीडियो रिव्यू देखें →' },
     playLabel: { en: 'Play video review', hi: 'वीडियो रिव्यू चलाएँ' },
   },
 
@@ -252,8 +251,8 @@ export const telepathyCopy = {
         hi: 'डॉ. कपिल देव शर्मा Mind Ur Mind के संस्थापक हैं, और दो दशक से ज़्यादा अनुभव वाले मन, दिमाग और ध्यान के कोच हैं।',
       },
       {
-        en: 'He researched and developed this workshop himself and has been teaching it since 2017. In that time, thousands of people have learned Telepathy, Intuition and Cosmic Fusion from him, making him one of the pioneers of teaching these skills in India. Participants have shared their experience in 300+ video reviews.',
-        hi: 'यह वर्कशॉप उन्होंने खुद रिसर्च करके विकसित की है और 2017 से सिखा रहे हैं। इस दौरान हज़ारों लोग उनसे Telepathy, Intuition और Cosmic Fusion सीख चुके हैं, और वो भारत में इन skills को सिखाने वाले अग्रणी लोगों में से एक हैं। प्रतिभागियों ने 300+ वीडियो रिव्यू में अपना अनुभव साझा किया है।',
+        en: 'He researched and developed this workshop himself and has been teaching it since 2017. In that time, thousands of people have learned Telepathy, Intuition and Cosmic Fusion from him, making him one of the pioneers of teaching these skills in India. Participants have shared their experience in video reviews.',
+        hi: 'यह वर्कशॉप उन्होंने खुद रिसर्च करके विकसित की है और 2017 से सिखा रहे हैं। इस दौरान हज़ारों लोग उनसे Telepathy, Intuition और Cosmic Fusion सीख चुके हैं, और वो भारत में इन skills को सिखाने वाले अग्रणी लोगों में से एक हैं। प्रतिभागियों ने वीडियो रिव्यू में अपना अनुभव साझा किया है।',
       },
     ],
     imageAlt: { en: 'Dr. Kapil Dev Sharma teaching a workshop', hi: 'वर्कशॉप में सिखाते हुए डॉ. कपिल देव शर्मा' },
@@ -355,8 +354,8 @@ export const telepathyCopy = {
       {
         q: { en: 'Can I hear from past participants?', hi: 'क्या पहले के प्रतिभागियों के अनुभव सुन सकते हैं?' },
         a: {
-          en: 'Yes. Participants have shared their experience in 300+ video reviews — watch them on our YouTube channel.',
-          hi: 'हाँ। प्रतिभागियों ने 300+ वीडियो रिव्यू में अपना अनुभव साझा किया है — इन्हें हमारे YouTube चैनल पर देखिए।',
+          en: 'Yes. Participants have shared their experience in video reviews — watch them on our YouTube channel.',
+          hi: 'हाँ। प्रतिभागियों ने वीडियो रिव्यू में अपना अनुभव साझा किया है — इन्हें हमारे YouTube चैनल पर देखिए।',
         },
       },
     ],

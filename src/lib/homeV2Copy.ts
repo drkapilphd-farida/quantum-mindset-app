@@ -1,4 +1,5 @@
-import { CLARITY_SESSION, EXPERIENCE_LINE, calmMindBatch, programs } from '@/config/site.config'
+import { CLARITY_SESSION, EXPERIENCE_LINE } from '@/config/site.config'
+import { settings } from '@/content/settings'
 
 // Homepage wording for `/` (English) and `/hi` (Hindi).
 // Owner's offer ladder (23 Nov 2026): two doors in the hero — Sharp Brain
@@ -10,82 +11,94 @@ import { CLARITY_SESSION, EXPERIENCE_LINE, calmMindBatch, programs } from '@/con
 type Bi = { hi: string; en: string }
 
 const inr = (n: number): string => `₹${n.toLocaleString('en-IN')}`
-const sbPrice = (i: number): string => inr(programs.sharpBrain.prices[i]?.amountInr ?? 0)
-const fromPrice = sbPrice(0)
 const clarityPrice = inr(CLARITY_SESSION.priceInr)
-const retreatEarly = inr(calmMindBatch.earlyBirdPrice)
-const retreatRegular = inr(calmMindBatch.regularPrice)
-const rishikeshPrice = inr(programs.residentialRetreat.prices[0]?.amountInr ?? 0)
+// v6 (30 Nov 2026): dates, seats and prices of the new offer come from content/settings.ts.
+const t = settings.retreat21.tiers
+const labDates = settings.lab.datesShort
+const retreatFrom = inr(t.week1.price)
+const retreatSeats = t.week1.seats + t.twoWeeks.seats + t.full.seats
+const wa = (text: string): string => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`
 
 export const homeV2 = {
   meta: {
+    // COPY_v4 "पेज 1" meta title/description.
     title: {
-      hi: 'Sharp Brain, 21 दिन का ऑनलाइन रिट्रीट और पर्सनल सेशन — डॉ. कपिल देव शर्मा | मन उर मन',
-      en: 'Sharp Brain, 21-Day Online Retreat & Personal Sessions — Dr. Kapil Dev Sharma | Mind Ur Mind',
+      hi: 'इंट्यूशन और टेलीपैथी, Zoom पर लाइव — डॉ. कपिल देव शर्मा',
+      en: 'Intuition & Telepathy, Live on Zoom — Dr. Kapil Dev Sharma',
     },
     description: {
-      hi: `Sharp Brain — फ़ोकस, याददाश्त और स्मार्ट रीडिंग (${fromPrice} से)। 21 दिन का ऑनलाइन रिट्रीट — शांत मन, बेहतर नींद (अर्ली-बर्ड ${retreatEarly})। डॉ. कपिल देव शर्मा के साथ 1-on-1 पर्सनल सेशन (क्लैरिटी सेशन ${clarityPrice})।`,
-      en: `Sharp Brain — focus, memory and smart reading (from ${fromPrice}). 21-Day Online Retreat — a calmer mind and better sleep (early-bird ${retreatEarly}). 1-on-1 Personal Sessions with Dr. Kapil Dev Sharma (Clarity Session ${clarityPrice}).`,
+      hi: 'तीन लाइव शाम। Intuition, heart-brain coherence और telepathy, जोड़ी में अभ्यास। ₹999, पहली शाम के बाद पूरी refund। कोई फ्री वेबिनार नहीं।',
+      en: 'Three live evenings. Intuition, heart-brain coherence and telepathy, practised in pairs. ₹999, full refund after evening one. No free webinar.',
     },
   },
   hero: {
     strip: { hi: `डॉ. कपिल देव शर्मा · ${EXPERIENCE_LINE.hi}`, en: `Dr. Kapil Dev Sharma · ${EXPERIENCE_LINE.en}` },
-    h1: { hi: 'तेज़ दिमाग़। शांत मन।', en: 'A sharper brain. A calmer mind.' },
+    h1: { hi: 'आपको पहले से पता है। भरोसा नहीं है बस।', en: "You already know. You just don't trust it." },
     sub: {
-      hi: 'PhD, 15 साल प्रोफ़ेसर और 12+ साल माइंड कोच, डॉ. कपिल के साथ — विज्ञान और ध्यान का मेल। आप किस लिए आए हैं?',
-      en: 'With Dr. Kapil — PhD, 15 years a professor and 12+ years a mind coach — science and meditation together. What brings you here?',
+      hi: 'डॉ. कपिल के साथ तीन लाइव शाम — अपनी intuition जगाइए, दिल और दिमाग़ को शांत कीजिए, और जोड़ी में telepathy खुद महसूस कीजिए।',
+      en: 'Three live evenings with Dr. Kapil — wake up your intuition, calm your heart and mind, and feel telepathy for yourself, in pairs.',
     },
+    // PROMPT v6: the Lab button and its date under the sub.
+    cta: { hi: 'सीट बुक करें — ₹999', en: 'Book my seat — ₹999' },
+    ctaDate: { hi: settings.lab.dates.hi, en: settings.lab.dates.en },
     doors: [
       {
-        id: 'sharp-brain',
-        who: { hi: 'विद्यार्थी और प्रोफ़ेशनल', en: 'Students & professionals' },
-        title: { hi: 'Sharp Brain', en: 'Sharp Brain' },
-        line: { hi: 'फ़ोकस, याददाश्त और पढ़ने की रफ़्तार — 30 दिन में, नाप कर।', en: 'Focus, memory and reading speed — in 30 days, measured.' },
-        price: { hi: `${fromPrice} से`, en: `from ${fromPrice}` },
-        hrefEn: '/programs/sharp-brain',
-        hrefHi: '/programs/sharp-brain?lang=hi',
+        id: 'intuition-lab',
+        who: { hi: 'Intuition · Telepathy', en: 'Intuition · Telepathy' },
+        title: { hi: 'Intuition Lab', en: 'Intuition Lab' },
+        line: { hi: `3 लाइव शाम · ${labDates.hi}`, en: `3 live evenings · ${labDates.en}` },
+        price: { hi: '₹999', en: '₹999' },
+        hrefEn: '/intuition-lab',
+        hrefHi: '/intuition-lab?lang=hi',
       },
       {
         id: 'online-retreat',
         who: { hi: 'तनाव और ओवरथिंकिंग', en: 'Stress & overthinking' },
         title: { hi: '21 दिन का ऑनलाइन रिट्रीट', en: '21-Day Online Retreat' },
-        line: { hi: 'हर सुबह लाइव मेडिटेशन + 7 लाइव क्लास। 1 जनवरी से।', en: 'A live meditation every morning + 7 live classes. Starts 1 January.' },
-        price: { hi: `${retreatEarly} अर्ली-बर्ड`, en: `${retreatEarly} early-bird` },
+        line: { hi: `सोम–शुक्र, रात 8–10 · ${settings.retreat21.startShort.hi} से`, en: `Mon–Fri, 8–10 PM · starts ${settings.retreat21.startShort.en}` },
+        price: { hi: `${retreatFrom} से`, en: `from ${retreatFrom}` },
         hrefEn: '/online-retreat',
         hrefHi: '/online-retreat?lang=hi',
       },
     ],
     smallLine: {
-      hi: `Sharp Brain ${fromPrice} से · ऑनलाइन रिट्रीट ${retreatEarly} अर्ली-बर्ड · क्लैरिटी सेशन ${clarityPrice}`,
-      en: `Sharp Brain from ${fromPrice} · Online Retreat ${retreatEarly} early-bird · Clarity Session ${clarityPrice}`,
+      hi: `Intuition Lab ₹999 · ऑनलाइन रिट्रीट ${retreatFrom} से · क्लैरिटी सेशन ${clarityPrice}`,
+      en: `Intuition Lab ₹999 · Online Retreat from ${retreatFrom} · Clarity Session ${clarityPrice}`,
     },
   },
   paths: {
     heading: { hi: 'तीन रास्ते — अपना चुनिए', en: 'Three ways to work with Dr. Kapil' },
-    sharpBrain: {
-      eyebrow: { hi: 'पढ़ाई और काम के लिए', en: 'For study and work' },
-      title: { hi: 'Sharp Brain', en: 'Sharp Brain' },
-      line: { hi: 'फ़ोकस · याददाश्त · स्मार्ट रीडिंग — ऐप पर रोज़ 10–15 मिनट, Day 1 / Day 30 टेस्ट और सर्टिफ़िकेट।', en: 'Focus · Memory · Smart Reading — 10–15 minutes of app practice a day, a Day 1 / Day 30 test and a certificate.' },
-      prices: [
-        { label: { hi: '2 दिन ऑनलाइन वर्कशॉप', en: '2-day online workshop' }, price: sbPrice(0) },
-        { label: { hi: 'सेल्फ़-पेस्ड', en: 'Self-paced' }, price: sbPrice(1) },
-        { label: { hi: 'लाइव ऑनलाइन', en: 'Live online' }, price: sbPrice(2) },
-        { label: { hi: 'ऑफ़लाइन + EEG', en: 'Offline + EEG' }, price: sbPrice(3) },
+    lab: {
+      eyebrow: { hi: '3 लाइव शाम · Zoom', en: '3 live evenings · Zoom' },
+      title: { hi: 'Intuition Lab', en: 'Intuition Lab' },
+      line: {
+        hi: 'तीन लाइव शाम में intuition जगाइए, दिल और दिमाग़ का शोर शांत कीजिए, और जोड़ी में telepathy खुद महसूस कीजिए।',
+        en: 'Three live evenings to wake up your intuition, calm the noise in your heart and mind, and feel telepathy for yourself, in pairs.',
+      },
+      // LAB_PAGE_v5 benefit chips.
+      benefits: [
+        { hi: 'साफ़ फैसले', en: 'Clear decisions' },
+        { hi: 'दबाव में शांति', en: 'Calm under pressure' },
+        { hi: 'रिश्तों में गहरा जुड़ाव', en: 'Deeper connection' },
       ],
-      button: { hi: 'चारों प्लान देखिए', en: 'See all 4 plans' },
+      price: '₹999',
+      priceNote: { hi: `${settings.lab.dates.hi} · रात 8:00–10:30 · ${settings.lab.seatsTotal} सीट`, en: `${settings.lab.dates.en} · 8:00–10:30 PM IST · ${settings.lab.seatsTotal} seats` },
+      button: { hi: 'सीट बुक करें', en: 'Book my seat' },
     },
     retreat: {
       eyebrow: { hi: 'तनाव, नींद और ओवरथिंकिंग के लिए', en: 'For stress, sleep and overthinking' },
       title: { hi: '21 दिन का ऑनलाइन रिट्रीट', en: '21-Day Online Retreat' },
       points: [
-        { hi: 'हर सुबह 6:30 बजे लाइव मेडिटेशन', en: 'Live meditation every morning at 6:30' },
-        { hi: 'डॉ. कपिल के साथ 7 लाइव शाम की क्लास', en: '7 live evening classes with Dr. Kapil' },
-        { hi: 'प्राइवेट WhatsApp ग्रुप + 3 महीने रिकॉर्डिंग', en: 'Private WhatsApp group + 3 months of recordings' },
-        { hi: 'Calm · Clear · Connect — हर हफ़्ता एक चरण', en: 'Calm · Clear · Connect — one week each' },
+        { hi: 'सोम–शुक्र, रात 8–10 (वीकेंड खाली)', en: 'Mon–Fri, 8–10 PM (weekends off)' },
+        { hi: settings.retreat21.dates.hi, en: settings.retreat21.dates.en },
+        { hi: '15 लाइव शाम', en: '15 live evenings' },
       ],
-      price: retreatEarly,
-      regular: retreatRegular,
-      priceNote: { hi: 'अर्ली-बर्ड 20 दिसंबर तक · 1 जनवरी से · 50 सीटें', en: 'Early-bird till 20 Dec · starts 1 Jan · 50 seats' },
+      tiers: [
+        { label: { hi: 'हफ्ता 1', en: 'Week 1' }, price: inr(t.week1.price) },
+        { label: { hi: 'दो हफ्ते', en: 'Two weeks' }, price: inr(t.twoWeeks.price) },
+        { label: { hi: 'पूरे 21 दिन', en: 'Full 21 days' }, price: inr(t.full.price) },
+      ],
+      priceNote: { hi: `${retreatSeats} सीट`, en: `${retreatSeats} seats` },
       button: { hi: 'रिट्रीट देखिए', en: 'See the retreat' },
     },
     sessions: {
@@ -105,10 +118,13 @@ export const homeV2 = {
   more: {
     heading: { hi: 'और भी', en: 'More ways to join' },
     items: [
-      { id: 'telepathy', title: { hi: 'टेलीपैथी और इनट्यूशन वर्कशॉप', en: 'Telepathy & Intuition Workshop' }, line: { hi: '3 लाइव शाम, ऑनलाइन · हर महीने', en: '3 live evenings online · every month' }, price: '₹999', href: '/telepathy-online-workshop' },
-      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: '26–29 मार्च 2027 · रहना और खाना शामिल', en: '26–29 March 2027 · stay and food included' }, price: rishikeshPrice, href: '/rishikesh-retreat' },
-      { id: 'organisations', title: { hi: 'संस्थाओं के लिए', en: 'For Organisations' }, line: { hi: 'कंपनियों और स्कूलों के लिए वर्कशॉप', en: 'Workshops for companies and schools' }, price: null, href: '/corporate' },
-    ] as { id: string; title: Bi; line: Bi; price: string | null; href: string }[],
+      { id: 'mumbai', title: { hi: 'मुंबई 2-दिन वर्कशॉप', en: 'Mumbai 2-day workshop' }, line: { hi: `${settings.mumbai.dates.hi} · ₹1,000 से सीट बुक`, en: `${settings.mumbai.dates.en} · book your seat from ₹1,000` }, price: '₹1,000', href: wa("Hi, I'd like to book the Mumbai 2-day workshop."), external: true },
+      { id: 'lonavala', title: { hi: 'लोनावला रिट्रीट', en: 'Lonavala Retreat' }, line: { hi: `${settings.lonavala.dates.hi} · 4 दिन · ${settings.lonavala.seats} सीट · रहना + खाना`, en: `${settings.lonavala.dates.en} · 4 days · ${settings.lonavala.seats} seats · stay + food` }, price: inr(settings.lonavala.price), href: wa("Hi, I'd like to book the Lonavala retreat."), external: true },
+      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: `${settings.rishikesh.dates.hi} · 5 दिन · ${settings.rishikesh.seats} सीट · रहना + खाना`, en: `${settings.rishikesh.dates.en} · 5 days · ${settings.rishikesh.seats} seats · stay + food` }, price: inr(settings.rishikesh.price), href: wa("Hi, I'd like to book the Rishikesh retreat."), external: true },
+      { id: 'organisations', title: { hi: 'संस्थाओं के लिए', en: 'For Organisations' }, line: { hi: 'कंपनियों और स्कूलों के लिए वर्कशॉप', en: 'Workshops for companies and schools' }, price: null, href: '/corporate', external: false },
+    ] as { id: string; title: Bi; line: Bi; price: string | null; href: string; external: boolean }[],
+    // BRIEF v4: the one place the offline cities are listed.
+    cities: { hi: 'पहले मुंबई, फिर पुणे, अहमदाबाद और वडोदरा।', en: 'Mumbai first, then Pune, Ahmedabad and Vadodara.' },
   },
   // Owner (homepage upgrade, Nov 2026): one line of 4 facts under the hero.
   trust: [
@@ -140,7 +156,7 @@ export const homeV2 = {
     lines: [
       { hi: '15 साल प्रोफ़ेसर (PhD, अंग्रेज़ी साहित्य)।', en: '15 years as a professor (PhD, English Literature).' },
       { hi: '2016: हिमालय में पूरे एक साल की साधना।', en: '2016: a full year of sadhana in the Himalayas.' },
-      { hi: '2015 से: Sharp Brain; 12+ साल 1-on-1 माइंड कोचिंग।', en: 'Since 2015: Sharp Brain; 12+ years of 1-on-1 mind coaching.' },
+      { hi: '2014 से: 500+ वर्कशॉप, 10,000+ लोग; 12+ साल 1-on-1 माइंड कोचिंग।', en: 'Since 2014: 500+ workshops, 10,000+ people; 12+ years of 1-on-1 mind coaching.' },
     ] as Bi[],
     story: { hi: 'मेरी कहानी →', en: 'My story →' },
   },
@@ -148,13 +164,15 @@ export const homeV2 = {
     // Owner's heading is Hindi; the English page shows the same line in English.
     heading: { hi: 'आपका पहला कदम आज।', en: 'Your first step, today.' },
     clarity: { hi: `क्लैरिटी सेशन बुक करें — ${clarityPrice}`, en: `Book Clarity Session — ${clarityPrice}` },
-    sharpBrain: { hi: 'Sharp Brain देखिए', en: 'Explore Sharp Brain' },
+    lab: { hi: 'Intuition Lab — ₹999', en: 'Intuition Lab — ₹999' },
     retreat: { hi: 'ऑनलाइन रिट्रीट देखिए', en: 'See the Online Retreat' },
   },
   reviews: {
-    heading: { hi: 'Sharp Brain — विद्यार्थियों के अपने शब्दों में', en: "Sharp Brain — in students' own words" },
-    sessionsHeading: { hi: 'पर्सनल सेशन — क्लाइंट्स के अपने शब्दों में', en: "Personal Sessions — in clients' own words" },
-    more: { hi: 'सारे रिव्यू देखिए →', en: 'See all reviews →' },
+    heading: { hi: 'प्रतिभागी क्या कहते हैं', en: 'What participants say' },
+    caption: { hi: 'हमारी Telepathy वर्कशॉप के असली लोग। उनके शब्द, बिना एडिट।', en: 'Real people from our Telepathy workshops. Their words, unedited.' },
+    more: { hi: 'YouTube पर और रिव्यू देखें →', en: 'Watch more reviews on YouTube →' },
+    // Reviews v5: link from the Mumbai card to the reviews.
+    watch: { hi: 'रिव्यू देखें ↓', en: 'Watch reviews ↓' },
   },
   // Owner (schools page brief, 15 Nov 2026): a "For Schools" card on the home page.
   schools: {

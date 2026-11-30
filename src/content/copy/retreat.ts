@@ -8,6 +8,8 @@ export const RETREAT = {
     en: "Three weeks of evening practice: overthinking and stress, then chakra, aura and intuition, then samadhi, kundalini and astral. Weekends off. From ₹3,999.",
     hi: "तीन हफ्ते का शाम का अभ्यास: overthinking और तनाव, फिर चक्र, aura और intuition, फिर समाधि, कुंडलिनी और astral। वीकेंड खाली। ₹3,999 से।",
   },
+  // PROMPT_v5 §3: hero badge (dates from settings).
+  badge: { en: "Live on Zoom · [dates] · Mon–Fri 8–10 PM", hi: "Zoom पर लाइव · [dates] · सोम–शुक्र रात 8–10" },
   h1: { en: "21 days. Three weeks. One batch.", hi: "21 दिन। तीन हफ्ते। एक बैच।" },
   sub: {
     en: "Monday to Friday, 8–10 PM. Weekends off — Saturday and Sunday are yours, with one recorded practice and one small task to carry the week.",
@@ -33,6 +35,18 @@ export const RETREAT = {
       weekend: { en: "Weekend: one recorded practice and your written plan for the next ninety days.", hi: "वीकेंड: एक रिकॉर्डेड अभ्यास और अगले नब्बे दिन का लिखा प्लान।" },
     },
   ],
+  // PROMPT_v5 §3: "What changes in 21 days" — EN from the prompt, HI its faithful translation (as the prompt asks).
+  benefits: {
+    heading: { en: "What changes in 21 days", hi: "21 दिन में क्या बदलता है" },
+    cards: [
+      { title: { en: "A quieter mind", hi: "शांत मन" }, text: { en: "overthinking and stress settle in week 1.", hi: "पहले हफ्ते में overthinking और तनाव थमने लगते हैं।" }, icon: "brain" },
+      { title: { en: "Calmer evenings, a steadier routine", hi: "शांत शामें, स्थिर दिनचर्या" }, text: { en: "a simple wind-down practice every weekday.", hi: "हफ्ते के हर दिन एक आसान, मन को शांत करने वाला अभ्यास।" }, icon: "moon" },
+      { title: { en: "Chakra and aura, experienced", hi: "चक्र और aura का अनुभव" }, text: { en: "not just read about.", hi: "सिर्फ़ पढ़ा हुआ नहीं, खुद महसूस किया हुआ।" }, icon: "sparkles" },
+      { title: { en: "Intuition you can rely on", hi: "intuition, जिस पर भरोसा हो" }, text: { en: "practised daily for three weeks.", hi: "तीन हफ्ते रोज़ अभ्यास से।" }, icon: "compass" },
+      { title: { en: "Deeper meditation", hi: "गहरा ध्यान" }, text: { en: "samadhi, kundalini and astral, step by step, with guidance.", hi: "समाधि, कुंडलिनी और astral — कदम-दर-कदम, मार्गदर्शन के साथ।" }, icon: "sun" },
+      { title: { en: "You won't do it alone", hi: "आप अकेले नहीं होंगे" }, text: { en: "a pod of five, backup calls, lifetime recordings.", hi: "पाँच लोगों का pod, backup कॉल, लाइफटाइम रिकॉर्डिंग।" }, icon: "users" },
+    ],
+  },
   week3Note: {
     en: "Week 3 sessions are recorded by me in advance; the live hour is practice and your questions. Deep material, no rush.",
     hi: "हफ्ता 3 के सेशन मैं पहले से रिकॉर्ड करता हूँ; लाइव घंटा अभ्यास और आपके सवालों का है। गहरी सामग्री, कोई जल्दी नहीं।",

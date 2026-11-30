@@ -147,7 +147,7 @@ export const partnerCopy = {
     eyebrow: 'Your mentor',
     name: 'Dr. Kapil Dev Sharma',
     photoAlt: 'Dr. Kapil Dev Sharma',
-    text: `${EXPERIENCE_LINE.en}. 500+ workshops, 10,000+ people trained. Working on Sharp Brain since 2015.`,
+    text: `${EXPERIENCE_LINE.en}. 500+ workshops, 10,000+ people trained. Working on Sharp Brain since 2014.`,
     quote: '“I will give you not just a program, but a complete system — so you can change the lives of children in your area and earn well.”',
   },
   apply: {
