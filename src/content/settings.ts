@@ -34,11 +34,13 @@ export const settings = {
   email: "info@mindurmind.org.in",
   pay: {
     // Razorpay Payment Page URLs (.env). Empty → the button opens WhatsApp instead.
-    labFull: process.env.NEXT_PUBLIC_RZP_LAB_FULL, // ₹999
-    labSplit: process.env.NEXT_PUBLIC_RZP_LAB_SPLIT, // ₹500 (₹499 बाद में WhatsApp से)
-    week1: process.env.NEXT_PUBLIC_RZP_R21_WEEK1 || "https://rzp.io/rzp/1-week", // owner's Razorpay link (27 Nov work)
-    twoWeeks: process.env.NEXT_PUBLIC_RZP_R21_TWO || "https://rzp.io/rzp/1+2week", // owner's Razorpay link (27 Nov work)
-    full: process.env.NEXT_PUBLIC_RZP_R21_FULL || "https://rzp.io/rzp/3-weeks", // owner's Razorpay link (27 Nov work)
+    labFull: process.env.NEXT_PUBLIC_RZP_LAB_FULL || "https://rzp.io/rzp/intuition999", // ₹999 (owner, v7)
+    labSplit: process.env.NEXT_PUBLIC_RZP_LAB_SPLIT, // ₹500 part — no link yet; the Lab page sends two-part payers to WhatsApp
+    week1: process.env.NEXT_PUBLIC_RZP_R21_WEEK1 || "https://rzp.io/rzp/1-week", // owner's Razorpay link
+    twoWeeks: process.env.NEXT_PUBLIC_RZP_R21_TWO || "https://rzp.io/rzp/1+2week", // owner's Razorpay link
+    full: process.env.NEXT_PUBLIC_RZP_R21_FULL || "https://rzp.io/rzp/3-weeks", // owner's Razorpay link
+    clarity: process.env.NEXT_PUBLIC_RZP_CLARITY || "https://rzp.io/rzp/clarity1100", // ₹1,100 (owner, v7)
+    overthinkingCourse: process.env.NEXT_PUBLIC_OVERTHINKING_COURSE_URL || "https://zqdlz.courses.store/860167", // ₹499 (owner, v7)
   },
 };
 

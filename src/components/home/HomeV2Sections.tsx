@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { programs } from "@/config/site.config";
 import { SCHOOLS_HREF } from "@/config/navigation";
 import { homeV2, say } from "@/lib/homeV2Copy";
+import { settings } from "@/content/settings";
 import { HomeReviews6 } from "@/components/v6/Reviews";
 import { YOUTUBE_CHANNEL } from "@/content/reviews";
 import { GROUPS } from "@/features/programs/common";
@@ -223,7 +224,8 @@ export function HomeFranchiseStrip(): React.JSX.Element {
   );
 }
 
-const clarityHref = (lang: "hi" | "en"): string => (lang === "hi" ? "/clarity-session?lang=hi" : "/clarity-session");
+// v7 (owner): Clarity Session buttons go straight to its Razorpay page (₹1,100).
+const clarityHref = (_lang: "hi" | "en"): string => settings.pay.clarity;
 
 // How Personal Sessions work (owner, homepage upgrade): 3 steps + Clarity Session button.
 const STEP_ICONS = [CalendarClock, Route, Headphones];

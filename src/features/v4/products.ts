@@ -21,7 +21,8 @@ export function v4ProductForPaise(amountPaise: number): V4Product | null {
 const V4_ONLY_PAISE = new Set([50000, 699900, 999900, 249900])
 
 /** Words in a Razorpay Payment Page title / notes that mark it as a v4 page. */
-const V4_PAGE_WORDS = [/intuition\s*lab/i, /21[\s-]*day/i, /retreat[\s-]*21/i]
+// The owner's ₹999 page is titled "Intuition, Telepathy & Heart-Brain…" (v7).
+const V4_PAGE_WORDS = [/intuition\s*lab/i, /intuition,?\s*telepathy/i, /21[\s-]*day/i, /retreat[\s-]*21/i]
 
 /**
  * The v4 product for a captured payment, or null when it is not a v4 sale.

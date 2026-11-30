@@ -158,8 +158,9 @@ export const LAB = {
   price: {
     price: { en: "₹999", hi: "₹999" },
     line: { en: "All 3 evenings · [date] · 8:00–10:30 PM IST · Only [total] seats — [seats] left", hi: "तीनों शाम · [date] · रात 8:00–10:30 · सिर्फ़ [total] सीट — [seats] बाकी" },
-    payFull: { en: "Pay by UPI or card,", hi: "UPI या कार्ड से," },
-    paySplit: { en: "or in two parts: ₹500 now + ₹499 before evening 2", hi: "या दो हिस्सों में: ₹500 अभी + ₹499 शाम 2 से पहले" },
+    payFull: { en: "Pay by UPI or card.", hi: "UPI या कार्ड से भुगतान।" },
+    // v7: no two-part payment link yet — ask on WhatsApp.
+    paySplit: { en: "Want to pay in two parts? Ask on WhatsApp →", hi: "दो हिस्सों में भुगतान करना है? WhatsApp पर पूछें →" },
     guaranteeLabel: { en: "Guarantee:", hi: "गारंटी:" },
     guarantee: {
       en: "Attend the first evening. If it's not for you, message us within 24 hours — full refund, no questions.",

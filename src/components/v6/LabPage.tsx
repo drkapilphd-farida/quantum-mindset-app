@@ -34,6 +34,7 @@ function Icon({ icon: IconCmp, tone = "gold" }: { icon: LucideIcon | undefined; 
 
 export function LabPage6({ lang }: { lang: Lang }): React.JSX.Element {
   const book = payLink("labFull", lang, "lab");
+  // v7: two-part payment goes through WhatsApp until there is a ₹500 link.
   const split = payLink("labSplit", lang, "lab");
   const wa = waLink(lang, "lab");
   const v = {
