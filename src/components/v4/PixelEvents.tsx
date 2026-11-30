@@ -45,6 +45,11 @@ const PURCHASE_KEY = "mum_lab_purchase";
  * Purchase from the webhook (Phase 3) is de-duplicated against it.
  */
 export function LabPurchaseEvent({ value }: { value: number }): null {
+  return PurchaseEvent({ value, contentName: "Intuition Lab" });
+}
+
+/** v7: Purchase for any program on /thank-you?program= (same rules: only after Razorpay, once per payment). */
+export function PurchaseEvent({ value, contentName }: { value: number; contentName: string }): null {
   useEffect(() => {
     const paymentId = new URLSearchParams(window.location.search).get("razorpay_payment_id");
     let fromRazorpay = false;
@@ -64,9 +69,9 @@ export function LabPurchaseEvent({ value }: { value: number }): null {
     }
     if (paymentId !== null) void recordV4PaymentAttribution({ paymentId, page: "thank-you", attribution: readAttribution() }).catch(() => undefined);
     const eventId = paymentId ?? newEventId();
-    const params = { value, currency: "INR", content_name: "Intuition Lab" };
+    const params = { value, currency: "INR", content_name: contentName };
     trackGaEvent("purchase", { transaction_id: eventId, ...params });
     return whenPixelReady(() => track("Purchase", params, eventId));
-  }, [value]);
+  }, [value, contentName]);
   return null;
 }

@@ -29,6 +29,7 @@ export const settings = {
   mumbai: {
     dates: { en: "19–20 December 2026", hi: "19–20 दिसंबर 2026" },
     datesShort: { en: "19–20 Dec", hi: "19–20 दिसंबर" },
+    startDate: "2026-12-19", // first day (IST), for the .ics on /thank-you?program=mumbai
     time: { en: "9:30 AM – 6:00 PM", hi: "सुबह 9:30 – शाम 6:00" },
     fee: 5999, // owner (v7): placeholder until the fee is confirmed
     deposit: 1000,
