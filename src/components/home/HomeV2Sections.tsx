@@ -272,16 +272,21 @@ export function HomeHowSessions(): React.JSX.Element {
 // Free tools band (owner, homepage upgrade): 2 cards.
 export function HomeFreeTools(): React.JSX.Element {
   const { lang } = useLanguage();
-  // Owner (free-test buttons): each card has a 4px teal top border, a teal icon and the teal FreeTestButton.
-  const card = "flex flex-col items-start gap-4 rounded-sm border border-t-4 border-line-strong border-t-[#0F766E] bg-panel px-6 py-6";
-  const icon = "flex h-11 w-11 items-center justify-center rounded-full bg-[#DDF3EF] text-[#0F766E]";
+  const c = homeV2.freeTest;
+  // v6: one full-width card — icon, heading, one line and the teal FreeTestButton (no empty half).
   return (
     <section className={`${SECTION} band-mint`} data-home-free-tools>
-      <div className="mx-auto grid max-w-content grid-cols-1 gap-4 md:gap-5">
-        <div className={card} data-free-tool="overthinking">
-          <span className={icon} aria-hidden="true">
-            <Brain className="h-5 w-5" strokeWidth={2} />
+      <div className="mx-auto flex max-w-content flex-col gap-5 rounded-sm border border-t-4 border-line-strong border-t-[#0F766E] bg-panel p-6 sm:p-8 md:flex-row md:items-center md:justify-between" data-free-tool="overthinking">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-[#DDF3EF] text-[#0F766E]" aria-hidden="true">
+            <Brain className="h-6 w-6" strokeWidth={2} />
           </span>
+          <div>
+            <h2 className="text-[22px] font-extrabold leading-snug sm:text-[26px]">{say(c.heading, lang)}</h2>
+            <p className="mt-1 text-[15.5px] leading-relaxed text-ink-dim">{say(c.line, lang)}</p>
+          </div>
+        </div>
+        <div className="flex-none">
           <FreeTestButton test="overthinking" lang={lang} />
         </div>
       </div>
@@ -298,14 +303,15 @@ export function HomeFinalCta(): React.JSX.Element {
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-7">
         <h2 className="text-[30px] font-extrabold leading-tight sm:text-[40px]">{say(c.heading, lang)}</h2>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Link href={clarityHref(lang)} className={GOLD}>
-            {say(c.clarity, lang)}
-          </Link>
-          <Link href={lang === "hi" ? "/intuition-lab?lang=hi" : "/intuition-lab"} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
+          {/* v6: Lab first (gold), then the retreat, then the Clarity Session (outline). */}
+          <Link href={lang === "hi" ? "/intuition-lab?lang=hi" : "/intuition-lab"} className={GOLD} data-final-lab>
             {say(c.lab, lang)}
           </Link>
-          <Link href={lang === "hi" ? "/online-retreat?lang=hi" : "/online-retreat"} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
+          <Link href={lang === "hi" ? "/online-retreat?lang=hi" : "/online-retreat"} className="inline-flex min-h-11 items-center justify-center rounded-sm bg-teal px-6 py-3 text-[15px] font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-teal-light">
             {say(c.retreat, lang)}
+          </Link>
+          <Link href={clarityHref(lang)} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
+            {say(c.clarityShort, lang)}
           </Link>
         </div>
       </div>

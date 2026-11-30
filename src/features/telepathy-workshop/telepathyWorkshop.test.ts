@@ -61,7 +61,7 @@ describe('no stale numbers (page copy and every WhatsApp text, both languages)',
     expect(all).not.toMatch(/₹ ?500\b|6,500|6500|200\+|3 cities|3 शहर|sNVbKv9/)
     expect(telepathyCopy.trust.find((t) => t.label.en === 'cities')?.value.en).toBe('4')
     // v6 (30 Nov 2026): no "300+" review count anywhere until the owner gives the real number.
-    expect(telepathyCopy.trust.find((t) => t.label.en === 'video reviews')).toBeUndefined()
+    expect(telepathyCopy.trust.map((t) => t.label.en)).not.toContain('video reviews')
     expect(all).not.toMatch(/300\+/)
   })
 })

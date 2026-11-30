@@ -135,7 +135,7 @@ export const RETREAT = {
     },
   },
   final: {
-    heading: { en: "Three weeks. Weeknights only. Start [date].", hi: "तीन हफ्ते। सिर्फ़ हफ्ते की रातें। शुरुआत [date]।" },
+    heading: { en: "Three weeks. Weeknights only. [date].", hi: "तीन हफ्ते। सिर्फ़ हफ्ते की रातें। [date]।" }, // v6: "Start" removed (owner)
     cta: { en: "Join the full 21 days — [price]", hi: "पूरे 21 दिन — [price]" },
     week1: { en: "Week 1 only →", hi: "सिर्फ़ हफ्ता 1 →" },
   },

@@ -160,11 +160,17 @@ export const homeV2 = {
     ] as Bi[],
     story: { hi: 'मेरी कहानी →', en: 'My story →' },
   },
+  // v6: the free test card under "Meet Dr. Kapil" (owner's wording).
+  freeTest: {
+    heading: { hi: 'क्या आप ज़्यादा सोचते हैं?', en: 'Overthinking?' },
+    line: { hi: '3 मिनट में जानिए।', en: 'Find out where you stand.' },
+  },
   finalCta: {
     // Owner's heading is Hindi; the English page shows the same line in English.
     heading: { hi: 'आपका पहला कदम आज।', en: 'Your first step, today.' },
     clarity: { hi: `क्लैरिटी सेशन बुक करें — ${clarityPrice}`, en: `Book Clarity Session — ${clarityPrice}` },
     lab: { hi: 'Intuition Lab — ₹999', en: 'Intuition Lab — ₹999' },
+    clarityShort: { hi: `क्लैरिटी सेशन ${clarityPrice}`, en: `Clarity Session ${clarityPrice}` },
     retreat: { hi: 'ऑनलाइन रिट्रीट देखिए', en: 'See the Online Retreat' },
   },
   reviews: {
