@@ -3578,6 +3578,117 @@ export type Database = {
         }
         Relationships: []
       }
+      v4_leads: {
+        Row: {
+          id: string
+          name: string
+          whatsapp: string
+          city: string | null
+          consent: boolean
+          page: string
+          lang: string
+          utm_source: string | null
+          utm_medium: string | null
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_term: string | null
+          ref: string | null
+          template_status: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          whatsapp: string
+          city?: string | null
+          consent?: boolean
+          page: string
+          lang?: string
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_term?: string | null
+          ref?: string | null
+          template_status?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          whatsapp?: string
+          city?: string | null
+          consent?: boolean
+          page?: string
+          lang?: string
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_term?: string | null
+          ref?: string | null
+          template_status?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      v4_payments: {
+        Row: {
+          razorpay_payment_id: string
+          product: string | null
+          amount_inr: number | null
+          currency: string | null
+          status: string | null
+          utm_source: string | null
+          utm_medium: string | null
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_term: string | null
+          ref: string | null
+          page: string | null
+          captured_at: string | null
+          capi_sent_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          razorpay_payment_id: string
+          product?: string | null
+          amount_inr?: number | null
+          currency?: string | null
+          status?: string | null
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_term?: string | null
+          ref?: string | null
+          page?: string | null
+          captured_at?: string | null
+          capi_sent_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          razorpay_payment_id?: string
+          product?: string | null
+          amount_inr?: number | null
+          currency?: string | null
+          status?: string | null
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_term?: string | null
+          ref?: string | null
+          page?: string | null
+          captured_at?: string | null
+          capi_sent_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       wa_contacts: {
         Row: {
           id: string
