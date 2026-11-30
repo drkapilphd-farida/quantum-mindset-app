@@ -66,8 +66,8 @@ export const MUMBAI = {
     { q: { en: "What are the timings?", hi: "समय क्या है?" }, a: { en: "Both days, [time].", hi: "दोनों दिन, [time]।" } },
     { q: { en: "Is food included?", hi: "क्या खाना शामिल है?" }, a: { en: "Yes — breakfast, lunch and high tea on both days.", hi: "हाँ — दोनों दिन नाश्ता, लंच और high tea।" } },
     { q: { en: "What should I bring?", hi: "क्या साथ लाना है?" }, a: { en: "Comfortable clothes, a notebook and a water bottle. Nothing else is needed.", hi: "आरामदायक कपड़े, एक नोटबुक और पानी की बोतल। और कुछ नहीं चाहिए।" } },
-    // TODO(owner): confirm the Mumbai refund terms; until then the answer points to WhatsApp.
-    { q: { en: "What if I can't come after booking?", hi: "Booking के बाद न आ पाऊँ तो?" }, a: { en: "Message us on WhatsApp before the workshop — we will confirm the refund or transfer terms with you.", hi: "वर्कशॉप से पहले WhatsApp कीजिए — refund या transfer की शर्तें हम आपको बता देंगे।" } },
+    // Owner's refund terms (v7).
+    { q: { en: "What if I can't come after booking?", hi: "Booking के बाद न आ पाऊँ तो?" }, a: { en: "Your ₹1,000 booking is fully refundable up to 7 days before the workshop (by 12 December). After that, you can move your seat to the next batch. Refunds via WhatsApp, within 5 working days, to the same payment method.", hi: "₹1,000 की booking workshop से 7 दिन पहले (12 दिसंबर तक) पूरी तरह वापस। उसके बाद आप अपनी सीट अगले बैच में ले जा सकते हैं। Refund WhatsApp पर मैसेज करने से, 5 कार्यदिवस में, उसी तरीके से जिससे भुगतान किया था।" } },
   ],
   final: {
     heading: { en: "Two days, in a room. Come and practise.", hi: "दो दिन, एक कमरे में। आइए, अभ्यास कीजिए।" },

@@ -105,6 +105,8 @@ export const RETREAT = {
     en: "Forty seats per batch: ten for week 1 only, ten for two weeks only, twenty for the full 21 days. When a tier is full, it closes.",
     hi: "हर बैच में चालीस सीट: दस सिर्फ़ हफ्ता 1, दस सिर्फ़ दो हफ्ते, बीस पूरे 21 दिन। जो tier भर जाए, वह बंद।",
   },
+  // v7 (owner): upgrade during the batch, pay only the difference.
+  upgrade: { en: "Start with Week 1. Want to continue? Upgrade during the batch and pay only the difference.", hi: "Week 1 से शुरू करें। आगे जारी रखना है? बैच के दौरान upgrade करें, सिर्फ़ अंतर का पैसा दें।" },
   graduate: { en: "Did the Intuition Lab? You have 48 hours after evening 3 to join week 1 at ₹2,499.", hi: "Intuition Lab किया है? शाम 3 के बाद 48 घंटे में हफ्ता 1 ₹2,499 में।" },
   finish: {
     heading: { en: "Why people finish this one", hi: "लोग इसे पूरा क्यों करते हैं" },

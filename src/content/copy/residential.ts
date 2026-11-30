@@ -78,8 +78,8 @@ export const RESIDENTIAL = {
     { q: { en: "How do I get there?", hi: "वहाँ कैसे पहुँचें?" }, a: { en: "The venue and travel details come on WhatsApp after booking.", hi: "Venue और यात्रा की जानकारी booking के बाद WhatsApp पर आती है।" } },
     { q: { en: "What should I bring?", hi: "क्या साथ लाना है?" }, a: { en: "Comfortable, loose clothes, a shawl or light jacket, a water bottle and any medicines you take. We share a full list before the retreat.", hi: "आरामदायक, ढीले कपड़े, एक शॉल या हल्की जैकेट, पानी की बोतल और आपकी दवाइयाँ। पूरी सूची रिट्रीट से पहले भेजी जाती है।" } },
     { q: { en: "Is stay and food included?", hi: "क्या रहना और खाना शामिल है?" }, a: { en: "Yes. The price includes your stay and all meals.", hi: "हाँ। कीमत में रहना और सारा खाना शामिल है।" } },
-    // TODO(owner): confirm the residential refund terms; until then the answer points to WhatsApp.
-    { q: { en: "What if I can't come after booking?", hi: "Booking के बाद न आ पाऊँ तो?" }, a: { en: "Message us on WhatsApp as early as you can — we will confirm the refund or transfer terms with you.", hi: "जितनी जल्दी हो सके WhatsApp कीजिए — refund या transfer की शर्तें हम आपको बता देंगे।" } },
+    // Owner's refund terms (v7).
+    { q: { en: "What if I can't come after booking?", hi: "Booking के बाद न आ पाऊँ तो?" }, a: { en: "Your ₹5,000 booking is fully refundable up to 15 days before the retreat (Lonavala: by 20 December; Rishikesh: by 27 February). After that, you can move it to the next retreat. Refunds via WhatsApp, within 5 working days, to the same payment method.", hi: "₹5,000 की booking retreat से 15 दिन पहले तक पूरी तरह वापस (लोनावला: 20 दिसंबर तक; ऋषिकेश: 27 फ़रवरी तक)। उसके बाद आप उसे अगले retreat में ले जा सकते हैं। Refund WhatsApp पर मैसेज करने से, 5 कार्यदिवस में, उसी तरीके से जिससे भुगतान किया था।" } },
   ],
   final: {
     heading: { en: "Ten people. A few days. Go inward.", hi: "दस लोग। कुछ दिन। भीतर की यात्रा।" },

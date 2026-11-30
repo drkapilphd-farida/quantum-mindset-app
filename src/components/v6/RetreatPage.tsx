@@ -232,7 +232,8 @@ export function RetreatPage6({ lang }: { lang: Lang }): React.JSX.Element {
           {tierCard("twoWeeks", RETREAT.tiers.twoWeeks)}
           {tierCard("full", RETREAT.tiers.full, RETREAT.tiers.full.badge)}
         </div>
-        <p className="mt-8 max-w-3xl text-[16px] leading-relaxed text-ink-dim">{RETREAT.clearLine[lang]}</p>
+        <p className="mt-8 max-w-3xl rounded-sm border border-teal/40 bg-teal-soft px-5 py-4 text-[16px] font-semibold leading-relaxed" data-upgrade>{RETREAT.upgrade[lang]}</p>
+        <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-ink-dim">{RETREAT.clearLine[lang]}</p>
         <p className="mt-3 max-w-3xl rounded-sm border border-gold/50 bg-gold-soft px-5 py-4 text-[16px] font-semibold leading-relaxed">{RETREAT.graduate[lang]}</p>
       </Section>
 
