@@ -18,10 +18,16 @@ import { testLeadCopy } from "@/lib/testLeadCopy";
 export default function OverthinkingTestLeadForm({
   scores,
   bands,
+  variant = "send",
+  onSent,
 }: {
   scores: { overthinking: number; worry: number; stress: number };
   bands: { overthinking: string; worry: string; stress: string };
+  /** v7: "unlock" = the form under the locked report (no own box or heading; the button unlocks it). */
+  variant?: "send" | "unlock";
+  onSent?: () => void;
 }): React.JSX.Element {
+  const unlock = variant === "unlock";
   const { lang } = useLanguage();
   const c = testLeadCopy[lang];
   const [name, setName] = useState("");
@@ -54,6 +60,7 @@ export default function OverthinkingTestLeadForm({
     if (waWindow !== null) waWindow.location.href = url;
     else window.location.href = url;
     setState("sent");
+    onSent?.();
   }
 
   if (state === "sent") {
@@ -73,15 +80,19 @@ export default function OverthinkingTestLeadForm({
 
   return (
     <form
-      className="mt-5 rounded-sm border border-line-strong bg-panel2 px-7 py-6 sm:px-9"
+      className={unlock ? "mt-5" : "mt-5 rounded-sm border border-line-strong bg-panel2 px-7 py-6 sm:px-9"}
       onSubmit={(event) => {
         event.preventDefault();
         void send();
       }}
       data-lead-capture
     >
-      <h3 className="text-[18px] font-bold text-ink">{lang === "hi" ? "पूरी रिपोर्ट WhatsApp पर" : "Detailed report on WhatsApp"}</h3>
-      <p className="mt-1.5 text-[14px] leading-relaxed text-ink-dim">{c.sub}</p>
+      {!unlock && (
+        <>
+          <h3 className="text-[18px] font-bold text-ink">{lang === "hi" ? "पूरी रिपोर्ट WhatsApp पर" : "Detailed report on WhatsApp"}</h3>
+          <p className="mt-1.5 text-[14px] leading-relaxed text-ink-dim">{c.sub}</p>
+        </>
+      )}
       <label className="sr-only" htmlFor="ot-name">
         {c.name}
       </label>
@@ -95,7 +106,7 @@ export default function OverthinkingTestLeadForm({
         {lang === "hi" ? "मेरी पूरी रिपोर्ट WhatsApp पर भेजें" : "Send my detailed report on WhatsApp"}
       </label>
       <button type="submit" disabled={state === "saving" || name.trim() === "" || phone.trim() === "" || !consent} className="mt-4 inline-flex w-full items-center justify-center rounded-sm bg-rose px-7 py-[13px] text-[14.5px] font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#b8757e] disabled:cursor-not-allowed disabled:opacity-50">
-        {c.button}
+        {unlock ? (lang === "hi" ? "मेरी पूरी report खोलें" : "Unlock my full report") : c.button}
       </button>
       <p className="mt-2.5 text-[12.5px] text-ink-faint">{c.small}</p>
       {error !== null && (

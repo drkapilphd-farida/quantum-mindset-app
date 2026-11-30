@@ -67,6 +67,8 @@ export default function OverthinkingTestExperience(): React.JSX.Element {
   const totalQuestions = flatQuestions.length;
 
   const [stage, setStage] = useState<Stage>("intro");
+  // v7: the full report opens only after the name + WhatsApp form.
+  const [unlocked, setUnlocked] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => Array(totalQuestions).fill(null) as (number | null)[]);
 
@@ -93,6 +95,7 @@ export default function OverthinkingTestExperience(): React.JSX.Element {
   }
 
   function restart(): void {
+    setUnlocked(false);
     setStage("intro");
     setQuestionIndex(0);
     setAnswers(Array(totalQuestions).fill(null) as (number | null)[]);
@@ -214,8 +217,8 @@ export default function OverthinkingTestExperience(): React.JSX.Element {
     );
   }
 
-  // stage === "results" — full report shown immediately, no gate. Phase 5:
-  // the name + WhatsApp form comes after the report (OverthinkingTestLeadForm).
+  // stage === "results" — v7: the overall score and the next-step offers show at
+  // once; the full report (3 areas) opens after the name + WhatsApp form.
   return (
     <section className="border-b border-line px-6 py-16 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-xl">
@@ -231,30 +234,50 @@ export default function OverthinkingTestExperience(): React.JSX.Element {
         {/* v7: the offer depends on the overall score — higher (moderate/high) → the ₹499 course first; low → the Intuition Lab first. */}
         <TestOffers lang={lang} band={overallBand} />
 
-        <div className="mt-6 rounded-sm border border-line-strong bg-panel2 px-7 py-7 sm:px-9">
-          <h3 className="text-[18px] font-bold text-ink">{section.fullReport.title}</h3>
+        {unlocked ? (
+          <div className="mt-6 rounded-sm border border-line-strong bg-panel2 px-7 py-7 sm:px-9">
+            <h3 className="text-[18px] font-bold text-ink">{section.fullReport.title}</h3>
 
-          <div className="mt-5 space-y-4">
-            {scoresByCategory.map((category) => {
-              const band = section.bands[bandFor(category.score)];
-              return (
-                <div key={category.key} className="rounded-sm border border-line-strong bg-panel p-5">
+            <div className="mt-5 space-y-4">
+              {scoresByCategory.map((category) => {
+                const band = section.bands[bandFor(category.score)];
+                return (
+                  <div key={category.key} className="rounded-sm border border-line-strong bg-panel p-5">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[14.5px] font-bold text-ink">{category.label}</p>
+                      <p className="font-mono text-[12px] text-ink-faint">{category.score}/20</p>
+                    </div>
+                    <p className="mt-1.5 text-[13px] font-semibold text-rose">{band.label}</p>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-dim">{band.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="mt-5 text-[12px] leading-relaxed text-ink-faint">{section.disclaimer}</p>
+          </div>
+        ) : (
+          /* v7: locked report — three blurred cards (names only), then the form that unlocks them. */
+          <div className="mt-6 rounded-sm border border-line-strong bg-panel2 px-7 py-7 sm:px-9" data-report-locked>
+            <h3 className="text-[18px] font-bold text-ink">{lang === "hi" ? "आपकी detailed report तैयार है — 3 हिस्से" : "Your detailed report is ready — 3 areas"}</h3>
+            <div className="mt-5 space-y-3">
+              {scoresByCategory.map((category) => (
+                <div key={category.key} className="relative overflow-hidden rounded-sm border border-line-strong bg-panel p-5">
                   <div className="flex items-center justify-between">
                     <p className="text-[14.5px] font-bold text-ink">{category.label}</p>
-                    <p className="font-mono text-[12px] text-ink-faint">{category.score}/20</p>
+                    <span className="text-[13px] text-ink-faint" aria-hidden="true">🔒</span>
                   </div>
-                  <p className="mt-1.5 text-[13px] font-semibold text-rose">{band.label}</p>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-dim">{band.desc}</p>
+                  <div className="mt-2 space-y-1.5 blur-[3px]" aria-hidden="true">
+                    <div className="h-3 w-20 rounded bg-rose/40" />
+                    <div className="h-2.5 w-full rounded bg-ink-faint/25" />
+                    <div className="h-2.5 w-4/5 rounded bg-ink-faint/25" />
+                  </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+            <OverthinkingTestLeadForm scores={leadScores} bands={leadBands} variant="unlock" onSent={() => setUnlocked(true)} />
           </div>
-
-          <p className="mt-5 text-[12px] leading-relaxed text-ink-faint">{section.disclaimer}</p>
-        </div>
-
-        {/* Phase 5: name + WhatsApp after the result (copy/tests.md). */}
-        <OverthinkingTestLeadForm scores={leadScores} bands={leadBands} />
+        )}
 
         <div className="mt-5 text-center">
           <button type="button" onClick={restart} className="text-[13px] font-semibold text-ink-faint underline hover:text-ink">

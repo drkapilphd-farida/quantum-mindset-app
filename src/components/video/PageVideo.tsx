@@ -124,7 +124,7 @@ export function PageVideo({
       videoId: video.id,
       width: "100%",
       height: "100%",
-      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, ...(video.endSeconds !== undefined ? { end: video.endSeconds } : {}) },
       events: {
         onReady: (event: YTEvent) => {
           event.target.playVideo();
@@ -166,7 +166,7 @@ export function PageVideo({
       <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[18px] bg-[#16263D] shadow-[0_16px_40px_-18px_rgba(14,27,44,0.55)]">
         {plainIframe ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${video.endSeconds !== undefined ? `&end=${video.endSeconds}` : ""}`}
             title={caption}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

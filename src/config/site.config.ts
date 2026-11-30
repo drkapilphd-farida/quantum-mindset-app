@@ -668,9 +668,10 @@ export const CLARITY_SESSION = { priceInr: 1100, minutes: 60 } as const
  */
 export type PageVideoKey = 'intro' | 'stress' | 'mindset' | 'trader' | 'kriyaYoga' | 'clarity' | 'welcome' | 'sharpBrain' | 'partner'
 /** thumb: the owner's own 9:16 thumbnail in public/images/video-thumbs/ (720×1280 WebP); null = not received yet (a plain poster shows, never a YouTube image). */
-export type PageVideoEntry = { readonly id: string; readonly name: string; readonly thumb: string | null; readonly caption: { readonly en: string; readonly hi: string } }
+export type PageVideoEntry = { readonly id: string; readonly name: string; readonly thumb: string | null; /** Stop playback at this second (YouTube `end`). */ readonly endSeconds?: number; readonly caption: { readonly en: string; readonly hi: string } }
 export const PAGE_VIDEOS: Readonly<Record<PageVideoKey, PageVideoEntry>> = {
-  intro: { id: '9Uu37T9ceK8', name: 'Intro', thumb: '/images/video-thumbs/v1.webp', caption: { en: 'Dr. Kapil on how personal sessions work', hi: 'डॉ. कपिल बताते हैं कि पर्सनल सेशन कैसे होते हैं' } },
+  // v7 (owner): play only 0:00–0:34 — the rest is about personal sessions and the Clarity Session.
+  intro: { id: '9Uu37T9ceK8', name: 'Intro', thumb: '/images/video-thumbs/v1.webp', endSeconds: 34, caption: { en: 'Dr. Kapil on how personal sessions work', hi: 'डॉ. कपिल बताते हैं कि पर्सनल सेशन कैसे होते हैं' } },
   stress: { id: 'TjDyV2y_f10', name: 'Stress', thumb: '/images/video-thumbs/v2.webp', caption: { en: 'Dr. Kapil on stress, anxiety and overthinking', hi: 'तनाव, एंग्ज़ायटी और ओवरथिंकिंग पर डॉ. कपिल' } },
   mindset: { id: 'NkMF-GgHBWo', name: 'Mindset', thumb: '/images/video-thumbs/v3.webp', caption: { en: 'Dr. Kapil on changing your mindset', hi: 'माइंडसेट बदलने पर डॉ. कपिल' } },
   // TODO(business): Dr. Kapil to send v4.webp
