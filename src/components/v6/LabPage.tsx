@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Brain, Compass, Ear, Hand, HeartPulse, Link2, MessageCircleQuestion, Snowflake, Sparkles, Sun, TrendingDown, Users, type LucideIcon } from "lucide-react";
+import { Brain, MessageCircleQuestion, Snowflake, Sparkles, TrendingDown, Users, type LucideIcon } from "lucide-react";
 import { settings } from "@/content/settings";
 import { fill, type Lang } from "@/content/copy/global";
 import { LAB } from "@/content/copy/lab";
@@ -9,16 +9,16 @@ import { ViewContentEvent } from "@/components/v4/PixelEvents";
 import { Eyebrow } from "@/components/ui";
 import { Tilt } from "@/components/fx/Tilt";
 import { Shell6 } from "./Shell";
+import { Photo6 } from "./Photo";
 import { Guide6 } from "./Guide";
 import { Agenda6, Faq6 } from "./blocks";
 import { LabReviews6, LiveShorts6 } from "./Reviews";
-import { Btn, CARD, H2, Rich, Section } from "./ui";
+import { Btn, CARD, H2, Section } from "./ui";
 
 // /intuition-lab — LAB_PAGE_v5 content and structure (12 sections, reviews,
 // live shorts, price card, FAQ) in the old site's design (v6).
 
 const PROBLEM_ICONS: LucideIcon[] = [Brain, Snowflake, TrendingDown, Users, Sparkles, MessageCircleQuestion];
-const BENEFIT_ICONS: Record<string, LucideIcon> = { compass: Compass, heart: HeartPulse, link: Link2, ear: Ear, sun: Sun, hand: Hand };
 const WHO_ICONS: LucideIcon[] = [TrendingDown, Users, Sparkles, Snowflake];
 const NUMBER_COLORS = ["bg-[#2b57e8]", "bg-[#11a197]", "bg-[#f2a33a]"] as const;
 const TOP_COLORS = ["border-t-[#2b57e8]", "border-t-[#11a197]", "border-t-[#f2a33a]"] as const;
@@ -86,9 +86,7 @@ export function LabPage6({ lang }: { lang: Lang }): React.JSX.Element {
             <p className="mt-5 font-mono text-[12.5px] uppercase tracking-[0.06em] text-[#a9bcff]">{LAB.trust[lang]}</p>
           </div>
           <div className="flex flex-col gap-5">
-            <div className="relative order-2 aspect-[6/5] w-full overflow-hidden rounded-xl border border-white/15 lg:order-1">
-              <Image src="/images/telepathy-workshop/dr-kapil-cta.jpg" alt={LAB.guide.portraitAlt[lang]} fill priority sizes="(min-width: 1024px) 380px, 92vw" className="object-cover object-top" />
-            </div>
+            <Photo6 code="147" lang={lang} aspect="aspect-[4/5] lg:aspect-square" position="object-top" priority sizes="(min-width: 1024px) 380px, 92vw" className="order-2 border border-white/15 lg:order-1" />
             <div className="order-1 rounded-xl border-2 border-gold/70 bg-white p-6 text-[#13203b] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)] lg:order-2" data-price-card>
               <p className="text-[40px] font-extrabold leading-none">{LAB.card.price[lang]}</p>
               <ul className="mt-4 space-y-1.5 text-[15.5px]">
@@ -109,40 +107,48 @@ export function LabPage6({ lang }: { lang: Lang }): React.JSX.Element {
         </div>
       </section>
 
-      {/* ② Problem */}
+      {/* ② Pain — COPY_v8: big bold headings, readable lines */}
       <Section band="blue">
         <h2 className={H2}>{LAB.problem.heading[lang]}</h2>
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LAB.problem.cards.map((card, i) => (
-            <li key={card.en} className={`${CARD} flex-row items-start gap-4`}>
+            <li key={card.title.en} className={`${CARD} flex-row items-start gap-4`}>
               <Icon icon={PROBLEM_ICONS[i]} tone="teal" />
-              <p className="text-[16.5px] leading-relaxed">
-                <Rich text={card[lang]} />
-              </p>
+              <div>
+                <h3 className="text-[19px] font-extrabold leading-snug text-ink sm:text-[20px]">{card.title[lang]}</h3>
+                <p className="mt-1.5 text-[16px] leading-relaxed text-ink">{card.text[lang]}</p>
+              </div>
             </li>
           ))}
         </ul>
-        <p className="mt-10 max-w-3xl text-[21px] font-extrabold leading-snug sm:text-[24px]">{LAB.problem.close[lang]}</p>
       </Section>
 
-      {/* ③ Benefits */}
+      {/* Bridge — the page's pause */}
+      <section className="hero-vivid px-4 py-14 text-center text-white sm:px-8 sm:py-16" data-bridge>
+        <p className="mx-auto max-w-3xl text-[22px] font-extrabold leading-snug sm:text-[26px]">{LAB.problem.bridge[lang]}</p>
+      </section>
+
+      {/* ③ Before → after */}
       <Section>
         <h2 className={H2}>{LAB.benefits.heading[lang]}</h2>
-        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {LAB.benefits.cards.map((card) => (
-            <li key={card.title.en}>
-              <Tilt className="h-full rounded-xl" max={5}>
-                <div className={`${CARD} border-t-[6px] border-t-[#f2a33a]`}>
-                  <Icon icon={BENEFIT_ICONS[card.icon]} />
-                  <h3 className="mt-4 text-[20px] font-extrabold leading-snug">{card.title[lang]}</h3>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-ink-dim">
-                    <Rich text={card.text[lang]} />
-                  </p>
-                </div>
-              </Tilt>
+        <ol className="mt-8 space-y-4" data-before-after>
+          {LAB.benefits.rows.map((row) => (
+            <li key={row.before.en} className="grid grid-cols-1 items-stretch gap-2 md:grid-cols-[1fr_auto_1fr] md:gap-4">
+              <div className="rounded-sm border border-line-strong bg-void px-5 py-4">
+                <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.1em] text-ink-faint">{LAB.benefits.beforeLabel[lang]}</p>
+                <p className="mt-1 text-[16.5px] text-ink-dim">{row.before[lang]}</p>
+              </div>
+              <span className="flex items-center justify-center text-[22px] font-extrabold text-teal" aria-hidden="true">
+                <span className="md:hidden">↓</span>
+                <span className="hidden md:inline">→</span>
+              </span>
+              <div className="rounded-sm border-2 border-teal/50 bg-teal-soft px-5 py-4">
+                <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.1em] text-teal">{LAB.benefits.afterLabel[lang]}</p>
+                <p className="mt-1 text-[16.5px] font-semibold text-ink">{row.after[lang]}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
         <div className="mt-10">{bookCta(LAB.cta[lang])}</div>
       </Section>
 
@@ -152,17 +158,18 @@ export function LabPage6({ lang }: { lang: Lang }): React.JSX.Element {
         <ol className="mt-8 flex flex-col gap-5">
           {LAB.evenings.cards.map((card, i) => (
             <li key={card.title.en} className="flex flex-col gap-5">
-              <div className={`${CARD} flex-row gap-5 border-t-[6px] ${TOP_COLORS[i] ?? ""}`}>
+              <div className={`${CARD} gap-5 border-t-[6px] md:flex-row ${TOP_COLORS[i] ?? ""}`}>
                 <span aria-hidden="true" className={`flex h-12 w-12 flex-none items-center justify-center rounded-full text-[22px] font-extrabold text-white ${NUMBER_COLORS[i] ?? ""}`}>
                   {i + 1}
                 </span>
-                <div>
+                <div className="flex-1">
                   <h3 className="text-[21px] font-extrabold leading-snug">{card.title[lang]}</h3>
                   <p className="mt-2 text-[16px] leading-relaxed text-ink-dim">{card.text[lang]}</p>
                   <p className="mt-3 text-[16px] leading-relaxed">
                     <strong className="text-teal">{LAB.evenings.feelLabel[lang]}</strong> {card.feel[lang]}
                   </p>
                 </div>
+                {card.photo !== null && <Photo6 code={card.photo} lang={lang} sizes="(min-width: 768px) 300px, 88vw" className="md:w-[300px] md:flex-none" />}
               </div>
               {i === 1 && (
                 <div className="rounded-xl border border-teal/35 bg-white/70 p-5 sm:p-7" data-live-strip>

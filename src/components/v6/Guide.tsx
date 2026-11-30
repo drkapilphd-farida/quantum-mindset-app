@@ -1,17 +1,15 @@
-import Image from "next/image";
 import type { Lang } from "@/content/copy/global";
 import { LAB } from "@/content/copy/lab";
 import { PodcastEmbed } from "@/components/v4/PodcastEmbed";
 import { H2, Section } from "./ui";
+import { Photo6 } from "./Photo";
 
 /** "Your guide — Dr. Kapil Dev Sharma" (LAB_PAGE_v5 ⑦), shared by the Lab and retreat pages. */
 export function Guide6({ lang }: { lang: Lang }): React.JSX.Element {
   return (
   <Section band="blue">
     <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[420px_1fr] lg:gap-12">
-      <div className="relative aspect-[6/5] w-full overflow-hidden rounded-xl shadow-[0_18px_40px_-26px_rgba(19,32,59,0.5)]">
-        <Image src="/images/telepathy-workshop/dr-kapil-cta.jpg" alt={LAB.guide.portraitAlt[lang]} fill sizes="(min-width: 1024px) 420px, 92vw" className="object-cover object-top" />
-      </div>
+      <Photo6 code="146" lang={lang} aspect="aspect-[4/5]" position="object-top" sizes="(min-width: 1024px) 420px, 92vw" className="shadow-[0_18px_40px_-26px_rgba(19,32,59,0.5)]" />
       <div>
         <h2 className={H2}>{LAB.guide.heading[lang]}</h2>
         <p className="mt-4 text-[16.5px] leading-relaxed text-ink-dim sm:text-[17.5px]">{LAB.guide.text[lang]}</p>

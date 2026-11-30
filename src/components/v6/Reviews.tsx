@@ -1,4 +1,5 @@
-import Image from "next/image";
+import type { PhotoCode } from "@/content/workshopPhotos";
+import { Photo6 } from "./Photo";
 import type { Lang } from "@/content/copy/global";
 import { reviewAlt, reviewCaption, reviewThumb, reviewsByTag, YOUTUBE_CHANNEL, type Review } from "@/content/reviews";
 import { VideoCard } from "@/components/v4/VideoCard";
@@ -7,15 +8,8 @@ import { VideoCard } from "@/components/v4/VideoCard";
 
 const GROUP_CAPTION = { en: "Many voices, one workshop", hi: "एक वर्कशॉप, कई आवाज़ें" };
 const MORE = { en: "Watch more reviews on YouTube →", hi: "YouTube पर और रिव्यू देखें →" };
-const PHOTOS = [
-  "/gallery/retreats/telepathy-card-circle.jpg",
-  "/gallery/retreats/pair-practice-closeup.jpg",
-  "/gallery/workshop-2026-ws03.jpg",
-  "/gallery/retreats/pair-practice-silence.jpg",
-  "/gallery/workshop-2026-ws07.jpg",
-  "/gallery/workshop-2026-ws01.jpg",
-] as const;
-const PHOTO_ALT = { en: "Participants at a Mind Ur Mind workshop", hi: "Mind Ur Mind वर्कशॉप में प्रतिभागी" };
+// COPY_v8: real workshop photos under the Lab reviews.
+const STRIP: readonly PhotoCode[] = ["003", "000", "008"];
 
 function Card({ review, lang }: { review: Review; lang: Lang }): React.JSX.Element {
   const vertical = review.kind === "short";
@@ -48,11 +42,9 @@ export function LabReviews6({ lang }: { lang: Lang }): React.JSX.Element {
       <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-ink underline decoration-gold/60 underline-offset-4">
         {MORE[lang]}
       </a>
-      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" data-photo-strip>
-        {PHOTOS.map((src) => (
-          <div key={src} className="relative aspect-[4/3] w-[260px] flex-none snap-start overflow-hidden rounded-xl md:w-[300px]">
-            <Image src={src} alt={PHOTO_ALT[lang]} fill sizes="300px" className="object-cover" />
-          </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" data-photo-strip>
+        {STRIP.map((code) => (
+          <Photo6 key={code} code={code} lang={lang} sizes="(min-width: 640px) 360px, 92vw" />
         ))}
       </div>
     </div>

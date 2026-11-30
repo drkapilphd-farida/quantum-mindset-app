@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Apple, Mountain, Sunrise } from "lucide-react";
 import { settings } from "@/content/settings";
 import { fill, type Lang } from "@/content/copy/global";
@@ -7,6 +6,8 @@ import type { FaqItem } from "@/content/copy/faq";
 import { inr, waText } from "@/components/v4/links";
 import { Eyebrow } from "@/components/ui";
 import { Shell6 } from "./Shell";
+import { Photo6 } from "./Photo";
+import type { PhotoCode } from "@/content/workshopPhotos";
 import { Guide6 } from "./Guide";
 import { Faq6 } from "./blocks";
 import { Btn, CARD, H2, Section } from "./ui";
@@ -15,10 +16,12 @@ import { Btn, CARD, H2, Section } from "./ui";
 // first (it comes first). No hotel name or address; booking on WhatsApp.
 
 type Place = "lonavala" | "rishikesh";
-const PLACES: { key: Place; photo: string; top: string }[] = [
-  { key: "lonavala", photo: "/gallery/retreats/retreat-meditation-hall.jpg", top: "border-t-[#11a197]" },
-  { key: "rishikesh", photo: "/gallery/retreats/rishikesh-ganga-morning.jpg", top: "border-t-[#f2a33a]" },
+// COPY_v8 photos. One photo once per page: Midday uses P-041 because P-012 is the kitchen photo.
+const PLACES: { key: Place; photo: PhotoCode; top: string; past: boolean }[] = [
+  { key: "lonavala", photo: "052", top: "border-t-[#11a197]", past: true },
+  { key: "rishikesh", photo: "058", top: "border-t-[#f2a33a]", past: false },
 ];
+const DAY_PHOTOS: readonly (PhotoCode | null)[] = ["124", "055", "041", "072", "020", null];
 
 export function ResidentialPage6({ lang }: { lang: Lang }): React.JSX.Element {
   const r = RESIDENTIAL.retreats;
@@ -57,23 +60,30 @@ export function ResidentialPage6({ lang }: { lang: Lang }): React.JSX.Element {
               <Btn href="#retreats">{RESIDENTIAL.heroCta[lang]}</Btn>
             </div>
           </div>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/15 lg:self-center">
-            <Image src="/gallery/retreats/rishikesh-ganga-group.jpg" alt={lang === "hi" ? "डॉ. कपिल के साथ रिट्रीट का समूह" : "A retreat group with Dr. Kapil"} fill priority sizes="(min-width: 1024px) 460px, 92vw" className="object-cover" />
-          </div>
+          <Photo6 code="019" lang={lang} priority sizes="(min-width: 1024px) 460px, 92vw" className="border border-white/15 lg:self-center" />
         </div>
       </section>
+
+      {/* COPY_v8: why a retreat */}
+      <Section>
+        <div className="mx-auto max-w-3xl">
+          <h2 className={H2}>{RESIDENTIAL.whyRetreat.heading[lang]}</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-ink sm:text-[18px]">{RESIDENTIAL.whyRetreat.text[lang]}</p>
+        </div>
+      </Section>
 
       {/* The two retreats, one above the other */}
       <Section band="blue" id="retreats">
         <div className="flex flex-col gap-8">
-          {PLACES.map(({ key, photo, top }) => {
+          {PLACES.map(({ key, photo, top, past }) => {
             const s = settings[key];
             const wa = waText(r[key].whatsappText);
             return (
               <article key={key} className={`${CARD} overflow-hidden border-t-[6px] !p-0 ${top} lg:flex-row`} data-retreat={key}>
-                <div className="relative aspect-[16/10] w-full lg:aspect-auto lg:w-[42%] lg:flex-none">
-                  <Image src={photo} alt={lang === "hi" ? "डॉ. कपिल के साथ residential रिट्रीट" : "A residential retreat with Dr. Kapil"} fill sizes="(min-width: 1024px) 480px, 92vw" className="object-cover" />
-                </div>
+                <figure className="relative lg:w-[42%] lg:flex-none">
+                  <Photo6 code={photo} lang={lang} aspect="aspect-[16/10] lg:aspect-auto lg:h-full" position={key === "rishikesh" ? "object-[center_40%]" : "object-center"} sizes="(min-width: 1024px) 480px, 92vw" rounded="rounded-none" />
+                  {past && <figcaption className="absolute bottom-2 left-2 rounded-sm bg-black/55 px-2 py-1 text-[12.5px] font-semibold text-white">{r.pastCaption[lang]}</figcaption>}
+                </figure>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   <Eyebrow color="text-teal">{fill(r.daysLabel[lang], { days: s.days })} · {fill(r.seatsLabel[lang], { seats: s.seats })}</Eyebrow>
                   <h2 className="mt-3 text-[30px] font-extrabold leading-tight sm:text-[36px]">{r[key].name[lang]}</h2>
@@ -105,6 +115,7 @@ export function ResidentialPage6({ lang }: { lang: Lang }): React.JSX.Element {
 
       {/* What you'll practise */}
       <Section>
+        <Photo6 code="066" lang={lang} aspect="aspect-[16/7]" sizes="(min-width: 1120px) 1100px, 92vw" className="mb-8" />
         <h2 className={H2}>{RESIDENTIAL.practise.heading[lang]}</h2>
         <ul className="mt-8 flex flex-wrap gap-3">
           {RESIDENTIAL.practise.main.map((item) => (
@@ -127,13 +138,19 @@ export function ResidentialPage6({ lang }: { lang: Lang }): React.JSX.Element {
       <Section band="mint">
         <h2 className={H2}>{RESIDENTIAL.day.heading[lang]}</h2>
         <ol className="relative mt-8 space-y-5 border-l-2 border-teal/40 pl-6">
-          {RESIDENTIAL.day.steps.map((step) => (
-            <li key={step.title.en} className="relative">
-              <span className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-teal" aria-hidden="true" />
-              <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] text-teal">{step.title[lang]}</p>
-              <p className="mt-1 text-[16.5px]">{step.text[lang]}</p>
-            </li>
-          ))}
+          {RESIDENTIAL.day.steps.map((step, i) => {
+            const code = DAY_PHOTOS[i] ?? null;
+            return (
+              <li key={step.title.en} className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                <span className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-teal" aria-hidden="true" />
+                {code !== null && <Photo6 code={code} lang={lang} aspect="aspect-[4/3]" sizes="(min-width: 640px) 160px, 80vw" rounded="rounded-sm" className="sm:w-[160px] sm:flex-none" />}
+                <div>
+                  <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] text-teal">{step.title[lang]}</p>
+                  <p className="mt-1 text-[16.5px]">{step.text[lang]}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
         <p className="mt-6 text-[14.5px] text-ink-dim">{RESIDENTIAL.day.note[lang]}</p>
       </Section>
@@ -142,6 +159,7 @@ export function ResidentialPage6({ lang }: { lang: Lang }): React.JSX.Element {
       <Section>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div className={`${CARD} border-t-[6px] border-t-[#f2a33a]`}>
+            <Photo6 code="012" lang={lang} sizes="(min-width: 1024px) 520px, 88vw" rounded="rounded-sm" className="mb-4" />
             <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-soft text-gold-dim">
               <Apple className="h-5 w-5" strokeWidth={2} />
             </span>

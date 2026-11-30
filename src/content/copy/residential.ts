@@ -9,10 +9,18 @@ export const RESIDENTIAL = {
     hi: "डॉ. कपिल देव शर्मा के साथ दो छोटे residential रिट्रीट। हर एक में दस लोग। रहना और खाना शामिल। लोनावला, जनवरी 2027 · ऋषिकेश, मार्च 2027।",
   },
   badge: { en: "Residential · 10 people each · Stay + food included", hi: "Residential · हर एक में 10 लोग · रहना + खाना शामिल" },
-  h1: { en: "Leave the city. Go inward.", hi: "शहर छोड़िए। भीतर जाइए।" },
+  h1: { en: "Phone off. City behind. Just you and your mind.", hi: "फ़ोन बंद। शहर पीछे। सिर्फ़ आप और आपका मन।" }, // COPY_v8
   sub: {
-    en: "Two small residential retreats with Dr. Kapil. Ten people each. Stay and food included.",
-    hi: "डॉ. कपिल के साथ दो छोटे residential रिट्रीट। हर एक में दस लोग। रहना और खाना शामिल।",
+    en: "A small residential retreat with Dr. Kapil — only ten people. Yoga and pranayama at dawn, deep meditation by day, silence at night. Stay and simple sattvic food included.",
+    hi: "डॉ. कपिल के साथ छोटा residential retreat — सिर्फ़ 10 लोग। सुबह योग और प्राणायाम, दिन में गहरा ध्यान, रात को मौन। रहना और सात्विक खाना शामिल।",
+  },
+  // COPY_v8: pain section right after the hero.
+  whyRetreat: {
+    heading: { en: "Why doesn't meditation stick at home?", hi: "घर पर ध्यान क्यों टिकता नहीं?" },
+    text: {
+      en: "Phone, work, family — your attention breaks every ten minutes. Deep experience like samadhi and kundalini comes from a few days of continuous, uninterrupted practice. That's what a retreat gives you: no tasks, no noise — just practice and guidance.",
+      hi: "फ़ोन, काम, परिवार — हर दस मिनट में ध्यान टूटता है। समाधि और कुंडलिनी जैसा गहरा अनुभव कुछ दिन लगातार, बिना रुकावट के अभ्यास से आता है। Retreat ठीक वही देता है: न कोई काम, न कोई शोर, बस अभ्यास और मार्गदर्शन।",
+    },
   },
   heroCta: { en: "See the two retreats ↓", hi: "दोनों रिट्रीट देखें ↓" },
   retreats: {
@@ -24,6 +32,7 @@ export const RESIDENTIAL = {
     deposit: { en: "[deposit] holds your seat", hi: "[deposit] में सीट पक्की" },
     book: { en: "Book on WhatsApp", hi: "WhatsApp पर बुक करें" },
     venue: { en: "Venue details on WhatsApp after booking.", hi: "Venue की जानकारी booking के बाद WhatsApp पर।" },
+    pastCaption: { en: "From a past retreat", hi: "पिछले retreat से" },
   },
   practise: {
     heading: { en: "What you'll practise", hi: "आप क्या अभ्यास करेंगे" },

@@ -6,6 +6,7 @@ import { COURSE } from "@/content/copy/course";
 import type { FaqItem } from "@/content/copy/faq";
 import { waLink } from "@/components/v4/links";
 import { Shell6 } from "./Shell";
+import { Photo6 } from "./Photo";
 import { Guide6 } from "./Guide";
 import { Faq6 } from "./blocks";
 import { Btn, CARD, H2, Section } from "./ui";
@@ -71,6 +72,7 @@ export function CoursePage6({ lang }: { lang: Lang }): React.JSX.Element {
 
       {/* What you do each day */}
       <Section band="blue">
+        <Photo6 code="045" lang={lang} aspect="aspect-[16/9] md:aspect-[21/9]" position="object-[center_30%]" sizes="(min-width: 1120px) 1100px, 92vw" className="mb-8" />
         <h2 className={H2}>{COURSE.inside.heading[lang]}</h2>
         <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {COURSE.inside.cards.map((card) => {

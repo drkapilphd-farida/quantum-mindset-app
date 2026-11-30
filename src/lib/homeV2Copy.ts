@@ -34,8 +34,9 @@ export const homeV2 = {
     strip: { hi: `डॉ. कपिल देव शर्मा · ${EXPERIENCE_LINE.hi}`, en: `Dr. Kapil Dev Sharma · ${EXPERIENCE_LINE.en}` },
     h1: { hi: 'आपको पहले से पता है। भरोसा नहीं है बस।', en: "You already know. You just don't trust it." },
     sub: {
-      hi: 'डॉ. कपिल के साथ तीन लाइव शाम — अपनी intuition जगाइए, दिल और दिमाग़ को शांत कीजिए, और जोड़ी में telepathy खुद महसूस कीजिए।',
-      en: 'Three live evenings with Dr. Kapil — wake up your intuition, calm your heart and mind, and feel telepathy for yourself, in pairs.',
+      // COPY_v8
+      hi: 'कितनी बार अंदर से आवाज़ आई — "रुक जाओ" — और आपने नहीं सुनी? वह आवाज़ आपकी intuition है। डॉ. कपिल के साथ तीन लाइव शाम में उसे सुनना और उस पर भरोसा करना सीखिए।',
+      en: 'How many times did a quiet voice inside say "wait" — and you didn\'t listen? That voice is your intuition. Learn to hear it and trust it, in three live evenings with Dr. Kapil.',
     },
     // PROMPT v6: the Lab button and its date under the sub.
     cta: { hi: 'सीट बुक करें — ₹999', en: 'Book my seat — ₹999' },
@@ -158,6 +159,18 @@ export const homeV2 = {
       { hi: '2014 से: 500+ वर्कशॉप, 10,000+ लोग; 12+ साल 1-on-1 माइंड कोचिंग।', en: 'Since 2014: 500+ workshops, 10,000+ people; 12+ years of 1-on-1 mind coaching.' },
     ] as Bi[],
     story: { hi: 'मेरी कहानी →', en: 'My story →' },
+  },
+  // COPY_v8: "Moments from our workshops" — under the Three ways cards.
+  moments: {
+    heading: { hi: 'हमारी workshops के कुछ पल', en: 'Moments from our workshops' },
+    photos: [
+      { code: '002', caption: { hi: 'ध्यान का पहला अनुभव', en: 'A first taste of stillness' } },
+      { code: '061', caption: { hi: 'मन शांत, आँखें बंद', en: 'Quiet mind, closed eyes' } },
+      { code: '019', caption: { hi: 'ऋषिकेश retreat, गंगा किनारे', en: 'Rishikesh retreat, by the Ganga' } },
+      { code: '052', caption: { hi: 'Residential retreat में सुबह का ध्यान', en: 'Morning practice at a residential retreat' } },
+      { code: '138', caption: { hi: 'Heart-brain coherence का अभ्यास', en: 'Practising heart-brain coherence' } },
+      { code: '000', caption: { hi: 'एक workshop, एक परिवार', en: 'One workshop, one family' } },
+    ] as const,
   },
   // v6: the free test card under "Meet Dr. Kapil" (owner's wording).
   freeTest: {

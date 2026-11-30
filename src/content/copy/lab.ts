@@ -13,8 +13,8 @@ export const LAB = {
   badge: { en: "Live on Zoom · [date] · Only [total] seats", hi: "Zoom पर लाइव · [date] · सिर्फ़ [total] सीट" },
   h1: { en: "You already know. You just don't trust it.", hi: "आपको पहले से पता है। भरोसा नहीं है बस।" },
   sub: {
-    en: "In three live evenings, Dr. Kapil Dev Sharma helps you wake up your intuition, calm the noise in your heart and mind, and feel telepathy for yourself — practised in pairs, not just explained.",
-    hi: "तीन लाइव शाम में डॉ. कपिल देव शर्मा आपकी intuition जगाने, दिल और दिमाग़ का शोर शांत करने, और telepathy को खुद महसूस करने में मदद करते हैं — सिर्फ़ समझाकर नहीं, जोड़ी में अभ्यास करवाकर।",
+    en: "How many times did a quiet voice inside say \"wait\" — you didn't listen, and regretted it later? That voice is your intuition. In three live evenings, Dr. Kapil shows you how to hear it, recognise it and trust it — not by lecturing, but by practising in pairs.",
+    hi: "कितनी बार ऐसा हुआ — अंदर से आवाज़ आई \"रुक जाओ\", आपने नहीं सुनी, और बाद में पछताए? वह आवाज़ आपकी intuition है। तीन लाइव शाम में डॉ. कपिल आपको उसे सुनना, पहचानना और उस पर भरोसा करना सिखाएँगे — सिर्फ़ सुनाकर नहीं, जोड़ी में अभ्यास करवाकर।",
   },
   chips: [
     { en: "Clear decisions", hi: "साफ़ फैसले" },
@@ -42,31 +42,32 @@ export const LAB = {
 
   // ② Problem
   problem: {
-    heading: { en: "Does this sound like you?", hi: "क्या यह आप हैं?" },
+    heading: { en: "Is this your story?", hi: "क्या यह आपकी कहानी है?" },
     cards: [
-      { en: "You think ten times before every decision — and still doubt it.", hi: "हर फैसले से पहले दस बार सोचते हैं — फिर भी शक रहता है।" },
-      { en: "Fear or nervousness freezes you right when it matters most.", hi: "सबसे ज़रूरी पल में डर या घबराहट आपको जकड़ लेती है।" },
-      { en: "In trading or business, you regret the decision ten minutes later.", hi: "ट्रेडिंग या बिज़नेस में फैसले के दस मिनट बाद पछतावा होता है।" },
-      { en: "You feel distant from the people you love, even when they're near.", hi: "अपने प्रियजन पास होकर भी दूर लगते हैं।" },
-      { en: "You've meditated for years, but never *felt* anything happen.", hi: "सालों से ध्यान करते हैं, पर कभी कुछ *महसूस* नहीं हुआ।" },
-      { en: "Something inside tells you the answer — but you don't trust it.", hi: "अंदर से जवाब आता है — पर उस पर भरोसा नहीं होता।" },
+      { title: { en: "\"My mind won't switch off\"", hi: "\"दिमाग़ रुकता ही नहीं\"" }, text: { en: "The moment you lie down, the same thoughts start circling.", hi: "रात को लेटते ही वही बातें घूमने लगती हैं।" } },
+      { title: { en: "\"I get stuck on decisions\"", hi: "\"फ़ैसले में अटक जाता हूँ\"" }, text: { en: "Hours of thinking, and still no certainty.", hi: "घंटों सोचते हैं, फिर भी पक्का नहीं होता।" } },
+      { title: { en: "\"I freeze when it matters\"", hi: "\"ज़रूरी पल में घबराहट\"" }, text: { en: "A meeting, an interview, a trade — heart racing, mind blank.", hi: "मीटिंग, interview या trade — दिल तेज़, दिमाग़ ख़ाली।" } },
+      { title: { en: "\"My own people feel far away\"", hi: "\"अपने ही दूर लगते हैं\"" }, text: { en: "Everyone is home, yet you don't feel connected.", hi: "घर में सब हैं, फिर भी जुड़ाव महसूस नहीं होता।" } },
+      { title: { en: "\"I meditate, but nothing happens\"", hi: "\"ध्यान करता हूँ, पर कुछ होता नहीं\"" }, text: { en: "Years of practice, no inner experience.", hi: "सालों का अभ्यास, पर अंदर कोई अनुभव नहीं।" } },
+      { title: { en: "\"I knew it inside…\"", hi: "\"अंदर से पता था…\"" }, text: { en: "The answer was there. You didn't trust it.", hi: "सही जवाब अंदर था, पर भरोसा नहीं किया।" } },
     ],
-    close: {
-      en: "It's not that you lack the ability. Your inner signal is buried under noise. These three evenings clear the noise.",
-      hi: "आपमें क्षमता की कमी नहीं है। आपका अंदर का संकेत शोर के नीचे दबा है। ये तीन शाम वह शोर हटाती हैं।",
+    // COPY_v8 bridge — the page's pause.
+    bridge: {
+      en: "This isn't a weakness. When the mind is noisy, the inner voice gets buried. The answer isn't more thinking — it's quieting the mind so you can hear that voice again. That's exactly what these three evenings do.",
+      hi: "यह आपकी कमज़ोरी नहीं है। जब मन शोर करता है, तो अंदर की आवाज़ दब जाती है। हल ज़्यादा सोचना नहीं है — मन शांत करके उस आवाज़ को फिर से सुनना है। ये तीन शाम ठीक यही करती हैं।",
     },
   },
 
-  // ③ Benefits
+  // ③ COPY_v8: before → after (replaces the six benefit cards).
   benefits: {
     heading: { en: "What changes for you", hi: "आपके लिए क्या बदलेगा" },
-    cards: [
-      { title: { en: "Decide with clarity", hi: "साफ़ फैसले" }, text: { en: "Learn to check your inner signal before a big decision, instead of overthinking.", hi: "बड़े फैसले से पहले ज़्यादा सोचने की जगह अंदर का संकेत जाँचना सीखें।" }, icon: "compass" },
-      { title: { en: "Stay calm when it matters", hi: "ज़रूरी पल में शांति" }, text: { en: "A 20-minute heart-brain coherence practice that settles fear and nervousness.", hi: "20 मिनट का heart-brain coherence अभ्यास, जो डर और घबराहट को शांत करता है।" }, icon: "heart" },
-      { title: { en: "Feel deeper connection", hi: "गहरा जुड़ाव" }, text: { en: "Experience telepathy with a partner — sending and receiving feelings, not just words.", hi: "साथी के साथ telepathy का अनुभव: शब्द नहीं, भावनाएँ भेजना और पकड़ना।" }, icon: "link" },
-      { title: { en: "Hear your inner voice", hi: "अंदर की आवाज़ सुनें" }, text: { en: "Exercises to separate your intuition from fear and wishful thinking.", hi: "intuition को डर और मनचाही सोच से अलग पहचानने के अभ्यास।" }, icon: "ear" },
-      { title: { en: "Recharge your energy", hi: "ऊर्जा से भरें" }, text: { en: "Cosmic fusion — joining your prana with universal energy, in a simple daily practice.", hi: "Cosmic fusion: अपने प्राण को universal energy से जोड़ना, एक आसान रोज़ के अभ्यास में।" }, icon: "sun" },
-      { title: { en: "Experience, not theory", hi: "अनुभव, सिर्फ़ थ्योरी नहीं" }, text: { en: "Every concept is practised live. You leave with something you *felt*, not just heard.", hi: "हर बात लाइव अभ्यास में। आप वह लेकर जाते हैं जो *महसूस* किया, सिर्फ़ सुना नहीं।" }, icon: "hand" },
+    beforeLabel: { en: "Before", hi: "पहले" },
+    afterLabel: { en: "After", hi: "बाद" },
+    rows: [
+      { before: { en: "Doubt on every decision", hi: "हर फ़ैसले पर शक" }, after: { en: "A two-minute inner check before you decide", hi: "फ़ैसले से पहले 2 मिनट का अंदर का check, और साफ़ जवाब" } },
+      { before: { en: "Panic when it matters", hi: "ज़रूरी पल में घबराहट" }, after: { en: "Your own way to settle body and mind in 20 minutes", hi: "20 मिनट में शरीर और मन शांत करने का अपना तरीका" } },
+      { before: { en: "Distance from loved ones", hi: "अपनों से दूरी" }, after: { en: "Practice in sending and sensing feelings without words", hi: "शब्दों के बिना भावना भेजने और महसूस करने का अभ्यास" } },
+      { before: { en: "Nothing \"happens\" in meditation", hi: "ध्यान में कुछ \"होता\" नहीं" }, after: { en: "Feeling something for the first time — not just hearing about it", hi: "पहली बार कुछ महसूस करना — सिर्फ़ सुनना नहीं" } },
     ],
   },
 
@@ -79,26 +80,29 @@ export const LAB = {
       {
         title: { en: "Evening 1 — Heart and mind on one rhythm", hi: "शाम 1 — दिल और दिमाग़ एक लय में" },
         text: {
-          en: "You learn how fear and stress pull your heart and mind apart — and the practice that brings them back together. Then your first inner-voice exercise.",
-          hi: "डर और तनाव दिल-दिमाग़ को कैसे अलग खींचते हैं, और वह अभ्यास जो उन्हें फिर जोड़ता है। फिर अंदर की आवाज़ का पहला अभ्यास।",
+          en: "Under fear and stress, heart and mind pull apart. You'll learn Heart-Brain Coherence — a simple practice that settles the body in 20 minutes. Then your first inner-voice exercise.",
+          hi: "डर और तनाव में दिल और दिमाग़ अलग-अलग चलते हैं। आप Heart-Brain Coherence सीखेंगे — एक आसान अभ्यास जो 20 मिनट में शरीर को शांत कर देता है। फिर अंदर की आवाज़ का पहला अभ्यास।",
         },
-        feel: { en: "your body settle in twenty minutes.", hi: "बीस मिनट में शांत होता शरीर।" },
+        feel: { en: "what a quiet mind actually feels like.", hi: "शांत मन असल में कैसा लगता है।" },
+        photo: "138",
       },
       {
         title: { en: "Evening 2 — Telepathy, in pairs", hi: "शाम 2 — Telepathy, जोड़ी में" },
         text: {
-          en: "The method, then three rounds with a partner: one sends, one receives. Then you switch.",
-          hi: "तरीका, फिर साथी के साथ तीन राउंड: एक भेजता है, एक पकड़ता है। फिर बदलते हैं।",
+          en: "The method first, then three rounds with a partner — one sends, one receives. Then you switch.",
+          hi: "पहले तरीका, फिर एक साथी के साथ तीन राउंड — एक भेजता है, एक पकड़ता है। फिर आप जगह बदलते हैं।",
         },
-        feel: { en: "the moment your partner catches what you sent.", hi: "वह पल, जब साथी वह पकड़ लेता है जो आपने भेजा।" },
+        feel: { en: "the moment your partner catches exactly what you sent.", hi: "वह पल, जब आपका साथी वही पकड़ ले जो आपने भेजा।" },
+        photo: null,
       },
       {
         title: { en: "Evening 3 — Cosmic fusion, and making it stick", hi: "शाम 3 — Cosmic fusion, और इसे आदत बनाना" },
         text: {
-          en: "Prana and universal energy, a guided practice, and your ten-minute daily plan to keep going at home.",
-          hi: "प्राण और universal energy, एक guided अभ्यास, और घर पर जारी रखने का दस मिनट का रोज़ का प्लान।",
+          en: "A guided practice joining your prana with universal energy, and a 10-minute daily plan to keep going at home.",
+          hi: "अपने प्राण को universal energy से जोड़ने का guided अभ्यास, और घर पर जारी रखने का 10 मिनट का रोज़ का प्लान।",
         },
-        feel: { en: "recharged — and ready to continue on your own.", hi: "नई ऊर्जा — और खुद आगे बढ़ने की तैयारी।" },
+        feel: { en: "recharged — and confident to continue on your own.", hi: "नई ऊर्जा, और खुद आगे बढ़ने का भरोसा।" },
+        photo: "061",
       },
     ],
     live: {

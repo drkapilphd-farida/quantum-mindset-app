@@ -9,8 +9,11 @@ export const MUMBAI = {
     hi: "मुंबई में दो दिन, एक कमरे में: aura reading, telepathy और intuition, डॉ. कपिल देव शर्मा के साथ हाथों से। ₹1,000 में सीट पक्की।",
   },
   badge: { en: "Offline · Mumbai · [dates] · [time]", hi: "ऑफ़लाइन · मुंबई · [dates] · [time]" },
-  h1: { en: "Two days, in a room. Mumbai, [date].", hi: "दो दिन, एक कमरे में। मुंबई, [date]।" },
-  sub: { en: "Aura reading, telepathy and intuition, hands-on, with Dr. Kapil.", hi: "Aura reading, telepathy और intuition, हाथों से, डॉ. कपिल के साथ।" },
+  h1: { en: "Two days. Face to face. Experience it for yourself.", hi: "दो दिन। आमने-सामने। खुद अनुभव करके देखिए।" }, // COPY_v8
+  sub: {
+    en: "Mumbai, [dates]. Heart-brain coherence, intuition, telepathy and aura reading — in front of Dr. Kapil, in pairs, with live feedback. Thousands have done this workshop since 2017.",
+    hi: "मुंबई, [dates]। Heart-brain coherence, intuition, telepathy और aura reading — डॉ. कपिल के सामने, जोड़ी में, live feedback के साथ। 2017 से हज़ारों लोग यह workshop कर चुके हैं।",
+  },
   cta: { en: "Book my seat — ₹1,000", hi: "सीट बुक करें — ₹1,000" },
   card: {
     items: [
@@ -25,6 +28,11 @@ export const MUMBAI = {
   whatsappText: "MUMBAI 19-20 Dec — मुझे seat book करनी है",
   why: {
     heading: { en: "Why offline is different", hi: "ऑफ़लाइन क्यों अलग है" },
+    // COPY_v8 intro (the pain).
+    intro: {
+      en: "Why doesn't it work from a video? Because in a video you watch, you don't do — and no one tells you if you're doing it right. Here, Dr. Kapil watches every round and corrects you on the spot.",
+      hi: "Online video देखकर क्यों नहीं होता? क्योंकि वीडियो में आप देखते हैं, करते नहीं — और कोई बताने वाला नहीं कि आप सही कर रहे हैं या नहीं। यहाँ डॉ. कपिल हर राउंड खुद देखते हैं और वहीं सुधारते हैं।",
+    },
     cards: [
       { title: { en: "Face to face, in pairs", hi: "आमने-सामने, जोड़ी में" }, text: { en: "You practise with a partner sitting in front of you — not through a screen.", hi: "आप सामने बैठे साथी के साथ अभ्यास करते हैं — स्क्रीन के ज़रिए नहीं।" }, icon: "users" },
       { title: { en: "Live feedback", hi: "लाइव feedback" }, text: { en: "Dr. Kapil watches each round and corrects you on the spot.", hi: "डॉ. कपिल हर राउंड देखते हैं और उसी समय सुधार बताते हैं।" }, icon: "ear" },

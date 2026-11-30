@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Compass, Coffee, Ear, HeartPulse, Link2, Sparkles, Sun, Users, type LucideIcon } from "lucide-react";
 import { settings } from "@/content/settings";
 import { fill, type Lang } from "@/content/copy/global";
@@ -9,6 +8,7 @@ import { inr, waText } from "@/components/v4/links";
 import { Eyebrow } from "@/components/ui";
 import { Tilt } from "@/components/fx/Tilt";
 import { Shell6 } from "./Shell";
+import { Photo6 } from "./Photo";
 import { Guide6 } from "./Guide";
 import { Faq6 } from "./blocks";
 import { LiveShorts6, ReviewGrid6 } from "./Reviews";
@@ -23,6 +23,8 @@ const ICONS: Record<string, LucideIcon> = { users: Users, ear: Ear, sun: Sun, he
 export function MumbaiPage6({ lang }: { lang: Lang }): React.JSX.Element {
   const m = settings.mumbai;
   const v = { date: m.dates[lang], dates: m.datesShort[lang], time: m.time[lang], seats: m.seats };
+  // COPY_v8 sub says "19–20 December" (no year).
+  const subDates = lang === "hi" ? m.datesShort.hi : m.dates.en.replace(/\s\d{4}$/, "");
   const deposit = typeof m.payDeposit === "string" && m.payDeposit.trim() !== "" ? m.payDeposit.trim() : null;
   const book = deposit !== null ? { href: deposit, external: false } : { href: waText(MUMBAI.whatsappText), external: true };
   const wa = waText(MUMBAI.whatsappText);
@@ -51,14 +53,12 @@ export function MumbaiPage6({ lang }: { lang: Lang }): React.JSX.Element {
               {fill(MUMBAI.badge[lang], v)}
             </p>
             <h1 className="mt-5 text-balance text-[34px] font-extrabold leading-[1.1] tracking-tight sm:text-[50px]">{fill(MUMBAI.h1[lang], v)}</h1>
-            <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-ink-dim sm:text-[18px]">{MUMBAI.sub[lang]}</p>
+            <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-ink-dim sm:text-[18px]">{fill(MUMBAI.sub[lang], { dates: subDates })}</p>
             <div className="mt-8">{bookBtn()}</div>
             <p className="mt-4 text-[15px] text-ink-dim">{MUMBAI.card.venue[lang]}</p>
           </div>
           <div className="flex flex-col gap-5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/15">
-              <Image src="/gallery/retreats/telepathy-card-circle.jpg" alt={lang === "hi" ? "डॉ. कपिल की वर्कशॉप में प्रतिभागी" : "Participants at a workshop with Dr. Kapil"} fill priority sizes="(min-width: 1024px) 420px, 92vw" className="object-cover" />
-            </div>
+            <Photo6 code="002" lang={lang} priority sizes="(min-width: 1024px) 420px, 92vw" className="border border-white/15" />
             <div className="rounded-xl border-2 border-gold/70 bg-white p-6 text-[#13203b] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]" data-price-card>
               <p className="text-[40px] font-extrabold leading-none">{inr(m.fee)}</p>
               <p className="mt-2 text-[14.5px] font-semibold text-[#0b7a74]">{MUMBAI.card.feeLine[lang]}</p>
@@ -81,6 +81,10 @@ export function MumbaiPage6({ lang }: { lang: Lang }): React.JSX.Element {
       {/* Why offline is different */}
       <Section band="blue">
         <h2 className={H2}>{MUMBAI.why.heading[lang]}</h2>
+        <div className="mt-6 grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_420px]">
+          <p className="text-[17px] leading-relaxed text-ink sm:text-[18px]">{MUMBAI.why.intro[lang]}</p>
+          <Photo6 code="015" lang={lang} sizes="(min-width: 1024px) 420px, 92vw" />
+        </div>
         <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {MUMBAI.why.cards.map((card) => {
             const IconCmp = ICONS[card.icon] ?? Sparkles;
@@ -139,7 +143,10 @@ export function MumbaiPage6({ lang }: { lang: Lang }): React.JSX.Element {
             </li>
           ))}
         </ol>
-        <div className="mt-6 flex flex-col gap-3 rounded-xl bg-white p-6 shadow-[0_18px_40px_-26px_rgba(19,32,59,0.4)] sm:flex-row sm:items-center sm:gap-6" data-included>
+        {/* COPY_v8: group photo between the day cards and "Included" */}
+        <Photo6 code="003" lang={lang} aspect="aspect-[16/9] md:aspect-[21/9]" sizes="(min-width: 1120px) 1100px, 92vw" className="mt-6" />
+        <div className="mt-6 grid grid-cols-1 items-center gap-6 rounded-xl bg-white p-6 shadow-[0_18px_40px_-26px_rgba(19,32,59,0.4)] md:grid-cols-[1fr_320px]" data-included>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <span className="flex items-center gap-3">
             <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-soft text-gold-dim">
               <Coffee className="h-5 w-5" strokeWidth={2} />
@@ -153,6 +160,8 @@ export function MumbaiPage6({ lang }: { lang: Lang }): React.JSX.Element {
               </li>
             ))}
           </ul>
+          </div>
+          <Photo6 code="041" lang={lang} sizes="(min-width: 768px) 320px, 88vw" rounded="rounded-sm" />
         </div>
         <div className="mt-8">{bookBtn()}</div>
       </Section>

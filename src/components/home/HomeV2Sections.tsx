@@ -7,6 +7,7 @@ import { SCHOOLS_HREF } from "@/config/navigation";
 import { homeV2, say } from "@/lib/homeV2Copy";
 import { settings } from "@/content/settings";
 import { HomeReviews6 } from "@/components/v6/Reviews";
+import { Photo6 } from "@/components/v6/Photo";
 import { YOUTUBE_CHANNEL } from "@/content/reviews";
 import { GROUPS } from "@/features/programs/common";
 import { CALM_COPY } from "@/features/calm-batch/copy";
@@ -321,6 +322,31 @@ export function HomeFinalCta(): React.JSX.Element {
             {say(c.clarityShort, lang)}
           </Link>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// COPY_v8: "Moments from our workshops" — six real photos with captions, right under the Three ways cards.
+export function HomeMoments(): React.JSX.Element {
+  const { lang } = useLanguage();
+  const c = homeV2.moments;
+  return (
+    <section className={SECTION} aria-labelledby="home-moments" data-home-moments>
+      <div className="mx-auto max-w-content">
+        <h2 id="home-moments" className="text-[26px] font-extrabold leading-tight sm:text-[34px]">
+          {say(c.heading, lang)}
+        </h2>
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {c.photos.map((item) => (
+            <li key={item.code}>
+              <figure>
+                <Photo6 code={item.code} lang={lang} sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw" />
+                <figcaption className="mt-2 text-[15px] font-semibold text-ink">{say(item.caption, lang)}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

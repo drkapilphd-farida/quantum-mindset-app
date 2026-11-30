@@ -10,10 +10,10 @@ export const RETREAT = {
   },
   // PROMPT_v5 §3: hero badge (dates from settings).
   badge: { en: "Live on Zoom · [dates] · Mon–Fri 8–10 PM", hi: "Zoom पर लाइव · [dates] · सोम–शुक्र रात 8–10" },
-  h1: { en: "21 days. Three weeks. One batch.", hi: "21 दिन। तीन हफ्ते। एक बैच।" },
+  h1: { en: "Three weeks. From overthinking to deep meditation.", hi: "तीन हफ्ते। Overthinking से गहरे ध्यान तक।" }, // COPY_v8
   sub: {
-    en: "Monday to Friday, 8–10 PM. Weekends off — Saturday and Sunday are yours, with one recorded practice and one small task to carry the week.",
-    hi: "सोमवार से शुक्रवार, रात 8–10। वीकेंड खाली — शनिवार और रविवार आपके, एक रिकॉर्डेड अभ्यास और एक छोटे काम के साथ, ताकि हफ्ता टूटे नहीं।",
+    en: "Monday to Friday, 8–10 PM, from home on Zoom. Each week goes one step deeper — first the noise settles, then you experience chakra and aura, then the depth of samadhi and kundalini. Weekends are yours.",
+    hi: "सोम से शुक्र, रात 8–10, घर बैठे Zoom पर। हर हफ्ता एक कदम आगे — पहले मन का शोर शांत, फिर chakra और aura का अनुभव, फिर समाधि और कुंडलिनी की गहराई। शनिवार-रविवार आपके।",
   },
   note: { en: "15 live evenings across three weeks. No class on Saturday or Sunday.", hi: "तीन हफ्तों में 15 लाइव शाम। शनिवार-रविवार कोई क्लास नहीं।" },
   heroCta: { en: "Join the full 21 days — [price]", hi: "पूरे 21 दिन जुड़ें — [price]" },
@@ -40,10 +40,15 @@ export const RETREAT = {
     eyebrow: { en: "Why people join", hi: "लोग क्यों जुड़ते हैं" },
     heading: { en: "Which everyday struggles does this program address?", hi: "यह प्रोग्राम रोज़ की किन परेशानियों पर काम करता है?" },
     cards: [
-      { title: { en: "Constant overthinking & mental noise", hi: "लगातार overthinking और मन का शोर" }, text: { en: "When thoughts keep looping at night or during work, focus drops and mental peace feels out of reach.", hi: "जब रात में या काम के बीच विचार घूमते रहते हैं, ध्यान टूटता है और मन की शांति दूर लगती है।" } },
-      { title: { en: "Emotional strain & misunderstood relationships", hi: "भावनात्मक बोझ और बिगड़ते रिश्ते" }, text: { en: "Unspoken tension, reactive stress and emotional heaviness make genuine connection harder at home and work.", hi: "अनकहा तनाव, झट से आने वाला गुस्सा और भावनात्मक भारीपन घर और काम पर सच्चा जुड़ाव मुश्किल बना देते हैं।" } },
-      { title: { en: "Scattered focus & lack of inner direction", hi: "बिखरा ध्यान और अंदर की दिशा की कमी" }, text: { en: "Surface-level tips or random apps give temporary relief, but deeper intuition, energy balance and stillness stay untouched.", hi: "ऊपरी टिप्स या ऐप्स कुछ देर राहत देते हैं, पर गहरी intuition, ऊर्जा का संतुलन और ठहराव अछूते रह जाते हैं।" } },
+      { title: { en: "\"It's 2 AM and my mind is still running\"", hi: "\"रात 2 बजे भी दिमाग़ चल रहा है\"" }, text: { en: "Work is over, thoughts aren't. Broken sleep, tired mornings.", hi: "काम ख़त्म, पर विचार नहीं। नींद टूटती है, सुबह थकान रहती है।" } },
+      { title: { en: "\"Snapping over small things, then regret\"", hi: "\"छोटी बात पर ग़ुस्सा, फिर पछतावा\"" }, text: { en: "Tension at home, irritation for no reason.", hi: "घर में तनाव, बिना वजह चिड़चिड़ापन।" } },
+      { title: { en: "\"Tried apps and videos\"", hi: "\"Apps, videos — सब आज़माया\"" }, text: { en: "Relief for a while, then back to square one. Depth doesn't come alone, without guidance.", hi: "थोड़ी देर आराम, फिर वही हाल। अकेले, बिना मार्गदर्शन, गहराई नहीं आती।" } },
     ],
+  },
+  // COPY_v8 bridge after the pain cards.
+  bridge: {
+    en: "Why 21 days? Because one evening gives you an experience — a habit takes three weeks. Live with Dr. Kapil every evening, a small pod of five who won't let you drop off, and a new depth every week.",
+    hi: "21 दिन क्यों? क्योंकि एक शाम में अनुभव मिलता है, पर आदत तीन हफ्ते में बनती है। हर शाम डॉ. कपिल के साथ लाइव, पाँच लोगों का एक छोटा pod जो आपको छूटने नहीं देता, और हर हफ्ते एक नई गहराई।",
   },
   stories: {
     heading: { en: "Participant video stories", hi: "प्रतिभागियों की वीडियो कहानियाँ" },
@@ -54,12 +59,12 @@ export const RETREAT = {
   benefits: {
     heading: { en: "What changes in 21 days", hi: "21 दिन में क्या बदलता है" },
     cards: [
-      { title: { en: "A quieter mind", hi: "शांत मन" }, text: { en: "overthinking and stress settle in week 1.", hi: "पहले हफ्ते में overthinking और तनाव थमने लगते हैं।" }, icon: "brain" },
-      { title: { en: "Calmer evenings, a steadier routine", hi: "शांत शामें, स्थिर दिनचर्या" }, text: { en: "a simple wind-down practice every weekday.", hi: "हफ्ते के हर दिन एक आसान, मन को शांत करने वाला अभ्यास।" }, icon: "moon" },
-      { title: { en: "Chakra and aura, experienced", hi: "चक्र और aura का अनुभव" }, text: { en: "not just read about.", hi: "सिर्फ़ पढ़ा हुआ नहीं, खुद महसूस किया हुआ।" }, icon: "sparkles" },
-      { title: { en: "Intuition you can rely on", hi: "intuition, जिस पर भरोसा हो" }, text: { en: "practised daily for three weeks.", hi: "तीन हफ्ते रोज़ अभ्यास से।" }, icon: "compass" },
-      { title: { en: "Deeper meditation", hi: "गहरा ध्यान" }, text: { en: "samadhi, kundalini and astral, step by step, with guidance.", hi: "समाधि, कुंडलिनी और astral — कदम-दर-कदम, मार्गदर्शन के साथ।" }, icon: "sun" },
-      { title: { en: "You won't do it alone", hi: "आप अकेले नहीं होंगे" }, text: { en: "a pod of five, backup calls, lifetime recordings.", hi: "पाँच लोगों का pod, backup कॉल, लाइफटाइम रिकॉर्डिंग।" }, icon: "users" },
+      { title: { en: "A quieter mind", hi: "शांत मन" }, text: { en: "By the end of week 1, your own way to settle racing thoughts before sleep.", hi: "हफ्ता 1 के आख़िर तक सोने से पहले विचारों को शांत करने का अपना तरीका।" }, icon: "brain" },
+      { title: { en: "Calmer nights", hi: "रात का सुकून" }, text: { en: "A short wind-down every evening that takes the day's weight off.", hi: "हर शाम एक छोटा wind-down अभ्यास, जो दिन का बोझ उतार दे।" }, icon: "moon" },
+      { title: { en: "Chakra and aura, felt", hi: "Chakra और aura, अपना अनुभव" }, text: { en: "Not read about — felt.", hi: "पढ़ा हुआ नहीं, महसूस किया हुआ।" }, icon: "sparkles" },
+      { title: { en: "Intuition you can trust", hi: "Intuition जिस पर भरोसा हो" }, text: { en: "Three weeks of daily practice, so it stops being luck and becomes a skill.", hi: "तीन हफ्ते रोज़ अभ्यास, ताकि यह संयोग न रहे, स्किल बन जाए।" }, icon: "compass" },
+      { title: { en: "Depth in meditation", hi: "ध्यान की गहराई" }, text: { en: "Samadhi, kundalini and astral, step by step, under Dr. Kapil's guidance.", hi: "समाधि, कुंडलिनी और astral, कदम-दर-कदम, डॉ. कपिल की निगरानी में।" }, icon: "sun" },
+      { title: { en: "Never alone", hi: "अकेले नहीं" }, text: { en: "A pod of five, a backup call if you miss an evening, lifetime recordings.", hi: "पाँच लोगों का pod, छूटी शाम पर backup call, और lifetime recordings।" }, icon: "users" },
     ],
   },
   week3Note: {

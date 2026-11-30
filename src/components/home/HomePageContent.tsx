@@ -9,7 +9,7 @@ import HomeAnnouncementStrip from '@/components/HomeAnnouncementStrip'
 import HomeHero from '@/components/home/HomeHero'
 import HomePodcastFeature from '@/components/HomePodcastFeature'
 import HomeFaq from '@/components/home/HomeFaq'
-import { HomeFinalCta, HomeFreeTools, HomeMeetKapil, HomePaths, HomeSharpBrainReviews, HomeTrustStrip } from '@/components/home/HomeV2Sections'
+import { HomeFinalCta, HomeFreeTools, HomeMoments, HomeMeetKapil, HomePaths, HomeSharpBrainReviews, HomeTrustStrip } from '@/components/home/HomeV2Sections'
 import WhatsAppWidget from '@/components/WhatsAppWidget'
 import Footer from '@/components/Footer'
 
@@ -38,6 +38,7 @@ export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Ele
           <HomeHero />
           <HomeTrustStrip />
           <HomePaths />
+          <HomeMoments />
           <HomeSharpBrainReviews />
           <HomeMeetKapil />
           <HomeFreeTools />

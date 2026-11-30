@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Brain, Compass, Moon, Sparkles, Sun, Users, type LucideIcon } from "lucide-react";
 import { settings } from "@/content/settings";
 import { fill, type Bi, type Lang } from "@/content/copy/global";
@@ -8,6 +7,8 @@ import { inr, payLink, waLink } from "@/components/v4/links";
 import { Eyebrow } from "@/components/ui";
 import { Tilt } from "@/components/fx/Tilt";
 import { Shell6 } from "./Shell";
+import { Photo6 } from "./Photo";
+import type { PhotoCode } from "@/content/workshopPhotos";
 import { Guide6 } from "./Guide";
 import { Faq6 } from "./blocks";
 import { Btn, CARD, H2, Section } from "./ui";
@@ -16,7 +17,9 @@ import { RETREAT_VIDEO_REVIEWS } from "@/config/retreatVideoReviews";
 import { reviewVideo } from "@/features/programs/reviewVideos";
 
 // v7: real photos from the 27 Nov page's gallery (its AI images and EEG pictures are not used).
-const RETREAT_PHOTOS = ["/gallery/retreats/retreat-meditation-hall.jpg", "/gallery/retreats/telepathy-card-circle.jpg", "/gallery/retreats/rishikesh-ganga-group.jpg"] as const;
+// COPY_v8 photos: week cards and the strip under the video stories.
+const WEEK_PHOTOS: readonly PhotoCode[] = ["045", "052", "072"];
+const STORY_PHOTOS: readonly PhotoCode[] = ["101", "040", "044"];
 
 // /online-retreat — the 21-Day Online Retreat (PROMPT_v5 §3, content from
 // COPY_v4 "पेज 3") in the old site's design. Three tiers in separate seat
@@ -135,9 +138,7 @@ export function RetreatPage6({ lang }: { lang: Lang }): React.JSX.Element {
               {fill(RETREAT.heroLine[lang], { date, seats: seatsLeft })}
             </p>
           </div>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/15 lg:self-center">
-            <Image src="/gallery/retreats/retreat-meditation-hall.jpg" alt={lang === "hi" ? "डॉ. कपिल के रिट्रीट में ध्यान" : "Meditation at a retreat with Dr. Kapil"} fill priority sizes="(min-width: 1024px) 420px, 92vw" className="object-cover" />
-          </div>
+          <Photo6 code="046" lang={lang} aspect="aspect-[4/5]" position="object-[center_35%]" priority sizes="(min-width: 1024px) 420px, 92vw" className="border border-white/15 lg:self-center" />
         </div>
       </section>
 
@@ -148,12 +149,17 @@ export function RetreatPage6({ lang }: { lang: Lang }): React.JSX.Element {
         <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {RETREAT.whyJoin.cards.map((card) => (
             <li key={card.title.en} className={`${CARD} border border-line-strong border-t-[6px] border-t-[#2b57e8]`}>
-              <h3 className="text-[19px] font-extrabold leading-snug">{card.title[lang]}</h3>
-              <p className="mt-2 text-[15.5px] leading-relaxed text-ink-dim">{card.text[lang]}</p>
+              <h3 className="text-[19px] font-extrabold leading-snug text-ink sm:text-[20px]">{card.title[lang]}</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-ink">{card.text[lang]}</p>
             </li>
           ))}
         </ul>
       </Section>
+
+      {/* COPY_v8 bridge — the page's pause */}
+      <section className="hero-vivid px-4 py-14 text-center text-white sm:px-8 sm:py-16" data-bridge>
+        <p className="mx-auto max-w-3xl text-[22px] font-extrabold leading-snug sm:text-[26px]">{RETREAT.bridge[lang]}</p>
+      </section>
 
       {/* What changes in 21 days */}
       <Section band="blue">
@@ -186,6 +192,7 @@ export function RetreatPage6({ lang }: { lang: Lang }): React.JSX.Element {
             const c = WEEK_COLORS[i] ?? WEEK_COLORS[0];
             return (
               <li key={week.label.en} className={`${CARD} border border-line-strong border-t-[6px] ${c.top}`}>
+                <Photo6 code={WEEK_PHOTOS[i] ?? "045"} lang={lang} aspect="aspect-[16/10]" position={i === 0 ? "object-[center_30%]" : "object-center"} sizes="(min-width: 1024px) 360px, 88vw" rounded="rounded-sm" className="mb-4" />
                 <p className={`font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] ${c.text}`}>{week.label[lang]}</p>
                 <h3 className="mt-2 text-[22px] font-extrabold leading-snug">{theme}</h3>
                 <ul className="mt-4 space-y-2 text-[15.5px]">
@@ -267,11 +274,9 @@ export function RetreatPage6({ lang }: { lang: Lang }): React.JSX.Element {
             );
           })}
         </div>
-        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" data-photo-strip>
-          {RETREAT_PHOTOS.map((src) => (
-            <div key={src} className="relative aspect-[4/3] w-[260px] flex-none snap-start overflow-hidden rounded-xl md:w-[360px]">
-              <Image src={src} alt={RETREAT.stories.photoAlt[lang]} fill sizes="360px" className="object-cover" />
-            </div>
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3" data-photo-strip>
+          {STORY_PHOTOS.map((code) => (
+            <Photo6 key={code} code={code} lang={lang} sizes="(min-width: 640px) 360px, 92vw" />
           ))}
         </div>
       </Section>
