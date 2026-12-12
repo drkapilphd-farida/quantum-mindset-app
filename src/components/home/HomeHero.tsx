@@ -1,62 +1,62 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight, Calendar, Check, Clock } from "lucide-react";
 import { PAGE_VIDEOS } from "@/config/site.config";
 import { PageVideo } from "@/components/video/PageVideo";
-import { Brain3D } from "@/components/fx/Brain3D";
-import { Tilt } from "@/components/fx/Tilt";
 import { useLanguage } from "@/context/LanguageContext";
-import { homeV2, say } from "@/lib/homeV2Copy";
+import { retreat21Href } from "@/config/navigation";
+import { retreat21 } from "@/content/retreat21";
 
-// 1. Hero: proof strip, H1, subtitle, two doors (Sharp Brain for students
-// and professionals; the 21-Day Online Retreat for stress and overthinking)
-// and the small price line. The page's only <h1>. Owner (Nov 2026): the intro page video replaces
-// the photo — under the headline on phones, beside it on desktop.
+// 1. Hero (Dec 2026): the 21-Day Online Retreat is the main program. Headline,
+// date line, three trust points and one button to /21-day-retreat. Wording
+// comes from src/content/retreat21.ts so it never drifts from that page. The
+// page's only <h1>. The intro video stays: under the text on phones, beside it
+// on desktop.
 /** Owner (Nov 2026): the homepage caption, the same in both languages. */
 const HERO_VIDEO_CAPTION = "डॉ. कपिल से मिलिए · Meet Dr. Kapil";
 
 export default function HomeHero(): React.JSX.Element {
   const { lang } = useLanguage();
-  const c = homeV2.hero;
+  const c = retreat21[lang];
 
   return (
-    <section id="top" className="warm-dark hero-vivid relative overflow-hidden border-b border-line px-4 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16">
-      {/* One video only (owner: it showed twice): under the headline on phones,
-          beside the text on desktop — placed by the grid, not by a second copy. */}
-      <div className="relative mx-auto grid max-w-content grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,1fr)_400px_250px] lg:gap-x-8 lg:gap-y-0">
-        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-          <p className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-[#7ee0d4]">{say(c.strip, lang)}</p>
-          <h1 className="mt-4 text-balance text-[34px] font-extrabold leading-[1.1] tracking-tight sm:text-[50px] lg:text-[50px]">{say(c.h1, lang)}</h1>
-        </div>
-        {/* Interactive 3D brain (owner, 23 Nov 2026): drag or swipe to turn it, tap a region. */}
-        <div className="relative order-none h-[270px] sm:h-[380px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[470px] lg:self-center" data-home-brain>
-          <Brain3D lang={lang} className="inset-0 h-full w-full" />
-        </div>
-        <PageVideo video={PAGE_VIDEOS.intro} lang={lang} tone="dark" priority caption={HERO_VIDEO_CAPTION} className="order-last lg:order-none lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:!max-w-[250px] lg:self-center" />
-        <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
-          <p className="max-w-xl text-[16.5px] leading-relaxed text-ink-dim sm:text-[18px] lg:mt-5">{say(c.sub, lang)}</p>
-          {/* Owner (23 Nov 2026): two doors — Sharp Brain and the 21-Day Online Retreat. */}
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" data-home-doors>
-            {c.doors.map((door, i) => (
-              <Tilt key={door.id} className="rounded-xl">
-              <Link
-                href={lang === "hi" ? door.hrefHi : door.hrefEn}
-                className={`group flex h-full flex-col rounded-xl border-2 p-5 transition-transform hover:-translate-y-0.5 ${i === 0 ? "border-[#6d8dff]/70 bg-[#2b57e8]/20 hover:bg-[#2b57e8]/30" : "border-[#4fd1c5]/70 bg-[#11a197]/20 hover:bg-[#11a197]/30"} backdrop-blur`}
-                data-home-door={door.id}
-              >
-                <span className={`font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] ${i === 0 ? "text-[#a9bcff]" : "text-[#7ee0d4]"}`}>{say(door.who, lang)}</span>
-                <span className="mt-2 text-[21px] font-extrabold leading-snug text-ink">{say(door.title, lang)}</span>
-                <span className="mt-1.5 text-[14.5px] leading-snug text-ink-dim">{say(door.line, lang)}</span>
-                <span className="mt-4 flex items-center justify-between gap-3">
-                  <span className="text-[15px] font-extrabold text-ink">{say(door.price, lang)}</span>
-                  <span className="inline-flex items-center rounded-sm bg-gold px-3.5 py-2 text-[14px] font-semibold text-[#1B1508] group-hover:bg-gold-dim" aria-hidden="true">→</span>
-                </span>
-              </Link>
-              </Tilt>
-            ))}
+    <section id="top" className="warm-dark hero-vivid relative overflow-hidden border-b border-line px-4 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16" data-home-hero>
+      <div className="relative mx-auto grid max-w-content grid-cols-1 items-center gap-y-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-x-14">
+        <div>
+          <h1 className="text-balance text-[34px] font-extrabold leading-[1.15] tracking-tight sm:text-[50px]" data-home-h1>
+            {c.hero.h1}
+          </h1>
+          <div className="mt-6 flex flex-wrap gap-2.5" data-home-dateline>
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-white/10 px-4 py-2 text-[15px] font-semibold">
+              <Calendar className="h-[18px] w-[18px] text-gold" aria-hidden="true" />
+              {c.hero.from}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-white/10 px-4 py-2 text-[15px] font-semibold">
+              <Clock className="h-[18px] w-[18px] text-gold" aria-hidden="true" />
+              {c.hero.time}
+            </span>
           </div>
-          <p className="mt-4 text-[14px] text-ink-dim">{say(c.smallLine, lang)}</p>
+          <ul className="mt-6 max-w-xl space-y-2.5 text-[16.5px] sm:text-[18px]" data-home-trust>
+            {c.hero.trust.map((point) => (
+              <li key={point} className="flex items-start gap-3">
+                <span className="mt-[6px] flex h-5 w-5 flex-none items-center justify-center rounded-full bg-gold text-[#1B1508]">
+                  <Check className="h-3 w-3" strokeWidth={3.5} aria-hidden="true" />
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={retreat21Href(lang)}
+            className="group mt-8 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-[17px] font-semibold text-[#1B1508] transition-colors hover:bg-gold-dim sm:w-auto"
+            data-home-retreat-cta
+          >
+            {c.ui.homeHeroCta}
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
         </div>
+        <PageVideo video={PAGE_VIDEOS.intro} lang={lang} tone="dark" priority caption={HERO_VIDEO_CAPTION} className="lg:!max-w-[280px]" />
       </div>
     </section>
   );

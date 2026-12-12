@@ -1,87 +1,9 @@
-import { LINKS } from '@/data/links'
 import type { EventCopy } from './types'
 
 // Owner's offer ladder (23 Nov 2026). Content rules: no cure/treat/heal/
 // guarantee/100%/इलाज — skills, practice and experience only.
 
-export const TELEPATHY_PATH = '/telepathy-online-workshop'
 export const RISHIKESH_PATH = '/rishikesh-retreat'
-
-/** Telepathy & Intuition — monthly online workshop, ₹999, 3 evenings × 2.5 hours. */
-export const TELEPATHY_COPY: EventCopy = {
-  meta: {
-    title: { en: 'Telepathy & Intuition — Live Online Workshop with Dr. Kapil | ₹999', hi: 'टेलीपैथी और इनट्यूशन — डॉ. कपिल के साथ लाइव ऑनलाइन वर्कशॉप | ₹999' },
-    description: {
-      en: '3 live evenings on Zoom, 2.5 hours each — heart-brain coherence, intuition, telepathy practice in pairs and Cosmic Fusion. Every month. ₹999.',
-      hi: 'Zoom पर 3 लाइव शाम, हर शाम 2.5 घंटे — हार्ट-ब्रेन कोहेरेंस, इनट्यूशन, जोड़ी में टेलीपैथी अभ्यास और कॉस्मिक फ्यूजन। हर महीने। ₹999।',
-    },
-  },
-  pill: { en: 'LIVE ONLINE WORKSHOP · EVERY MONTH', hi: 'लाइव ऑनलाइन वर्कशॉप · हर महीने' },
-  h1: { en: 'Telepathy & Intuition — 3 live evenings with Dr. Kapil', hi: 'टेलीपैथी और इनट्यूशन — डॉ. कपिल के साथ 3 लाइव शाम' },
-  sub: {
-    en: 'Learn to quieten the mind, trust your inner voice and practise telepathy in pairs — from home, on Zoom. Taught since 2017, now online every month.',
-    hi: 'मन को शांत करना, अपनी अंदर की आवाज़ पर भरोसा करना और जोड़ी में टेलीपैथी का अभ्यास सीखिए — घर से, Zoom पर। 2017 से सिखाया जा रहा है, अब हर महीने ऑनलाइन।',
-  },
-  facts: [
-    { en: '3 evenings × 2.5 hours', hi: '3 शाम × 2.5 घंटे' },
-    { en: 'Live on Zoom', hi: 'Zoom पर लाइव' },
-    { en: 'Practice in pairs', hi: 'जोड़ी में अभ्यास' },
-    { en: 'Hindi + English', hi: 'हिंदी + अंग्रेज़ी' },
-  ],
-  priceLine: { en: '₹999 · a new batch every month', hi: '₹999 · हर महीने नया बैच' },
-  book: { en: 'Pay ₹999 & book my seat', hi: '₹999 पे करें और सीट बुक करें' },
-  bookMessage: 'Hi Dr. Kapil, I have a question about the Telepathy & Intuition online workshop (₹999). Please share the next dates.',
-  payUrl: LINKS.rzpTelepathyOnline999,
-  ask: { en: 'Ask a question on WhatsApp', hi: 'WhatsApp पर सवाल पूछें' },
-  forWhom: {
-    heading: { en: 'Who it is for', hi: 'यह किसके लिए है' },
-    items: [
-      { en: 'Traders and business people who want clearer, calmer decisions', hi: 'ट्रेडर और बिज़नेस वाले, जो साफ़ और शांत फ़ैसले लेना चाहते हैं' },
-      { en: 'Anyone curious about intuition and the power of the mind', hi: 'जो इनट्यूशन और मन की शक्ति के बारे में जानना चाहते हैं' },
-      { en: 'Meditators who want to go a step deeper', hi: 'मेडिटेशन करने वाले जो एक कदम और गहराई में जाना चाहते हैं' },
-      { en: 'People who learn best by doing, not just listening', hi: 'जो सिर्फ़ सुनकर नहीं, करके सीखना पसंद करते हैं' },
-    ],
-  },
-  plan: {
-    heading: { en: 'What happens in 3 evenings', hi: 'तीन शाम में क्या होता है' },
-    steps: [
-      { title: { en: 'Evening 1 — Heart-brain coherence and intuition', hi: 'शाम 1 — हार्ट-ब्रेन कोहेरेंस और इनट्यूशन' }, line: { en: 'Heart and mind in one rhythm; your first practice in recognising your inner voice.', hi: 'दिल और दिमाग़ एक ताल पर; अंदर की आवाज़ पहचानने का पहला अभ्यास।' } },
-      { title: { en: 'Evening 2 — Telepathy', hi: 'शाम 2 — टेलीपैथी' }, line: { en: 'The method, then practice in pairs — three rounds.', hi: 'विधि, फिर जोड़ी में अभ्यास — तीन चक्र।' } },
-      { title: { en: 'Evening 3 — Cosmic Fusion, and making it stick', hi: 'शाम 3 — कॉस्मिक फ्यूजन, और अभ्यास पक्का' }, line: { en: 'Connecting your prana to universal energy; a 10-minute daily plan for home; Q&A.', hi: 'प्राण को ब्रह्मांड की ऊर्जा से जोड़ना; घर पर 10 मिनट का रोज़ का प्लान; सवाल-जवाब।' } },
-    ],
-  },
-  price: {
-    title: { en: 'Telepathy & Intuition Workshop', hi: 'टेलीपैथी और इनट्यूशन वर्कशॉप' },
-    amount: '₹999',
-    sub: { en: 'one-time · all 3 evenings', hi: 'एक बार · तीनों शाम' },
-    included: [
-      { en: '3 live evenings', hi: '3 लाइव शाम' },
-      { en: 'Pair practice', hi: 'जोड़ी में अभ्यास' },
-      { en: '10-minute daily plan', hi: '10 मिनट का रोज़ का प्लान' },
-      { en: 'Live Q&A', hi: 'लाइव सवाल-जवाब' },
-    ],
-    note: { en: 'A new batch every month. After payment we confirm your seat on WhatsApp and send the dates and Zoom link.', hi: 'हर महीने नया बैच। पेमेंट के बाद हम WhatsApp पर आपकी सीट पक्की करके तारीख़ और Zoom लिंक भेजेंगे।' },
-  },
-  faqHeading: { en: 'Questions', hi: 'सवाल' },
-  faq: [
-    { q: { en: 'Do I need any experience?', hi: 'क्या पहले से कोई अनुभव चाहिए?' }, a: { en: 'No. Everything is taught step by step from the first evening.', hi: 'नहीं। पहली शाम से सब कुछ कदम-दर-कदम सिखाया जाता है।' } },
-    { q: { en: 'Is it recorded?', hi: 'क्या रिकॉर्डिंग मिलेगी?' }, a: { en: 'The practice is done live, in pairs, so please attend all three evenings.', hi: 'अभ्यास लाइव, जोड़ी में होता है, इसलिए तीनों शाम ज़रूर जुड़िए।' } },
-    { q: { en: 'What language is it in?', hi: 'किस भाषा में है?' }, a: { en: 'Simple Hindi and English, mixed naturally.', hi: 'आसान हिंदी और अंग्रेज़ी, स्वाभाविक रूप से मिली-जुली।' } },
-    { q: { en: 'Can I learn this 1-on-1?', hi: 'क्या इसे 1-on-1 सीख सकते हैं?' }, a: { en: 'Yes — deeper telepathy and intuition work is available in Personal Sessions.', hi: 'हाँ — टेलीपैथी और इनट्यूशन पर गहरा काम पर्सनल सेशन में होता है।' } },
-  ],
-  finalHeading: { en: 'Your intuition is already there. Learn to hear it.', hi: 'आपका इनट्यूशन पहले से आपके भीतर है। उसे सुनना सीखिए।' },
-  heroImage: '/gallery/retreats/telepathy-card-circle.jpg',
-  photos: {
-    heading: { en: 'From our workshops', hi: 'हमारी वर्कशॉप से' },
-    sub: { en: 'Real participants, real practice — in pairs, in silence, in a circle.', hi: 'असली प्रतिभागी, असली अभ्यास — जोड़ी में, मौन में, घेरे में।' },
-    items: [
-      { src: '/gallery/retreats/telepathy-card-circle.jpg', alt: { en: 'Participants in a circle practising telepathy with cards', hi: 'घेरे में बैठे प्रतिभागी कार्ड से टेलीपैथी का अभ्यास करते हुए' } },
-      { src: '/gallery/retreats/pair-practice-closeup.jpg', alt: { en: 'Two participants practising in silence, facing each other', hi: 'आमने-सामने बैठे दो प्रतिभागी मौन अभ्यास करते हुए' } },
-      { src: '/gallery/retreats/pair-practice-silence.jpg', alt: { en: 'Pair practice in a quiet hall with Dr. Kapil', hi: 'डॉ. कपिल के साथ शांत हॉल में जोड़ी अभ्यास' } },
-      { src: '/gallery/retreats/academy-meditation.jpg', alt: { en: 'Group meditation at the Mind Ur Mind Academy', hi: 'मन उर मन अकादमी में ग्रुप मेडिटेशन' } },
-    ],
-  },
-}
 
 /** Rishikesh residential retreat — 26–29 March 2027, ₹24,999 with stay and food. No venue name on the site (owner). */
 export const RISHIKESH_COPY: EventCopy = {

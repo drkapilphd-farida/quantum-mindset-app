@@ -40,6 +40,8 @@ const WORDPRESS_REDIRECTS: Redirect[] = [
 ].map(([source, destination]) => ({ source: source as string, destination: destination as string, statusCode: 301 as const }))
 
 export const LEGACY_REDIRECTS: Redirect[] = [
+  { source: '/telepathy-online-workshop', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/telepathy-online-workshop/:path*', destination: '/21-day-retreat', statusCode: 301 },
   // The ₹99 Starter / Habit Builder is closed to new buyers (2026-09-29):
   // its landing page now leads to the one Sharp Brain program.
   { source: '/programs/habit-builder', destination: '/programs/sharp-brain', statusCode: 301 },
@@ -107,17 +109,21 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   { source: '/telepathy-workshop', destination: '/telepathy', statusCode: 301 },
   { source: '/telepathy-workshop/en', destination: '/telepathy', statusCode: 301 },
   { source: '/telepathy-workshop/hi', destination: '/telepathy?lang=hi', statusCode: 301 },
-  { source: '/telepathy-workshop/online', destination: '/telepathy-online-workshop', statusCode: 301 },
+  // The ₹999 online Telepathy & Intuition workshop was retired (Dec 2026): the 21-Day Online Retreat is the one main program.
+  { source: '/telepathy-workshop/online', destination: '/21-day-retreat', statusCode: 301 },
   { source: '/telepathy-workshop/booked', destination: '/telepathy', statusCode: 301 },
   { source: '/telepathy-workshop/traders', destination: '/intuition-for-traders', statusCode: 301 },
   { source: '/vadodara', destination: '/', statusCode: 301 },
   // Offer ladder (owner, 23 Nov 2026): one name per program. The 21-Day
   // Online Retreat replaces the Calm Mind batch and the Mind Reset course;
   // Rishikesh is the residential retreat.
-  { source: '/retreats', destination: '/online-retreat', statusCode: 301 },
-  { source: '/retreats/online-11-day', destination: '/online-retreat', statusCode: 301 },
+  { source: '/online-retreat', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind-batch', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind-batch/en', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind-batch/hi', destination: '/21-day-retreat?lang=hi', statusCode: 301 },
+  { source: '/retreats', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/retreats/online-11-day', destination: '/21-day-retreat', statusCode: 301 },
   { source: '/retreats/residential', destination: '/rishikesh-retreat', statusCode: 301 },
-  { source: '/mentoring/overthinking-course', destination: '/online-retreat', statusCode: 301 },
-  { source: '/mentoring/mind-reset-system', destination: '/online-retreat', statusCode: 301 },
-  { source: '/calm-mind', destination: '/online-retreat', statusCode: 301 },
+  { source: '/mentoring/mind-reset-system', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind', destination: '/21-day-retreat', statusCode: 301 },
 ]

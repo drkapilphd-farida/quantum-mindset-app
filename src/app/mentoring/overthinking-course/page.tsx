@@ -30,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
   ownOgImage: true,
   title: `${programs.overthinkingReset.name} — Build Mental Clarity | Dr. Kapil Dev Sharma`,
   description:
-    '21 days of daily Hindi training, meditation, and guided activity to understand overthinking and build mental clarity. ₹499 for 1-month self-paced access, or ₹999 for 6 months plus 2 live sessions with Dr. Kapil.',
+    '21 days of daily Hindi training, meditation, and guided activity to understand overthinking and build mental clarity. ₹499 for 1-month self-paced access.',
 })
 
 // 21-Day Mind Reset System™ (v2) — this IS the live page now (see the

@@ -933,7 +933,7 @@ export const translations = {
         productName: programs.overthinkingReset.name,
         headline: "Stop Getting Lost in Your Thoughts. Start Understanding Your Mind.",
         tagline: "Understand Your Mind • Build Mental Clarity",
-        sub: "21 days of daily training, meditation, and guided activity. Live sessions with Dr. Kapil included with 6-month access.",
+        sub: "21 days of daily training, meditation, and guided activity.",
         ctaPrimary: "Start Your Overthinking Reset — ₹499",
         ctaSecondary: "Take the Free Overthinking Test",
         trustLine: "Hindi Online Program • 21 Days • Guided Learning • Meditation",
@@ -985,10 +985,6 @@ export const translations = {
           { title: "Daily Activity", desc: "A practical exercise or reflection to make it real, not just theory." },
           { title: "PDF Workbook", desc: "A place to track your own patterns and progress." },
         ],
-        liveSessionsNote: {
-          title: "2 Live Sessions with Dr. Kapil",
-          desc: "Included only with 6-Month Access (₹999) — not part of the ₹499 plan.",
-        },
       },
       journey: {
         eyebrow: "Your 21 Days",
@@ -1052,7 +1048,7 @@ export const translations = {
       included: {
         eyebrow: "What You Get",
         title: "Everything Included in Your Plan",
-        universalLabel: "Included in Every Plan",
+        universalLabel: "Included in the Course",
         universalItems: [
           "21 days of structured learning",
           "Hindi training videos",
@@ -1060,10 +1056,8 @@ export const translations = {
           "Guided meditation",
           "Daily practical activities",
           "PDF workbooks",
-          "1-month access with the ₹499 plan, or 6-month access with the ₹999 plan",
+          "1-month access with the ₹499 plan",
         ],
-        extraLabel: "Additionally With the ₹999 Plan",
-        extraItem: "2 live sessions with Dr. Kapil Dev Sharma",
       },
       guide: {
         eyebrow: "Your Guide",
@@ -1073,7 +1067,6 @@ export const translations = {
       pricing: {
         eyebrow: "Pricing",
         title: "Start Your Overthinking Reset Today",
-        classplusNote: "Choose your plan (₹499 or ₹999) on the checkout page.",
         card1: {
           name: "Overthinking Reset — 1 Month",
           price: "₹499",
@@ -1089,31 +1082,13 @@ export const translations = {
           ],
           cta: "Join for ₹499",
         },
-        card2: {
-          name: "Overthinking Reset — 6 Months",
-          price: "₹999",
-          period: "6 Months Access",
-          desc: "Prefer live guidance from Dr. Kapil and more time to practise? Includes everything in the ₹499 plan, plus live sessions with Dr. Kapil.",
-          features: [
-            "Complete 21-day course",
-            "Training videos",
-            "Educational videos",
-            "Guided meditation",
-            "Daily activities",
-            "PDF workbooks",
-          ],
-          liveSessionHighlight: "2 Live Sessions with Dr. Kapil",
-          cta: "Choose 6-Month Access",
-        },
-        comparisonNote:
-          "Both plans include the full 21-day self-paced course. The 6-month plan additionally includes 2 live sessions with Dr. Kapil and more time to complete the program.",
       },
       howItWorks: {
         eyebrow: "How It Works",
         title: "How It Works",
         steps: [
           { title: "Take the Overthinking Test", desc: "Take the free Overthinking Test to reflect on where you're starting from." },
-          { title: "Choose Your Access", desc: "Pick ₹499 for 1 month, or ₹999 for 6 months plus live sessions." },
+          { title: "Get Your Access", desc: "Join for ₹499 and get 1 month of access." },
           { title: "Learn & Practise", desc: "Follow the daily routine for 21 days — about 20–30 minutes a day." },
           { title: "Keep Building", desc: "Continue building your own personal mind-reset routine after Day 21." },
         ],
@@ -1135,12 +1110,7 @@ export const translations = {
           {
             question: "What is included in the course?",
             answer:
-              "Every day includes a training video, an educational video, guided meditation, a daily activity, and PDF workbook material. The ₹999 plan additionally includes 2 live sessions with Dr. Kapil.",
-          },
-          {
-            question: "What is the difference between ₹499 and ₹999?",
-            answer:
-              "Two things: access validity (1 month with ₹499 vs. 6 months with ₹999), and live sessions — the ₹999 plan includes 2 live sessions with Dr. Kapil, which the ₹499 plan does not.",
+              "Every day includes a training video, an educational video, guided meditation, a daily activity, and PDF workbook material.",
           },
           {
             question: "How long is the course?",
@@ -2190,7 +2160,7 @@ export const translations = {
         productName: programs.overthinkingReset.nameHi,
         headline: "अपने विचारों में उलझना बंद करें। अपने मन को समझना शुरू करें।",
         tagline: "अपने मन को समझें • मानसिक स्पष्टता बनाएं",
-        sub: "रोज़ाना ट्रेनिंग, मेडिटेशन, और गाइडेड एक्टिविटी के 21 दिन। 6-महीने के एक्सेस के साथ डॉ. कपिल के लाइव सेशंस शामिल हैं।",
+        sub: "रोज़ाना ट्रेनिंग, मेडिटेशन, और गाइडेड एक्टिविटी के 21 दिन।",
         ctaPrimary: "अपना ओवरथिंकिंग रीसेट शुरू करें — ₹499",
         ctaSecondary: "मुफ़्त ओवरथिंकिंग टेस्ट लें",
         trustLine: "हिंदी ऑनलाइन प्रोग्राम • 21 दिन • गाइडेड लर्निंग • मेडिटेशन",
@@ -2242,10 +2212,6 @@ export const translations = {
           { title: "दैनिक गतिविधि", desc: "इसे वास्तविक बनाने के लिए एक व्यावहारिक अभ्यास या चिंतन, सिर्फ़ सिद्धांत नहीं।" },
           { title: "PDF वर्कबुक", desc: "अपने पैटर्न और प्रगति को ट्रैक करने की जगह।" },
         ],
-        liveSessionsNote: {
-          title: "डॉ. कपिल के साथ 2 लाइव सेशंस",
-          desc: "केवल 6-महीने के एक्सेस (₹999) के साथ शामिल — ₹499 प्लान का हिस्सा नहीं।",
-        },
       },
       journey: {
         eyebrow: "आपके 21 दिन",
@@ -2309,7 +2275,7 @@ export const translations = {
       included: {
         eyebrow: "आपको क्या मिलता है",
         title: "आपके प्लान में शामिल सब कुछ",
-        universalLabel: "हर प्लान में शामिल",
+        universalLabel: "कोर्स में शामिल",
         universalItems: [
           "21 दिनों की संरचित लर्निंग",
           "हिंदी ट्रेनिंग वीडियो",
@@ -2317,10 +2283,8 @@ export const translations = {
           "गाइडेड मेडिटेशन",
           "दैनिक व्यावहारिक गतिविधियां",
           "PDF वर्कबुक्स",
-          "₹499 प्लान के साथ 1-महीने का एक्सेस, या ₹999 प्लान के साथ 6-महीने का एक्सेस",
+          "₹499 प्लान के साथ 1-महीने का एक्सेस",
         ],
-        extraLabel: "₹999 प्लान के साथ अतिरिक्त",
-        extraItem: "डॉ. कपिल देव शर्मा के साथ 2 लाइव सेशंस",
       },
       guide: {
         eyebrow: "आपके गुरु",
@@ -2330,7 +2294,6 @@ export const translations = {
       pricing: {
         eyebrow: "प्राइसिंग",
         title: "आज ही अपना ओवरथिंकिंग रीसेट शुरू करें",
-        classplusNote: "चेकआउट पेज पर अपना प्लान (₹499 या ₹999) चुनें।",
         card1: {
           name: "ओवरथिंकिंग रीसेट — 1 महीना",
           price: "₹499",
@@ -2346,31 +2309,13 @@ export const translations = {
           ],
           cta: "₹499 में जुड़ें",
         },
-        card2: {
-          name: "ओवरथिंकिंग रीसेट — 6 महीने",
-          price: "₹999",
-          period: "6 महीने का एक्सेस",
-          desc: "डॉ. कपिल से लाइव मार्गदर्शन और अभ्यास के लिए ज़्यादा समय चाहिए? इसमें ₹499 प्लान का सब कुछ शामिल है, साथ ही डॉ. कपिल के साथ लाइव सेशंस।",
-          features: [
-            "पूरा 21-दिवसीय कोर्स",
-            "ट्रेनिंग वीडियो",
-            "एजुकेशनल वीडियो",
-            "गाइडेड मेडिटेशन",
-            "दैनिक गतिविधियां",
-            "PDF वर्कबुक्स",
-          ],
-          liveSessionHighlight: "डॉ. कपिल के साथ 2 लाइव सेशंस",
-          cta: "6-महीने का एक्सेस चुनें",
-        },
-        comparisonNote:
-          "दोनों प्लान में पूरा 21-दिवसीय सेल्फ-पेस्ड कोर्स शामिल है। 6-महीने का प्लान अतिरिक्त रूप से डॉ. कपिल के साथ 2 लाइव सेशंस और प्रोग्राम पूरा करने के लिए ज़्यादा समय देता है।",
       },
       howItWorks: {
         eyebrow: "यह कैसे काम करता है",
         title: "यह कैसे काम करता है",
         steps: [
           { title: "ओवरथिंकिंग टेस्ट लें", desc: "आप कहां से शुरू कर रहे हैं यह समझने के लिए मुफ़्त ओवरथिंकिंग टेस्ट लें।" },
-          { title: "अपना एक्सेस चुनें", desc: "1 महीने के लिए ₹499 चुनें, या 6 महीने और लाइव सेशंस के लिए ₹999।" },
+          { title: "अपना एक्सेस पाएं", desc: "₹499 में जुड़ें और 1 महीने का एक्सेस पाएं।" },
           { title: "सीखें और अभ्यास करें", desc: "21 दिनों तक दैनिक रूटीन का पालन करें — करीब 20–30 मिनट प्रतिदिन।" },
           { title: "बनाते रहें", desc: "दिन 21 के बाद भी अपना व्यक्तिगत माइंड-रीसेट रूटीन बनाना जारी रखें।" },
         ],
@@ -2392,12 +2337,7 @@ export const translations = {
           {
             question: "कोर्स में क्या शामिल है?",
             answer:
-              "हर दिन में एक ट्रेनिंग वीडियो, एक एजुकेशनल वीडियो, गाइडेड मेडिटेशन, एक दैनिक गतिविधि, और PDF वर्कबुक सामग्री शामिल है। ₹999 प्लान में अतिरिक्त रूप से डॉ. कपिल के साथ 2 लाइव सेशंस शामिल हैं।",
-          },
-          {
-            question: "₹499 और ₹999 में क्या फर्क है?",
-            answer:
-              "दो चीज़ें: एक्सेस अवधि (₹499 के साथ 1 महीना बनाम ₹999 के साथ 6 महीने), और लाइव सेशंस — ₹999 प्लान में डॉ. कपिल के साथ 2 लाइव सेशंस शामिल हैं, जो ₹499 प्लान में नहीं हैं।",
+              "हर दिन में एक ट्रेनिंग वीडियो, एक एजुकेशनल वीडियो, गाइडेड मेडिटेशन, एक दैनिक गतिविधि, और PDF वर्कबुक सामग्री शामिल है।",
           },
           {
             question: "कोर्स कितने दिन का है?",

@@ -295,10 +295,9 @@ const programsData = {
     format: 'Online, self-paced · 21 days · daily video, meditation and activity',
     prices: [
       { label: '1-month access', amountInr: 499 },
-      { label: '6-month access + 2 live sessions', amountInr: 999 },
     ],
     checkout: [{ label: 'Classplus', href: CLASSPLUS_OVERTHINKING_COURSE_LINK }],
-    url: '/online-retreat', // replaced by the 21-Day Online Retreat (Nov 2026)
+    url: '/mentoring/overthinking-course', // closed; this address redirects to /21-day-retreat
     status: 'closed',
     pillar: 'mind',
   },
@@ -333,8 +332,8 @@ const programsData = {
       { label: 'Early-bird (till 20 Dec)', amountInr: 3999 },
       { label: 'Regular', amountInr: 4999 },
     ] as ProgramPrice[],
-    checkout: [{ label: 'Reserve', href: '/online-retreat#calm-price' }],
-    url: '/online-retreat',
+    checkout: [{ label: 'Reserve', href: '/21-day-retreat#r21-fee' }],
+    url: '/21-day-retreat',
     status: 'active',
     pillar: 'mind',
   },
