@@ -179,15 +179,14 @@ export const CALM_COPY = {
   /** Batch card on other pages (hub, stress page, overthinking course). */
   card: {
     lead: { en: 'Prefer learning in a group?', hi: 'ग्रुप में सीखना पसंद है?' },
-    name: { en: '21-Day Online Retreat', hi: '21 दिन का ऑनलाइन रिट्रीट' },
-    detail: (start: string): Bi => ({ en: `Daily live meditation + 7 live classes · ₹3,999 early-bird · Starts ${start}`, hi: `रोज़ लाइव मेडिटेशन + 7 लाइव क्लास · ₹3,999 अर्ली-बर्ड · ${start} से` }),
-    button: { en: 'See the retreat', hi: 'रिट्रीट देखिए' },
+    name: { en: '21-Day Online Retreat', hi: '21-Day Online Retreat' },
+    button: { en: 'See the full program', hi: 'पूरा program देखिए' },
   },
   /** Homepage line under "How Personal Sessions work". */
-  homeLine: { en: 'Or join the group: 21-Day Online Retreat — ₹3,999 early-bird →', hi: 'या ग्रुप में जुड़िए: 21 दिन का ऑनलाइन रिट्रीट — ₹3,999 अर्ली-बर्ड →' },
+  homeLine: { en: 'Or join the group: 21-Day Online Retreat — ₹9,999 →', hi: 'या ग्रुप में जुड़िए: 21-Day Online Retreat — ₹9,999 →' },
   /** Overthinking Test result screen. */
   testOptions: {
-    batch: { en: 'Join the 21-Day Online Retreat — ₹3,999 early-bird', hi: '21 दिन के ऑनलाइन रिट्रीट से जुड़ें — ₹3,999 अर्ली-बर्ड' },
+    batch: { en: 'Join the 21-Day Online Retreat — ₹9,999', hi: '21-Day Online Retreat से जुड़ें — ₹9,999' },
     clarity: { en: 'Prefer 1-on-1? Book Clarity Session — ₹1,100', hi: '1-on-1 चाहिए? क्लैरिटी सेशन बुक करें — ₹1,100' },
   },
   footer: { en: '21-Day Online Retreat', hi: '21 दिन का ऑनलाइन रिट्रीट' },

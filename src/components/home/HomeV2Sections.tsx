@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { programs } from "@/config/site.config";
-import { SCHOOLS_HREF } from "@/config/navigation";
+import { SCHOOLS_HREF, retreat21Href } from "@/config/navigation";
 import { SHARP_BRAIN_REVIEW_GRID_CLASS, sharpBrainReviewCards } from "@/config/sharpBrainVideoReviews";
 import { HOME_SESSION_REVIEW_IDS, homeV2, say, sharpBrainHref } from "@/lib/homeV2Copy";
 import { GROUPS } from "@/features/programs/common";
@@ -35,8 +35,6 @@ const CARD = "flex h-full flex-col rounded-xl bg-white p-6 shadow-[0_18px_40px_-
 export function HomePaths(): React.JSX.Element {
   const { lang } = useLanguage();
   const c = homeV2.paths;
-  const sb = c.sharpBrain;
-  const rt = c.retreat;
   const ps = c.sessions;
   const hiQ = (href: string): string => (lang === "hi" ? `${href}?lang=hi` : href);
   return (
@@ -45,57 +43,7 @@ export function HomePaths(): React.JSX.Element {
         <h2 id="home-paths" className="text-[26px] font-extrabold leading-tight sm:text-[34px]">
           {say(c.heading, lang)}
         </h2>
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-          <Tilt className="h-full rounded-xl" max={5}>
-          <article className={`${CARD} border-2 border-[#2b57e8]/35 border-t-[6px] border-t-[#2b57e8]`} data-home-path="sharp-brain">
-            <Eyebrow color="text-[#2b57e8]">{say(sb.eyebrow, lang)}</Eyebrow>
-            <h3 className="mt-3 text-[24px] font-extrabold leading-snug">{say(sb.title, lang)}</h3>
-            <p className="mt-2 text-[15.5px] leading-relaxed text-ink-dim">{say(sb.line, lang)}</p>
-            <div className="mt-5 grid grid-cols-2 gap-2.5" data-home-sb-prices>
-              {sb.prices.map((item) => (
-                <div key={item.price} className="rounded-sm border border-line-strong bg-void px-3 py-2.5 text-center">
-                  <p className="text-[12.5px] leading-tight text-ink-dim">{say(item.label, lang)}</p>
-                  <p className="mt-0.5 text-[20px] font-extrabold">{item.price}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-col items-start gap-3 lg:mt-auto lg:pt-6">
-              <Link href={sharpBrainHref(lang, "#enrol")} className={`${GOLD} min-h-12 w-full`}>
-                {say(sb.button, lang)}
-              </Link>
-              <FreeTestButton test="reading" lang={lang} />
-            </div>
-          </article>
-          </Tilt>
-
-          <Tilt className="h-full rounded-xl" max={5}>
-          <article className={`${CARD} border-2 border-teal/45 border-t-[6px] border-t-[#11a197]`} data-home-path="online-retreat">
-            <Eyebrow color="text-teal">{say(rt.eyebrow, lang)}</Eyebrow>
-            <h3 className="mt-3 text-[24px] font-extrabold leading-snug">{say(rt.title, lang)}</h3>
-            <ul className="mt-3 space-y-2 text-[15.5px] leading-relaxed">
-              {rt.points.map((point) => (
-                <li key={point.en} className="flex items-start gap-2.5">
-                  <span className="font-bold text-teal" aria-hidden="true">✓</span>
-                  {say(point, lang)}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 rounded-sm border border-teal/35 bg-teal-soft px-4 py-3" data-home-retreat-price>
-              <p className="flex items-baseline gap-2.5">
-                <span className="text-[28px] font-extrabold">{rt.price}</span>
-                <span className="text-[16px] font-semibold text-ink-faint line-through">{rt.regular}</span>
-              </p>
-              <p className="text-[13px] text-ink-dim">{say(rt.priceNote, lang)}</p>
-            </div>
-            <div className="mt-6 flex flex-col items-start gap-3 lg:mt-auto lg:pt-6">
-              <Link href={hiQ(programs.onlineRetreat.url)} className={`${GOLD} min-h-12 w-full`} data-home-retreat>
-                {say(rt.button, lang)}
-              </Link>
-              <FreeTestButton test="overthinking" lang={lang} />
-            </div>
-          </article>
-          </Tilt>
-
+        <div className="mt-8 mx-auto grid max-w-2xl grid-cols-1 gap-5">
           <Tilt className="h-full rounded-xl" max={5}>
           <article className={`${CARD} border border-line-strong border-t-[6px] border-t-[#f2a33a]`} data-home-path="sessions">
             <Eyebrow color="text-gold">{say(ps.eyebrow, lang)}</Eyebrow>
@@ -259,7 +207,7 @@ export function HomeHowSessions(): React.JSX.Element {
         </Link>
         {/* Owner (Calm Mind brief): one line for the live group batch — no new section. */}
         <p className="mt-4">
-          <Link href={lang === "hi" ? "/online-retreat?lang=hi" : "/online-retreat"} className="inline-flex min-h-11 items-center text-[15.5px] font-semibold text-ink underline decoration-gold/60 underline-offset-4" data-home-calm-line>
+          <Link href={retreat21Href(lang)} className="inline-flex min-h-11 items-center text-[15.5px] font-semibold text-ink underline decoration-gold/60 underline-offset-4" data-home-calm-line>
             {say(CALM_COPY.homeLine, lang)}
           </Link>
         </p>
@@ -309,7 +257,7 @@ export function HomeFinalCta(): React.JSX.Element {
           <Link href={sharpBrainHref(lang)} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
             {say(c.sharpBrain, lang)}
           </Link>
-          <Link href={lang === "hi" ? "/online-retreat?lang=hi" : "/online-retreat"} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
+          <Link href={retreat21Href(lang)} className="inline-flex min-h-11 items-center justify-center rounded-sm border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
             {say(c.retreat, lang)}
           </Link>
         </div>

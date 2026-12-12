@@ -154,7 +154,7 @@ const en: HomeCopy = {
       },
       {
         question: 'Which program is right for me?',
-        answer: `Reading, focus and memory → Sharp Brain (from ₹499: 2-day online workshop ₹499, Self-paced ₹2,999, Live online ₹4,999, Offline workshop with EEG ₹8,999). Stress, overthinking and sleep → the 21-Day Online Retreat (early-bird ₹3,999). Something personal — anxiety, mindset, performance or a spiritual practice → ${programs.oneOnOneCoaching.name}, starting with a ₹1,100 Clarity Session. Not sure? Take a free test or message us on WhatsApp.`,
+        answer: `Reading, focus and memory → Sharp Brain (from ₹499: 2-day online workshop ₹499, Self-paced ₹2,999, Live online ₹4,999, Offline workshop with EEG ₹8,999). Stress, overthinking and sleep → the 21-Day Online Retreat (₹9,999). Something personal — anxiety, mindset, performance or a spiritual practice → ${programs.oneOnOneCoaching.name}, starting with a ₹1,100 Clarity Session. Not sure? Take a free test or message us on WhatsApp.`,
       },
       {
         question: 'Is this science-based or spiritual?',
@@ -293,7 +293,7 @@ const hi: HomeCopy = {
       },
       {
         question: 'मेरे लिए कौन सा प्रोग्राम सही है?',
-        answer: `पढ़ना, ध्यान और याददाश्त → Sharp Brain (₹499 से: 2 दिन ऑनलाइन वर्कशॉप ₹499, सेल्फ़-पेस्ड ₹2,999, लाइव ऑनलाइन ₹4,999, EEG के साथ ऑफ़लाइन वर्कशॉप ₹8,999)। तनाव, ओवरथिंकिंग और नींद → 21 दिन का ऑनलाइन रिट्रीट (अर्ली-बर्ड ₹3,999)। कुछ निजी — एंग्ज़ायटी, माइंडसेट, परफ़ॉर्मेंस या आध्यात्मिक साधना → ${programs.oneOnOneCoaching.nameHi}, शुरुआत ₹1,100 के क्लैरिटी सेशन से। पक्का नहीं? मुफ़्त टेस्ट दीजिए या WhatsApp पर मैसेज कीजिए।`,
+        answer: `पढ़ना, ध्यान और याददाश्त → Sharp Brain (₹499 से: 2 दिन ऑनलाइन वर्कशॉप ₹499, सेल्फ़-पेस्ड ₹2,999, लाइव ऑनलाइन ₹4,999, EEG के साथ ऑफ़लाइन वर्कशॉप ₹8,999)। तनाव, ओवरथिंकिंग और नींद → 21-Day Online Retreat (₹9,999)। कुछ निजी — एंग्ज़ायटी, माइंडसेट, परफ़ॉर्मेंस या आध्यात्मिक साधना → ${programs.oneOnOneCoaching.nameHi}, शुरुआत ₹1,100 के क्लैरिटी सेशन से। पक्का नहीं? मुफ़्त टेस्ट दीजिए या WhatsApp पर मैसेज कीजिए।`,
       },
       {
         question: 'यह विज्ञान-आधारित है या आध्यात्मिक?',

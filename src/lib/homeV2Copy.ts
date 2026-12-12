@@ -24,8 +24,8 @@ export const homeV2 = {
       en: 'Sharp Brain, 21-Day Online Retreat & Personal Sessions — Dr. Kapil Dev Sharma | Mind Ur Mind',
     },
     description: {
-      hi: `Sharp Brain — फ़ोकस, याददाश्त और स्मार्ट रीडिंग (${fromPrice} से)। 21 दिन का ऑनलाइन रिट्रीट — शांत मन, बेहतर नींद (अर्ली-बर्ड ${retreatEarly})। डॉ. कपिल देव शर्मा के साथ 1-on-1 पर्सनल सेशन (क्लैरिटी सेशन ${clarityPrice})।`,
-      en: `Sharp Brain — focus, memory and smart reading (from ${fromPrice}). 21-Day Online Retreat — a calmer mind and better sleep (early-bird ${retreatEarly}). 1-on-1 Personal Sessions with Dr. Kapil Dev Sharma (Clarity Session ${clarityPrice}).`,
+      hi: `Sharp Brain — फ़ोकस, याददाश्त और स्मार्ट रीडिंग (${fromPrice} से)। 21 दिन का ऑनलाइन रिट्रीट — शांत मन, बेहतर नींद। डॉ. कपिल देव शर्मा के साथ 1-on-1 पर्सनल सेशन (क्लैरिटी सेशन ${clarityPrice})।`,
+      en: `Sharp Brain — focus, memory and smart reading (from ${fromPrice}). 21-Day Online Retreat — a calmer mind and better sleep. 1-on-1 Personal Sessions with Dr. Kapil Dev Sharma (Clarity Session ${clarityPrice}).`,
     },
   },
   hero: {
@@ -51,8 +51,8 @@ export const homeV2 = {
         title: { hi: '21 दिन का ऑनलाइन रिट्रीट', en: '21-Day Online Retreat' },
         line: { hi: 'हर सुबह लाइव मेडिटेशन + 7 लाइव क्लास। 1 जनवरी से।', en: 'A live meditation every morning + 7 live classes. Starts 1 January.' },
         price: { hi: `${retreatEarly} अर्ली-बर्ड`, en: `${retreatEarly} early-bird` },
-        hrefEn: '/online-retreat',
-        hrefHi: '/online-retreat?lang=hi',
+        hrefEn: '/21-day-retreat',
+        hrefHi: '/21-day-retreat?lang=hi',
       },
     ],
     smallLine: {
@@ -61,7 +61,7 @@ export const homeV2 = {
     },
   },
   paths: {
-    heading: { hi: 'तीन रास्ते — अपना चुनिए', en: 'Three ways to work with Dr. Kapil' },
+    heading: { hi: 'डॉ. कपिल के साथ काम कीजिए', en: 'Work with Dr. Kapil' },
     sharpBrain: {
       eyebrow: { hi: 'पढ़ाई और काम के लिए', en: 'For study and work' },
       title: { hi: 'Sharp Brain', en: 'Sharp Brain' },
@@ -105,7 +105,6 @@ export const homeV2 = {
   more: {
     heading: { hi: 'और भी', en: 'More ways to join' },
     items: [
-      { id: 'telepathy', title: { hi: 'टेलीपैथी और इनट्यूशन वर्कशॉप', en: 'Telepathy & Intuition Workshop' }, line: { hi: '3 लाइव शाम, ऑनलाइन · हर महीने', en: '3 live evenings online · every month' }, price: '₹999', href: '/telepathy-online-workshop' },
       { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: '26–29 मार्च 2027 · रहना और खाना शामिल', en: '26–29 March 2027 · stay and food included' }, price: rishikeshPrice, href: '/rishikesh-retreat' },
       { id: 'organisations', title: { hi: 'संस्थाओं के लिए', en: 'For Organisations' }, line: { hi: 'कंपनियों और स्कूलों के लिए वर्कशॉप', en: 'Workshops for companies and schools' }, price: null, href: '/corporate' },
     ] as { id: string; title: Bi; line: Bi; price: string | null; href: string }[],
