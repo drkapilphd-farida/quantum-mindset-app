@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { Play } from 'lucide-react'
-import { REVIEW_VIDEO_IDS, type ReviewVideoKey } from '@/config/retreat21'
+import { REVIEW_VIDEO_IDS, REVIEW_VIDEO_NUMBER, type ReviewVideoKey } from '@/config/retreat21'
 
 // Review video box (16:9). No video ID in src/config/retreat21.ts → a dashed
 // placeholder with the label. With an ID → the YouTube thumbnail first; the
@@ -23,6 +23,7 @@ export function ReviewVideo({ videoKey, label, playLabel }: { videoKey: ReviewVi
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-r21-night/10 text-r21-night">
           <Play className="ml-0.5 h-5 w-5" fill="currentColor" aria-hidden="true" />
         </span>
+        <span className="r21-h text-[26px] leading-none text-r21-night">#{REVIEW_VIDEO_NUMBER[videoKey]}</span>
         <span className="text-[14.5px] font-medium leading-snug text-r21-muted">{label}</span>
       </div>
     )
