@@ -12,7 +12,7 @@ import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { translations } from '@/lib/i18n'
 import { retreat21, type SkillCopy } from '@/content/retreat21'
 import {
-  REFER_FRIEND_MESSAGE, RETREAT_YOUTUBE_CHANNEL, WHATSAPP_GENERAL_MESSAGE, overthinkingHref, paymentHref, whatsappHref, type ReviewVideoKey,
+  REFER_FRIEND_MESSAGE, RETREAT_YOUTUBE_CHANNEL, WHATSAPP_GENERAL_MESSAGE, OVERTHINKING_499_LINK, paymentHref, whatsappHref, type ReviewVideoKey,
 } from '@/config/retreat21'
 import { ACCENT, ArrowList, CheckList, GoldButton, H2, OutlineButton, Pill, Reveal, Section, type Accent } from './ui'
 import { ReviewVideo } from './ReviewVideo'
@@ -451,7 +451,7 @@ export default function Retreat21Page(): React.JSX.Element {
                 <h3 className="text-[17px] font-semibold leading-snug">{c.starter.title}</h3>
                 <p className="mt-1 text-[15.5px] text-r21-muted">{c.starter.text}</p>
               </div>
-              <OutlineButton href={overthinkingHref(lang)} className="mt-4 w-full flex-none sm:mt-0 sm:w-auto">
+              <OutlineButton href={OVERTHINKING_499_LINK} className="mt-4 w-full flex-none sm:mt-0 sm:w-auto">
                 {c.starter.cta}
               </OutlineButton>
             </div>

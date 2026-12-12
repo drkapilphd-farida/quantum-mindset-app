@@ -7,6 +7,7 @@
 // so no button on the live page ever points at a dead link.
 
 import { WHATSAPP_NUMBER, YOUTUBE_CHANNEL } from '@/data/links'
+import { CLASSPLUS_OVERTHINKING_COURSE_LINK } from './overthinkingCoursePaymentLink'
 
 export const RETREAT_WHATSAPP_NUMBER = WHATSAPP_NUMBER // +91 91739 43555
 export const RETREAT_YOUTUBE_CHANNEL = YOUTUBE_CHANNEL
@@ -14,8 +15,8 @@ export const RETREAT_YOUTUBE_CHANNEL = YOUTUBE_CHANNEL
 /** Razorpay payment link for the ₹9,999 retreat. */
 export const RETREAT_PAYMENT_LINK = 'https://rzp.io/rzp/3-weeks'
 
-/** TODO (Dr. Kapil): Razorpay payment link for the ₹499 Overthinking Course. Until it is set, the ₹499 button opens the course page. */
-export const OVERTHINKING_499_LINK = '[[OVERTHINKING_499_LINK]]'
+/** The ₹499 Overthinking Course is sold on Classplus: the ₹499 button opens its checkout. */
+export const OVERTHINKING_499_LINK: string = CLASSPLUS_OVERTHINKING_COURSE_LINK
 
 export const RETREAT_PRICE_INR = 9999
 
@@ -24,9 +25,6 @@ export const RETREAT_BOOK_FALLBACK_MESSAGE = {
   en: 'Hi Dr. Kapil, I want to book my seat in the 21-Day Online Retreat (₹9,999).',
   hi: 'नमस्ते Dr. Kapil, मैं 21-Day Online Retreat (₹9,999) में अपनी seat book करना चाहता/चाहती हूँ।',
 } as const
-
-/** The ₹499 Overthinking Course page: where the ₹499 button goes until OVERTHINKING_499_LINK is filled. */
-export const OVERTHINKING_COURSE_PAGE = '/mentoring/overthinking-course'
 
 /** Refer-a-friend: both get ₹1,000 off. Opens WhatsApp with this prefilled message. */
 export const REFER_FRIEND_MESSAGE = {
@@ -52,10 +50,6 @@ export function paymentHref(lang: 'en' | 'hi'): string {
   return isPlaceholder(RETREAT_PAYMENT_LINK) ? whatsappHref(RETREAT_BOOK_FALLBACK_MESSAGE[lang]) : RETREAT_PAYMENT_LINK
 }
 
-export function overthinkingHref(lang: 'en' | 'hi'): string {
-  return isPlaceholder(OVERTHINKING_499_LINK) ? (lang === 'hi' ? `${OVERTHINKING_COURSE_PAGE}?lang=hi` : OVERTHINKING_COURSE_PAGE) : OVERTHINKING_499_LINK
-}
-
 /**
  * YouTube video IDs for the review boxes. Empty string = the box shows the
  * dashed "Review video" placeholder. Filling one in is a one-line change:
@@ -72,6 +66,11 @@ export type ReviewVideoKey =
   | 'samadhi'
   | 'kundalini'
   | 'astral'
+
+/** Number printed on each empty box, in page order: tell Claude "video 5 = <YouTube link>". */
+export const REVIEW_VIDEO_NUMBER: Record<ReviewVideoKey, number> = {
+  overthinking: 1, chakra: 2, aura: 3, cosmic: 4, telepathy: 5, mindReading: 6, intuition: 7, samadhi: 8, kundalini: 9, astral: 10,
+}
 
 export const REVIEW_VIDEO_IDS: Record<ReviewVideoKey, string> = {
   overthinking: '',
