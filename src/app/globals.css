@@ -1551,6 +1551,7 @@
 .v3-in { animation: v3-in 320ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .v3-pop, .v3-shake, .v3-float, .v3-in { animation: none; }
+}
 
 /* ── 21-Day Online Retreat landing page (/21-day-retreat) ─────────────────
    Colour tokens (Tailwind theme: bg-r21-night, text-r21-gold, …). Namespaced
