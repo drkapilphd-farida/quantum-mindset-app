@@ -10,11 +10,11 @@ import { useLanguage } from '@/context/LanguageContext'
 import LanguageToggle from '@/components/LanguageToggle'
 import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { translations } from '@/lib/i18n'
-import { retreat21, type SkillCopy } from '@/content/retreat21'
+import { retreat21, type Retreat21Copy, type SkillCopy } from '@/content/retreat21'
 import {
   PARTICIPANT_VIDEOS, REFER_FRIEND_MESSAGE, RETREAT_YOUTUBE_CHANNEL, WHATSAPP_GENERAL_MESSAGE, OVERTHINKING_499_LINK, paymentHref, whatsappHref, type ReviewVideoKey,
 } from '@/config/retreat21'
-import { ACCENT, ArrowList, CheckList, GoldButton, H2, OutlineButton, Pill, Reveal, Section, type Accent } from './ui'
+import { ACCENT, CheckList, PointBlocks, GoldButton, H2, OutlineButton, Pill, Reveal, Section, type Accent } from './ui'
 import { ReviewVideo, VideoEmbed } from './ReviewVideo'
 import { GuaranteeSeal } from './GuaranteeSeal'
 import { StickyBar } from './StickyBar'
@@ -55,7 +55,7 @@ function PartIntro({ eyebrow, title, whyLabel, why, accent, id }: { eyebrow: str
   )
 }
 
-function SkillCard({ skill, accent, playLabel, wide = false }: { skill: SkillCopy; accent: Accent; playLabel: string; wide?: boolean }): React.JSX.Element {
+function SkillCard({ skill, accent, ui, wide = false }: { skill: SkillCopy; accent: Accent; ui: Retreat21Copy['ui']; wide?: boolean }): React.JSX.Element {
   const Icon = SKILL_ICON[skill.id]
   return (
     <Reveal className={wide ? 'lg:col-span-2' : ''}>
@@ -68,10 +68,10 @@ function SkillCard({ skill, accent, playLabel, wide = false }: { skill: SkillCop
               <h3 className="r21-h text-[22px] sm:text-[24px]">{skill.title}</h3>
             </div>
             {skill.description !== undefined && <p className="text-r21-muted">{skill.description}</p>}
-            <ArrowList items={skill.benefits} accent={accent} />
+            <PointBlocks classLabel={ui.classLabel} classPoints={skill.classPoints} getLabel={ui.getLabel} getPoints={skill.getPoints} accent={accent} />
           </div>
           <div className="mt-auto flex flex-col gap-2.5">
-            <ReviewVideo videoKey={skill.id} label={skill.videoLabel} playLabel={playLabel} />
+            <ReviewVideo videoKey={skill.id} label={skill.videoLabel} playLabel={ui.reviewVideoPlay} />
             {skill.footnote !== undefined && <p className="text-[14px] leading-snug text-r21-muted">{skill.footnote}</p>}
           </div>
         </div>
@@ -138,10 +138,10 @@ export default function Retreat21Page(): React.JSX.Element {
           <div className="relative mx-auto grid max-w-[1120px] gap-6 sm:gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-14">
             <div>
               <h1 className="r21-h text-[30px] text-r21-cream sm:text-[46px] lg:text-[54px]">{c.hero.h1}</h1>
-              <p className="mt-3 max-w-xl text-[15.5px] leading-[1.6] text-r21-cream-dim sm:mt-6 sm:text-[18px] sm:leading-[1.7]">{c.hero.intro}</p>
+              <p className="r21-body mt-3 max-w-xl text-[15.5px] leading-[1.6] text-r21-cream-dim sm:mt-6 sm:text-[18px] sm:leading-[1.7]">{c.hero.intro}</p>
               <p className="mt-1.5 max-w-xl text-[15.5px] font-semibold leading-[1.6] text-r21-cream sm:mt-2 sm:text-[18px] sm:leading-[1.7]">{c.hero.introBold}</p>
               <p className="r21-h mt-4 max-w-xl text-[18px] text-r21-gold sm:mt-8 sm:text-[24px]">{c.hero.program}</p>
-              <p className="mt-1 max-w-xl text-[15.5px] leading-[1.6] text-r21-cream-dim sm:mt-1.5 sm:text-[18px] sm:leading-[1.7]">{c.hero.sub}</p>
+              <p className="r21-body mt-1 max-w-xl text-[15.5px] leading-[1.6] text-r21-cream-dim sm:mt-1.5 sm:text-[18px] sm:leading-[1.7]">{c.hero.sub}</p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-4 shadow-2xl backdrop-blur-sm sm:p-7">
               <div className="flex flex-wrap gap-2.5">
@@ -225,27 +225,7 @@ export default function Retreat21Page(): React.JSX.Element {
             <article className="overflow-hidden rounded-3xl border border-r21-night/10 bg-white shadow-[0_10px_40px_-18px_rgba(27,31,74,0.25)]">
               <div className={`h-1.5 ${ACCENT.teal.bar}`} aria-hidden="true" />
               <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-10">
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="r21-h text-[21px]">{c.part1.learnLabel}</h3>
-                    <ul className="mt-3 space-y-3">
-                      {c.part1.learn.map((item) => (
-                        <li key={item} className="flex items-start gap-3">
-                          <span className="mt-[5px] flex h-6 w-6 flex-none items-center justify-center rounded-full bg-r21-teal text-white">
-                            <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="r21-h text-[21px]">{c.part1.getLabel}</h3>
-                    <div className="mt-3">
-                      <ArrowList items={c.part1.get} accent="teal" />
-                    </div>
-                  </div>
-                </div>
+                <PointBlocks classLabel={c.ui.classLabel} classPoints={c.part1.learn} getLabel={c.ui.getLabel} getPoints={c.part1.get} accent="teal" />
                 <div className="flex items-center">
                   <div className="w-full">
                     <ReviewVideo videoKey="overthinking" label={c.part1.videoLabel} playLabel={c.ui.reviewVideoPlay} />
@@ -261,7 +241,7 @@ export default function Retreat21Page(): React.JSX.Element {
           <PartIntro id="r21-part2" accent="gold" eyebrow={c.part2.eyebrow} title={c.part2.title} whyLabel={c.part2.whyLabel} why={c.part2.why} />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {c.part2.skills.map((skill, i) => (
-              <SkillCard key={skill.id} skill={skill} accent="gold" playLabel={c.ui.reviewVideoPlay} wide={i === c.part2.skills.length - 1 && c.part2.skills.length % 2 === 1} />
+              <SkillCard key={skill.id} skill={skill} accent="gold" ui={c.ui} wide={i === c.part2.skills.length - 1 && c.part2.skills.length % 2 === 1} />
             ))}
           </div>
         </Section>
@@ -271,7 +251,7 @@ export default function Retreat21Page(): React.JSX.Element {
           <PartIntro id="r21-part3" accent="rose" eyebrow={c.part3.eyebrow} title={c.part3.title} whyLabel={c.part3.whyLabel} why={c.part3.why} />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {c.part3.skills.map((skill) => (
-              <SkillCard key={skill.id} skill={skill} accent="rose" playLabel={c.ui.reviewVideoPlay} />
+              <SkillCard key={skill.id} skill={skill} accent="rose" ui={c.ui} />
             ))}
           </div>
         </Section>
@@ -473,7 +453,7 @@ export default function Retreat21Page(): React.JSX.Element {
             <div className="mx-auto mt-8 max-w-[680px] rounded-2xl border border-dashed border-r21-night/25 bg-r21-sand/70 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
               <div>
                 <h3 className="text-[17px] font-semibold leading-snug">{c.starter.title}</h3>
-                <p className="mt-1 text-[15.5px] text-r21-muted">{c.starter.text}</p>
+                <p className="r21-body mt-1 text-[15.5px] text-r21-muted">{c.starter.text}</p>
               </div>
               <OutlineButton href={OVERTHINKING_499_LINK} className="mt-4 w-full flex-none sm:mt-0 sm:w-auto">
                 {c.starter.cta}

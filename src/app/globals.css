@@ -1568,7 +1568,7 @@
   --color-r21-ink: #1e1e2a;
   --color-r21-muted: #4a4a5e; /* body-secondary on ivory/sand: 7.6:1 */
   --color-r21-cream: #f5f1e8;
-  --color-r21-cream-dim: #c9c7dc; /* secondary text on indigo: 9:1 */
+  --color-r21-cream-dim: #d9d4e8; /* secondary text on indigo: ~10:1 */
   --animate-r21-glow: r21-glow 14s ease-in-out infinite alternate;
 }
 
@@ -1587,6 +1587,9 @@
   font-family: var(--font-homepage-devanagari), var(--font-homepage-sans), system-ui, sans-serif;
   line-height: 1.8;
 }
+.r21[lang='hi'] .r21-body { font-size: 17px; line-height: 1.8; }
+.r21[lang='hi'] .r21-point { font-size: 17px; line-height: 1.8; }
+.r21[lang='hi'] .r21-point-label { text-transform: none; font-weight: 500; font-size: 16px; letter-spacing: 0; }
 .r21 .r21-h {
   font-family: var(--font-r21-fraunces), Georgia, 'Times New Roman', serif;
   font-weight: 600;

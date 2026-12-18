@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Sparkles } from 'lucide-react'
 import { track } from '@/lib/fbq'
 
 // Small building blocks shared by the /21-day-retreat sections.
@@ -11,7 +11,7 @@ export type Accent = 'teal' | 'gold' | 'rose'
 /** Static class strings per accent (Tailwind must see them whole). */
 export const ACCENT: Record<Accent, { bar: string; icon: string; arrow: string; soft: string; border: string }> = {
   teal: { bar: 'bg-r21-teal', icon: 'bg-r21-teal text-white', arrow: 'text-r21-teal', soft: 'bg-r21-teal/10', border: 'border-r21-teal/30' },
-  gold: { bar: 'bg-r21-gold', icon: 'bg-r21-gold text-r21-deep', arrow: 'text-[#a8691a]', soft: 'bg-r21-gold/15', border: 'border-r21-gold/50' },
+  gold: { bar: 'bg-r21-gold', icon: 'bg-r21-gold text-r21-deep', arrow: 'text-r21-gold', soft: 'bg-r21-gold/15', border: 'border-r21-gold/50' },
   rose: { bar: 'bg-r21-rose', icon: 'bg-r21-rose text-white', arrow: 'text-r21-rose', soft: 'bg-r21-rose/10', border: 'border-r21-rose/30' },
 }
 
@@ -145,6 +145,34 @@ export function ArrowList({ items, accent }: { items: string[]; accent: Accent }
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Two labeled blocks: what happens in class / what you get. Used by every skill card. */
+export function PointBlocks({ classLabel, classPoints, getLabel, getPoints, accent }: { classLabel: string; classPoints: string[]; getLabel: string; getPoints: string[]; accent: Accent }): React.JSX.Element {
+  const block = (label: string, points: string[], Icon: typeof BookOpen): React.JSX.Element => (
+    <div>
+      <h4 className="r21-point-label flex items-center gap-2 text-[13px] font-bold uppercase tracking-wider text-r21-night">
+        <span className={`flex h-7 w-7 flex-none items-center justify-center rounded-full ${ACCENT[accent].icon}`}>
+          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+        {label}
+      </h4>
+      <ul className="mt-2.5 space-y-2">
+        {points.map((item) => (
+          <li key={item} className="r21-point flex items-start gap-2.5 text-[16px] font-medium leading-snug">
+            <ArrowRight className={`mt-[5px] h-4 w-4 flex-none ${ACCENT[accent].arrow}`} strokeWidth={2.5} aria-hidden="true" />
+            <span className="min-w-0 break-words">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+  return (
+    <div className="space-y-5">
+      {block(classLabel, classPoints, BookOpen)}
+      {block(getLabel, getPoints, Sparkles)}
+    </div>
   )
 }
 

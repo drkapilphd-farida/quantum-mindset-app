@@ -11,7 +11,8 @@ export type SkillCopy = {
   title: string
   /** 1–2 line description (absent for the three meditation cards). */
   description?: string
-  benefits: string[]
+  classPoints: string[]
+  getPoints: string[]
   videoLabel: string
   /** Small grey line under the card (the trading disclaimer on Intuition). */
   footnote?: string
@@ -23,6 +24,8 @@ export type Retreat21Copy = {
     skipToContent: string
     whatsappLabel: string
     reviewVideoPlay: string
+    classLabel: string
+    getLabel: string
     stickyLabel: string
     stickyButton: string
     whatsappFriendButton: string
@@ -52,9 +55,7 @@ export type Retreat21Copy = {
     title: string
     whyLabel: string
     why: string
-    learnLabel: string
     learn: string[]
-    getLabel: string
     get: string[]
     videoLabel: string
   }
@@ -95,6 +96,8 @@ const en: Retreat21Copy = {
     skipToContent: 'Skip to content',
     whatsappLabel: 'Chat with us on WhatsApp',
     reviewVideoPlay: 'Play video',
+    classLabel: 'What happens in class',
+    getLabel: 'What you get',
     stickyLabel: '₹9,999',
     stickyButton: 'Book your seat',
     whatsappFriendButton: 'Join with a friend',
@@ -140,14 +143,8 @@ const en: Retreat21Copy = {
     title: 'Overthinking to Calm',
     whyLabel: 'Why this matters:',
     why: "Until your mind is calm, no resolution, meditation or spiritual practice lasts. That's why we start here.",
-    learnLabel: 'What you will learn:',
-    learn: [
-      'Psychotherapy sessions: work on the root of overthinking, stress and anxiety',
-      'Kriya Yoga: calm the mind through breath and prana',
-      '21 Psychotherapy Meditations course: for daily practice at home',
-    ],
-    getLabel: 'What you get:',
-    get: ['Relief from racing thoughts', 'Better, deeper sleep', 'Less fear and nervousness', 'Clear thinking and better decisions'],
+    learn: ['Psychotherapy sessions: find and change the root of your thoughts', 'Kriya Yoga: calm the mind quickly with breath and prana', '21 Psychotherapy Meditations for daily practice at home'],
+    get: ['Relief from racing thoughts, deeper sleep', 'Less fear and nervousness', 'Clear thinking, better decisions'],
     videoLabel: 'Review video: Overthinking / Stress',
   },
   part2: {
@@ -160,21 +157,24 @@ const en: Retreat21Copy = {
         id: 'chakra',
         title: 'Chakra Activation',
         description: "Awaken and balance the body's energy centers.",
-        benefits: ['More energy, less tiredness, balance from inside'],
+        classPoints: ['Understand the seven chakras and the emotions linked to them', 'Practise moving prana through each chakra with Kriya Yoga'],
+        getPoints: ['More energy, less tiredness', 'Balance in mind and body'],
         videoLabel: 'Review video: Chakra Activation',
       },
       {
         id: 'aura',
         title: 'Aura Reading and Protection',
         description: "Feel your own and others' energy, and protect yourself from negative energy.",
-        benefits: ['Understand the energy of people and places, stay protected'],
+        classPoints: ['Practise sensing your own and others\' aura (body scanning)', 'A technique to protect yourself from negative energy'],
+        getPoints: ['Read the energy of people and places', 'Protect yourself from heaviness and negativity'],
         videoLabel: 'Review video: Aura Reading',
       },
       {
         id: 'cosmic',
         title: 'Cosmic Manifestation (Cosmic Fusion)',
         description: 'Connect your prana with cosmic energy.',
-        benefits: ['Energy for health, and practice to manifest your desires'],
+        classPoints: ['A guided practice to connect your prana with cosmic energy'],
+        getPoints: ['Energy for your health', 'A way to manifest your desires'],
         videoLabel: 'Review video: Cosmic Manifestation',
       },
     ],
@@ -189,7 +189,8 @@ const en: Retreat21Copy = {
         id: 'telepathy',
         title: 'Telepathy',
         description: 'Send feelings and messages from mind to mind.',
-        benefits: ['Heal relationships, reduce distance'],
+        classPoints: ['Practise sending feelings and messages from mind to mind', 'Live practice with a partner'],
+        getPoints: ['Heal relationships, reduce distance', 'A deeper connection with your loved ones'],
         videoLabel: 'Review video: Telepathy',
       },
       {
@@ -197,33 +198,38 @@ const en: Retreat21Copy = {
         title: 'Mind Reading',
         description:
           "The mind is energy. With Kriya Yoga, when you connect your prana with another person's prana and your wavelengths match, it becomes easy to know what is in their mind. Everyone does this practice live, with each other, in class.",
-        benefits: ['Get an edge in business deals', 'Build discipline with your children', 'Know what someone is thinking, without them telling you'],
+        classPoints: ['Connect your prana with another person\'s prana through Kriya Yoga', 'Live practice with a partner after matching wavelengths'],
+        getPoints: ['An edge in business deals', 'Build discipline with your children', 'Understand what someone means without them saying it'],
         videoLabel: 'Review video: Mind Reading',
       },
       {
         id: 'intuition',
         title: 'Intuition Development',
         description: 'Listen to your inner voice, your inner Guru.',
-        benefits: ['Right decisions in life, work and trading'],
+        classPoints: ['Practise listening to your inner voice (your inner Guru)', 'Heart-Brain Coherence: bring heart and mind into one rhythm'],
+        getPoints: ['Right decisions in life, work and trading', 'Less fear, more confidence'],
         videoLabel: 'Review video: Intuition',
         footnote: 'Mind Ur Mind gives no trading or investment advice. We only work on the mind and intuition.',
       },
       {
         id: 'samadhi',
         title: 'Samadhi Meditation',
-        benefits: ['Experience the deepest peace of the mind'],
+        classPoints: ['A step-by-step practice to go beyond thoughts'],
+        getPoints: ['An experience of the deepest peace of the mind'],
         videoLabel: 'Review video: Samadhi',
       },
       {
         id: 'kundalini',
         title: 'Kundalini Meditation',
-        benefits: ['Practice to awaken your sleeping inner power'],
+        classPoints: ['A safe, guided practice with Kriya Yoga and prana'],
+        getPoints: ['Feel the sleeping power within you'],
         videoLabel: 'Review video: Kundalini',
       },
       {
         id: 'astral',
         title: 'Astral Projection',
-        benefits: ['Experience consciousness beyond the body'],
+        classPoints: ['Experience consciousness beyond the body through deep relaxation'],
+        getPoints: ['Know your consciousness at a new level'],
         videoLabel: 'Review video: Astral Projection',
       },
     ],
@@ -326,6 +332,8 @@ const hi: Retreat21Copy = {
     skipToContent: 'सीधे content पर जाएँ',
     whatsappLabel: 'WhatsApp पर बात करें',
     reviewVideoPlay: 'Video चलाएँ',
+    classLabel: 'Class में क्या होगा',
+    getLabel: 'आपको क्या मिलेगा',
     stickyLabel: '₹9,999',
     stickyButton: 'Seat book करें',
     whatsappFriendButton: 'दोस्त के साथ join करें',
@@ -371,14 +379,8 @@ const hi: Retreat21Copy = {
     title: 'Overthinking से Calm तक',
     whyLabel: 'ये क्यों ज़रूरी है:',
     why: 'जब तक मन शांत नहीं होता, कोई भी resolution, meditation या spiritual practice टिकती नहीं। इसलिए शुरुआत यहीं से होती है।',
-    learnLabel: 'आप क्या सीखेंगे:',
-    learn: [
-      'Psychotherapy sessions: overthinking, stress और anxiety की जड़ पर काम',
-      'Kriya Yoga: साँस और प्राण से मन को शांत करना',
-      '21 Psychotherapy Meditations का course: रोज़ घर पर practice के लिए',
-    ],
-    getLabel: 'आपको क्या मिलेगा:',
-    get: ['विचारों की भीड़ से राहत', 'अच्छी और गहरी नींद', 'डर और घबराहट में कमी', 'साफ़ सोच और बेहतर फ़ैसले'],
+    learn: ['Psychotherapy sessions: विचारों की जड़ को पहचानना और बदलना', 'Kriya Yoga: साँस और प्राण से मन को तुरंत शांत करना', 'रोज़ घर के लिए 21 Psychotherapy Meditations'],
+    get: ['विचारों की भीड़ से राहत, गहरी नींद', 'डर और घबराहट में कमी', 'साफ़ सोच, बेहतर फ़ैसले'],
     videoLabel: 'Review video: Overthinking / Stress',
   },
   part2: {
@@ -391,21 +393,24 @@ const hi: Retreat21Copy = {
         id: 'chakra',
         title: 'Chakra Activation',
         description: 'शरीर के energy centers को जगाना और balance करना।',
-        benefits: ['ज़्यादा energy, कम थकान, अंदर से balance'],
+        classPoints: ['सातों chakras की पहचान और उनसे जुड़ी भावनाएँ', 'Kriya Yoga से हर chakra में प्राण का अभ्यास'],
+        getPoints: ['ज़्यादा energy, कम थकान', 'मन और शरीर में balance'],
         videoLabel: 'Review video: Chakra Activation',
       },
       {
         id: 'aura',
         title: 'Aura Reading और Protection',
         description: 'अपनी और दूसरों की energy को महसूस करना, और negative energy से अपनी रक्षा करना।',
-        benefits: ['लोगों और माहौल की energy को समझना, खुद को सुरक्षित रखना'],
+        classPoints: ['अपना और दूसरों का aura महसूस करने का अभ्यास (body scanning)', 'Negative energy से protection की technique'],
+        getPoints: ['लोगों और माहौल की energy पहचानना', 'भारीपन और negativity से खुद को बचाना'],
         videoLabel: 'Review video: Aura Reading',
       },
       {
         id: 'cosmic',
         title: 'Cosmic Manifestation (Cosmic Fusion)',
         description: 'अपने प्राण को cosmic energy से जोड़ना।',
-        benefits: ['health के लिए energy, और अपनी इच्छाओं को manifest करने का अभ्यास'],
+        classPoints: ['अपने प्राण को cosmic energy से जोड़ने का guided अभ्यास'],
+        getPoints: ['Health के लिए energy', 'अपनी इच्छाओं को manifest करने का तरीका'],
         videoLabel: 'Review video: Cosmic Manifestation',
       },
     ],
@@ -420,7 +425,8 @@ const hi: Retreat21Copy = {
         id: 'telepathy',
         title: 'Telepathy',
         description: 'मन से मन तक भावनाएँ और संदेश भेजना।',
-        benefits: ['रिश्तों को heal करना, दूरियाँ कम करना'],
+        classPoints: ['मन से मन तक भावनाएँ और संदेश भेजने का अभ्यास', 'Partner के साथ live practice'],
+        getPoints: ['रिश्तों को heal करना, दूरियाँ कम करना', 'अपनों से गहरा जुड़ाव'],
         videoLabel: 'Review video: Telepathy',
       },
       {
@@ -428,33 +434,38 @@ const hi: Retreat21Copy = {
         title: 'Mind Reading',
         description:
           'मन एक energy है। Kriya Yoga की मदद से जब आप अपने प्राण को किसी दूसरे के प्राण से जोड़ते हैं और wavelength एक हो जाती है, तब दूसरे के मन की बात जानना आसान हो जाता है। ये practice class में सब लोग live, आपस में करते हैं।',
-        benefits: ['Business deals में फ़ायदा', 'बच्चों के साथ discipline बनाना', 'बिना बताए किसी के मन की बात जानना'],
+        classPoints: ['Kriya Yoga से अपने प्राण को दूसरे के प्राण से जोड़ना', 'Wavelength मिलाकर partner के साथ live practice'],
+        getPoints: ['Business deals में फ़ायदा', 'बच्चों के साथ discipline बनाना', 'बिना कहे सामने वाले की बात समझना'],
         videoLabel: 'Review video: Mind Reading',
       },
       {
         id: 'intuition',
         title: 'Intuition Development',
         description: 'अपने अंदर की आवाज़, अपने inner Guru को सुनना।',
-        benefits: ['ज़िंदगी, काम और trading में सही फ़ैसले'],
+        classPoints: ['अंदर की आवाज़ (inner Guru) सुनने का अभ्यास', 'Heart-Brain Coherence: दिल और दिमाग़ को एक लय में लाना'],
+        getPoints: ['ज़िंदगी, काम और trading में सही फ़ैसले', 'डर कम, भरोसा ज़्यादा'],
         videoLabel: 'Review video: Intuition',
         footnote: 'Mind Ur Mind कोई trading या investment advice नहीं देता। हम सिर्फ़ मन और intuition पर काम करते हैं।',
       },
       {
         id: 'samadhi',
         title: 'Samadhi Meditation',
-        benefits: ['मन की सबसे गहरी शांति का अनुभव'],
+        classPoints: ['विचारों से परे जाने का step-by-step अभ्यास'],
+        getPoints: ['मन की सबसे गहरी शांति का अनुभव'],
         videoLabel: 'Review video: Samadhi',
       },
       {
         id: 'kundalini',
         title: 'Kundalini Meditation',
-        benefits: ['भीतर की सोई हुई शक्ति को जगाने का अभ्यास'],
+        classPoints: ['Kriya Yoga और प्राण के साथ सुरक्षित, guided अभ्यास'],
+        getPoints: ['भीतर की सोई हुई शक्ति को महसूस करना'],
         videoLabel: 'Review video: Kundalini',
       },
       {
         id: 'astral',
         title: 'Astral Projection',
-        benefits: ['शरीर से परे चेतना का अनुभव'],
+        classPoints: ['गहरे relaxation से शरीर से परे चेतना का अनुभव'],
+        getPoints: ['अपनी चेतना को नए स्तर पर जानना'],
         videoLabel: 'Review video: Astral Projection',
       },
     ],
