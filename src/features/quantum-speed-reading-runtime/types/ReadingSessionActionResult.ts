@@ -1,4 +1,4 @@
-// Quantum Speed Reading™ Production Sprint-1 (amended Sprint-2/3),
+// Quantum Speed Reading Production Sprint-1 (amended Sprint-2/3),
 // refactored during Memory Mode™ Sprint-1's shared-extraction. The real
 // shape now lives in the Shared Learning Runtime
 // (`src/features/learning-mode-runtime/`), since it was already fully

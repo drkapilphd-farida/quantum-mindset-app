@@ -17,7 +17,7 @@ const NAV_ITEMS = [
   { href: '/admin/courses', label: 'Courses', icon: BookOpen, exact: false },
   { href: '/admin/schools', label: 'Schools', icon: Building2, exact: false },
   { href: '/admin/partners', label: 'Partners', icon: Handshake, exact: false },
-  { href: '/admin/sharp-brain-enrolments', label: 'Sharp Brain Enrolments', icon: ClipboardList, exact: false },
+  { href: '/admin/sharp-brain-enrolments', label: 'Quantum Speed Reading Enrolments', icon: ClipboardList, exact: false },
   { href: '/admin/manual-enrolments', label: 'Manual enrolments', icon: ClipboardList, exact: false },
   { href: '/admin/unmatched-payments', label: 'Unmatched payments', icon: ClipboardList, exact: false },
   { href: '/admin/transfer-progress', label: 'Transfer progress', icon: ClipboardList, exact: false },

@@ -5,7 +5,7 @@ import { sharpBrainCopy } from './sharpBrainCopy'
 
 // The website's certificate section shows samples only: it must never
 // promise a speed or a percentage, and must say results vary.
-describe('Sharp Brain page — certificate section', () => {
+describe('Quantum Speed Reading page — certificate section', () => {
   for (const lang of ['en', 'hi'] as const) {
     const c = sharpBrainCopy[lang].certificate
     const text = [c.eyebrow, c.title, c.intro, ...c.points.flatMap((p) => [p.title, p.desc]), c.vary, c.caption, c.certAlt, c.shareAlt, c.enlarge].join(' ')

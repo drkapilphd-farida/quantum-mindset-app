@@ -11,7 +11,7 @@ export const SCHOOL_LEAD_NOTIFY_EMAIL = "drkapilphd@gmail.com";
 export function schoolLeadEmail(lead: SchoolLead): { subject: string; text: string } {
   const role = SCHOOLS_COPY.en.form.roles[lead.role];
   const reply = `https://wa.me/${lead.phone.replace("+", "")}?text=${encodeURIComponent(
-    `Namaste ${lead.contactName}, thank you for booking a free Sharp Brain pilot for ${lead.schoolName}. — Dr. Kapil Dev Sharma, Mind Ur Mind`,
+    `Namaste ${lead.contactName}, thank you for booking a free Quantum Speed Reading pilot for ${lead.schoolName}. — Dr. Kapil Dev Sharma, Mind Ur Mind`,
   )}`;
   const utm = Object.entries(lead.utm ?? {})
     .filter(([k, v]) => k.startsWith("utm_") && v !== "")

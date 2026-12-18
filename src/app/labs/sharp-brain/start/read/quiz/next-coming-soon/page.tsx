@@ -18,7 +18,7 @@ import { AiMentorCard } from '@/features/quantum-speed-reading/components/ai-rea
 import { NextSessionRecommendationCard } from '@/features/quantum-speed-reading/components/ai-reading-coach/NextSessionRecommendationCard'
 
 export const metadata: Metadata = {
-  title: 'AI Reading Coach — Sharp Brain™',
+  title: 'AI Reading Coach — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

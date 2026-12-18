@@ -12,12 +12,12 @@ import { createSupabaseSessionPersistenceAdapter } from '../persistence/createSu
 import type { ModeSessionActionResult } from '../types/ModeSessionActionResult'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved and renamed from Quantum Speed Reading™'s own
+// Moved and renamed from Quantum Speed Reading's own
 // `actions/runReadingSessionDecision.ts` (Sprint-1) — every genuinely
 // shared mechanic behind a session-lifecycle decision (auth, ownership
 // check, ULO load, decision + adapter dispatch, persistence, and
 // resulting chunk-view derivation), parameterized on `mode: LearningMode`
-// instead of hardcoding Quantum Speed Reading™. Every Learning Mode's own
+// instead of hardcoding Quantum Speed Reading. Every Learning Mode's own
 // navigation/lifecycle actions (next/previous/pause/resume/finish/…)
 // compose this one real function, never a second copy of it.
 //

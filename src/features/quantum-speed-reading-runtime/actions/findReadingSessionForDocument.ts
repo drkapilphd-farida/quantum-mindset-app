@@ -3,7 +3,7 @@ import type { Database } from '@/lib/supabase/types'
 import type { SessionSnapshot } from '@/core/learning-session-runtime'
 import { findModeSessionForDocument } from '@/features/learning-mode-runtime/actions/findModeSessionForDocument'
 
-// Quantum Speed Reading™ Production Sprint-2, refactored during Memory
+// Quantum Speed Reading Production Sprint-2, refactored during Memory
 // Mode™ Sprint-1's shared-extraction. The real mechanics now live in the
 // Shared Learning Runtime's `findModeSessionForDocument`, generalized to
 // take an explicit `sessionType` (the underlying adapter no longer

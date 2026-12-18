@@ -3,7 +3,7 @@ import { WHATSAPP_GENERAL_INQUIRY_LINK } from './whatsappSupportLink'
 
 // Site-wide navigation (header + footer), built from the programs registry
 // so URLs never drift from site.config.ts. Grouped by pillar, matching the
-// tagline "Sharp Brain. Calm Mind. Better Life.": Sharp Brain · Calm Mind ·
+// tagline "Quantum Speed Reading. Calm Mind. Better Life.": Quantum Speed Reading · Calm Mind ·
 // Meditation. Menu labels are deliberately shorter than the registry names.
 
 type Lang = 'en' | 'hi'
@@ -30,9 +30,9 @@ export function programGroups(lang: Lang): NavGroup[] {
   const hi = lang === 'hi'
   return [
     {
-      heading: 'Sharp Brain',
+      heading: 'Quantum Speed Reading',
       links: [
-        { label: hi ? 'Sharp Brain™ प्रोग्राम' : 'Sharp Brain™ Program', href: programs.sharpBrain.url },
+        { label: hi ? 'Quantum Speed Reading प्रोग्राम' : 'Quantum Speed Reading Program', href: programs.sharpBrain.url },
         { label: 'Executive Workshop', href: programs.executiveWorkshop.url },
       ],
     },
@@ -88,11 +88,11 @@ export function navLabels(lang: Lang): {
 // Phase 4.3: the workshop pages open in English; Hindi pages link to their
 // Hindi versions (?lang=hi).
 
-// Owner (Nov 2026): the business focus is Sharp Brain and Personal
+// Owner (Nov 2026): the business focus is Quantum Speed Reading and Personal
 // Sessions. The telepathy workshop is on hold (heldPages.ts) and is no
 // longer linked from the header or footer.
 
-/** Sharp Brain in the visitor's language (its Hindi version is ?lang=hi). */
+/** Quantum Speed Reading in the visitor's language (its Hindi version is ?lang=hi). */
 function sharpBrainUrl(lang: Lang, hash = ''): string {
   return lang === 'hi' ? `${programs.sharpBrain.url}?lang=hi${hash}` : `${programs.sharpBrain.url}${hash}`
 }
@@ -107,7 +107,6 @@ export function siteNavLinks(lang: Lang): NavLink[] {
   const hi = lang === 'hi'
   return [
     { label: hi ? '21 दिन का रिट्रीट' : '21-Day Retreat', href: retreat21Href(lang), highlight: true },
-    { label: 'Sharp Brain', href: sharpBrainUrl(lang) },
     { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
     { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
     { label: hi ? 'संस्थाओं के लिए' : 'For Organisations', href: ORGANISATIONS_HREF },
@@ -115,9 +114,14 @@ export function siteNavLinks(lang: Lang): NavLink[] {
   ]
 }
 
-/** The nav button on pages that don't pass their own: the Sharp Brain offers. */
+/** The primary (gold) nav button on pages that don't pass their own: the 21-Day Online Retreat. */
 export function siteNavCta(lang: Lang): NavLink {
-  return { label: lang === 'hi' ? 'Sharp Brain से जुड़िए' : 'Join Sharp Brain', href: sharpBrainUrl(lang, '#enrol') }
+  return { label: lang === 'hi' ? 'अपनी seat book करें' : 'Book your seat', href: retreat21Href(lang) }
+}
+
+/** The secondary (outline) nav button on every page: Quantum Speed Reading. */
+export function siteNavSecondary(lang: Lang): NavLink {
+  return { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) }
 }
 
 /** Footer column 1 (programs) and column 2 (more). Hindi column headings only — the English copy has none. */
@@ -127,7 +131,7 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
     {
       heading: hi ? 'प्रोग्राम' : null,
       links: [
-        { label: 'Sharp Brain', href: sharpBrainUrl(lang) },
+        { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) },
         { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: programs.onlineRetreat.url },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },

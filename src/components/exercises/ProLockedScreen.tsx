@@ -12,7 +12,7 @@ type ProLockedScreenProps = {
   title: string
 }
 
-// Sharp Brain program paywall — the paid-access counterpart to
+// Quantum Speed Reading program paywall — the paid-access counterpart to
 // ExerciseLockedScreen (which locks a step for sequential-mastery
 // reasons). Deliberately a separate component rather than a new prop on
 // ExerciseLockedScreen: the copy and destination are fundamentally

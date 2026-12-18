@@ -11,7 +11,7 @@ type Lang = "en" | "hi";
 
 const T = {
   en: {
-    brand: "🧠 Sharp Brain™ · Brain Test",
+    brand: "🧠 Quantum Speed Reading · Brain Test",
     title: (n: string | null) => (n !== null ? `${n}'s Brain Report` : "Your Brain Report"),
     speed: "Reading speed",
     memory: "Memory",
@@ -26,7 +26,7 @@ const T = {
     sign: "Dr. Kapil Dev Sharma · mindurmind.org.in",
   },
   hi: {
-    brand: "🧠 Sharp Brain™ · Brain Test",
+    brand: "🧠 Quantum Speed Reading · Brain Test",
     title: (n: string | null) => (n !== null ? `${n} जी का Brain Report` : "आपका Brain Report"),
     speed: "पढ़ने की speed",
     memory: "याददाश्त",

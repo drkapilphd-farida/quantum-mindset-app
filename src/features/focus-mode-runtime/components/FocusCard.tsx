@@ -12,7 +12,7 @@ type FocusCardProps = {
 // front/back, no reveal, no per-variant framing here (each of the three
 // Focus variants differs only in which timer/badge the Workspace shows
 // above this card, never in the content itself). Structurally mirrors
-// Quantum Speed Reading™'s own `ReadingChunkViewer.tsx` (aria-live region,
+// Quantum Speed Reading's own `ReadingChunkViewer.tsx` (aria-live region,
 // remount-on-chunk-change transition, checkpoint badge, comfortable
 // `max-w-[65ch]` reading width) — Focus Mode's premise is undistracted
 // reading, so its card intentionally looks like Reading's own calm

@@ -1,5 +1,5 @@
 // Shared Learning Runtime — Memory Mode™ Sprint-2 shared-extraction.
-// Moved from Quantum Speed Reading™'s own `presentation/formatReadingDuration.ts`
+// Moved from Quantum Speed Reading's own `presentation/formatReadingDuration.ts`
 // (Sprint-3) — already fully mode-agnostic. Two real, distinct formats for
 // two real, distinct time displays — never one function awkwardly serving
 // both. `formatElapsedDuration` is precise (mm:ss, ticking every second —

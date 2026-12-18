@@ -86,8 +86,8 @@ export function SchoolLeadForm({ lang, months }: { lang: SchoolsLang; months: st
     if (result.success) {
       // Founder (15 Nov 2026): a custom "SchoolLead" event, not the standard
       // Lead, so school bookings never mix with the learner ad campaigns.
-      trackCustom("SchoolLead", { content_name: "Sharp Brain for Schools", lang });
-      trackGaEvent("school_lead", { content_name: "Sharp Brain for Schools", lang });
+      trackCustom("SchoolLead", { content_name: "Quantum Speed Reading for Schools", lang });
+      trackGaEvent("school_lead", { content_name: "Quantum Speed Reading for Schools", lang });
       setDoneSchool(form.schoolName.trim());
     } else {
       setError(result.error);

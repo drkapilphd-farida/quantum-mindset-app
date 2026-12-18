@@ -434,7 +434,7 @@
     "oneTimeStart": "आत्ता चाचणी द्या",
     "tomorrow": "उद्या",
     "error": "काहीतरी चुकलं. कृपया पुन्हा प्रयत्न करा.",
-    "shareText": "Sharp Brain च्या 30 दिवसांनंतर माझं वाचन: प्रति मिनिट {effective} प्रभावी शब्द ({change}).",
+    "shareText": "Quantum Speed Reading च्या 30 दिवसांनंतर माझं वाचन: प्रति मिनिट {effective} प्रभावी शब्द ({change}).",
     "cardTitle": "30 दिवसांचा वाचन निकाल"
   },
   "certificate": {
@@ -481,9 +481,9 @@
     "copied": "कॉपी झाले",
     "preparing": "तुमचे प्रमाणपत्र तयार होत आहे…",
     "error": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
-    "cardTitle": "तुमचे Sharp Brain प्रमाणपत्र तयार आहे",
+    "cardTitle": "तुमचे Quantum Speed Reading प्रमाणपत्र तयार आहे",
     "cardCta": "प्रमाणपत्र पहा",
-    "shareText": "मी Mind Ur Mind सोबत Sharp Brain चे 30 दिवस पूर्ण केले. तपासा: {url}",
+    "shareText": "मी Mind Ur Mind सोबत Quantum Speed Reading चे 30 दिवस पूर्ण केले. तपासा: {url}",
     "memorySectionTitle": "स्मरणशक्ती",
     "memoryCheck": "स्मरणशक्ती चाचणी",
     "memoryCheckSub": "100 पैकी · दिवस {day} → दिवस 30",
@@ -507,7 +507,7 @@
     "cancel": "नोंदणी रद्द करा",
     "sessionCancelled": "हा क्लास रद्द झाला आहे",
     "closed": "नोंदणी बंद",
-    "notEnrolled": "लाइव्ह क्लासेस Sharp Brain विद्यार्थ्यांसाठी आहेत.",
+    "notEnrolled": "लाइव्ह क्लासेस Quantum Speed Reading विद्यार्थ्यांसाठी आहेत.",
     "error": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
     "whatsapp": "नमस्कार, माझे नाव {name} आहे. मला Class {n} – {topic} ({when}) join करायचा आहे. Email: {email}",
     "planLine": "7 पैकी {classes} लाइव्ह क्लासेस",
@@ -534,7 +534,7 @@
       "body": "7 दिवसांत ₹6,000 मध्ये लाइव्ह बॅचमध्ये बदला.",
       "until": "{date} पर्यंत खुले",
       "cta": "WhatsApp वर अपग्रेड करा",
-      "whatsapp": "नमस्कार, मी Sharp Brain सेल्फ-पेस्डवर आहे ({email}). मला ₹6,000 देऊन लाइव्ह बॅचमध्ये बदलायचे आहे."
+      "whatsapp": "नमस्कार, मी Quantum Speed Reading सेल्फ-पेस्डवर आहे ({email}). मला ₹6,000 देऊन लाइव्ह बॅचमध्ये बदलायचे आहे."
     }
   },
   "memoryCheck": {

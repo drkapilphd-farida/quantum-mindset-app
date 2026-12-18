@@ -38,7 +38,7 @@ export const metadata: Metadata = withLanguageAlternates(
 
 type Props = { searchParams: Promise<{ lang?: string | string[] }> }
 
-// "Sharp Brain for Schools" — the EEG Brain & Focus Assessment page for
+// "Quantum Speed Reading for Schools" — the EEG Brain & Focus Assessment page for
 // principals (founder brief, 15 Nov 2026). English by default, Hindi at
 // ?lang=hi. Photos, sample reports, prices, results and FAQ edits come from
 // /admin/school-page (school_page_settings); empty sections stay hidden.

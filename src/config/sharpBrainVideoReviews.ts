@@ -1,7 +1,7 @@
 import { reviewFrameSrc, type ThumbFrame, type VideoShape } from '@/lib/video/reviewFrames'
 
-// Phase 4.5 — the Sharp Brain video reviews (YouTube Shorts, 9:16), in the
-// owner's order. These replace every older Sharp Brain review on the site
+// Phase 4.5 — the Quantum Speed Reading video reviews (YouTube Shorts, 9:16), in the
+// owner's order. These replace every older Quantum Speed Reading review on the site
 // (qsrVideoReviews.ts / HOME_LEARNING_VIDEO_REVIEWS stay in the code but are
 // no longer shown).
 //

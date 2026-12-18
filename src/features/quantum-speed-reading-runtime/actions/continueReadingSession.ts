@@ -5,7 +5,7 @@ import { runReadingSessionDecision } from './runReadingSessionDecision'
 import { SessionIdSchema } from '../types/schemas'
 import type { ReadingSessionActionResult } from '../types/ReadingSessionActionResult'
 
-// Quantum Speed Reading™ Production Sprint-1. Session Recovery —
+// Quantum Speed Reading Production Sprint-1. Session Recovery —
 // "close browser, return later, continue automatically." The real
 // recovery mechanics (load the real persisted snapshot, restore the real
 // runtime from it via LSE-3's replay-based `restoreFromSnapshot`) already

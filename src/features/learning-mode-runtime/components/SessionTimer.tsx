@@ -12,7 +12,7 @@ function computeElapsedSeconds(startedAt: string): number {
 }
 
 // Shared Learning Runtime — Memory Mode™ Sprint-2 shared-extraction.
-// Moved from Quantum Speed Reading™'s own `components/ReadingTimer.tsx`
+// Moved from Quantum Speed Reading's own `components/ReadingTimer.tsx`
 // (Sprint-2) — a plain elapsed-time display, ticking client-side from the
 // session's own real `startedAt` timestamp (already persisted, LSE-1's
 // own `LearningSession.startedAt`, reused verbatim). Never a pacing

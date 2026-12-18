@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { LivingBrainLogo } from "../brand/LivingBrainLogo";
-import { navLabels, siteNavCta, siteNavLinks, type NavLink } from "@/config/navigation";
+import { navLabels, siteNavCta, siteNavLinks, siteNavSecondary, type NavLink } from "@/config/navigation";
 
 // The one site-wide header (positioning rework, copy/header-footer.md):
 // at most 5 links + one button on the right. The button defaults to
-// "Sharp Brain से जुड़िए" / "Join Sharp Brain" (the Sharp Brain offers); a page may
+// "Book your seat" (the 21-Day Retreat, gold) plus an outline "Quantum Speed Reading" button; a page may
 // pass its own primary action instead (e.g. its enrol link). Hindi pages
 // show Hindi labels, English pages English ones (the page's
 // language, see LanguageOverride). No language toggle: `/` links to
@@ -50,6 +50,7 @@ export default function SiteNav({
   const navRef = useRef<HTMLElement>(null);
 
   const button: SiteNavCta = cta ?? siteNavCta(lang);
+  const secondary = siteNavSecondary(lang);
   const languageLink = !showLanguageToggle ? undefined : (pageLanguageLink ?? LANGUAGE_LINKS[pathname]);
 
   useEffect(() => {
@@ -90,6 +91,12 @@ export default function SiteNav({
               {languageLink.label}
             </Link>
           )}
+          <Link
+            href={secondary.href}
+            className="hidden whitespace-nowrap rounded-sm border border-ink/40 px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-panel2 md:inline-flex"
+          >
+            {secondary.label}
+          </Link>
           <a
             href={button.href}
             onClick={button.onClick}
@@ -128,6 +135,13 @@ export default function SiteNav({
           >
             {button.label}
           </a>
+          <Link
+            href={secondary.href}
+            onClick={() => setMobileOpen(false)}
+            className="mt-3 flex items-center justify-center rounded-sm border border-ink/40 px-4 py-3 text-[14px] font-semibold text-ink"
+          >
+            {secondary.label}
+          </Link>
         </div>
       )}
     </header>

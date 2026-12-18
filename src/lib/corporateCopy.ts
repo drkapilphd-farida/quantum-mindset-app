@@ -57,14 +57,14 @@ const en: CorporateCopy = {
     items: [
       {
         title: programs.sharpBrainSchools.name,
-        desc: 'Focus, memory, smart reading and mobile discipline for students — the Sharp Brain™ method, delivered in your school.',
+        desc: 'Focus, memory, smart reading and mobile discipline for students — the Quantum Speed Reading method, delivered in your school.',
       },
       {
         title: 'Talks for schools and colleges',
         desc: 'Talks for students, teachers or parents on focus, memory, study habits and screen time.',
       },
     ],
-    sharpBrainLink: 'See the Sharp Brain™ program →',
+    sharpBrainLink: 'See the Quantum Speed Reading program →',
   },
   gets: {
     eyebrow: 'What you get',
@@ -154,11 +154,11 @@ const hi: CorporateCopy = {
     items: [
       {
         title: programs.sharpBrainSchools.nameHi,
-        desc: 'विद्यार्थियों के लिए फोकस, मेमोरी, स्मार्ट रीडिंग और मोबाइल डिसिप्लिन — Sharp Brain™ विधि, आपके स्कूल में।',
+        desc: 'विद्यार्थियों के लिए फोकस, मेमोरी, स्मार्ट रीडिंग और मोबाइल डिसिप्लिन — Quantum Speed Reading विधि, आपके स्कूल में।',
       },
       { title: 'स्कूल और कॉलेज के लिए टॉक', desc: 'विद्यार्थियों, शिक्षकों या अभिभावकों के लिए फोकस, मेमोरी, पढ़ाई की आदतों और स्क्रीन-टाइम पर टॉक।' },
     ],
-    sharpBrainLink: 'Sharp Brain™ प्रोग्राम देखें →',
+    sharpBrainLink: 'Quantum Speed Reading प्रोग्राम देखें →',
   },
   gets: {
     eyebrow: 'आपको क्या मिलता है',

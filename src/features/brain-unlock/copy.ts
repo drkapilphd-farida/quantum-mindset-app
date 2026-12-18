@@ -355,7 +355,7 @@ const en: BuCopy = {
     yourType: "Your Brain Type",
     disclaimer:
       "Brain Types are a fun way to show your result, not a medical or psychological test.",
-    main: "This was just 5 minutes. In Sharp Brain, this happens every day for 30 days, with Dr. Kapil.",
+    main: "This was just 5 minutes. In Quantum Speed Reading, this happens every day for 30 days, with Dr. Kapil.",
     roleLine: {
       parent:
         "Your child doesn’t need more hours. They need the right method. You just saw it work.",
@@ -385,7 +385,7 @@ const en: BuCopy = {
     submit: "Get my plan on WhatsApp",
     saving: "Opening WhatsApp…",
     privacy:
-      "We use your number only to send your report and Sharp Brain updates. Reply STOP any time.",
+      "We use your number only to send your report and Quantum Speed Reading updates. Reply STOP any time.",
     sent: "Your report is saved ✅",
     sentSub:
       "WhatsApp opened with your report typed in. Just tap Send and Dr. Kapil will send your 30-day plan. Your plans are just below.",
@@ -406,7 +406,7 @@ const en: BuCopy = {
   offer: {
     reviewsTitle: "Real learners, real change",
     stripTitle: "Real students’ reading speed, before → after:",
-    plansTitle: "Choose your Sharp Brain plan",
+    plansTitle: "Choose your Quantum Speed Reading plan",
     recommended: "Recommended",
     selfName: "Self-paced",
     selfSub: "All 7 classes recorded · 30 days of app practice",
@@ -633,7 +633,7 @@ const hi: BuCopy = {
     yourType: "आपका Brain Type",
     disclaimer:
       "Brain Types नतीजा दिखाने का एक मज़ेदार तरीका हैं, कोई medical या psychological test नहीं।",
-    main: "ये सिर्फ़ 5 मिनट थे। Sharp Brain में यही 30 दिन रोज़ होता है, Dr. Kapil के साथ।",
+    main: "ये सिर्फ़ 5 मिनट थे। Quantum Speed Reading में यही 30 दिन रोज़ होता है, Dr. Kapil के साथ।",
     roleLine: {
       parent:
         "आपके बच्चे को ज़्यादा घंटों की नहीं, सही तरीके की ज़रूरत है। आपने उसे काम करते देखा।",
@@ -662,7 +662,7 @@ const hi: BuCopy = {
     submit: "मेरा plan WhatsApp पर पाइए",
     saving: "WhatsApp खोल रहे हैं…",
     privacy:
-      "आपका नंबर सिर्फ़ report और Sharp Brain updates भेजने के लिए। कभी भी STOP लिखकर बंद करें।",
+      "आपका नंबर सिर्फ़ report और Quantum Speed Reading updates भेजने के लिए। कभी भी STOP लिखकर बंद करें।",
     sent: "आपकी report save हो गई ✅",
     sentSub:
       "WhatsApp में आपकी report लिखी हुई खुल गई है। बस Send दबाइए, Dr. Kapil आपका 30-दिन का plan भेजेंगे। आपके plans नीचे हैं।",
@@ -683,7 +683,7 @@ const hi: BuCopy = {
   offer: {
     reviewsTitle: "असली learners, असली बदलाव",
     stripTitle: "असली students की reading speed, पहले → बाद में:",
-    plansTitle: "अपना Sharp Brain plan चुनिए",
+    plansTitle: "अपना Quantum Speed Reading plan चुनिए",
     recommended: "Recommended",
     selfName: "Self-paced",
     selfSub: "सभी 7 classes recorded · 30 दिन app practice",

@@ -361,7 +361,7 @@ export default function BrainUnlock({
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-bold tracking-wide text-primary">
-                  🧠 Sharp Brain™
+                  🧠 Quantum Speed Reading
                 </p>
                 <div className="flex items-center gap-2">
                   {(stage === "welcome" || view === "offer") && (

@@ -23,7 +23,7 @@ import { primaryBtn, secondaryBtn } from "./ui";
 
 // The offer, on the SAME page right after the report: real reviews (privacy-
 // enhanced embeds, IDs from admin), the real-numbers strip, both plans side
-// by side with the existing Sharp Brain checkout (UTM kept), the next batch
+// by side with the existing Quantum Speed Reading checkout (UTM kept), the next batch
 // (real values only, hidden when empty), WhatsApp with the user's own numbers,
 // and a short FAQ. Must sit inside SharpBrainPricingProvider.
 
@@ -83,8 +83,8 @@ export function OfferBlock({
     facts !== null
       ? reportChatText(facts, settings, lang)
       : lang === "hi"
-        ? "नमस्ते Dr. Kapil, मुझे Sharp Brain के बारे में जानना है।"
-        : "Hi Dr. Kapil, I want to know about Sharp Brain.";
+        ? "नमस्ते Dr. Kapil, मुझे Quantum Speed Reading के बारे में जानना है।"
+        : "Hi Dr. Kapil, I want to know about Quantum Speed Reading.";
   const choose = (plan: "self" | "live"): void => {
     setChosen(plan);
     trackBu("plan_clicked", track, { plan });
@@ -193,7 +193,7 @@ export function OfferBlock({
         <p className="text-sm text-muted-foreground" data-bu-guarantee>
           {qsrGuarantee[lang].short}{" "}
           <Link
-            href="/programs/sharp-brain#guarantee"
+            href="/programs/quantum-speed-reading#guarantee"
             className="font-semibold text-foreground underline underline-offset-2"
           >
             {c.offer.guaranteeLink}

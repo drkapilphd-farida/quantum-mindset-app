@@ -6,7 +6,7 @@ import { getReadingMode } from '@/features/quantum-speed-reading/readingModes'
 import { SprintStepIndicator } from '@/features/quantum-speed-reading/components/SprintStepIndicator'
 
 export const metadata: Metadata = {
-  title: 'Session Starting — Sharp Brain™',
+  title: 'Session Starting — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

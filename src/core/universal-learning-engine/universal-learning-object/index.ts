@@ -3,7 +3,7 @@
 // Nothing consumes lower layers directly." This is that one import path:
 // it re-exports every consumer-facing type from the engines it
 // aggregates (learning-chunk, knowledge-graph, learning-analysis) so a
-// future Quantum Speed Reading™/Memory Mode™/Smart Notes™/Mind Map™/
+// future Quantum Speed Reading/Memory Mode™/Smart Notes™/Mind Map™/
 // Flashcards™/MCQs™/Revision™/Research™/AI Mentor™/Learning Session
 // Engine™ never needs to import those engines itself — only this
 // barrel. See docs/PRODUCTION_HANDOFF_UCE_6.md's "Future Consumer

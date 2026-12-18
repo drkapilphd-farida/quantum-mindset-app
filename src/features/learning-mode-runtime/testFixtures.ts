@@ -15,7 +15,7 @@ import { buildSessionSnapshot } from '@/core/learning-session-runtime'
 // fixtures. Production code under persistence/, orchestration/, actions/,
 // and types/ never does this — only test infrastructure.
 //
-// Moved from Quantum Speed Reading™'s own `testFixtures.ts` (Sprint-1).
+// Moved from Quantum Speed Reading's own `testFixtures.ts` (Sprint-1).
 // `makeSessionSnapshot` now accepts an explicit `sessionType`, defaulting
 // to `'reading'` to match every existing (moved) test's expectations
 // unchanged, and used by this module's own tests to prove the shared

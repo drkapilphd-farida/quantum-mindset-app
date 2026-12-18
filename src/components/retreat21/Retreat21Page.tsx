@@ -15,7 +15,8 @@ import {
   PARTICIPANT_VIDEOS, REFER_FRIEND_MESSAGE, RETREAT_YOUTUBE_CHANNEL, WHATSAPP_GENERAL_MESSAGE, OVERTHINKING_499_LINK, paymentHref, whatsappHref, type ReviewVideoKey,
 } from '@/config/retreat21'
 import { ACCENT, CheckList, PointBlocks, GoldButton, H2, OutlineButton, Pill, Reveal, Section, type Accent } from './ui'
-import { ReviewVideo, VideoEmbed } from './ReviewVideo'
+import { ReviewVideo } from './ReviewVideo'
+import { VideoRail } from './VideoRail'
 import { GuaranteeSeal } from './GuaranteeSeal'
 import { StickyBar } from './StickyBar'
 import { Faq } from './Faq'
@@ -261,23 +262,7 @@ export default function Retreat21Page(): React.JSX.Element {
           <Reveal className="text-center">
             <H2 id="r21-participants">{c.participants.title}</H2>
           </Reveal>
-          <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
-            {PARTICIPANT_VIDEOS.map((v, i) => {
-              const title = c.participants.items[i] ?? ''
-              return (
-                <li key={v.id} className="w-[78%] max-w-[320px] flex-none snap-center sm:w-[46%] lg:w-auto lg:max-w-none">
-                  <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white p-3">
-                    <div className="flex flex-1 items-center">
-                      <div className="w-full">
-                        <VideoEmbed id={v.id} short={v.short} label={title} playLabel={c.ui.reviewVideoPlay} showLabel={false} />
-                      </div>
-                    </div>
-                    <p className="px-1 pb-1 pt-3 text-[14px] leading-snug text-r21-ink">{title}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
+          <VideoRail videos={PARTICIPANT_VIDEOS.map((v, i) => ({ ...v, title: c.participants.items[i] ?? '' }))} playLabel={c.ui.reviewVideoPlay} />
         </Section>
 
         {/* 7 · How the 21 days work */}

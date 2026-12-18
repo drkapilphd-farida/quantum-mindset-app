@@ -22,13 +22,13 @@ import { Tilt } from "../fx/Tilt";
 // Trust strip and Meet Dr. Kapil live in HomeTrustMeet.tsx (small, so other pages can reuse them cheaply).
 export { HomeMeetKapil, HomeTrustStrip } from "./HomeTrustMeet";
 
-// Homepage sections (Nov 2026): Sharp Brain + Personal Sessions. The
+// Homepage sections (Nov 2026): Quantum Speed Reading + Personal Sessions. The
 // homepage's existing look (border-b sections, cards, gold buttons).
 
 const SECTION = "border-b border-line px-4 py-16 sm:px-8 sm:py-20";
 const GOLD = "inline-flex min-h-11 items-center justify-center rounded-sm bg-gold px-6 py-3 text-[15px] font-semibold text-[#1B1508] transition-transform hover:-translate-y-0.5 hover:bg-gold-dim";
 
-// 2. Three programs (owner's offer ladder, 23 Nov 2026): Sharp Brain (4
+// 2. Three programs (owner's offer ladder, 23 Nov 2026): Quantum Speed Reading (4
 // prices), 21-Day Online Retreat, Personal Sessions — then the "more ways"
 // strip (Telepathy workshop, Rishikesh retreat, organisations).
 const CARD = "flex h-full flex-col rounded-xl bg-white p-6 shadow-[0_18px_40px_-26px_rgba(19,32,59,0.4)] sm:p-7";
@@ -104,7 +104,7 @@ export function HomePaths(): React.JSX.Element {
   );
 }
 
-// 3. Video reviews: Sharp Brain (the same 7 Shorts as the Sharp Brain page), then Personal Sessions.
+// 3. Video reviews: Quantum Speed Reading (the same 7 Shorts as the Quantum Speed Reading page), then Personal Sessions.
 export function HomeSharpBrainReviews(): React.JSX.Element {
   const { lang } = useLanguage();
   const c = homeV2.reviews;
@@ -119,7 +119,7 @@ export function HomeSharpBrainReviews(): React.JSX.Element {
           {say(c.heading, lang)}
         </h2>
         <VideoReviewGrid videos={sharpBrainReviewCards(lang)} aspectRatioClassName="aspect-[9/16]" gridClassName={SHARP_BRAIN_REVIEW_GRID_CLASS} className="mt-8" />
-        {/* Owner (homepage upgrade): a second row — Personal Sessions reviews (telepathy, meditation, mind), never Sharp Brain ones. */}
+        {/* Owner (homepage upgrade): a second row — Personal Sessions reviews (telepathy, meditation, mind), never Quantum Speed Reading ones. */}
         <h2 className="mt-14 text-[26px] font-extrabold leading-tight sm:text-[34px]" data-home-sessions-reviews>
           {say(c.sessionsHeading, lang)}
         </h2>

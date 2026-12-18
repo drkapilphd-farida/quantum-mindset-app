@@ -2,7 +2,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { logger } from '@/lib/logger'
 import type { Json } from '@/lib/supabase/types'
 
-// Payments the program webhook did not recognise as Sharp Brain are never
+// Payments the program webhook did not recognise as Quantum Speed Reading are never
 // dropped: they are saved here and listed on /admin/unmatched-payments.
 // Fields are read loosely — a payload we could not validate is still saved
 // with whatever it carries.

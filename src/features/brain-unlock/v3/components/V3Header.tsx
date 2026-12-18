@@ -18,7 +18,7 @@ export function V3Header({ c, lang, round, progress, onLang }: V3HeaderProps): R
   return (
     <header className="sticky top-0 z-10 -mx-4 flex flex-col gap-2 bg-background/95 px-4 pt-3 pb-2 backdrop-blur" data-v3-round={round ?? 'result'}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-bold tracking-wide text-muted-foreground tabular-nums">{round !== null ? fill(c.roundOf, { n: round }) : '🧠 Sharp Brain™'}</p>
+        <p className="text-sm font-bold tracking-wide text-muted-foreground tabular-nums">{round !== null ? fill(c.roundOf, { n: round }) : '🧠 Quantum Speed Reading'}</p>
         <div className="flex rounded-full border border-border p-0.5 text-sm font-semibold" role="group" aria-label="Language">
           {(['en', 'hi'] as const).map((l) => (
             <button

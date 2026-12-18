@@ -70,19 +70,19 @@ export const speedTestCopy: Record<'en' | 'hi', SpeedTestCopy> = {
     tooFast: "We couldn't measure this — it looks like the passage wasn't fully read. Please try again at your normal pace.",
     lowComprehension: (percent) => `You read fast, but understood ${percent}%. Reading only helps when you remember — try again carefully.`,
     retry: 'Try again with a new passage',
-    practiceCta: 'See how practice works in the Sharp Brain app →',
+    practiceCta: 'See how practice works in the Quantum Speed Reading app →',
     practiceIntro: (pace) => `Words will appear one at a time at ${pace} WPM, as in the app's practice. Keep your eyes on the centre.`,
     practiceBegin: 'Begin',
     practiceQuestionsTitle: '3 quick questions',
     practiceResult: (pace, percent) =>
       `With guided practice you read at ${pace} WPM and understood ${percent}%. The 30-day program trains your own reading speed with this kind of practice.`,
     nextStep: 'Your next step',
-    seeProgram: 'See the Sharp Brain 30-Day Program →',
+    seeProgram: 'See the Quantum Speed Reading 30-Day Program →',
     whatsapp: 'Questions? Chat on WhatsApp',
     whatsappMessage: (eff) =>
       eff === null
-        ? 'I took the Reading Speed Test. I want to know about Sharp Brain.'
-        : `I took the Reading Speed Test — my Effective Speed is ${eff}. I want to know about Sharp Brain.`,
+        ? 'I took the Reading Speed Test. I want to know about Quantum Speed Reading.'
+        : `I took the Reading Speed Test — my Effective Speed is ${eff}. I want to know about Quantum Speed Reading.`,
     phoneLabel: 'Get your result on WhatsApp (optional)',
     phoneLabelOffer: `Get your result on WhatsApp — and unlock ${DISCOUNT} off the 30-Day Program (optional)`,
     offerLinked: 'Your offer is linked to this number.',
@@ -90,11 +90,11 @@ export const speedTestCopy: Record<'en' | 'hi', SpeedTestCopy> = {
     offerValid: `Valid for ${HOURS} hours:`,
     offerWhatsapp: 'Send my offer link to WhatsApp',
     offerWhatsappMessage: (eff, url) =>
-      `I took the Reading Speed Test${eff === null ? '' : ` — my Effective Speed is ${eff}`}. My ${DISCOUNT} Sharp Brain offer: ${url}`,
+      `I took the Reading Speed Test${eff === null ? '' : ` — my Effective Speed is ${eff}`}. My ${DISCOUNT} Quantum Speed Reading offer: ${url}`,
     phonePlaceholder: 'WhatsApp number',
     phoneSubmit: 'Send me my result',
     phoneSaved: "Saved. Dr. Kapil replies himself, within 24 hours.",
-    phoneNote: "We'll send your result on WhatsApp and may contact you about Sharp Brain. You can ask us to delete your number any time.",
+    phoneNote: "We'll send your result on WhatsApp and may contact you about Quantum Speed Reading. You can ask us to delete your number any time.",
     nameLabel: 'First name (optional)',
     wpm: 'WPM',
   },
@@ -119,19 +119,19 @@ export const speedTestCopy: Record<'en' | 'hi', SpeedTestCopy> = {
     tooFast: 'हम इसे माप नहीं पाए — लगता है पैराग्राफ़ पूरा नहीं पढ़ा गया। कृपया अपनी सामान्य गति से फिर से कोशिश करें।',
     lowComprehension: (percent) => `आपने तेज़ पढ़ा, पर समझ सिर्फ़ ${percent}% रही। पढ़ना तभी काम आता है जब याद रहे — ध्यान से फिर कोशिश करें।`,
     retry: 'नए पैराग्राफ़ के साथ फिर कोशिश करें',
-    practiceCta: 'देखें Sharp Brain ऐप में अभ्यास कैसे होता है →',
+    practiceCta: 'देखें Quantum Speed Reading ऐप में अभ्यास कैसे होता है →',
     practiceIntro: (pace) => `ऐप के अभ्यास की तरह, शब्द एक-एक करके ${pace} WPM की गति से दिखेंगे। नज़र बीच में रखें।`,
     practiceBegin: 'शुरू करें',
     practiceQuestionsTitle: '3 छोटे सवाल',
     practiceResult: (pace, percent) =>
       `गाइडेड अभ्यास में आपने ${pace} WPM पर पढ़ा और ${percent}% समझा। 30-दिन का प्रोग्राम इसी तरह के अभ्यास से आपकी अपनी रीडिंग स्पीड को ट्रेन करता है।`,
     nextStep: 'आपका अगला कदम',
-    seeProgram: 'Sharp Brain 30-दिवसीय प्रोग्राम देखें →',
+    seeProgram: 'Quantum Speed Reading 30-दिवसीय प्रोग्राम देखें →',
     whatsapp: 'सवाल हैं? WhatsApp पर बात करें',
     whatsappMessage: (eff) =>
       eff === null
-        ? 'मैंने Reading Speed Test दिया। मुझे Sharp Brain के बारे में जानना है।'
-        : `मैंने Reading Speed Test दिया — मेरी Effective Speed ${eff} है। मुझे Sharp Brain के बारे में जानना है।`,
+        ? 'मैंने Reading Speed Test दिया। मुझे Quantum Speed Reading के बारे में जानना है।'
+        : `मैंने Reading Speed Test दिया — मेरी Effective Speed ${eff} है। मुझे Quantum Speed Reading के बारे में जानना है।`,
     phoneLabel: 'अपना नतीजा WhatsApp पर पाएँ (वैकल्पिक)',
     phoneLabelOffer: `अपना नतीजा WhatsApp पर पाएँ — और 30-दिवसीय प्रोग्राम पर ${DISCOUNT} की छूट पाएँ (वैकल्पिक)`,
     offerLinked: 'आपका ऑफ़र इसी नंबर से जुड़ा है।',
@@ -139,11 +139,11 @@ export const speedTestCopy: Record<'en' | 'hi', SpeedTestCopy> = {
     offerValid: `${HOURS} घंटे के लिए मान्य:`,
     offerWhatsapp: 'मेरा ऑफ़र लिंक WhatsApp पर भेजें',
     offerWhatsappMessage: (eff, url) =>
-      `मैंने Reading Speed Test दिया${eff === null ? '' : ` — मेरी Effective Speed ${eff} है`}। मेरा ${DISCOUNT} वाला Sharp Brain ऑफ़र: ${url}`,
+      `मैंने Reading Speed Test दिया${eff === null ? '' : ` — मेरी Effective Speed ${eff} है`}। मेरा ${DISCOUNT} वाला Quantum Speed Reading ऑफ़र: ${url}`,
     phonePlaceholder: 'WhatsApp नंबर',
     phoneSubmit: 'मुझे नतीजा भेजें',
     phoneSaved: 'सेव हो गया। डॉ. कपिल खुद जवाब देते हैं — 24 घंटे के भीतर।',
-    phoneNote: 'हम आपका नतीजा WhatsApp पर भेजेंगे और Sharp Brain के बारे में आपसे संपर्क कर सकते हैं। आप कभी भी अपना नंबर हटाने के लिए कह सकते हैं।',
+    phoneNote: 'हम आपका नतीजा WhatsApp पर भेजेंगे और Quantum Speed Reading के बारे में आपसे संपर्क कर सकते हैं। आप कभी भी अपना नंबर हटाने के लिए कह सकते हैं।',
     nameLabel: 'पहला नाम (वैकल्पिक)',
     wpm: 'WPM',
   },

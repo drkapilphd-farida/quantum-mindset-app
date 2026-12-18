@@ -183,7 +183,7 @@ export function MindProfileDashboard({
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           )}
         >
-          🔥 Unlock 600+ WPM Sharp Brain Now
+          🔥 Unlock 600+ WPM Quantum Speed Reading Now
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
         </motion.button>
       </motion.div>

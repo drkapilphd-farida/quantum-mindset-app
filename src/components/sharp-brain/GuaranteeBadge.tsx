@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { qsrGuarantee } from "@/config/site.config";
 
-// Sharp Brain Results Guarantee — the exact terms from the Refund &
+// Quantum Speed Reading Results Guarantee — the exact terms from the Refund &
 // Cancellation Policy (single source in site.config.ts): all five conditions
 // and the re-test note.
 export default function GuaranteeBadge({ className = "", id }: { className?: string; id?: string }): React.JSX.Element {

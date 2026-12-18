@@ -129,7 +129,7 @@ export type BuSettings = z.infer<typeof SettingsSchema>;
 export const DEFAULT_SETTINGS: BuSettings = {
   introVideoId: "",
   demoVideoId: "",
-  // Real, consented reviews already on the Sharp Brain page (sharpBrainVideoReviews.ts):
+  // Real, consented reviews already on the Quantum Speed Reading page (sharpBrainVideoReviews.ts):
   // Ruchi ji (parent) and the Class 9 student, 100 → 300 WPM.
   reviewVideoIds: { parent: "KTc1B-kajTY", student: "g135C_Dak7s" },
   // Real students' results from those review videos.

@@ -1,5 +1,5 @@
 // Sprint-12D — Motion Language™. One shared entrance used by every
-// `template.tsx` in the Quantum Speed Reading™ experience — Next.js
+// `template.tsx` in the Quantum Speed Reading experience — Next.js
 // remounts `template.tsx` on every navigation (unlike `layout.tsx`), so
 // this is what gives Dashboard → Journey → Exercise → Completion → Next
 // Exercise one consistent transition instead of an instant swap.

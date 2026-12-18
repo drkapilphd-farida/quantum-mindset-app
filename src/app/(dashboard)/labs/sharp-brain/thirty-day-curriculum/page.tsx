@@ -13,7 +13,7 @@ import { getIsOwnerPreview } from '@/features/thirty-day-curriculum/ownerPreview
 import { DailyRsvpProgressCard } from '@/features/daily-rsvp/components/DailyRsvpProgressCard'
 
 export const metadata: Metadata = {
-  title: 'Sharp Brain 30-Day Program Curriculum — Sharp Brain Lab',
+  title: 'Quantum Speed Reading 30-Day Program Curriculum — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

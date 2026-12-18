@@ -3,11 +3,11 @@ import type { FairResult } from '@/features/fair-reading-test/fairTest'
 import { percentChange } from '@/features/fair-reading-test/fairTest'
 import type { FairLang } from '@/features/fair-reading-test/forms'
 
-// Pure rules of the Sharp Brain 30-day certificate (Phase 3, item 2).
+// Pure rules of the Quantum Speed Reading 30-day certificate (Phase 3, item 2).
 
 export const CERT_PROGRAM = 'sharp-brain-30'
 /** Printed in every language: a brand name. */
-export const PROGRAM_NAME = 'Sharp Brain™ — Focus · Memory · Smart Reading'
+export const PROGRAM_NAME = 'Quantum Speed Reading — Focus · Memory · Smart Reading'
 export const CERT_DAY = 30
 
 // Crockford base32: no I, L, O or U, so an ID read aloud or typed can't be confused.

@@ -1,9 +1,9 @@
 import { CLARITY_SESSION, EXPERIENCE_LINE, calmMindBatch, programs } from '@/config/site.config'
 
 // Homepage wording for `/` (English) and `/hi` (Hindi).
-// Owner's offer ladder (23 Nov 2026): two doors in the hero — Sharp Brain
+// Owner's offer ladder (23 Nov 2026): two doors in the hero — Quantum Speed Reading
 // (students & professionals) and the 21-Day Online Retreat (stress &
-// overthinking) — then the 3 main programs (Sharp Brain, Online Retreat,
+// overthinking) — then the 3 main programs (Quantum Speed Reading, Online Retreat,
 // Personal Sessions), then a "more ways" strip (Telepathy workshop,
 // Rishikesh retreat, organisations). Prices come from site.config.ts.
 
@@ -20,12 +20,12 @@ const rishikeshPrice = inr(programs.residentialRetreat.prices[0]?.amountInr ?? 0
 export const homeV2 = {
   meta: {
     title: {
-      hi: 'Sharp Brain, 21 दिन का ऑनलाइन रिट्रीट और पर्सनल सेशन — डॉ. कपिल देव शर्मा | मन उर मन',
-      en: 'Sharp Brain, 21-Day Online Retreat & Personal Sessions — Dr. Kapil Dev Sharma | Mind Ur Mind',
+      hi: 'Quantum Speed Reading, 21 दिन का ऑनलाइन रिट्रीट और पर्सनल सेशन — डॉ. कपिल देव शर्मा | मन उर मन',
+      en: 'Quantum Speed Reading, 21-Day Online Retreat & Personal Sessions — Dr. Kapil Dev Sharma | Mind Ur Mind',
     },
     description: {
-      hi: `Sharp Brain — फ़ोकस, याददाश्त और स्मार्ट रीडिंग (${fromPrice} से)। 21 दिन का ऑनलाइन रिट्रीट — शांत मन, बेहतर नींद। डॉ. कपिल देव शर्मा के साथ 1-on-1 पर्सनल सेशन (क्लैरिटी सेशन ${clarityPrice})।`,
-      en: `Sharp Brain — focus, memory and smart reading (from ${fromPrice}). 21-Day Online Retreat — a calmer mind and better sleep. 1-on-1 Personal Sessions with Dr. Kapil Dev Sharma (Clarity Session ${clarityPrice}).`,
+      hi: `Quantum Speed Reading — फ़ोकस, याददाश्त और स्मार्ट रीडिंग (${fromPrice} से)। 21 दिन का ऑनलाइन रिट्रीट — शांत मन, बेहतर नींद। डॉ. कपिल देव शर्मा के साथ 1-on-1 पर्सनल सेशन (क्लैरिटी सेशन ${clarityPrice})।`,
+      en: `Quantum Speed Reading — focus, memory and smart reading (from ${fromPrice}). 21-Day Online Retreat — a calmer mind and better sleep. 1-on-1 Personal Sessions with Dr. Kapil Dev Sharma (Clarity Session ${clarityPrice}).`,
     },
   },
   hero: {
@@ -39,11 +39,11 @@ export const homeV2 = {
       {
         id: 'sharp-brain',
         who: { hi: 'विद्यार्थी और प्रोफ़ेशनल', en: 'Students & professionals' },
-        title: { hi: 'Sharp Brain', en: 'Sharp Brain' },
+        title: { hi: 'Quantum Speed Reading', en: 'Quantum Speed Reading' },
         line: { hi: 'फ़ोकस, याददाश्त और पढ़ने की रफ़्तार — 30 दिन में, नाप कर।', en: 'Focus, memory and reading speed — in 30 days, measured.' },
         price: { hi: `${fromPrice} से`, en: `from ${fromPrice}` },
-        hrefEn: '/programs/sharp-brain',
-        hrefHi: '/programs/sharp-brain?lang=hi',
+        hrefEn: '/programs/quantum-speed-reading',
+        hrefHi: '/programs/quantum-speed-reading?lang=hi',
       },
       {
         id: 'online-retreat',
@@ -56,15 +56,15 @@ export const homeV2 = {
       },
     ],
     smallLine: {
-      hi: `Sharp Brain ${fromPrice} से · ऑनलाइन रिट्रीट ${retreatEarly} अर्ली-बर्ड · क्लैरिटी सेशन ${clarityPrice}`,
-      en: `Sharp Brain from ${fromPrice} · Online Retreat ${retreatEarly} early-bird · Clarity Session ${clarityPrice}`,
+      hi: `Quantum Speed Reading ${fromPrice} से · ऑनलाइन रिट्रीट ${retreatEarly} अर्ली-बर्ड · क्लैरिटी सेशन ${clarityPrice}`,
+      en: `Quantum Speed Reading from ${fromPrice} · Online Retreat ${retreatEarly} early-bird · Clarity Session ${clarityPrice}`,
     },
   },
   paths: {
     heading: { hi: 'डॉ. कपिल के साथ काम कीजिए', en: 'Work with Dr. Kapil' },
     sharpBrain: {
       eyebrow: { hi: 'पढ़ाई और काम के लिए', en: 'For study and work' },
-      title: { hi: 'Sharp Brain', en: 'Sharp Brain' },
+      title: { hi: 'Quantum Speed Reading', en: 'Quantum Speed Reading' },
       line: { hi: 'फ़ोकस · याददाश्त · स्मार्ट रीडिंग — ऐप पर रोज़ 10–15 मिनट, Day 1 / Day 30 टेस्ट और सर्टिफ़िकेट।', en: 'Focus · Memory · Smart Reading — 10–15 minutes of app practice a day, a Day 1 / Day 30 test and a certificate.' },
       prices: [
         { label: { hi: '2 दिन ऑनलाइन वर्कशॉप', en: '2-day online workshop' }, price: sbPrice(0) },
@@ -105,7 +105,7 @@ export const homeV2 = {
   more: {
     heading: { hi: 'और भी', en: 'More ways to join' },
     items: [
-      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: '26–29 मार्च 2027 · रहना और खाना शामिल', en: '26–29 March 2027 · stay and food included' }, price: rishikeshPrice, href: '/rishikesh-retreat' },
+      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: '14–19 मार्च 2027 · रहना और खाना शामिल', en: '14–19 March 2027 · stay and food included' }, price: rishikeshPrice, href: '/rishikesh-retreat' },
       { id: 'organisations', title: { hi: 'संस्थाओं के लिए', en: 'For Organisations' }, line: { hi: 'कंपनियों और स्कूलों के लिए वर्कशॉप', en: 'Workshops for companies and schools' }, price: null, href: '/corporate' },
     ] as { id: string; title: Bi; line: Bi; price: string | null; href: string }[],
   },
@@ -139,7 +139,7 @@ export const homeV2 = {
     lines: [
       { hi: '15 साल प्रोफ़ेसर (PhD, अंग्रेज़ी साहित्य)।', en: '15 years as a professor (PhD, English Literature).' },
       { hi: '2016: हिमालय में पूरे एक साल की साधना।', en: '2016: a full year of sadhana in the Himalayas.' },
-      { hi: '2015 से: Sharp Brain; 12+ साल 1-on-1 माइंड कोचिंग।', en: 'Since 2015: Sharp Brain; 12+ years of 1-on-1 mind coaching.' },
+      { hi: '2015 से: Quantum Speed Reading; 12+ साल 1-on-1 माइंड कोचिंग।', en: 'Since 2015: Quantum Speed Reading; 12+ years of 1-on-1 mind coaching.' },
     ] as Bi[],
     story: { hi: 'मेरी कहानी →', en: 'My story →' },
   },
@@ -147,11 +147,11 @@ export const homeV2 = {
     // Owner's heading is Hindi; the English page shows the same line in English.
     heading: { hi: 'आपका पहला कदम आज।', en: 'Your first step, today.' },
     clarity: { hi: `क्लैरिटी सेशन बुक करें — ${clarityPrice}`, en: `Book Clarity Session — ${clarityPrice}` },
-    sharpBrain: { hi: 'Sharp Brain देखिए', en: 'Explore Sharp Brain' },
+    sharpBrain: { hi: 'Quantum Speed Reading देखिए', en: 'Explore Quantum Speed Reading' },
     retreat: { hi: 'ऑनलाइन रिट्रीट देखिए', en: 'See the Online Retreat' },
   },
   reviews: {
-    heading: { hi: 'Sharp Brain — विद्यार्थियों के अपने शब्दों में', en: "Sharp Brain — in students' own words" },
+    heading: { hi: 'Quantum Speed Reading — विद्यार्थियों के अपने शब्दों में', en: "Quantum Speed Reading — in students' own words" },
     sessionsHeading: { hi: 'पर्सनल सेशन — क्लाइंट्स के अपने शब्दों में', en: "Personal Sessions — in clients' own words" },
     more: { hi: 'सारे रिव्यू देखिए →', en: 'See all reviews →' },
   },
@@ -163,23 +163,23 @@ export const homeV2 = {
       hi: 'EEG Brain & Focus Assessment से अपने students का focus, memory और reading speed देखिए, और 30 दिन में बढ़ाइए। एक class के लिए pilot मुफ़्त।',
       en: "See your students' focus, memory and reading speed with an EEG Brain & Focus Assessment, and grow them in 30 days. The pilot for one class is free.",
     },
-    button: { hi: 'Sharp Brain for Schools देखिए', en: 'See Sharp Brain for Schools' },
+    button: { hi: 'Quantum Speed Reading for Schools देखिए', en: 'See Quantum Speed Reading for Schools' },
   },
   franchise: {
     lead: { hi: 'टीचर, ट्यूशन या एजुप्रेन्योर हैं?', en: 'Teacher, tutor or edupreneur?' },
-    body: { hi: 'अपने इलाके में Sharp Brain चलाइए — ट्रेनिंग, ऐप, डैशबोर्ड और मार्केटिंग किट के साथ।', en: 'Bring Sharp Brain to your area — with training, the app, a dashboard and a marketing kit.' },
+    body: { hi: 'अपने इलाके में Quantum Speed Reading चलाइए — ट्रेनिंग, ऐप, डैशबोर्ड और मार्केटिंग किट के साथ।', en: 'Bring Quantum Speed Reading to your area — with training, the app, a dashboard and a marketing kit.' },
     button: { hi: 'पार्टनर बनिए', en: 'Become a Partner' },
   },
 } satisfies Record<string, unknown>
 
-/** Personal Sessions review Shorts for the homepage row (from the reviews data: mind, meditation, telepathy — no Sharp Brain). */
+/** Personal Sessions review Shorts for the homepage row (from the reviews data: mind, meditation, telepathy — no Quantum Speed Reading). */
 export const HOME_SESSION_REVIEW_IDS: readonly string[] = ['otIFQVpc-RQ', 'SPD1x72viiU', 'QjoJl5R0bBk', '4Qiz0rkpTwc', 'VA_IKWt4f2g', 'Nji0LLBwhtc', 'QwMZfl9jLvA']
 
 export type HomeLang = 'hi' | 'en'
 
 export const say = (text: Bi, lang: HomeLang): string => text[lang]
 
-/** Sharp Brain in the visitor's language (Hindi version at ?lang=hi). */
+/** Quantum Speed Reading in the visitor's language (Hindi version at ?lang=hi). */
 export function sharpBrainHref(lang: HomeLang, hash = ''): string {
-  return lang === 'hi' ? `/programs/sharp-brain?lang=hi${hash}` : `/programs/sharp-brain${hash}`
+  return lang === 'hi' ? `/programs/quantum-speed-reading?lang=hi${hash}` : `/programs/quantum-speed-reading${hash}`
 }

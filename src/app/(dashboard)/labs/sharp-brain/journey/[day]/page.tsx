@@ -15,7 +15,7 @@ import { hasHabitBuilderAccess } from '@/lib/subscription/hasHabitBuilderAccess'
 import { programs } from '@/config/site.config'
 import { absoluteUrl } from '@/lib/seo/siteUrl'
 
-// Locked days go to the Sharp Brain 30-Day Program page — the ₹99 Starter
+// Locked days go to the Quantum Speed Reading 30-Day Program page — the ₹99 Starter
 // unlock is closed to new buyers (existing holders keep their access).
 const PROGRAM_OFFER_HREF = absoluteUrl(`${programs.sharpBrain.url}#enrol`)
 
@@ -57,7 +57,7 @@ export default async function QuantumJourneyDayPage({ params }: QuantumJourneyDa
 
   // 21-Day Journey Paywall™ — checked before anything else below: no
   // point resolving weakest-domain/streak/baseline data for a session the
-  // user isn't allowed to start. Locked days go to the Sharp Brain
+  // user isn't allowed to start. Locked days go to the Quantum Speed Reading
   // program page (PROGRAM_OFFER_HREF).
   if (dayNumber > FREE_JOURNEY_DAYS && !isDevUnlockEnabled()) {
     const hasAccess = user ? await hasHabitBuilderAccess(user.id, user.email ?? null) : false

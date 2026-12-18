@@ -3,7 +3,7 @@ import { hasPaymentLinksApi } from '@/lib/razorpay/paymentLinksApi'
 import { createServiceClient } from '@/lib/supabase/service'
 import { priceForBatch, testOfferExpiry, upcomingBatches, type BatchConfig, type OfferKind } from './batches'
 
-// Server-side helpers for Sharp Brain enrolment: the clock, which offers
+// Server-side helpers for Quantum Speed Reading enrolment: the clock, which offers
 // can actually be charged, the price snapshot every page shows, and the
 // Reading Speed Test offer rows. Imported only by server actions and
 // server components.

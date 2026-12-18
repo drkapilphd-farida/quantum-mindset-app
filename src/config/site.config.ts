@@ -60,7 +60,7 @@ export const TELEPATHY_WORKSHOP_FEE = { earlierInr: 7999, currentInr: 5999, depo
  * Razorpay Payment Link for the ₹1,000 seat booking (created in the
  * Razorpay Dashboard). Its "redirect after payment" is set there to
  * https://www.mindurmind.org.in/telepathy-workshop/booked. This payment never
- * grants app access: the Sharp Brain webhook only acts on its own links
+ * grants app access: the Quantum Speed Reading webhook only acts on its own links
  * (see src/features/sharp-brain-enrol/programPayment.ts).
  */
 export const TELEPATHY_SEAT_PAYMENT_LINK = 'https://rzp.io/rzp/elNaxRB'
@@ -68,7 +68,7 @@ export const TELEPATHY_SEAT_PAYMENT_LINK = 'https://rzp.io/rzp/elNaxRB'
 const brandData = {
   name: 'Mind Ur Mind',
   positioning: 'Brain, Mind & Meditation Coach',
-  tagline: 'Sharp Brain. Calm Mind. Better Life.',
+  tagline: 'Quantum Speed Reading. Calm Mind. Better Life.',
   taglineHi: 'तेज़ दिमाग। शांत मन। बेहतर जीवन।',
   appName: 'Mind Ur Mind App',
   /** Razorpay/legal account name — the only place "Mind Ur Mind Academy" may still appear. */
@@ -117,7 +117,7 @@ const trainerData = {
     title: 'Brain, Mind & Meditation Coach',
     shortBio: `${YEARS_TOTAL} years of mind coaching · ${YEARS_PROFESSOR} years as a professor · Trainer in reading, focus and memory skills since ${SKILLS_TRAINING_SINCE} · ${LEARNERS} learners · ${WORKSHOPS} workshops`,
     longBio:
-      `Dr. Kapil Dev Sharma has ${YEARS_TOTAL} years of mind coaching and ${YEARS_PROFESSOR} years as a professor and researcher in formal education, and works as a mind trainer, life coach and meditation teacher. He has trained learners in reading, focus and memory skills since ${SKILLS_TRAINING_SINCE}, and developed his own structured 30-day method, now called Sharp Brain™.`,
+      `Dr. Kapil Dev Sharma has ${YEARS_TOTAL} years of mind coaching and ${YEARS_PROFESSOR} years as a professor and researcher in formal education, and works as a mind trainer, life coach and meditation teacher. He has trained learners in reading, focus and memory skills since ${SKILLS_TRAINING_SINCE}, and developed his own structured 30-day method, now called Quantum Speed Reading.`,
     stats: [
       { value: YEARS_TOTAL, label: 'Years of mind coaching' },
       { value: String(YEARS_PROFESSOR), label: 'Years as a professor' },
@@ -129,7 +129,7 @@ const trainerData = {
     title: 'ब्रेन, माइंड व मेडिटेशन कोच',
     shortBio: `${YEARS_TOTAL} साल माइंड कोचिंग · ${YEARS_PROFESSOR} साल प्रोफ़ेसर · ${SKILLS_TRAINING_SINCE} से रीडिंग, फोकस और मेमोरी स्किल्स के ट्रेनर · ${LEARNERS} विद्यार्थी · ${WORKSHOPS} वर्कशॉप्स`,
     longBio:
-      `डॉ. कपिल देव शर्मा के पास ${YEARS_TOTAL} साल का माइंड कोचिंग का अनुभव है और वे ${YEARS_PROFESSOR} साल औपचारिक शिक्षा में प्रोफ़ेसर और शोधकर्ता रहे हैं; वे माइंड ट्रेनर, लाइफ कोच और मेडिटेशन शिक्षक हैं। वे ${SKILLS_TRAINING_SINCE} से विद्यार्थियों को रीडिंग, फोकस और मेमोरी स्किल्स सिखा रहे हैं, और उन्होंने अपनी खुद की संरचित 30-दिवसीय विधि विकसित की है, जिसे अब Sharp Brain™ कहा जाता है।`,
+      `डॉ. कपिल देव शर्मा के पास ${YEARS_TOTAL} साल का माइंड कोचिंग का अनुभव है और वे ${YEARS_PROFESSOR} साल औपचारिक शिक्षा में प्रोफ़ेसर और शोधकर्ता रहे हैं; वे माइंड ट्रेनर, लाइफ कोच और मेडिटेशन शिक्षक हैं। वे ${SKILLS_TRAINING_SINCE} से विद्यार्थियों को रीडिंग, फोकस और मेमोरी स्किल्स सिखा रहे हैं, और उन्होंने अपनी खुद की संरचित 30-दिवसीय विधि विकसित की है, जिसे अब Quantum Speed Reading कहा जाता है।`,
     stats: [
       { value: YEARS_TOTAL, label: 'साल माइंड कोचिंग' },
       { value: String(YEARS_PROFESSOR), label: 'साल प्रोफ़ेसर' },
@@ -189,15 +189,15 @@ export type Program = {
 }
 
 const programsData = {
-  // Sharp Brain™ — Focus · Memory · Smart Reading (formerly "Quantum Speed
+  // Quantum Speed Reading — Focus · Memory · Smart Reading (formerly "Quantum Speed
   // Reading"; renamed in site-rebuild Phase 5B). Cognitive-skills program,
-  // pillar: brain. Formats below share one landing page, /programs/sharp-brain.
+  // pillar: brain. Formats below share one landing page, /programs/quantum-speed-reading.
   sharpBrain: {
     id: 'sharpBrain',
-    name: 'Sharp Brain 30-Day Program',
-    nameHi: 'Sharp Brain 30-दिवसीय प्रोग्राम',
-    shortName: 'Sharp Brain',
-    shortNameHi: 'Sharp Brain',
+    name: 'Quantum Speed Reading 30-Day Program',
+    nameHi: 'Quantum Speed Reading 30-दिवसीय प्रोग्राम',
+    shortName: 'Quantum Speed Reading',
+    shortNameHi: 'Quantum Speed Reading',
     outcome: 'Read faster with understanding, focus longer, remember more — measured from your own Day 1 to Day 30.',
     audience: 'School and college students, competitive-exam aspirants, working professionals — and parents enrolling their child',
     format: 'Online · 7 live classes + 30 days of app practice',
@@ -213,50 +213,50 @@ const programsData = {
     // the price (early-bird / regular / test offer) and the Razorpay link
     // are decided on the server there — see sharpBrainEnrolment below and
     // src/features/sharp-brain-enrol.
-    checkout: [{ label: 'Choose your batch', href: '/programs/sharp-brain#enrol' }],
-    url: '/programs/sharp-brain',
+    checkout: [{ label: 'Choose your batch', href: '/programs/quantum-speed-reading#enrol' }],
+    url: '/programs/quantum-speed-reading',
     status: 'active',
     pillar: 'brain',
   },
   sharpBrainWorkshop: {
     id: 'sharpBrainWorkshop',
-    name: 'Sharp Brain Workshop',
-    nameHi: 'Sharp Brain वर्कशॉप',
+    name: 'Quantum Speed Reading Workshop',
+    nameHi: 'Quantum Speed Reading वर्कशॉप',
     outcome: 'Two days of live, hands-on training in focus, memory and smart reading, online or in person.',
     audience: 'Students, parents with children, professionals',
     format: '2 days · online or offline (city batches)',
     // TODO(content): workshop price not published — shown once added here.
     prices: [] as ProgramPrice[],
-    checkout: [{ label: 'Join the waitlist on WhatsApp', href: waLink('Hi Dr. Kapil, I want to know about the next Sharp Brain Workshop.') }],
-    url: '/programs/sharp-brain',
-    // Hidden (2026-10-01): the Sharp Brain page sells one offer, the 30-Day Program.
+    checkout: [{ label: 'Join the waitlist on WhatsApp', href: waLink('Hi Dr. Kapil, I want to know about the next Quantum Speed Reading Workshop.') }],
+    url: '/programs/quantum-speed-reading',
+    // Hidden (2026-10-01): the Quantum Speed Reading page sells one offer, the 30-Day Program.
     status: 'hidden',
     pillar: 'brain',
   },
   sharpBrainSelfLearning: {
     id: 'sharpBrainSelfLearning',
-    name: 'Sharp Brain Self-Learning',
-    nameHi: 'Sharp Brain सेल्फ-लर्निंग',
+    name: 'Quantum Speed Reading Self-Learning',
+    nameHi: 'Quantum Speed Reading सेल्फ-लर्निंग',
     outcome: 'Recorded lessons plus 30 days of app practice, at your own pace.',
     audience: 'Learners who prefer to study at their own pace',
     format: 'Recorded lessons + 30 days of app practice',
     // TODO(content): self-learning price and checkout link not provided yet.
     prices: [] as ProgramPrice[],
-    checkout: [{ label: 'Ask on WhatsApp', href: waLink('Hi Dr. Kapil, I want to know about Sharp Brain Self-Learning.') }],
-    url: '/programs/sharp-brain',
-    // Hidden (2026-10-01): the Sharp Brain page sells one offer, the 30-Day Program.
+    checkout: [{ label: 'Ask on WhatsApp', href: waLink('Hi Dr. Kapil, I want to know about Quantum Speed Reading Self-Learning.') }],
+    url: '/programs/quantum-speed-reading',
+    // Hidden (2026-10-01): the Quantum Speed Reading page sells one offer, the 30-Day Program.
     status: 'hidden',
     pillar: 'brain',
   },
   sharpBrainSchools: {
     id: 'sharpBrainSchools',
-    name: 'Sharp Brain for Schools',
-    nameHi: 'स्कूलों के लिए Sharp Brain',
+    name: 'Quantum Speed Reading for Schools',
+    nameHi: 'स्कूलों के लिए Quantum Speed Reading',
     outcome: 'Focus, memory, smart reading and mobile discipline for students, delivered in schools.',
     audience: 'Schools and institutions',
     format: 'In-school programs and talks',
     prices: [] as ProgramPrice[],
-    checkout: [{ label: 'Enquire on WhatsApp', href: waLink('Hi Dr. Kapil, I want to bring Sharp Brain to our school.') }],
+    checkout: [{ label: 'Enquire on WhatsApp', href: waLink('Hi Dr. Kapil, I want to bring Quantum Speed Reading to our school.') }],
     url: '/schools',
     status: 'active',
     pillar: 'brain',
@@ -266,10 +266,10 @@ const programsData = {
     id: 'focusStarter',
     // Shown only to learners who already started it (see
     // hasStartedPracticeJourney). Never "Starter" or "₹99" in visible text.
-    name: 'Sharp Brain Practice Journey',
-    nameHi: 'Sharp Brain प्रैक्टिस जर्नी',
-    appName: 'Sharp Brain Practice Journey',
-    appNameHi: 'Sharp Brain प्रैक्टिस जर्नी',
+    name: 'Quantum Speed Reading Practice Journey',
+    nameHi: 'Quantum Speed Reading प्रैक्टिस जर्नी',
+    appName: 'Quantum Speed Reading Practice Journey',
+    appNameHi: 'Quantum Speed Reading प्रैक्टिस जर्नी',
     outcome: 'Build a daily focus and reading habit — start free for 7 days, continue to 21 days if it works for you.',
     audience: 'Anyone who wants an easy, low-commitment start',
     format: 'App-based · 10 minutes a day · Days 1–7 free, Days 8–21 optional',
@@ -278,9 +278,9 @@ const programsData = {
       { label: 'Days 8–21 (one-time)', amountInr: 99 },
     ],
     // Closed to new buyers (positioning decision, 2026-09-29): one program,
-    // one price, one path — Sharp Brain leads go to the ₹9,999 program or a
+    // one price, one path — Quantum Speed Reading leads go to the ₹9,999 program or a
     // free live session. Existing Starter holders keep their app access.
-    // /programs/habit-builder 301-redirects to /programs/sharp-brain.
+    // /programs/habit-builder 301-redirects to /programs/quantum-speed-reading.
     checkout: [] as ProgramCheckout[],
     url: '/programs/habit-builder',
     status: 'closed',
@@ -341,14 +341,14 @@ const programsData = {
     id: 'residentialRetreat',
     name: 'Rishikesh Meditation Retreat',
     nameHi: 'ऋषिकेश मेडिटेशन रिट्रीट',
-    outcome: '4 days of deep meditation by the Ganga, guided in person by Dr. Kapil Dev Sharma.',
+    outcome: '5 days of deep meditation by the Ganga, guided in person by Dr. Kapil Dev Sharma.',
     audience: 'Adults wanting a fully in-person meditation retreat',
-    format: 'Residential · Rishikesh · 26–29 March 2027 · stay and food included',
-    prices: [{ label: 'Per person (stay + food)', amountInr: 24999 }],
-    checkout: [{ label: 'Reserve on WhatsApp', href: waLink('Hi Dr. Kapil, I want to reserve a place in the Rishikesh Retreat (26–29 March 2027, ₹24,999).') }],
+    format: 'Residential · Rishikesh · 14–19 March 2027 · stay and food included',
+    prices: [{ label: 'Per person (stay + food)', amountInr: 31000 }],
+    checkout: [{ label: 'Reserve on WhatsApp', href: waLink('Hi Dr. Kapil, I want to reserve a place in the Rishikesh Retreat (14–19 March 2027, ₹31,000).') }],
     url: '/rishikesh-retreat',
     status: 'active',
-    durationDays: 4 as number | null,
+    durationDays: 5 as number | null,
     pillar: 'meditation',
   },
   executiveWorkshop: {
@@ -431,11 +431,11 @@ const programsData = {
     id: 'franchise',
     name: 'Franchise & Trainer Partner Program',
     nameHi: 'फ्रैंचाइज़ व ट्रेनर पार्टनर प्रोग्राम',
-    outcome: 'Run your own Sharp Brain™ training business with a ready curriculum, platform and certification.',
+    outcome: 'Run your own Quantum Speed Reading training business with a ready curriculum, platform and certification.',
     audience: 'Educators, graduates and entrepreneurs',
     format: 'Application · 7-day certification · ongoing partner support',
     prices: [],
-    checkout: [{ label: 'Apply on WhatsApp', href: waLink('Hi Dr. Kapil, I want to apply to become a certified Sharp Brain trainer partner.') }],
+    checkout: [{ label: 'Apply on WhatsApp', href: waLink('Hi Dr. Kapil, I want to apply to become a certified Quantum Speed Reading trainer partner.') }],
     url: '/partner', // was /franchise-individual (301, legacyRedirects.ts)
     status: 'active',
     pillar: 'business',
@@ -446,13 +446,13 @@ const programsData = {
     nameHi: 'Mind Ur Mind App',
     outcome: 'Daily reading, focus and memory practice with progress tracking.',
     audience: 'Program participants and families',
-    format: 'Web app — included with the Sharp Brain 30-Day Program',
+    format: 'Web app — included with the Quantum Speed Reading 30-Day Program',
     // App subscription plans (Starter / Family Pro) are not sold (2 Oct 2026);
-    // /pricing 301-redirects to /programs/sharp-brain. Existing subscriptions
+    // /pricing 301-redirects to /programs/quantum-speed-reading. Existing subscriptions
     // are untouched.
     prices: [] as ProgramPrice[],
     checkout: [] as ProgramCheckout[],
-    url: '/programs/sharp-brain',
+    url: '/programs/quantum-speed-reading',
     status: 'hidden',
     pillar: 'brain',
   },
@@ -542,7 +542,7 @@ export const contact: Widen<typeof contactData> = contactData
 export const organisationsWorkedWith: readonly string[] = []
 
 /**
- * Sharp Brain formats that franchise / trainer partners may run — shown on
+ * Quantum Speed Reading formats that franchise / trainer partners may run — shown on
  * /franchise-individual when set (use the registry names, e.g.
  * programs.sharpBrainWorkshop.name).
  * TODO(content): not confirmed yet — do not guess.
@@ -550,7 +550,7 @@ export const organisationsWorkedWith: readonly string[] = []
 export const franchisePartnerFormats: readonly string[] | null = null
 
 /**
- * Sharp Brain Results Guarantee — the single wording used on the Sharp Brain
+ * Quantum Speed Reading Results Guarantee — the single wording used on the Quantum Speed Reading
  * page, the FAQs, the Refund & Cancellation Policy page and the test-offer
  * page, so the conditions can never differ between them (approved by the
  * founder, 8 Oct 2026). `conditions` + `retest` are the binding terms;
@@ -609,7 +609,7 @@ const qsrGuaranteeData = {
 export const qsrGuarantee: Widen<typeof qsrGuaranteeData> = qsrGuaranteeData
 
 /**
- * Sharp Brain 30-Day Program — batches, early-bird and the Reading Speed
+ * Quantum Speed Reading 30-Day Program — batches, early-bird and the Reading Speed
  * Test offer. All dates are IST and every price is decided on the server
  * (src/features/sharp-brain-enrol), never from the visitor's clock.
  *
@@ -681,9 +681,9 @@ export const PAGE_VIDEOS: Readonly<Record<PageVideoKey, PageVideoEntry>> = {
   // TODO(business): Dr. Kapil to send v7.webp
   welcome: { id: 'mgChcjYr7bo', name: 'Welcome', thumb: null, caption: { en: 'A welcome from Dr. Kapil', hi: 'डॉ. कपिल का स्वागत संदेश' } },
   // TODO(business): Dr. Kapil to send v8.webp
-  sharpBrain: { id: 'LPrime0Nl-s', name: 'Sharp Brain', thumb: null, caption: { en: 'Dr. Kapil on Sharp Brain', hi: 'Sharp Brain के बारे में डॉ. कपिल' } },
+  sharpBrain: { id: 'LPrime0Nl-s', name: 'Quantum Speed Reading', thumb: null, caption: { en: 'Dr. Kapil on Quantum Speed Reading', hi: 'Quantum Speed Reading के बारे में डॉ. कपिल' } },
   // TODO(business): Dr. Kapil to send v9.webp
-  partner: { id: 'HV2ytS0oyds', name: 'Partner', thumb: null, caption: { en: 'Dr. Kapil on the Sharp Brain Partner Program', hi: 'Sharp Brain पार्टनर प्रोग्राम के बारे में डॉ. कपिल' } },
+  partner: { id: 'HV2ytS0oyds', name: 'Partner', thumb: null, caption: { en: 'Dr. Kapil on the Quantum Speed Reading Partner Program', hi: 'Quantum Speed Reading पार्टनर प्रोग्राम के बारे में डॉ. कपिल' } },
 }
 
 /**
@@ -756,7 +756,7 @@ export const SESSION_PLAN_PRICES: Record<SessionPlanId, { feeInr: number; perSes
   mentorship: { feeInr: 69999, perSessionInr: 1458 },
 }
 
-/** Sharp Brain's two offers — the one place these prices are written. */
+/** Quantum Speed Reading's two offers — the one place these prices are written. */
 /**
  * The ₹1,000-off offer after a valid Reading & Memory Test. Turned off by
  * the owner (Nov 2026): the Live batch is one flat price. Offers already

@@ -11,7 +11,7 @@ import { MemoryMethodIdSchema } from '../types/MemoryMethod'
 
 // Memory Mode™ Sprint-1, extended Sprint ALS-15. Learning Mode
 // Registration + Learning Mode Loader + Session Creation, composed
-// exactly like Quantum Speed Reading™'s own `startReadingSession.ts` —
+// exactly like Quantum Speed Reading's own `startReadingSession.ts` —
 // register this mode against a fresh LSE-4 registry, load the real,
 // already-built ULO for `documentId` (never build one — no new parser,
 // no new AI call), and delegate entirely to LSE-4's own

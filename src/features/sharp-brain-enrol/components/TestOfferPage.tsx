@@ -12,7 +12,7 @@ import { BatchCheckout, Countdown, PriceLine, SharpBrainPricingProvider, useNext
 const copy = {
   en: {
     eyebrow: "Your Free Reading & Memory Test offer",
-    title: (discount: string) => `${discount} off the Sharp Brain 30-Day Program`,
+    title: (discount: string) => `${discount} off the Quantum Speed Reading 30-Day Program`,
     unlocked: (price: string, regular: string) => `${price} instead of ${regular}. Choose your batch and enrol.`,
     valid: "Valid for:",
     expiredTitle: "This offer has ended",
@@ -21,7 +21,7 @@ const copy = {
   },
   hi: {
     eyebrow: "आपका मुफ़्त Reading और Memory Test ऑफ़र",
-    title: (discount: string) => `Sharp Brain 30-दिवसीय प्रोग्राम पर ${discount} की छूट`,
+    title: (discount: string) => `Quantum Speed Reading 30-दिवसीय प्रोग्राम पर ${discount} की छूट`,
     unlocked: (price: string, regular: string) => `${regular} की जगह ${price}। अपना बैच चुनें और जुड़ें।`,
     valid: "बचा समय:",
     expiredTitle: "यह ऑफ़र ख़त्म हो चुका है",
@@ -63,7 +63,7 @@ export default function TestOfferPage({
             <BatchCheckout location={offer !== null ? "offer_page" : "offer_page_expired"} showPerDay />
           </div>
         </SharpBrainPricingProvider>
-        <Link href="/programs/sharp-brain" className="mt-6 inline-block text-[14px] font-semibold text-gold hover:underline">
+        <Link href="/programs/quantum-speed-reading" className="mt-6 inline-block text-[14px] font-semibold text-gold hover:underline">
           {c.program}
         </Link>
         <GuaranteeBadge className="mt-6" />

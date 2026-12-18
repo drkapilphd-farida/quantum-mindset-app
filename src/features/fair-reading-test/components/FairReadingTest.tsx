@@ -258,7 +258,7 @@ function ResultView({ result, results, firstName, onContinue }: { result: FairRe
     if (!pair?.after) return
     const { before, after } = pair
     const blob = await drawBeforeAfterCard({
-      brand: 'Sharp Brain',
+      brand: 'Quantum Speed Reading',
       title: t('training.fairTest.cardTitle'),
       firstName,
       beforeLabel: before.day === 1 || before.day === null ? t('training.fairTest.day1') : t('training.fairTest.baselineOnDay', { day: before.day }),

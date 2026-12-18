@@ -12,7 +12,7 @@ import { attributionNotes } from './attribution'
 import { findUpcomingBatch, priceForBatch } from './batches'
 import { PROGRAM_NOTE, activeOffer, discountsChargeable, enrolConfig, getTestOffer, pricingSnapshot, resolveNow, type PricingSnapshot } from './server'
 
-// Sharp Brain checkout. The browser only says which batch (and, from the
+// Quantum Speed Reading checkout. The browser only says which batch (and, from the
 // test-offer page, which offer) and which plan; the price is always decided
 // here from the server clock and the plan, and the Razorpay link is created here.
 // Self-paced (₹2,999) has no batch: it starts the moment it is paid.
@@ -94,7 +94,7 @@ export async function startSharpBrainCheckout(input: unknown): Promise<CheckoutR
   const link = await createPaymentLink(
     {
       amountInr: price.amountInr,
-      description: `Sharp Brain 30-Day Program — batch starting ${batch.start}`,
+      description: `Quantum Speed Reading 30-Day Program — batch starting ${batch.start}`,
       notes: {
         program: PROGRAM_NOTE,
         plan: 'live',
@@ -123,7 +123,7 @@ async function startSelfPacedCheckout(email: string, name: string | undefined, a
   const link = await createPaymentLink(
     {
       amountInr: SHARP_BRAIN_PRICES.selfPacedInr,
-      description: 'Sharp Brain 30-Day Program — Self-paced',
+      description: 'Quantum Speed Reading 30-Day Program — Self-paced',
       notes: { program: PROGRAM_NOTE, plan: 'self_paced', ...attribution },
       expireAtMs: Date.now() + 24 * 60 * 60_000,
       customerEmail: email,

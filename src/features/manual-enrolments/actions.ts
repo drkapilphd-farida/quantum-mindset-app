@@ -9,7 +9,7 @@ import { currentAdminEmail } from '@/features/live-classes/admin/data'
 import { normaliseEmail, PAYMENT_MODES, todayIst } from './rules'
 import { PLAN_TYPES } from '@/features/sharp-brain-plans/rules'
 
-// Admin-only: record a Sharp Brain 30-Day Program payment taken by GPay, cash
+// Admin-only: record a Quantum Speed Reading 30-Day Program payment taken by GPay, cash
 // or bank transfer, and give access. If the learner hasn't signed up yet, the
 // existing sign-up routine claims the payment (same as a Razorpay payment).
 

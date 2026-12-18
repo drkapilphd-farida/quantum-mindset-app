@@ -8,7 +8,7 @@ import { buildAdvanceEvents } from '../internal/buildAdvanceEvents'
 // Adaptive Learning Runtime™ (LSE-2) — QSR Sprint-1 amendment. Runtime
 // Decision Engine — Previous. Added to this locked layer only once a
 // real production sprint needed real backward navigation — both the
-// Quantum Speed Reading™ architecture review and its Final Lock document
+// Quantum Speed Reading architecture review and its Final Lock document
 // explicitly deferred this exact capability, naming "real usage evidence"
 // as the trigger for reopening LSE-2 rather than approximating it at a
 // higher layer (which would have meant a Learning Mode quietly

@@ -10,7 +10,7 @@ import { FLASH_INTELLIGENCE_MODULE } from '@/features/flash-intelligence/flashIn
 import { isExerciseOpenInPlan } from '@/features/thirty-day-curriculum/planExerciseAccess'
 
 export const metadata: Metadata = {
-  title: 'Progressive Chunk Reading — Sharp Brain Lab',
+  title: 'Progressive Chunk Reading — Quantum Speed Reading Lab',
   description: 'Word groups appear automatically, in flow — read naturally, then answer two quick recognition questions per block.',
   robots: { index: false, follow: false },
 }

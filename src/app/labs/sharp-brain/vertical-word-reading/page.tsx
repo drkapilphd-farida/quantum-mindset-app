@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { VerticalWordReadingExperience } from '@/features/vertical-word-reading/components/VerticalWordReadingExperience'
 
 export const metadata: Metadata = {
-  title: 'Vertical Word Reading — Sharp Brain Lab',
+  title: 'Vertical Word Reading — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

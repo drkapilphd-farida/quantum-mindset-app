@@ -59,7 +59,7 @@ export function JourneyHero({
     <div className="animate-in fade-in rounded-3xl border bg-card p-8 text-center shadow-md duration-(--duration-slow) ease-out sm:p-10">
       <p className="text-sm text-muted-foreground">{greeting}</p>
       <h1 className="mt-1 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-        Sharp Brain™
+        Quantum Speed Reading
       </h1>
 
       {isJourneyComplete || currentStageTitle === null ? (
@@ -89,8 +89,8 @@ export function JourneyHero({
           </div>
 
           <Button asChild size="lg" className="mt-8 min-w-[220px] rounded-full shadow-sm">
-            <Link href={currentStageRequiresPro ? '/programs/sharp-brain#enrol' : continueHref}>
-              {currentStageRequiresPro ? 'Join the Sharp Brain Program' : 'Continue Your Journey'}
+            <Link href={currentStageRequiresPro ? '/programs/quantum-speed-reading#enrol' : continueHref}>
+              {currentStageRequiresPro ? 'Join the Quantum Speed Reading Program' : 'Continue Your Journey'}
             </Link>
           </Button>
 

@@ -2,7 +2,7 @@
 // mode-agnostic runtime/persistence/orchestration layer sitting between
 // LSE-2/LSE-3/LSE-4/ULO and any individual Learning Mode's own feature
 // (`quantum-speed-reading-runtime`, `memory-mode-runtime`, …). Extracted
-// from Quantum Speed Reading™'s own Sprint-1 implementation once it
+// from Quantum Speed Reading's own Sprint-1 implementation once it
 // became clear a second Learning Mode needed the exact same mechanics —
 // no duplicate runtime, session engine, persistence, or AI pipeline.
 export type { ModeChunkView, ModeSessionActionResult, ModeWorkspaceInitialState } from './types'

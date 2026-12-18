@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { WordFlashGridExperience } from '@/features/word-flash-grid/components/WordFlashGridExperience'
 
 export const metadata: Metadata = {
-  title: 'Word Flash Grid — Sharp Brain Lab',
+  title: 'Word Flash Grid — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

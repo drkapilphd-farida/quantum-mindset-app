@@ -5,7 +5,7 @@ import { createSupabaseSessionPersistenceAdapter } from '../persistence/createSu
 import { SessionIdSchema } from '../types/schemas'
 import type { GetReadingProgressResult } from '../types/GetReadingProgressResult'
 
-// Quantum Speed Reading™ Production Sprint-1. Analytics — reuses LSE-3's
+// Quantum Speed Reading Production Sprint-1. Analytics — reuses LSE-3's
 // own real, already-persisted `SessionSnapshot.completionPercentage`/
 // `metrics` directly. No runtime restoration/replay here — a pure
 // progress read never needs to reconstruct the live `AdaptiveRuntimeState`,

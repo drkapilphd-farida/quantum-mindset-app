@@ -48,7 +48,7 @@ export default function HomeProof(): React.JSX.Element {
 
         <div id={`proof-panel-${tab}`} role="tabpanel" aria-labelledby={`proof-tab-${tab}`} className="mt-8">
           {tab === "learning" ? (
-            // Phase 4.5: the 7 new Sharp Brain Shorts replace the older learning reviews.
+            // Phase 4.5: the 7 new Quantum Speed Reading Shorts replace the older learning reviews.
             <VideoReviewGrid videos={SHARP_BRAIN_REVIEW_CARDS} aspectRatioClassName="aspect-[9/16]" gridClassName={SHARP_BRAIN_REVIEW_GRID_CLASS} />
           ) : (
             <VideoReviewGrid videos={RETREAT_VIDEO_REVIEWS} />

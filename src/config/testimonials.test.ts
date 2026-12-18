@@ -32,7 +32,7 @@ describe('homepage Learning video reviews', () => {
     }
   })
 
-  it('never lists the workshop videos as Sharp Brain reviews', () => {
+  it('never lists the workshop videos as Quantum Speed Reading reviews', () => {
     expect(videoTestimonialsForProgram('sharpBrain')).toHaveLength(0)
     expect(videoTestimonialsForProgram('workshops')).toHaveLength(6)
   })

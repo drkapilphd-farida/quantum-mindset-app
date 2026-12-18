@@ -1,6 +1,6 @@
 import type { ReadingUnit } from '@/features/reading-engine/types'
 
-// Sentence Reading Mode™ dataset — Quantum Speed Reading™ V2, Master Reading
+// Sentence Reading Mode™ dataset — Quantum Speed Reading V2, Master Reading
 // Engine mode #3. Deliberately its own folder/content, separate from the
 // unrelated, protected V1 "Sentence Reading™" exercise (whose files live
 // inline inside src/features/quantum-speed-reading/, e.g.

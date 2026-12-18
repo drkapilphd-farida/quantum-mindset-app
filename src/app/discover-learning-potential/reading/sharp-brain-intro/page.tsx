@@ -4,8 +4,8 @@ import { QuantumSpeedReadingIntroExperience } from './components/QuantumSpeedRea
 import { brand } from '@/config/site.config'
 
 export const metadata: Metadata = {
-  title: `Sharp Brain™ — ${brand.name}`,
-  description: 'A motivational bridge from Reading Discovery into your Sharp Brain™ journey.',
+  title: `Quantum Speed Reading — ${brand.name}`,
+  description: 'A motivational bridge from Reading Discovery into your Quantum Speed Reading journey.',
 }
 
 // Sprint-2.5 FIX-08 — a real, dedicated placeholder screen (per your own

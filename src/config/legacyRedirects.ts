@@ -1,6 +1,6 @@
 // Permanent 301 redirects for renamed URLs — loaded by next.config.ts.
 //
-// site-rebuild Phase 5B: "Quantum Speed Reading" was renamed Sharp Brain™,
+// site-rebuild Phase 5B: the program was renamed (Sharp Brain in Oct 2026, back to Quantum Speed Reading in Dec 2026),
 // and the word "Quantum" was removed from every visible URL. Old links
 // (bookmarks, ads, WhatsApp messages, emails, app deep links built from
 // saved exercise IDs) keep working through these redirects. Specific paths
@@ -43,19 +43,20 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   { source: '/telepathy-online-workshop', destination: '/21-day-retreat', statusCode: 301 },
   { source: '/telepathy-online-workshop/:path*', destination: '/21-day-retreat', statusCode: 301 },
   // The ₹99 Starter / Habit Builder is closed to new buyers (2026-09-29):
-  // its landing page now leads to the one Sharp Brain program.
-  { source: '/programs/habit-builder', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/habit-builder/:path*', destination: '/programs/sharp-brain', statusCode: 301 },
+  // its landing page now leads to the one Quantum Speed Reading program.
+  { source: '/programs/habit-builder', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  { source: '/programs/habit-builder/:path*', destination: '/programs/quantum-speed-reading', statusCode: 301 },
   // Marketing: the program page (and its sub-pages such as the speed test)
   // /pricing retired (2 Oct 2026): app subscription plans (Starter / Family Pro) are not sold.
-  { source: '/pricing', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/quantum-speed-reading-mumbai', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/quantum-speed-reading', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/quantum-speed-reading/:path*', destination: '/programs/sharp-brain/:path*', statusCode: 301 },
+  { source: '/pricing', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  { source: '/programs/quantum-speed-reading-mumbai', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  // Renamed from Sharp Brain: the old URL (and every sub-path, e.g. /speed-test, /offer/<id>) → the new one.
+  { source: '/programs/sharp-brain', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  { source: '/programs/sharp-brain/:path*', destination: '/programs/quantum-speed-reading/:path*', statusCode: 301 },
   // App: exercises whose slug itself changed (old base and new base)
   ...exerciseRedirects('/labs/quantum-speed-reading'),
   ...exerciseRedirects('/labs/sharp-brain'),
-  // Eye-movement and staring drills removed from Sharp Brain (Oct 2026):
+  // Eye-movement and staring drills removed from Quantum Speed Reading (Oct 2026):
   // old links land on the current Focus Warm-ups menu.
   ...['saccadic-eye-jump', 'peripheral-expanding-circle', 'after-image-gazing', 'brain-gym-circuit'].map((slug) => ({
     source: `/labs/sharp-brain/${slug}`,

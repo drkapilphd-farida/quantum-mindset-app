@@ -23,7 +23,7 @@ export type PartnerApplicationNotification = {
 
 export function applicantReplyText(name: string): string {
   return [
-    `Namaste ${name}, thank you for applying to the Sharp Brain Partner Program.`,
+    `Namaste ${name}, thank you for applying to the Quantum Speed Reading Partner Program.`,
     `Here is my 3-minute video: ${PARTNER_VIDEO_LINK}`,
     `Book your 30-minute meeting here: ${PARTNER_BOOKING_LINK}`,
     `— Dr. Kapil Dev Sharma`,
@@ -47,7 +47,7 @@ export async function sendPartnerApplicationNotification(lead: PartnerApplicatio
     to: notifyEmail,
     subject: `[${lead.tag}] New partner application — ${lead.name} (${lead.city})`,
     text: [
-      `New Sharp Brain Partner application (/partner) — tag ${lead.tag}`,
+      `New Quantum Speed Reading Partner application (/partner) — tag ${lead.tag}`,
       ``,
       `Name: ${lead.name}`,
       `WhatsApp: ${lead.phone}`,

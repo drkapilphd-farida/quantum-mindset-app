@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { DotMemoryGridExperience } from '@/features/dot-memory-grid/components/DotMemoryGridExperience'
 
 export const metadata: Metadata = {
-  title: 'Dot Memory Grid — Sharp Brain Lab',
+  title: 'Dot Memory Grid — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

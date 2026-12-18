@@ -5,7 +5,7 @@ import type { SessionType } from '@/core/universal-learning-engine/universal-lea
 import { createSupabaseSessionPersistenceAdapter } from '../persistence/createSupabaseSessionPersistenceAdapter'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved and renamed from Quantum Speed Reading™'s own
+// Moved and renamed from Quantum Speed Reading's own
 // `actions/findReadingSessionForDocument.ts` (Sprint-2) — "Smart Resume":
 // does a learner already have a session, of a given mode, for this
 // document? `sessionType` is now an explicit parameter (the underlying

@@ -44,7 +44,7 @@ function parseMemoryMethod(value: string | null): MemoryMethodId | null {
 
 // Memory Mode™ Sprint-2 — Memory Learning Workspace. The one client-side
 // orchestrator every Memory sub-component reports to, structurally
-// mirroring Quantum Speed Reading™'s own `ReadingWorkspace.tsx`: every
+// mirroring Quantum Speed Reading's own `ReadingWorkspace.tsx`: every
 // transition comes from a real Server Action's real return value, never a
 // client-side guess; `useTransition`'s own `pending` remains this
 // component's one loading-state source. Presentation only — no new

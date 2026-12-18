@@ -156,9 +156,9 @@ export async function QsrDashboard({ view }: QsrDashboardProps): Promise<React.J
           Transformer is the anchor target for Choose Your Path's
           "Upload & Learn" card (/dashboard#upload-document), the direct,
           one-click destination for uploading a document from onboarding.
-          QSR-Bundled Access (see the "Upload & Learn / Sharp Brain bundle"
+          QSR-Bundled Access (see the "Upload & Learn / Quantum Speed Reading bundle"
           task) — no longer its own separate ₹499/mo product; it's
-          included in the 30-Day Sharp Brain Masterclass, the exact same access
+          included in the 30-Day Quantum Speed Reading Masterclass, the exact same access
           check every curriculum day already gates on. The widget itself
           (AIDocumentTransformerWidget) shows the real ₹9,999 paywall
           modal for a non-pro user — no separate pricing chip needed here

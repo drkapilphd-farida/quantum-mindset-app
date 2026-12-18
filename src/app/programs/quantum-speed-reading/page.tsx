@@ -36,7 +36,7 @@ const description =
 export const metadata: Metadata = withLanguageAlternates(
   buildPageMetadata({
     path: programs.sharpBrain.url,
-    title: 'Sharp Brain™ — 30-Day Brain Skills Program for Focus, Memory & Reading | Mind Ur Mind',
+    title: 'Quantum Speed Reading — 30-Day Brain Skills Program for Focus, Memory & Reading | Mind Ur Mind',
     description,
     ownOgImage: true,
   }),
@@ -50,7 +50,7 @@ type Props = { searchParams: Promise<{ lang?: string | string[] }> }
 // clock (SharpBrainPricingProvider).
 export const revalidate = 60
 
-// Sharp Brain™ — Phase 6B: two offers on one page (live batch ₹8,999 via the
+// Quantum Speed Reading — Phase 6B: two offers on one page (live batch ₹8,999 via the
 // existing checkout, self-paced ₹2,999 via a Razorpay payment link).
 // English by default, Hindi at ?lang=hi (the language comes from the URL).
 // Section order: see SharpBrainSections.tsx.
@@ -60,7 +60,7 @@ export default async function SharpBrainPage({ searchParams }: Props): Promise<R
   const languageLink = lang === 'hi' ? { label: 'English', href: path } : { label: 'हिंदी', href: `${path}?lang=hi` }
   const faqSchema = buildFaqPageSchema(sharpBrainCopy[lang].faq.items)
   const courseSchema = buildCourseSchema({
-    name: 'Sharp Brain™ — 30-Day Brain Skills Program',
+    name: 'Quantum Speed Reading — 30-Day Brain Skills Program',
     description,
     url: absoluteUrl(programs.sharpBrain.url),
     audienceType: 'School and college students, competitive-exam aspirants, working professionals and parents',

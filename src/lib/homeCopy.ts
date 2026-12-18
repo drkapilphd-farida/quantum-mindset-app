@@ -24,7 +24,7 @@ export type ProblemCard = {
   pillar: string
   pain: string
   audience: string
-  /** `livePrice`: the price line is the server-decided Sharp Brain price (early-bird / regular + next batch). */
+  /** `livePrice`: the price line is the server-decided Quantum Speed Reading price (early-bird / regular + next batch). */
   programs: { name: string; href: string; priceLine: string | null; livePrice?: boolean }[]
   cta: { label: string; href: string }
   extras: { label: string; href: string }[]
@@ -53,7 +53,7 @@ const en: HomeCopy = {
         pain: '“I read a page and can’t recall it.” / “My focus breaks in minutes.”',
         audience: 'For school & college students, exam aspirants and working professionals — parents can enrol their child',
         programs: [{ name: programs.sharpBrain.name, href: programs.sharpBrain.url, priceLine: qsrFrom === null ? null : `${inr(qsrFrom)} one-time`, livePrice: true }],
-        cta: { label: 'See Sharp Brain™', href: programs.sharpBrain.url },
+        cta: { label: 'See Quantum Speed Reading', href: programs.sharpBrain.url },
         extras: [{ label: 'Take the free Reading & Memory Test →', href: '/reading-memory-test' }],
         note: 'Read faster with understanding. Focus longer. Remember more. — 7 live classes + daily app practice, measured from your own Day 1 to Day 30.',
       },
@@ -140,7 +140,7 @@ const en: HomeCopy = {
   organisations: {
     eyebrow: 'For organisations',
     title: 'Brain performance training for teams and schools',
-    desc: 'Workshops on focus, stress and clear decision-making for corporate teams, and Sharp Brain for Schools — focus, memory, smart reading and mobile discipline for students.',
+    desc: 'Workshops on focus, stress and clear decision-making for corporate teams, and Quantum Speed Reading for Schools — focus, memory, smart reading and mobile discipline for students.',
     ctaCorporate: 'For Corporate Teams',
     ctaSchools: 'For Schools',
   },
@@ -154,24 +154,24 @@ const en: HomeCopy = {
       },
       {
         question: 'Which program is right for me?',
-        answer: `Reading, focus and memory → Sharp Brain (from ₹499: 2-day online workshop ₹499, Self-paced ₹2,999, Live online ₹4,999, Offline workshop with EEG ₹8,999). Stress, overthinking and sleep → the 21-Day Online Retreat (₹9,999). Something personal — anxiety, mindset, performance or a spiritual practice → ${programs.oneOnOneCoaching.name}, starting with a ₹1,100 Clarity Session. Not sure? Take a free test or message us on WhatsApp.`,
+        answer: 'Stress, overthinking, energy, spiritual growth → the 21-Day Online Retreat. Reading, focus, memory → Quantum Speed Reading. Personal one-to-one help → Personal Sessions.',
       },
       {
         question: 'Is this science-based or spiritual?',
         answer:
-          'Both, clearly separated. Sharp Brain is science-backed training — reading, attention and memory methods, measured from your own Day 1. Spiritual practices such as aura reading, chakra activation and meditation are offered only in 1-on-1 Personal Sessions. None of it is therapy or medical care; if you are under a doctor’s care or in crisis, please consult a licensed professional.',
+          "Both. Quantum Speed Reading works on reading, focus and memory. The 21-Day Retreat covers calm mind, energy and deep spiritual practice in a live group. Personal Sessions are for one-to-one guidance. This is not therapy or medical care.",
       },
       {
         question: 'Online or offline?',
-        answer: 'Sharp Brain is online: the app plus 7 classes — live on Zoom in the Live batch, recorded in Self-paced. Personal Sessions are online or in person.',
+        answer: 'Quantum Speed Reading is online: the app plus 7 classes — live on Zoom in the Live batch, recorded in Self-paced. Personal Sessions are online or in person.',
       },
       {
         question: 'Hindi or English?',
-        answer: 'Sharp Brain classes are taught in simple Hindi with English terms. For Personal Sessions, tell us your preferred language when you enquire.',
+        answer: 'Quantum Speed Reading classes are taught in simple Hindi with English terms. For Personal Sessions, tell us your preferred language when you enquire.',
       },
       {
         question: 'What about refunds?',
-        answer: `Each program’s terms are on our Refund & Cancellation Policy page. Sharp Brain Live online: if you are not satisfied after the first 2 classes, you get a full refund. 21-Day Online Retreat: full refund if you cancel before the first class.`,
+        answer: '21-Day Retreat: attend the first 2 days. If you are not satisfied, tell us on WhatsApp before the third class and get your full fee back.',
       },
       {
         question: 'How do I contact you?',
@@ -192,7 +192,7 @@ const hi: HomeCopy = {
         pain: '“पूरा पेज पढ़ता हूं, पर याद नहीं रहता।” / “कुछ ही मिनटों में ध्यान भटक जाता है।”',
         audience: 'स्कूल-कॉलेज के विद्यार्थियों, परीक्षा की तैयारी करने वालों और कामकाजी लोगों के लिए — अभिभावक अपने बच्चे का नामांकन कर सकते हैं',
         programs: [{ name: programs.sharpBrain.nameHi, href: programs.sharpBrain.url, priceLine: qsrFrom === null ? null : `${inr(qsrFrom)} एकमुश्त`, livePrice: true }],
-        cta: { label: 'Sharp Brain™ देखें', href: programs.sharpBrain.url },
+        cta: { label: 'Quantum Speed Reading देखें', href: programs.sharpBrain.url },
         extras: [{ label: 'मुफ़्त Reading और Memory Test दें →', href: '/reading-memory-test' }],
         note: 'तेज़ पढ़ें, समझ के साथ। ज़्यादा देर फोकस करें। ज़्यादा याद रखें। — 7 लाइव क्लासेस + रोज़ ऐप अभ्यास, Day 1 से Day 30 तक नापा हुआ।',
       },
@@ -279,7 +279,7 @@ const hi: HomeCopy = {
   organisations: {
     eyebrow: 'संस्थाओं के लिए',
     title: 'टीमों और स्कूलों के लिए ब्रेन परफॉर्मेंस ट्रेनिंग',
-    desc: 'कॉर्पोरेट टीमों के लिए फोकस, तनाव और स्पष्ट निर्णय पर वर्कशॉप, और स्कूलों के लिए Sharp Brain — विद्यार्थियों के लिए फोकस, मेमोरी, स्मार्ट रीडिंग और मोबाइल डिसिप्लिन।',
+    desc: 'कॉर्पोरेट टीमों के लिए फोकस, तनाव और स्पष्ट निर्णय पर वर्कशॉप, और स्कूलों के लिए Quantum Speed Reading — विद्यार्थियों के लिए फोकस, मेमोरी, स्मार्ट रीडिंग और मोबाइल डिसिप्लिन।',
     ctaCorporate: 'कॉर्पोरेट टीमों के लिए',
     ctaSchools: 'स्कूलों के लिए',
   },
@@ -293,24 +293,24 @@ const hi: HomeCopy = {
       },
       {
         question: 'मेरे लिए कौन सा प्रोग्राम सही है?',
-        answer: `पढ़ना, ध्यान और याददाश्त → Sharp Brain (₹499 से: 2 दिन ऑनलाइन वर्कशॉप ₹499, सेल्फ़-पेस्ड ₹2,999, लाइव ऑनलाइन ₹4,999, EEG के साथ ऑफ़लाइन वर्कशॉप ₹8,999)। तनाव, ओवरथिंकिंग और नींद → 21-Day Online Retreat (₹9,999)। कुछ निजी — एंग्ज़ायटी, माइंडसेट, परफ़ॉर्मेंस या आध्यात्मिक साधना → ${programs.oneOnOneCoaching.nameHi}, शुरुआत ₹1,100 के क्लैरिटी सेशन से। पक्का नहीं? मुफ़्त टेस्ट दीजिए या WhatsApp पर मैसेज कीजिए।`,
+        answer: 'तनाव, ओवरथिंकिंग, energy, spiritual growth → 21-Day Online Retreat। पढ़ना, focus, memory → Quantum Speed Reading। निजी 1-on-1 मदद → Personal Sessions।',
       },
       {
         question: 'यह विज्ञान-आधारित है या आध्यात्मिक?',
         answer:
-          'दोनों, साफ़ तौर पर अलग-अलग। Sharp Brain विज्ञान पर आधारित प्रशिक्षण है — रीडिंग, ध्यान और याददाश्त के तरीके, आपके अपने Day 1 से नापे गए। ऑरा रीडिंग, चक्र एक्टिवेशन और मेडिटेशन जैसी आध्यात्मिक साधनाएँ सिर्फ़ 1-on-1 पर्सनल सेशन में होती हैं। इनमें से कुछ भी थेरेपी या मेडिकल इलाज नहीं है; अगर आपका इलाज चल रहा है या आप संकट में हैं, तो कृपया किसी लाइसेंस-प्राप्त पेशेवर से सलाह लें।',
+          'दोनों। Quantum Speed Reading पढ़ने, focus और memory पर काम करता है। 21-Day Retreat में शांत मन, energy और गहरा spiritual अभ्यास live group में होता है। Personal Sessions 1-on-1 guidance के लिए हैं। यह therapy या medical इलाज नहीं है।',
       },
       {
         question: 'ऑनलाइन या ऑफलाइन?',
-        answer: 'Sharp Brain ऑनलाइन है: ऐप और 7 क्लास — लाइव बैच में Zoom पर लाइव, सेल्फ़-पेस्ड में रिकॉर्डेड। पर्सनल सेशन ऑनलाइन या आमने-सामने होते हैं।',
+        answer: 'Quantum Speed Reading ऑनलाइन है: ऐप और 7 क्लास — लाइव बैच में Zoom पर लाइव, सेल्फ़-पेस्ड में रिकॉर्डेड। पर्सनल सेशन ऑनलाइन या आमने-सामने होते हैं।',
       },
       {
         question: 'हिंदी या अंग्रेज़ी?',
-        answer: 'Sharp Brain की क्लास आसान हिंदी में होती हैं, ज़रूरी अंग्रेज़ी शब्दों के साथ। पर्सनल सेशन के लिए enquiry में अपनी भाषा बता दीजिए।',
+        answer: 'Quantum Speed Reading की क्लास आसान हिंदी में होती हैं, ज़रूरी अंग्रेज़ी शब्दों के साथ। पर्सनल सेशन के लिए enquiry में अपनी भाषा बता दीजिए।',
       },
       {
         question: 'रिफंड के बारे में?',
-        answer: `हर प्रोग्राम की शर्तें हमारी रिफंड व कैंसिलेशन नीति पेज पर हैं। Sharp Brain लाइव ऑनलाइन: पहली 2 क्लास के बाद संतुष्ट न हों तो पूरा पैसा वापस। 21 दिन का ऑनलाइन रिट्रीट: पहली क्लास से पहले रद्द करने पर पूरा पैसा वापस।`,
+        answer: '21-Day Retreat: पहले 2 दिन की classes कीजिए। अगर संतुष्ट नहीं हैं, तो तीसरी class से पहले WhatsApp पर बताइए, पूरी fee वापस।',
       },
       {
         question: 'आपसे संपर्क कैसे करें?',

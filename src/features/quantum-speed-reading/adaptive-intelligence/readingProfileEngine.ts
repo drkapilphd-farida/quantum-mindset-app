@@ -1,4 +1,4 @@
-// Reading Profile — Sprint 4 of Quantum Speed Reading™. Pure functions over
+// Reading Profile — Sprint 4 of Quantum Speed Reading. Pure functions over
 // the full session history; nothing here mutates or persists — the profile
 // is recomputed fresh from source-of-truth history every time it's needed.
 

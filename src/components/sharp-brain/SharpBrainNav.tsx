@@ -8,7 +8,7 @@ import type { NavLink } from "@/config/navigation";
 // Site-wide header; the header button leads to the batch picker (#enrol).
 // On the program page the button is a same-page hash (keeps ?lang=hi) and
 // the page passes its own English / हिंदी link.
-export default function SharpBrainNav({ enrolHref = "/programs/sharp-brain#enrol", languageLink }: { enrolHref?: string; languageLink?: NavLink } = {}): React.JSX.Element {
+export default function SharpBrainNav({ enrolHref = "/programs/quantum-speed-reading#enrol", languageLink }: { enrolHref?: string; languageLink?: NavLink } = {}): React.JSX.Element {
   const { lang } = useLanguage();
   return (
     <SiteNav

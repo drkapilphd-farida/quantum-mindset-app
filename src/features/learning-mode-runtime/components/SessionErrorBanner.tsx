@@ -5,7 +5,7 @@ type SessionErrorBannerProps = {
 }
 
 // Shared Learning Runtime — Memory Mode™ Sprint-2 shared-extraction.
-// Moved from Quantum Speed Reading™'s own `components/ReadingErrorBanner.tsx`
+// Moved from Quantum Speed Reading's own `components/ReadingErrorBanner.tsx`
 // (Sprint-2) — already fully mode-agnostic, taking only a plain message.
 // Every real failure a session-lifecycle Server Action can return (an
 // illegal transition, a session/ULO that could not be found, a save

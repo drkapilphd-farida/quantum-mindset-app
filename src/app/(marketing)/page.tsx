@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     'competitive exam study techniques',
     'reading and memory test India',
     'memory test India',
-    'sharp brain program online',
+    'quantum speed reading program online',
     'Dr. Kapil Dev Sharma',
     '21 day online meditation retreat',
   ],
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 // The Mumbai in-person workshop banner (previously rendered here via
 // HomeMumbaiWorkshopFeature) is removed from the homepage entirely per
 // that task — the component file and its own page
-// (/programs/sharp-brain) are untouched and still
+// (/programs/quantum-speed-reading) are untouched and still
 // directly reachable, just not linked from here until the batch is
 // confirmed. HomeGalleryGlimpse is still not rendered here (unrelated to
 // this pass — see the prior architecture note this replaces).

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { sharpBrainCopy } from './sharpBrainCopy'
 import { qsrGuarantee } from '@/config/site.config'
 
-// Owner (Nov 2026): EEG brain test in the Sharp Brain Live batch only, offline.
-describe('Sharp Brain Live — EEG brain test', () => {
+// Owner (Nov 2026): EEG brain test in the Quantum Speed Reading Live batch only, offline.
+describe('Quantum Speed Reading Live — EEG brain test', () => {
   for (const lang of ['en', 'hi'] as const) {
     const t = sharpBrainCopy[lang].offers.table
     it(`${lang}: sits right after the 7 classes, Live only, offline`, () => {
@@ -19,11 +19,11 @@ describe('Sharp Brain Live — EEG brain test', () => {
   it('uses the owner’s wording', () => {
     expect(sharpBrainCopy.hi.offers.table.rows[1]?.card).toEqual({
       text: '🧠 EEG ब्रेन टेस्ट — Day 1 और Day 30 पर (EEG हेडबैंड से) — अपने फ़ोकस का बदलाव ग्राफ़ में देखें',
-      note: 'ऑफ़लाइन — आमने-सामने की वर्कशॉप में। ऑनलाइन छात्रों के लिए Day 1 और Day 30 का Sharp Brain टेस्ट।',
+      note: 'ऑफ़लाइन — आमने-सामने की वर्कशॉप में। ऑनलाइन छात्रों के लिए Day 1 और Day 30 का Quantum Speed Reading टेस्ट।',
     })
     expect(sharpBrainCopy.en.offers.table.rows[1]?.card).toEqual({
       text: '🧠 EEG Brain Test on Day 1 & Day 30 (EEG headband) — see your focus change on a graph',
-      note: 'Offline, at in-person workshops. Online students take the regular Day 1 & Day 30 Sharp Brain test.',
+      note: 'Offline, at in-person workshops. Online students take the regular Day 1 & Day 30 Quantum Speed Reading test.',
     })
     const faq = sharpBrainCopy.hi.faq.items.find((item) => item.question === 'EEG ब्रेन टेस्ट क्या है?')
     expect(faq?.answer).toBe(

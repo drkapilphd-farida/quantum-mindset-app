@@ -64,10 +64,21 @@ describe('legacy redirects', () => {
   })
 })
 
+describe('Sharp Brain renamed back to Quantum Speed Reading', () => {
+  it('301s the old program URL and every sub-path to the new one', () => {
+    expect(find('/programs/sharp-brain')?.destination).toBe('/programs/quantum-speed-reading')
+    expect(find('/programs/sharp-brain/:path*')?.destination).toBe('/programs/quantum-speed-reading/:path*')
+  })
+  it('has no redirect from the new URL (no loop)', () => {
+    expect(find('/programs/quantum-speed-reading')).toBeUndefined()
+    expect(find('/programs/quantum-speed-reading/:path*')).toBeUndefined()
+  })
+})
+
 describe('Starter closed to new buyers', () => {
-  it('sends the old Starter landing page and its sub-paths to the Sharp Brain program', () => {
-    expect(find('/programs/habit-builder')?.destination).toBe('/programs/sharp-brain')
-    expect(find('/programs/habit-builder/:path*')?.destination).toBe('/programs/sharp-brain')
+  it('sends the old Starter landing page and its sub-paths to the Quantum Speed Reading program', () => {
+    expect(find('/programs/habit-builder')?.destination).toBe('/programs/quantum-speed-reading')
+    expect(find('/programs/habit-builder/:path*')?.destination).toBe('/programs/quantum-speed-reading')
   })
 
   it('sends the old Eye Foundation pages to their current replacements (Phase 2)', () => {

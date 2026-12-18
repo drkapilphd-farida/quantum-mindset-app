@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { MultiWordFlashGlimpse } from '@/features/exercise-core/components/GlimpseExperiences'
 
 export const metadata: Metadata = {
-  title: 'Multi-Word Flash — Sharp Brain Lab',
+  title: 'Multi-Word Flash — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

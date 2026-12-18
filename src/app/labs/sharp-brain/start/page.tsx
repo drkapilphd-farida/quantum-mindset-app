@@ -9,12 +9,12 @@ import { READING_EXPANSION_MODULE } from '@/features/quantum-speed-reading/readi
 import { QuantumReadingLanding } from '@/features/quantum-speed-reading/components/QuantumReadingLanding'
 
 export const metadata: Metadata = {
-  title: 'Sharp Brain™',
+  title: 'Quantum Speed Reading',
   description: 'Train your mind to read faster, understand deeper, and remember longer.',
   robots: { index: false, follow: false },
 }
 
-// Screen 1 — Sprint 1 of the Quantum Speed Reading™ session setup flow.
+// Screen 1 — Sprint 1 of the Quantum Speed Reading session setup flow.
 // Every stat here is real, reused, unmodified data: getModuleProgress /
 // getPracticeSessions / getContinueLearningSummary / computeDailyStreak /
 // computeReadingScore + computeMindScore (the same 0-1000 scale

@@ -7,7 +7,7 @@ import { hasQuantumSpeedReadingProAccess } from '@/lib/subscription/hasQuantumSp
 import { READING_EXPANSION_MODULE } from '@/features/quantum-speed-reading/readingExpansionModule'
 
 export const metadata: Metadata = {
-  title: 'Sentence Reading — Sharp Brain Lab',
+  title: 'Sentence Reading — Quantum Speed Reading Lab',
   description: 'A complete sentence appears — recognise its central idea instantly, without reading word by word. Trains idea recognition.',
   robots: { index: false, follow: false },
 }

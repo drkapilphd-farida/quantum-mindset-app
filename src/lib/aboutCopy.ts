@@ -32,10 +32,10 @@ const en: AboutCopy = {
     title: brand.tagline,
     items: [
       {
-        name: 'Sharp Brain',
+        name: 'Quantum Speed Reading',
         desc: 'Focus, memory and smart reading — and clear thinking under pressure.',
         links: [
-          { label: 'Sharp Brain™ programs', href: programs.sharpBrain.url },
+          { label: 'Quantum Speed Reading programs', href: programs.sharpBrain.url },
           { label: programs.executiveWorkshop.name, href: programs.executiveWorkshop.url },
         ],
       },
@@ -75,10 +75,10 @@ const hi: AboutCopy = {
     title: brand.taglineHi,
     items: [
       {
-        name: 'Sharp Brain',
+        name: 'Quantum Speed Reading',
         desc: 'फोकस, मेमोरी और स्मार्ट रीडिंग — और दबाव में भी स्पष्ट सोच।',
         links: [
-          { label: 'Sharp Brain™ प्रोग्राम', href: programs.sharpBrain.url },
+          { label: 'Quantum Speed Reading प्रोग्राम', href: programs.sharpBrain.url },
           { label: programs.executiveWorkshop.nameHi, href: programs.executiveWorkshop.url },
         ],
       },

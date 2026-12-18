@@ -1,7 +1,7 @@
 import type { ChunkEnrichment } from '@/core/universal-learning-engine/learning-chunk'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved verbatim from Quantum Speed Reading™'s own `types/ReadingChunkView.ts`
+// Moved verbatim from Quantum Speed Reading's own `types/ReadingChunkView.ts`
 // (Sprint-1/2/3) — already fully mode-agnostic. Any Learning Mode's current
 // chunk is this same shape.
 //

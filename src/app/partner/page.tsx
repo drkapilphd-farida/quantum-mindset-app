@@ -30,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
   ownOgImage: true,
 })
 
-// Sharp Brain™ Partner Program — English only. Replaces /franchise-individual
+// Quantum Speed Reading Partner Program — English only. Replaces /franchise-individual
 // (301 → /partner, legacyRedirects.ts). Applications go to franchise_leads.
 export default function PartnerPage(): React.JSX.Element {
   const faqSchema = buildFaqPageSchema([...partnerCopy.faq.items])

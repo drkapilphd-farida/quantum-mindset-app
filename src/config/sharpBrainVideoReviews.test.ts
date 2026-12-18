@@ -12,7 +12,7 @@ const OWNER: Record<string, { en: string; hi: string }> = {
   VMe2HiAj_S4: { en: '"It\'s a must-have for every student."', hi: '"हर student के लिए ज़रूरी है।"' },
 }
 
-describe('Sharp Brain review captions', () => {
+describe('Quantum Speed Reading review captions', () => {
   it('has every owner caption, matched by video ID, and the same 7 videos in the same order as before', () => {
     expect(SHARP_BRAIN_VIDEO_REVIEWS.map((v) => v.videoId)).toEqual(['g135C_Dak7s', 'BOqf3ioo1N4', 'KTc1B-kajTY', '9oO6Yn2mzs0', '2wSuE6hQrEg', 'lJIMgohkV1c', 'VMe2HiAj_S4'])
     for (const video of SHARP_BRAIN_VIDEO_REVIEWS) expect(video.caption, video.videoId).toEqual(OWNER[video.videoId])

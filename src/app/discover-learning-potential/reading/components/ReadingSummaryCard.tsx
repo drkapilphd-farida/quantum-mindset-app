@@ -45,7 +45,7 @@ const REVEAL_PHASE_MS = 500
 // Reading Discovery™ Result screen — Sprint-2.6B FIX-17/FIX-21's own
 // GOLDEN RESULT HIERARCHY (locked, never to be reordered): 🥇 Reading
 // Profile → 🥈 Effective Reading Speed → 🥉 Reading Efficiency → ⭐
-// Biggest Improvement → 🚀 Quantum Speed Reading™. The Reading Profile —
+// Biggest Improvement → 🚀 Quantum Speed Reading. The Reading Profile —
 // a real identity, never a number — is the first thing the user sees and
 // the visual hero (biggest card, boldest type); `measuredWpm` (the real,
 // multi-signal Effective Reading Speed from `computeEffectiveReadingPerformance`
@@ -57,7 +57,7 @@ const REVEAL_PHASE_MS = 500
 // Journey card sits one real, evidence-based AI Personal Insight
 // (`buildAiPersonalInsight`, FIX-32) — a single sentence pairing this
 // session's own real strength with its own real next step — so the
-// bridge into Quantum Speed Reading™ reads as earned (FIX-28: Profile →
+// bridge into Quantum Speed Reading reads as earned (FIX-28: Profile →
 // Opportunity → Insight → Next Journey → CTA), never a promotional jump.
 // Per your own explicit "Supplement" choice, Continue-to-Memory-Discovery
 // stays, unchanged, as a secondary action. Still opens with the same
@@ -182,7 +182,7 @@ export function ReadingSummaryCard({ onContinue, measuredWpm, signalCount, hesit
       >
         <p className={cn(TYPOGRAPHY.label, 'text-primary')}>Next Journey</p>
         <p className="mt-1 text-sm text-muted-foreground">{whyQuantumSpeedReadingHelps}</p>
-        <p className="mt-3 font-heading text-xl font-bold text-foreground">🚀 Sharp Brain™</p>
+        <p className="mt-3 font-heading text-xl font-bold text-foreground">🚀 Quantum Speed Reading</p>
         <p className="mt-1 text-sm text-muted-foreground">Read Fast. Learn Better.</p>
         <p className="mt-2 text-sm font-semibold text-primary">{growthPotentialMessage}</p>
         <Button size="lg" className="mt-4 min-h-12 w-full rounded-full text-base font-semibold" onClick={handleStartQuantumSpeedReading}>

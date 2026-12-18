@@ -95,7 +95,7 @@ describe('dates', () => {
 describe('PDF', () => {
   it('one A4 landscape page whose cross-reference offsets point at each object', () => {
     const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xd9])
-    const pdf = jpegToPdf(jpeg, 2480, 1754, 'Sharp Brain certificate SB-7K4M-Q2XP')
+    const pdf = jpegToPdf(jpeg, 2480, 1754, 'Quantum Speed Reading certificate SB-7K4M-Q2XP')
     const text = new TextDecoder('latin1').decode(pdf)
     expect(text.startsWith('%PDF-1.4')).toBe(true)
     expect(text).toContain('/MediaBox [0 0 841.89 595.28]')

@@ -1,4 +1,4 @@
-// Passage Selection™ dataset — Sprint 1 of the Quantum Speed Reading™
+// Passage Selection™ dataset — Sprint 1 of the Quantum Speed Reading
 // session setup flow. Self-contained, never registry-pooled (same
 // reasoning `multiLineParagraphDataset.ts`/`paragraphLibrary.ts` already
 // established — a passage's category is inherent to its own content).

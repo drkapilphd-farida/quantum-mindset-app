@@ -7,19 +7,18 @@ import { homeCopy } from '@/lib/homeCopy'
 import SiteNav from '@/components/site/SiteNav'
 import HomeAnnouncementStrip from '@/components/HomeAnnouncementStrip'
 import HomeHero from '@/components/home/HomeHero'
-import HomePodcastFeature from '@/components/HomePodcastFeature'
 import HomeFaq from '@/components/home/HomeFaq'
-import { HomeFinalCta, HomeFranchiseStrip, HomeSchoolsCard, HomeFreeTools, HomeMeetKapil, HomePaths, HomeSharpBrainReviews, HomeTrustStrip } from '@/components/home/HomeV2Sections'
+import { HomeMeetKapil } from '@/components/home/HomeTrustMeet'
+import { HomeFinalRetreatCta, HomeMoreWays, HomeParticipants, HomeProblems, HomeTransformations, HomeWhy21 } from '@/components/home/HomeRetreatSections'
 import WhatsAppWidget from '@/components/WhatsAppWidget'
 import Footer from '@/components/Footer'
 
-// The homepage, shared by `/` (English) and `/hi` (Hindi) — positioning
-// rework. LanguageOverride fixes the page's language whatever language is
-// stored (the stored choice, shared with the app, is left alone).
-// Order (owner's offer ladder, 23 Nov 2026): hero with two doors → trust
-// strip → three programs + "more ways" strip → reviews (Sharp Brain, Personal
-// Sessions) → meet Dr. Kapil → free tools → podcast → FAQ → final call to
-// action → For Schools card → partner strip → footer.
+// The homepage, shared by `/` (English) and `/hi` (Hindi), built around the
+// 21-Day Online Retreat (Dec 2026). LanguageOverride fixes the page's language
+// whatever language is stored (the stored choice, shared with the app, is left
+// alone). Order: hero → problems → 21 days, three transformations → why 21
+// days → participant reviews → meet Dr. Kapil → more ways to join → FAQ →
+// final call to action → footer.
 export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Element {
   const organizationSchema = buildOrganizationSchema()
   const personSchema = buildPersonSchema()
@@ -35,16 +34,14 @@ export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Ele
         <SiteNav />
         <main>
           <HomeHero />
-          <HomeTrustStrip />
-          <HomePaths />
-          <HomeSharpBrainReviews />
+          <HomeProblems />
+          <HomeTransformations />
+          <HomeWhy21 />
+          <HomeParticipants />
           <HomeMeetKapil />
-          <HomeFreeTools />
-          <HomePodcastFeature />
+          <HomeMoreWays />
           <HomeFaq />
-          <HomeFinalCta />
-          <HomeSchoolsCard />
-          <HomeFranchiseStrip />
+          <HomeFinalRetreatCta />
         </main>
         <Footer />
         <WhatsAppWidget bottomClassName="bottom-24 sm:bottom-7" autoDismissBubbleMs={6000} revealAfterElementId="top" />

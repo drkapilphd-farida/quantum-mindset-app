@@ -142,13 +142,15 @@ export default function FranchisePageContent(): React.JSX.Element {
               </a>
             </div>
 
-            <p className="mx-auto mt-8 max-w-xl rounded-sm border border-teal/30 bg-panel2 px-4 py-3 text-[14px] leading-relaxed text-ink">
-              {page.hero.partnerNote}
-            </p>
+            {page.hero.partnerNote !== '' && (
+              <p className="mx-auto mt-8 max-w-xl rounded-sm border border-teal/30 bg-panel2 px-4 py-3 text-[14px] leading-relaxed text-ink">
+                {page.hero.partnerNote}
+              </p>
+            )}
             <p className="mx-auto mt-3 max-w-xl text-[13px] leading-relaxed text-ink-dim">{page.hero.formatsLine}</p>
             {franchisePartnerFormats === null ? (
               <div className="mx-auto mt-3 max-w-xl text-left">
-                <SiteTodo>which Sharp Brain formats partners may run is empty in site.config (franchisePartnerFormats) — hidden on production.</SiteTodo>
+                <SiteTodo>which Quantum Speed Reading formats partners may run is empty in site.config (franchisePartnerFormats) — hidden on production.</SiteTodo>
               </div>
             ) : (
               <p className="mx-auto mt-2 max-w-xl text-[13px] font-semibold leading-relaxed text-ink">
@@ -328,7 +330,7 @@ export default function FranchisePageContent(): React.JSX.Element {
                 Component default (1/2/3 columns at mobile/tablet/desktop)
                 already matches this section's required layout exactly. */}
             <div className="rounded-sm border border-line-strong bg-panel2 p-5 sm:p-8">
-              {/* Phase 4.5: the 7 new Sharp Brain Shorts replace the older
+              {/* Phase 4.5: the 7 new Quantum Speed Reading Shorts replace the older
                   student videos and their "earlier batches" label. */}
               <VideoReviewGrid videos={SHARP_BRAIN_REVIEW_CARDS} aspectRatioClassName="aspect-[9/16]" gridClassName={SHARP_BRAIN_REVIEW_GRID_CLASS} />
             </div>

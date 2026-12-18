@@ -29,8 +29,8 @@ export type PartnerApplicationAnswers = {
 
 export function partnerApplicationMessage(a: PartnerApplicationAnswers): string {
   return [
-    'Hi Dr. Kapil, I have applied for the Sharp Brain Partner Program.',
-    'Program: Sharp Brain Partner Program',
+    'Hi Dr. Kapil, I have applied for the Quantum Speed Reading Partner Program.',
+    'Program: Quantum Speed Reading Partner Program',
     `Name: ${a.name}`,
     `WhatsApp: ${a.phone}`,
     `City / Area: ${a.city}`,

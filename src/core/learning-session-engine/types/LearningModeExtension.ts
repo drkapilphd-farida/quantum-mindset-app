@@ -15,7 +15,7 @@ import type { SessionEvent } from './SessionEvent'
 export type LearningModeType = 'quantum-speed-reading' | 'memory' | 'smart-notes' | 'mind-map' | 'flashcards' | 'mcqs' | 'revision' | 'research' | 'ai-mentor' | 'focus-mode'
 
 // The reserved shape a future Learning Mode would implement to plug
-// into the generic session runtime — e.g. Quantum Speed Reading™ reacts
+// into the generic session runtime — e.g. Quantum Speed Reading reacts
 // to `onChunkStarted` to control pacing; Memory Mode™ reacts to
 // `onSessionCompleted` to schedule real revision. Every method is
 // optional (a mode only implements what it cares about) and returns

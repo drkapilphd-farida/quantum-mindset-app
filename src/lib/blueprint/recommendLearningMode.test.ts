@@ -38,7 +38,7 @@ function makeBlueprint(overrides: Partial<LearningBlueprint> = {}): LearningBlue
 }
 
 describe('recommendLearningMode', () => {
-  it('recommends Quantum Speed Reading™ when difficulty is advanced', () => {
+  it('recommends Quantum Speed Reading when difficulty is advanced', () => {
     const result = recommendLearningMode(makeBlueprint({ difficulty: 'advanced' }))
     expect(result.modeId).toBe('quantum-speed-reading')
     expect(result.reason.length).toBeGreaterThan(0)
@@ -54,7 +54,7 @@ describe('recommendLearningMode', () => {
     expect(result.modeId).toBe('mind-map')
   })
 
-  it('falls back to Quantum Speed Reading™, a real connected mode, when no other condition applies', () => {
+  it('falls back to Quantum Speed Reading, a real connected mode, when no other condition applies', () => {
     const result = recommendLearningMode(makeBlueprint({ difficulty: 'beginner', memoryDensity: 'low', diagramCount: 2 }))
     expect(result.modeId).toBe('quantum-speed-reading')
   })

@@ -14,7 +14,7 @@ import type { RuntimeMetrics } from './RuntimeMetrics'
 // unboundedly with session length and would risk one day being displayed as
 // a score/log a learner never agreed to see; this snapshot is the honest,
 // bounded, small-and-real alternative every future Learning Mode's own
-// persistence (e.g. Quantum Speed Reading™'s `ReadingSessionSummary`) is
+// persistence (e.g. Quantum Speed Reading's `ReadingSessionSummary`) is
 // designed to build on top of, not duplicate.
 export type SessionSnapshot = {
   runtimeId: string
@@ -31,7 +31,7 @@ export type SessionSnapshot = {
   // this shared layer — LSE-3 has no business knowing Memory Mode's own
   // vocabulary, the same layering QSR's real `chunkStrategy` values
   // already respect one level down. `null` for every mode that never
-  // sets it (Quantum Speed Reading™, Smart Notes™ today). Carried forward
+  // sets it (Quantum Speed Reading, Smart Notes™ today). Carried forward
   // snapshot-to-snapshot by `applyModeSessionDecision`, exactly how
   // `strategy` already survives every decision via `restoreFromSnapshot`.
   method: string | null

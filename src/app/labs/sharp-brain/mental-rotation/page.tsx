@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { QuantumMentalRotationExperience } from '@/features/quantum-mental-rotation/components/QuantumMentalRotationExperience'
 
 export const metadata: Metadata = {
-  title: 'Mental Object Rotation — Sharp Brain Lab',
+  title: 'Mental Object Rotation — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

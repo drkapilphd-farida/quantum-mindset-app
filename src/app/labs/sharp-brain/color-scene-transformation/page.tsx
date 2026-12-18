@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ColorSceneTransformationExperience } from '@/features/color-scene-transformation/components/ColorSceneTransformationExperience'
 
 export const metadata: Metadata = {
-  title: 'Colour Scene Imagination — Sharp Brain Lab',
+  title: 'Colour Scene Imagination — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

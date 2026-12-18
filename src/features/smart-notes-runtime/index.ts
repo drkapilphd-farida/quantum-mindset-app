@@ -3,7 +3,7 @@
 // no quizzes, no revision, no research, no mentor. Session lifecycle,
 // navigation, progress, and persistence only, built entirely on the
 // Shared Learning Runtime (`src/features/learning-mode-runtime/`) — the
-// same one Quantum Speed Reading™ and Memory Mode™ use. No duplicate
+// same one Quantum Speed Reading and Memory Mode™ use. No duplicate
 // runtime, session engine, persistence, analytics, or AI pipeline.
 export { startSmartNotesSession } from './actions/startSmartNotesSession'
 export { continueSmartNotesSession } from './actions/continueSmartNotesSession'

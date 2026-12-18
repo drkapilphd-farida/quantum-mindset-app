@@ -340,7 +340,7 @@ export function UnifiedQuantumSession({ onReturnHome, isPro, userId, mindScore }
 
               <div className="flex flex-col items-center gap-2">
                 <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                  Sharp Brain Circuit Complete!
+                  Quantum Speed Reading Circuit Complete!
                 </h2>
                 <div className="flex items-center gap-1.5 rounded-full border border-violet-500/25 bg-violet-500/[0.06] px-3 py-1">
                   <Crown className="size-3.5 text-violet-500" aria-hidden="true" />

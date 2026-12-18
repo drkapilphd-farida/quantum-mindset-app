@@ -23,7 +23,7 @@ export const translations = {
     hero: {
       eyebrow: "Dr. Kapil Dev Sharma — Mind Ur Mind",
       credentials: trainer.en.shortBio.split(" · "),
-      headline: "Sharp Brain™ — Focus · Memory · Smart Reading",
+      headline: "Quantum Speed Reading — Focus · Memory · Smart Reading",
       headlineEm: "Read Faster. Remember More. Study Smarter.",
       headlineNote: "Measured from your own Day 1 baseline.",
       sub: "Struggling to finish your syllabus? Reading for hours but remembering nothing? Your child studies for hours but forgets everything? This isn't a reading problem — it's a training problem. No hypnosis, no shortcuts — structured, measurable skills training.",
@@ -32,7 +32,7 @@ export const translations = {
       portraitName: "Dr. Kapil Dev Sharma",
       portraitTitle: trainer.en.title,
       stats: [
-        { value: "30-Day Streak", label: "Sharp Brain™" },
+        { value: "30-Day Streak", label: "Quantum Speed Reading" },
         { value: "11 Days, Monthly", label: programs.onlineRetreat.name },
         { value: "3–4× / Year", label: "Residential · Rishikesh & Lonavala" },
         { value: "1-on-1", label: programs.oneOnOneCoaching.name },
@@ -53,17 +53,17 @@ export const translations = {
       filterAll: "All",
       filterWorkshops: "Workshops",
       filterRetreats: "Retreats",
-      filterQsr: "Sharp Brain Sessions",
+      filterQsr: "Quantum Speed Reading Sessions",
     },
     franchisePage: {
       hero: {
         eyebrow: "Franchise Opportunity",
         headline: "Are You a Trainer or Edupreneur?",
-        sub: "Start your own Sharp Brain™ training business — with a ready platform, marketing kit, and certification.",
+        sub: "Start your own Quantum Speed Reading training business — with a ready platform, marketing kit, and certification.",
         ctaPrimary: "Apply to Become a Certified Trainer",
         ctaSecondary: "Watch Introduction",
-        partnerNote: "The program you know as Quantum Speed Reading is now Sharp Brain™ — same core training, clearer name.",
-        formatsLine: `Sharp Brain™ formats: Workshop · 30-Day Program · Self-Learning · practice in the ${brand.appName} · for Schools`,
+        partnerNote: "",
+        formatsLine: `Quantum Speed Reading formats: Workshop · 30-Day Program · Self-Learning · practice in the ${brand.appName} · for Schools`,
       },
       applyCta: "Apply Now",
       problem: {
@@ -90,7 +90,7 @@ export const translations = {
         items: [
           {
             title: "Training & Certification",
-            desc: "A structured 7-day trainer certification program that equips you to launch and run your own Sharp Brain™ training practice immediately — not just learn a skill.",
+            desc: "A structured 7-day trainer certification program that equips you to launch and run your own Quantum Speed Reading training practice immediately — not just learn a skill.",
           },
           {
             title: "Branded Software",
@@ -105,7 +105,7 @@ export const translations = {
             desc: "Resources to help you promote the program to your own audience.",
           },
           {
-            title: "Sharp Brain™ Methodology",
+            title: "Quantum Speed Reading Methodology",
             desc: "The complete, structured curriculum developed and refined by Dr. Kapil Dev Sharma since 2015.",
           },
           {
@@ -123,7 +123,7 @@ export const translations = {
       studentTestimonials: {
         eyebrow: "What Students Say",
         title: "What Students Say",
-        desc: "Real experiences from learners who have experienced Sharp Brain™.",
+        desc: "Real experiences from learners who have experienced Quantum Speed Reading.",
         videoLabel: "Student Testimonial",
         oldLabel: "From earlier batches (the program was then called Quantum Speed Reading)",
       },
@@ -164,7 +164,7 @@ export const translations = {
         renewalValue: "₹5,000",
         weProvideTitle: "We Provide",
         weProvideItems: [
-          "The Sharp Brain™ methodology",
+          "The Quantum Speed Reading methodology",
           "Training & certification",
           "Software access, branded with your own name and logo",
           "A ready-to-use landing page",
@@ -186,7 +186,7 @@ export const translations = {
           { title: "Screening", desc: "Dr. Kapil replies himself, within 24 hours." },
           { title: "Call", desc: "A short conversation to understand fit on both sides." },
           { title: "Selection", desc: "Confirmed partners move forward to certification." },
-          { title: "Training", desc: "Learn the complete Sharp Brain™ methodology." },
+          { title: "Training", desc: "Learn the complete Quantum Speed Reading methodology." },
           { title: "Certification", desc: "Complete the 7-day certification program." },
         ],
       },
@@ -195,7 +195,7 @@ export const translations = {
         headline: "Who You're Partnering With",
         bio: trainer.en.longBio,
         credentials: trainer.en.shortBio.split(" · "),
-        videoTitle: "Sharp Brain™ Introduction",
+        videoTitle: "Quantum Speed Reading Introduction",
       },
       whoFor: {
         eyebrow: "Who Is This For",
@@ -233,7 +233,7 @@ export const translations = {
           },
           {
             question: "What exactly do I receive?",
-            answer: "Training and Sharp Brain™ certification, access to the training software under your own brand name and logo, a ready-to-use landing page, and marketing material to help you promote the program.",
+            answer: "Training and Quantum Speed Reading certification, access to the training software under your own brand name and logo, a ready-to-use landing page, and marketing material to help you promote the program.",
           },
           {
             question: "Do you provide students?",
@@ -267,7 +267,7 @@ export const translations = {
       },
       apply: {
         eyebrow: "Apply",
-        title: "Ready to Build Your Sharp Brain™ Training Practice?",
+        title: "Ready to Build Your Quantum Speed Reading Training Practice?",
         sub: "Apply to become a certified trainer and explore whether this partnership is right for you.",
         instantApplyCta: "Apply Instantly via WhatsApp",
         talkToTeamLabel: "Ask Dr. Kapil on WhatsApp",
@@ -299,7 +299,7 @@ export const translations = {
       headline: "About Mind Ur Mind",
       body: [
         "Mind Ur Mind was founded in 2014 by Dr. Kapil Dev Sharma, bringing together academic research and hands-on coaching into a single practice focused on how people read, think, and manage their own minds.",
-        `What began as in-person workshops has grown into a full range of programs — Sharp Brain™ (focus, memory and smart reading), meditation retreats, one-on-one coaching, and the ${brand.appName} — while staying rooted in the same principle: real cognitive and personal change comes from structured, sustained practice, not quick fixes.`,
+        `What began as in-person workshops has grown into a full range of programs — Quantum Speed Reading (focus, memory and smart reading), meditation retreats, one-on-one coaching, and the ${brand.appName} — while staying rooted in the same principle: real cognitive and personal change comes from structured, sustained practice, not quick fixes.`,
         "Mind Ur Mind is a proprietorship led by Dr. Kapil Dev Sharma, and works with students, professionals, and lifelong learners across India.",
       ],
       guide: {
@@ -1258,7 +1258,7 @@ export const translations = {
     hero: {
       eyebrow: "डॉ. कपिल देव शर्मा — माइंड उर माइंड",
       credentials: trainer.hi.shortBio.split(" · "),
-      headline: "Sharp Brain™ — Focus · Memory · Smart Reading",
+      headline: "Quantum Speed Reading — Focus · Memory · Smart Reading",
       headlineEm: "तेज़ पढ़ें। ज़्यादा याद रखें। स्मार्ट तरीके से पढ़ाई करें।",
       headlineNote: "आपके अपने दिन 1 के बेसलाइन से मापा गया।",
       sub: "सिलेबस पूरा करने में दिक्कत हो रही है? घंटों पढ़ते हैं पर कुछ याद नहीं रहता? आपका बच्चा घंटों पढ़ता है पर सब भूल जाता है? यह पढ़ाई की समस्या नहीं है — यह ट्रेनिंग की समस्या है। कोई सम्मोहन नहीं, कोई शॉर्टकट नहीं — संरचित, मापने योग्य स्किल ट्रेनिंग।",
@@ -1267,7 +1267,7 @@ export const translations = {
       portraitName: "डॉ. कपिल देव शर्मा",
       portraitTitle: trainer.hi.title,
       stats: [
-        { value: "30-दिन की स्ट्रीक", label: "Sharp Brain™" },
+        { value: "30-दिन की स्ट्रीक", label: "Quantum Speed Reading" },
         { value: "11 दिन, मासिक", label: programs.onlineRetreat.nameHi },
         { value: "वर्ष में 3–4 बार", label: "रेजिडेंशियल · ऋषिकेश और लोनावला" },
         { value: "1-ऑन-1", label: programs.oneOnOneCoaching.nameHi },
@@ -1288,17 +1288,17 @@ export const translations = {
       filterAll: "सभी",
       filterWorkshops: "वर्कशॉप्स",
       filterRetreats: "रिट्रीट्स",
-      filterQsr: "Sharp Brain सेशंस",
+      filterQsr: "Quantum Speed Reading सेशंस",
     },
     franchisePage: {
       hero: {
         eyebrow: "फ्रेंचाइज़ी अवसर",
         headline: "क्या आप Trainer या Edupreneur हैं?",
-        sub: "अपना खुद का Sharp Brain™ Training Business शुरू करें — ready platform, marketing kit, और certification के साथ।",
+        sub: "अपना खुद का Quantum Speed Reading Training Business शुरू करें — ready platform, marketing kit, और certification के साथ।",
         ctaPrimary: "Certified Trainer बनने के लिए आवेदन करें",
         ctaSecondary: "परिचय वीडियो देखें",
-        partnerNote: "जिस प्रोग्राम को आप Quantum Speed Reading के नाम से जानते हैं, वह अब Sharp Brain™ है — वही मूल प्रशिक्षण, साफ़ नाम।",
-        formatsLine: `Sharp Brain™ फॉर्मेट: वर्कशॉप · 30-दिवसीय प्रोग्राम · सेल्फ-लर्निंग · ${brand.appName} में अभ्यास · स्कूलों के लिए`,
+        partnerNote: "",
+        formatsLine: `Quantum Speed Reading फॉर्मेट: वर्कशॉप · 30-दिवसीय प्रोग्राम · सेल्फ-लर्निंग · ${brand.appName} में अभ्यास · स्कूलों के लिए`,
       },
       applyCta: "अभी आवेदन करें",
       problem: {
@@ -1325,7 +1325,7 @@ export const translations = {
         items: [
           {
             title: "ट्रेनिंग और सर्टिफिकेशन",
-            desc: "एक structured 7-दिन का trainer certification प्रोग्राम, जो आपको सिर्फ एक स्किल सिखाने के बजाय अपनी खुद की Sharp Brain™ training practice तुरंत शुरू करने और चलाने के लिए तैयार करता है।",
+            desc: "एक structured 7-दिन का trainer certification प्रोग्राम, जो आपको सिर्फ एक स्किल सिखाने के बजाय अपनी खुद की Quantum Speed Reading training practice तुरंत शुरू करने और चलाने के लिए तैयार करता है।",
           },
           {
             title: "ब्रांडेड सॉफ्टवेयर",
@@ -1340,7 +1340,7 @@ export const translations = {
             desc: "अपने ऑडियंस तक प्रोग्राम पहुंचाने में मदद करने वाले resources।",
           },
           {
-            title: "Sharp Brain™ मेथडोलॉजी",
+            title: "Quantum Speed Reading मेथडोलॉजी",
             desc: "डॉ. कपिल देव शर्मा द्वारा 2015 से विकसित और परिष्कृत की गई पूरी, structured कर्रिकुलम।",
           },
           {
@@ -1358,7 +1358,7 @@ export const translations = {
       studentTestimonials: {
         eyebrow: "विद्यार्थी क्या कहते हैं",
         title: "विद्यार्थी क्या कहते हैं",
-        desc: "Sharp Brain™ का अनुभव करने वाले विद्यार्थियों के असली अनुभव।",
+        desc: "Quantum Speed Reading का अनुभव करने वाले विद्यार्थियों के असली अनुभव।",
         videoLabel: "विद्यार्थी की प्रतिक्रिया",
         oldLabel: "पहले के बैच से (तब इस प्रोग्राम का नाम Quantum Speed Reading था)",
       },
@@ -1399,7 +1399,7 @@ export const translations = {
         renewalValue: "₹5,000",
         weProvideTitle: "हम क्या देते हैं",
         weProvideItems: [
-          "Sharp Brain™ मेथडोलॉजी",
+          "Quantum Speed Reading मेथडोलॉजी",
           "ट्रेनिंग और सर्टिफिकेशन",
           "आपके अपने नाम और लोगो के साथ ब्रांडेड सॉफ्टवेयर एक्सेस",
           "एक तैयार लैंडिंग पेज",
@@ -1421,7 +1421,7 @@ export const translations = {
           { title: "स्क्रीनिंग", desc: "डॉ. कपिल खुद जवाब देते हैं — 24 घंटे के भीतर।" },
           { title: "कॉल", desc: "दोनों तरफ़ से फ़िट समझने के लिए एक छोटी बातचीत।" },
           { title: "सिलेक्शन", desc: "चुने गए पार्टनर्स सर्टिफिकेशन की ओर बढ़ते हैं।" },
-          { title: "ट्रेनिंग", desc: "पूरी Sharp Brain™ मेथडोलॉजी सीखें।" },
+          { title: "ट्रेनिंग", desc: "पूरी Quantum Speed Reading मेथडोलॉजी सीखें।" },
           { title: "सर्टिफिकेशन", desc: "7-दिन का सर्टिफिकेशन प्रोग्राम पूरा करें।" },
         ],
       },
@@ -1430,7 +1430,7 @@ export const translations = {
         headline: "आप किनके साथ पार्टनर बन रहे हैं",
         bio: trainer.hi.longBio,
         credentials: trainer.hi.shortBio.split(" · "),
-        videoTitle: "Sharp Brain™ परिचय",
+        videoTitle: "Quantum Speed Reading परिचय",
       },
       whoFor: {
         eyebrow: "यह किनके लिए है",
@@ -1468,7 +1468,7 @@ export const translations = {
           },
           {
             question: "मुझे बिल्कुल क्या मिलता है?",
-            answer: "ट्रेनिंग और Sharp Brain™ सर्टिफिकेशन, आपके अपने ब्रांड नाम और लोगो के तहत ट्रेनिंग सॉफ्टवेयर का एक्सेस, एक तैयार लैंडिंग पेज, और प्रोग्राम प्रमोट करने में मदद करने वाली मार्केटिंग सामग्री।",
+            answer: "ट्रेनिंग और Quantum Speed Reading सर्टिफिकेशन, आपके अपने ब्रांड नाम और लोगो के तहत ट्रेनिंग सॉफ्टवेयर का एक्सेस, एक तैयार लैंडिंग पेज, और प्रोग्राम प्रमोट करने में मदद करने वाली मार्केटिंग सामग्री।",
           },
           {
             question: "क्या आप विद्यार्थी उपलब्ध कराते हैं?",
@@ -1502,7 +1502,7 @@ export const translations = {
       },
       apply: {
         eyebrow: "आवेदन करें",
-        title: "अपनी Sharp Brain™ Training Practice बनाने के लिए तैयार हैं?",
+        title: "अपनी Quantum Speed Reading Training Practice बनाने के लिए तैयार हैं?",
         sub: "Certified trainer बनने के लिए आवेदन करें और जानें कि यह पार्टनरशिप आपके लिए सही है या नहीं।",
         instantApplyCta: "WhatsApp पर तुरंत आवेदन करें",
         talkToTeamLabel: "डॉ. कपिल से वॉट्सऐप पर पूछिए",
@@ -1534,7 +1534,7 @@ export const translations = {
       headline: "माइंड उर माइंड के बारे में",
       body: [
         "माइंड उर माइंड की स्थापना 2014 में डॉ. कपिल देव शर्मा ने की थी, जिन्होंने शैक्षणिक शोध और प्रत्यक्ष कोचिंग को एक ही प्रैक्टिस में जोड़ा — इस पर केंद्रित कि लोग कैसे पढ़ते हैं, सोचते हैं, और अपने मन को कैसे संभालते हैं।",
-        `जो व्यक्तिगत वर्कशॉप्स के रूप में शुरू हुआ, वह अब प्रोग्राम्स की एक पूरी रेंज बन चुका है — Sharp Brain™ (फोकस, मेमोरी और स्मार्ट रीडिंग), मेडिटेशन रिट्रीट्स, वन-ऑन-वन कोचिंग, और ${brand.appName} — फिर भी एक ही सिद्धांत में जड़ें जमाए हुए: असली संज्ञानात्मक और व्यक्तिगत बदलाव संरचित, निरंतर अभ्यास से आता है, त्वरित उपायों से नहीं।`,
+        `जो व्यक्तिगत वर्कशॉप्स के रूप में शुरू हुआ, वह अब प्रोग्राम्स की एक पूरी रेंज बन चुका है — Quantum Speed Reading (फोकस, मेमोरी और स्मार्ट रीडिंग), मेडिटेशन रिट्रीट्स, वन-ऑन-वन कोचिंग, और ${brand.appName} — फिर भी एक ही सिद्धांत में जड़ें जमाए हुए: असली संज्ञानात्मक और व्यक्तिगत बदलाव संरचित, निरंतर अभ्यास से आता है, त्वरित उपायों से नहीं।`,
         "माइंड उर माइंड डॉ. कपिल देव शर्मा के नेतृत्व में एक प्रोप्राइटरशिप है, जो पूरे भारत में विद्यार्थियों, पेशेवरों, और आजीवन सीखने वालों के साथ काम करती है।",
       ],
       guide: {

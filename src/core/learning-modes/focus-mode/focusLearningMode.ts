@@ -2,7 +2,7 @@ import type { LearningMode } from '@/core/learning-mode-integration'
 
 // Focus Mode™ (Mini) — AI Learning Studio™ Sprint ALS-16. The fourth real,
 // registrable Learning Mode™, built against the same locked Learning Mode
-// Runtime Contract™ (LSE-5) Quantum Speed Reading™/Memory Mode™/Smart
+// Runtime Contract™ (LSE-5) Quantum Speed Reading/Memory Mode™/Smart
 // Notes™ already proved out — reusing the exact same Shared Learning
 // Runtime, never a second runtime/session-engine/persistence/AI pipeline.
 // No `adapter` is registered — engine-only (session lifecycle, navigation,

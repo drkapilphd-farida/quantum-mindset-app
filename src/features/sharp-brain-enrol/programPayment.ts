@@ -2,7 +2,7 @@ import { normaliseShortUrl, parsePaymentLinkPaid, type LinkPayment } from '@/lib
 import type { OfferKind } from './batches'
 import { planForPayment, type PlanType } from '@/features/sharp-brain-plans/rules'
 
-// Which payment_link.paid events are Sharp Brain 30-Day Program payments.
+// Which payment_link.paid events are Quantum Speed Reading 30-Day Program payments.
 // Razorpay webhooks are account-wide, so everything else is ignored:
 // - links our server created: notes.program === "sharp_brain_30" (regular,
 //   early-bird or test offer), with the batch and offer in the notes;

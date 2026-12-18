@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { DualStreamSplitReaderExperience } from '@/features/dual-stream-split-reader/components/DualStreamSplitReaderExperience'
 
 export const metadata: Metadata = {
-  title: 'Dual-Stream Split Reader — Sharp Brain Lab',
+  title: 'Dual-Stream Split Reader — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

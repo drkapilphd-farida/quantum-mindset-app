@@ -20,7 +20,7 @@ import type { ReadingWorkspaceInitialState } from '@/features/quantum-speed-read
 import type { UniversalLearningObject } from '@/core/universal-learning-engine/universal-learning-object'
 
 export const metadata: Metadata = {
-  title: 'Sharp Brain',
+  title: 'Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 
@@ -50,7 +50,7 @@ function parseQsrModeParam(qsrMode: string | undefined): QsrModeId | undefined {
   return VALID_QSR_MODE_IDS.find((candidate) => candidate === qsrMode)
 }
 
-// Quantum Speed Reading™ Production Sprint-2 — the real reading route.
+// Quantum Speed Reading Production Sprint-2 — the real reading route.
 // Originally built deliberately separate from a Sprint-0 mock preview at
 // `/preview/learning-studio/quantum-speed-reading`
 // (`generateLearningBlueprint`/`generateReadingPassage` — synthetic

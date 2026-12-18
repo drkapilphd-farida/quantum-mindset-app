@@ -119,7 +119,7 @@ describe('catalog integrity', () => {
         const en = lookup(ENGLISH, key) ?? ''
         const tr = lookup(CATALOG[lang], key)
         if (tr === undefined) continue
-        for (const name of ['Sharp Brain', 'Razorpay', 'WhatsApp']) {
+        for (const name of ['Quantum Speed Reading', 'Razorpay', 'WhatsApp']) {
           if (en.includes(name)) expect(tr, `${lang} ${key} keeps "${name}"`).toContain(name)
         }
       }

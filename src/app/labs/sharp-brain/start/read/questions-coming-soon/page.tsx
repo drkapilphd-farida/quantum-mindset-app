@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { getPassageById } from '@/features/quantum-speed-reading/passageLibrary'
 
 export const metadata: Metadata = {
-  title: 'Questions Coming Soon — Sharp Brain™',
+  title: 'Questions Coming Soon — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

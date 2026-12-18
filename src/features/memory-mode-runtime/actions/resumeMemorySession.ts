@@ -6,7 +6,7 @@ import { SessionIdSchema } from '@/features/learning-mode-runtime'
 import type { ModeSessionActionResult } from '@/features/learning-mode-runtime'
 
 // Memory Mode™ Sprint-1. Navigation — Resume: an explicit un-pause during
-// the same visit, mirroring Quantum Speed Reading™'s own
+// the same visit, mirroring Quantum Speed Reading's own
 // `resumeReadingSession.ts`. Distinct from `continueMemorySession.ts`
 // (Session Recovery across visits) — calling "Resume" on a session that
 // was never paused is a real caller error (LSE-2's own

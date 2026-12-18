@@ -1,4 +1,4 @@
-// Quantum Speed Reading™ Production Sprint-2, refactored during Memory
+// Quantum Speed Reading Production Sprint-2, refactored during Memory
 // Mode™ Sprint-1's shared-extraction. The real shape now lives in the
 // Shared Learning Runtime (`src/features/learning-mode-runtime/`), since
 // it was already fully mode-agnostic. This re-export preserves QSR's own

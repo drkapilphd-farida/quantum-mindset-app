@@ -2,7 +2,7 @@ import type { LearningMode } from '@/core/learning-mode-integration'
 
 // Memory Mode™ — Sprint-1. The second real, registrable Learning Mode™,
 // built against the same locked Learning Mode Runtime Contract™ (LSE-5)
-// Quantum Speed Reading™ already proved out — reusing the exact same
+// Quantum Speed Reading already proved out — reusing the exact same
 // Shared Learning Runtime (`src/features/learning-mode-runtime/`), never
 // a second runtime/session-engine/persistence/analytics/AI pipeline. No
 // `adapter` is registered this sprint — Sprint-1 is engine-only (session

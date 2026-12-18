@@ -24,7 +24,7 @@ export const metadata: Metadata = buildPageMetadata({
 // Brain Unlock (founder spec, 13 Nov 2026) replaced the Free Reading & Memory
 // Test at the same URL, because the ads point here. The old test stays at
 // ?v=classic for two weeks. ?view=offer opens the plans directly (links in
-// the WhatsApp report). Old links (/test, /programs/sharp-brain/speed-test)
+// the WhatsApp report). Old links (/test, /programs/quantum-speed-reading/speed-test)
 // forward here with their utm_* tags.
 
 type Search = Record<string, string | string[] | undefined>

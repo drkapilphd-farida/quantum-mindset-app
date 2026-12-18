@@ -9,7 +9,7 @@ import { ReviewCard } from "./Media";
 
 // /reviews#personal-sessions (owner's reviews brief, Nov 2026): every
 // Personal Sessions review video with its caption, filter chips at the
-// top, long videos first, then Shorts. Kept apart from the Sharp Brain
+// top, long videos first, then Shorts. Kept apart from the Quantum Speed Reading
 // reviews; "See all reviews" on the hub and program pages links here.
 
 export const PERSONAL_SESSIONS_REVIEWS_HREF = "/reviews#personal-sessions";
@@ -21,7 +21,7 @@ export function ReviewsTabs(): React.JSX.Element {
     <nav aria-label={lang === "hi" ? "रिव्यू" : "Reviews"} className="border-b border-line px-4 py-4 sm:px-8">
       <div className="mx-auto flex max-w-content flex-wrap gap-2.5">
         <a href="#top" className={tab}>
-          Sharp Brain
+          Quantum Speed Reading
         </a>
         <a href="#personal-sessions" className={tab}>
           {say(COMMON.breadcrumbHub, lang)}

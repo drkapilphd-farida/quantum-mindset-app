@@ -434,7 +434,7 @@
     "oneTimeStart": "હમણાં કસોટી આપો",
     "tomorrow": "કાલે",
     "error": "કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો.",
-    "shareText": "Sharp Brain ના 30 દિવસ પછી મારું વાંચન: પ્રતિ મિનિટ {effective} અસરકારક શબ્દો ({change}).",
+    "shareText": "Quantum Speed Reading ના 30 દિવસ પછી મારું વાંચન: પ્રતિ મિનિટ {effective} અસરકારક શબ્દો ({change}).",
     "cardTitle": "30 દિવસનું વાંચન પરિણામ"
   },
   "certificate": {
@@ -481,9 +481,9 @@
     "copied": "કૉપિ થયું",
     "preparing": "તમારું પ્રમાણપત્ર તૈયાર થઈ રહ્યું છે…",
     "error": "કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો.",
-    "cardTitle": "તમારું Sharp Brain પ્રમાણપત્ર તૈયાર છે",
+    "cardTitle": "તમારું Quantum Speed Reading પ્રમાણપત્ર તૈયાર છે",
     "cardCta": "પ્રમાણપત્ર જુઓ",
-    "shareText": "મેં Mind Ur Mind સાથે Sharp Brain ના 30 દિવસ પૂર્ણ કર્યા. ચકાસો: {url}",
+    "shareText": "મેં Mind Ur Mind સાથે Quantum Speed Reading ના 30 દિવસ પૂર્ણ કર્યા. ચકાસો: {url}",
     "memorySectionTitle": "યાદશક્તિ",
     "memoryCheck": "યાદશક્તિ કસોટી",
     "memoryCheckSub": "100 માંથી · દિવસ {day} → દિવસ 30",
@@ -507,7 +507,7 @@
     "cancel": "નોંધણી રદ કરો",
     "sessionCancelled": "આ ક્લાસ રદ થયો છે",
     "closed": "નોંધણી બંધ",
-    "notEnrolled": "લાઇવ ક્લાસ Sharp Brain વિદ્યાર્થીઓ માટે છે.",
+    "notEnrolled": "લાઇવ ક્લાસ Quantum Speed Reading વિદ્યાર્થીઓ માટે છે.",
     "error": "કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો.",
     "whatsapp": "નમસ્તે, મારું નામ {name} છે. મારે Class {n} – {topic} ({when}) join કરવો છે. Email: {email}",
     "planLine": "7 માંથી {classes} લાઇવ ક્લાસ",
@@ -534,7 +534,7 @@
       "body": "7 દિવસમાં ₹6,000 માં લાઇવ બેચમાં બદલો.",
       "until": "{date} સુધી ખુલ્લું",
       "cta": "WhatsApp પર અપગ્રેડ કરો",
-      "whatsapp": "નમસ્તે, હું Sharp Brain સેલ્ફ-પેસ્ડ પર છું ({email}). મારે ₹6,000 આપીને લાઇવ બેચમાં બદલવું છે."
+      "whatsapp": "નમસ્તે, હું Quantum Speed Reading સેલ્ફ-પેસ્ડ પર છું ({email}). મારે ₹6,000 આપીને લાઇવ બેચમાં બદલવું છે."
     }
   },
   "memoryCheck": {

@@ -8,8 +8,8 @@ import { currentAdminEmail } from '@/features/live-classes/admin/data'
 import { PLAN_TYPES } from '../rules'
 
 // /admin/unmatched-payments: payments the program webhook did not recognise
-// as Sharp Brain (saved, never dropped). The founder can mark one reviewed
-// (another product, nothing to do) or give Sharp Brain access for it as Live
+// as Quantum Speed Reading (saved, never dropped). The founder can mark one reviewed
+// (another product, nothing to do) or give Quantum Speed Reading access for it as Live
 // or Self-paced — instantly if the email has an account, else at sign-up.
 
 type Result = { ok: true; message: string } | { ok: false; error: string }

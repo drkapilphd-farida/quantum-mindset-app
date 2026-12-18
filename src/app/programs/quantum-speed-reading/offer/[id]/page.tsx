@@ -7,7 +7,7 @@ import { activeOffer, getTestOffer, pricingSnapshot, resolveNow } from '@/featur
 import TestOfferPage from '@/features/sharp-brain-enrol/components/TestOfferPage'
 
 export const metadata: Metadata = {
-  title: 'Your Sharp Brain offer | Mind Ur Mind',
+  title: 'Your Quantum Speed Reading offer | Mind Ur Mind',
   robots: { index: false, follow: false },
 }
 

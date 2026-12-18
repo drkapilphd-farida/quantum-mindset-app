@@ -10,7 +10,7 @@ import { createSupabaseSessionPersistenceAdapter } from '../persistence/createSu
 import { StartReadingSessionInputSchema } from '../types/schemas'
 import type { ReadingSessionActionResult } from '../types/ReadingSessionActionResult'
 
-// Quantum Speed Reading™ Production Sprint-1. Learning Mode Registration +
+// Quantum Speed Reading Production Sprint-1. Learning Mode Registration +
 // Learning Mode Loader + Session Creation, composed: register this mode
 // against a fresh LSE-4 registry, load the real, already-built ULO for
 // `documentId` (never build one — no new parser, no new AI call), and

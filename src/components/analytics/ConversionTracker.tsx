@@ -29,8 +29,8 @@ export default function ConversionTracker(): null {
 
   useEffect(() => {
     const program = programForPath(pathname);
-    // The Sharp Brain page reports as "Sharp Brain" (Meta ad reporting name).
-    if (program !== null) trackViewContent(program === programs.sharpBrain ? "Sharp Brain" : program.name);
+    // The Quantum Speed Reading page reports as "Quantum Speed Reading" (Meta ad reporting name).
+    if (program !== null) trackViewContent(program === programs.sharpBrain ? "Quantum Speed Reading" : program.name);
   }, [pathname]);
 
   useEffect(() => {

@@ -17,7 +17,7 @@ export function buildSchoolsSchema(): string {
   };
   const service = {
     "@type": "Service",
-    name: "Sharp Brain for Schools: EEG Brain & Focus Assessment",
+    name: "Quantum Speed Reading for Schools: EEG Brain & Focus Assessment",
     serviceType: "Educational assessment of focus, memory and reading for school students",
     description: SCHOOLS_COPY.en.meta.description,
     url: `${SITE_URL}${SCHOOLS_PATH}`,

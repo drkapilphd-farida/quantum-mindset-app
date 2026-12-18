@@ -13,7 +13,7 @@ import { PreReadingChecklist } from '@/features/quantum-speed-reading/components
 import { SprintStepIndicator } from '@/features/quantum-speed-reading/components/SprintStepIndicator'
 
 export const metadata: Metadata = {
-  title: 'Prepare to Read — Sharp Brain™',
+  title: 'Prepare to Read — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

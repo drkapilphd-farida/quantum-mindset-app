@@ -42,7 +42,7 @@ export function LiveMasterclassWaitlistCard(): React.JSX.Element {
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-foreground">Live Masterclass with Dr. Kapil Dev Sharma</p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Real-time coaching in a live Sharp Brain batch. We&rsquo;ll notify you the moment one is scheduled.
+            Real-time coaching in a live Quantum Speed Reading batch. We&rsquo;ll notify you the moment one is scheduled.
           </p>
 
           <div className="mt-3">

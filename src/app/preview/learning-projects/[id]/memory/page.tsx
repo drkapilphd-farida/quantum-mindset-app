@@ -23,7 +23,7 @@ type PageProps = {
 }
 
 // Memory Mode™ Sprint-2 — the real memory session route, structurally
-// identical to Quantum Speed Reading™'s own real reading route
+// identical to Quantum Speed Reading's own real reading route
 // (`/preview/learning-projects/[id]/read/page.tsx`): same auth +
 // ownership pattern as every other `/preview/learning-projects/*` route.
 // What renders depends entirely on real, checked state: an existing real

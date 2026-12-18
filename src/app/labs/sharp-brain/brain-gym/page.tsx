@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { FocusWarmupsHub } from '@/features/exercise-core/components/FocusWarmupsHub'
 
 export const metadata: Metadata = {
-  title: 'Focus Warm-ups — Sharp Brain Lab',
+  title: 'Focus Warm-ups — Quantum Speed Reading Lab',
   description: 'Short focus warm-ups before reading practice.',
   robots: { index: false, follow: false },
 }

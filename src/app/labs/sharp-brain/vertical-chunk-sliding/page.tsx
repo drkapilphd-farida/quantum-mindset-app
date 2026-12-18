@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { VerticalChunkSlidingExperience } from '@/features/vertical-chunk-sliding/components/VerticalChunkSlidingExperience'
 
 export const metadata: Metadata = {
-  title: 'Vertical Chunk Sliding — Sharp Brain Lab',
+  title: 'Vertical Chunk Sliding — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

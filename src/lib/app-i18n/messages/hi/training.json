@@ -434,7 +434,7 @@
     "oneTimeStart": "अभी टेस्ट दें",
     "tomorrow": "कल",
     "error": "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
-    "shareText": "Sharp Brain के 30 दिन बाद मेरी पढ़ाई: {effective} प्रभावी शब्द प्रति मिनट ({change})।",
+    "shareText": "Quantum Speed Reading के 30 दिन बाद मेरी पढ़ाई: {effective} प्रभावी शब्द प्रति मिनट ({change})।",
     "cardTitle": "30 दिन का रीडिंग नतीजा"
   },
   "certificate": {
@@ -481,9 +481,9 @@
     "copied": "कॉपी हो गया",
     "preparing": "आपका प्रमाणपत्र तैयार हो रहा है…",
     "error": "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
-    "cardTitle": "आपका Sharp Brain प्रमाणपत्र तैयार है",
+    "cardTitle": "आपका Quantum Speed Reading प्रमाणपत्र तैयार है",
     "cardCta": "प्रमाणपत्र देखें",
-    "shareText": "मैंने Mind Ur Mind के साथ Sharp Brain के 30 दिन पूरे किए। जाँचें: {url}",
+    "shareText": "मैंने Mind Ur Mind के साथ Quantum Speed Reading के 30 दिन पूरे किए। जाँचें: {url}",
     "memorySectionTitle": "याददाश्त",
     "memoryCheck": "मेमोरी जाँच",
     "memoryCheckSub": "100 में से · दिन {day} → दिन 30",
@@ -507,7 +507,7 @@
     "cancel": "रजिस्ट्रेशन रद्द करें",
     "sessionCancelled": "यह क्लास रद्द हो गई है",
     "closed": "रजिस्ट्रेशन बंद",
-    "notEnrolled": "लाइव क्लासेस Sharp Brain विद्यार्थियों के लिए हैं।",
+    "notEnrolled": "लाइव क्लासेस Quantum Speed Reading विद्यार्थियों के लिए हैं।",
     "error": "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
     "whatsapp": "नमस्ते, मेरा नाम {name} है। मुझे Class {n} – {topic} ({when}) join करनी है। Email: {email}",
     "planLine": "7 में से {classes} लाइव क्लासेस",
@@ -534,7 +534,7 @@
       "body": "7 दिन के भीतर ₹6,000 देकर लाइव बैच में बदलें।",
       "until": "{date} तक खुला",
       "cta": "WhatsApp पर अपग्रेड करें",
-      "whatsapp": "नमस्ते, मैं Sharp Brain सेल्फ़-पेस्ड पर हूँ ({email})। मैं ₹6,000 देकर लाइव बैच में बदलना चाहता/चाहती हूँ।"
+      "whatsapp": "नमस्ते, मैं Quantum Speed Reading सेल्फ़-पेस्ड पर हूँ ({email})। मैं ₹6,000 देकर लाइव बैच में बदलना चाहता/चाहती हूँ।"
     }
   },
   "memoryCheck": {

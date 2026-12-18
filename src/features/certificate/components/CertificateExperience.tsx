@@ -41,7 +41,7 @@ function download(blob: Blob, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 2000)
 }
 
-// The Sharp Brain 30-day certificate (Phase 3, item 2): locked until Day 30,
+// The Quantum Speed Reading 30-day certificate (Phase 3, item 2): locked until Day 30,
 // then a one-time name check, then the certificate with PDF and share-image
 // downloads, in the learner's language or English.
 export function CertificateExperience({ initialState, lang, labels, siteUrl }: CertificateExperienceProps): React.JSX.Element {
@@ -51,7 +51,7 @@ export function CertificateExperience({ initialState, lang, labels, siteUrl }: C
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8" data-certificate-state={state.status}>
       <div>
-        <p className="text-xs font-semibold tracking-widest text-primary uppercase">Sharp Brain™</p>
+        <p className="text-xs font-semibold tracking-widest text-primary uppercase">Quantum Speed Reading</p>
         <h1 className="mt-1 font-heading text-2xl font-bold text-foreground sm:text-3xl">{t('training.certificate.pageTitle')}</h1>
       </div>
       {state.status === 'locked' && (
@@ -176,7 +176,7 @@ function IssuedView({ certificate, lang, labels, siteUrl }: { certificate: Issue
     const canvas = document.createElement('canvas')
     drawCertificate(canvas, input)
     const jpeg = new Uint8Array(await (await canvasBlob(canvas, 'image/jpeg', 0.92)).arrayBuffer())
-    const pdf = jpegToPdf(jpeg, CERT_SIZE.width, CERT_SIZE.height, `Sharp Brain certificate ${certificate.code}`)
+    const pdf = jpegToPdf(jpeg, CERT_SIZE.width, CERT_SIZE.height, `Quantum Speed Reading certificate ${certificate.code}`)
     download(new Blob([pdf], { type: 'application/pdf' }), `sharp-brain-certificate-${certificate.code}.pdf`)
   }
 

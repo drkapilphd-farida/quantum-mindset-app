@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 // Brain Unlock WhatsApp follow-ups, sent by hand (WhatsApp Business app):
-// Instant, +1 hour, +1 day, +2 days, +30 days. Leads who bought Sharp Brain
+// Instant, +1 hour, +1 day, +2 days, +30 days. Leads who bought Quantum Speed Reading
 // or were stopped never show.
 
 const LABELS: Record<FollowupView, string> = {
@@ -69,7 +69,7 @@ export default async function FollowupsPage({
         <p className="text-sm text-muted-foreground">
           Brain Unlock leads. Tap <b>Send on WhatsApp</b> (the message is typed
           in for you), send it, then tap <b>Done</b> — the next step gets its
-          time. Anyone who bought Sharp Brain or was stopped is left out.
+          time. Anyone who bought Quantum Speed Reading or was stopped is left out.
         </p>
       </div>
       <nav className="flex flex-wrap gap-2" aria-label="Filter">

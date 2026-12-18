@@ -5,7 +5,7 @@ import { getExerciseAccess } from '@/lib/exercises/queries/getExerciseAccess'
 import { READING_EXPANSION_MODULE } from '@/features/quantum-speed-reading/readingExpansionModule'
 
 export const metadata: Metadata = {
-  title: 'Fixation Reduction — Sharp Brain Lab',
+  title: 'Fixation Reduction — Quantum Speed Reading Lab',
   description: "Let's train your eyes to cover the same line in fewer stops.",
   robots: { index: false, follow: false },
 }

@@ -1,5 +1,5 @@
 {
-  "eyebrow": "Sharp Brain 30-दिन का कोर्स",
+  "eyebrow": "Quantum Speed Reading 30-दिन का कोर्स",
   "title": "आपका रोज़ का रोडमैप",
   "intro": "4 चरणों में 30 दिन — फ़ोकस वार्म-अप, विज़ुअल मेमोरी और ध्यान, कल्पना और पढ़ने की प्रैक्टिस एक संतुलित सर्किट में — बीच-बीच में असली WPM और समझ की जाँच के साथ।",
   "metrics": {
@@ -37,7 +37,7 @@
     "uploadStarted": "दिन {day} के लिए अध्याय अपलोड शुरू हो गया",
     "uploadStartedHint": "जहाँ छोड़ा था वहीं से जारी रखने के लिए कभी भी Upload & Learn पर लौटें।",
     "uploadToday": "आज का अध्याय अपलोड करें",
-    "uploadTodayHint": "“{title}” के लिए असली पढ़ने की सामग्री लाएँ और असली चीज़ पर Sharp Brain की प्रैक्टिस करें।",
+    "uploadTodayHint": "“{title}” के लिए असली पढ़ने की सामग्री लाएँ और असली चीज़ पर Quantum Speed Reading की प्रैक्टिस करें।",
     "uploadLink": "Upload & Learn →"
   },
   "player": {

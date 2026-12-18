@@ -434,7 +434,7 @@
     "oneTimeStart": "এখনই পরীক্ষা দিন",
     "tomorrow": "আগামীকাল",
     "error": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।",
-    "shareText": "Sharp Brain-এর 30 দিন পর আমার পড়া: প্রতি মিনিটে {effective} কার্যকর শব্দ ({change})।",
+    "shareText": "Quantum Speed Reading-এর 30 দিন পর আমার পড়া: প্রতি মিনিটে {effective} কার্যকর শব্দ ({change})।",
     "cardTitle": "30 দিনের পড়ার ফলাফল"
   },
   "certificate": {
@@ -481,9 +481,9 @@
     "copied": "কপি হয়েছে",
     "preparing": "আপনার শংসাপত্র তৈরি হচ্ছে…",
     "error": "কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
-    "cardTitle": "আপনার Sharp Brain শংসাপত্র তৈরি",
+    "cardTitle": "আপনার Quantum Speed Reading শংসাপত্র তৈরি",
     "cardCta": "শংসাপত্র দেখুন",
-    "shareText": "আমি Mind Ur Mind-এর সঙ্গে Sharp Brain-এর 30 দিন সম্পূর্ণ করেছি। যাচাই: {url}",
+    "shareText": "আমি Mind Ur Mind-এর সঙ্গে Quantum Speed Reading-এর 30 দিন সম্পূর্ণ করেছি। যাচাই: {url}",
     "memorySectionTitle": "স্মৃতি",
     "memoryCheck": "স্মৃতি-পরীক্ষা",
     "memoryCheckSub": "100-এর মধ্যে · দিন {day} → দিন 30",
@@ -507,7 +507,7 @@
     "cancel": "নিবন্ধন বাতিল করুন",
     "sessionCancelled": "এই ক্লাস বাতিল হয়েছে",
     "closed": "নিবন্ধন বন্ধ",
-    "notEnrolled": "লাইভ ক্লাস Sharp Brain শিক্ষার্থীদের জন্য।",
+    "notEnrolled": "লাইভ ক্লাস Quantum Speed Reading শিক্ষার্থীদের জন্য।",
     "error": "কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "whatsapp": "নমস্কার, আমার নাম {name}। আমি Class {n} – {topic} ({when})-এ যোগ দিতে চাই। Email: {email}",
     "planLine": "7টির মধ্যে {classes}টি লাইভ ক্লাস",
@@ -534,7 +534,7 @@
       "body": "7 দিনের মধ্যে ₹6,000-এ লাইভ ব্যাচে বদলান।",
       "until": "{date} পর্যন্ত খোলা",
       "cta": "WhatsApp-এ আপগ্রেড করুন",
-      "whatsapp": "নমস্কার, আমি Sharp Brain সেলফ-পেসডে আছি ({email})। ₹6,000 দিয়ে লাইভ ব্যাচে বদলাতে চাই।"
+      "whatsapp": "নমস্কার, আমি Quantum Speed Reading সেলফ-পেসডে আছি ({email})। ₹6,000 দিয়ে লাইভ ব্যাচে বদলাতে চাই।"
     }
   },
   "memoryCheck": {

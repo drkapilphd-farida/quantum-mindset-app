@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { DailyRsvpExperience } from '@/features/daily-rsvp/components/DailyRsvpExperience'
 
 export const metadata: Metadata = {
-  title: 'Daily Speed Read — Sharp Brain Lab',
+  title: 'Daily Speed Read — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

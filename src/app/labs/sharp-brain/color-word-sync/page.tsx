@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { HemisphericColorSyncExperience } from '@/features/hemispheric-color-sync/components/HemisphericColorSyncExperience'
 
 export const metadata: Metadata = {
-  title: 'Color-Word Sync Grid — Sharp Brain Lab',
+  title: 'Color-Word Sync Grid — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

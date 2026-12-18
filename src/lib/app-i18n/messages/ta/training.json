@@ -434,7 +434,7 @@
     "oneTimeStart": "இப்போது தேர்வு எழுதுங்கள்",
     "tomorrow": "நாளை",
     "error": "ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயற்சிக்கவும்.",
-    "shareText": "Sharp Brain உடன் 30 நாட்களுக்குப் பிறகு என் வாசிப்பு: நிமிடத்துக்கு {effective} பயனுள்ள சொற்கள் ({change}).",
+    "shareText": "Quantum Speed Reading உடன் 30 நாட்களுக்குப் பிறகு என் வாசிப்பு: நிமிடத்துக்கு {effective} பயனுள்ள சொற்கள் ({change}).",
     "cardTitle": "30 நாள் வாசிப்பு முடிவு"
   },
   "certificate": {
@@ -481,9 +481,9 @@
     "copied": "நகலெடுக்கப்பட்டது",
     "preparing": "உங்கள் சான்றிதழ் தயாராகிறது…",
     "error": "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",
-    "cardTitle": "உங்கள் Sharp Brain சான்றிதழ் தயார்",
+    "cardTitle": "உங்கள் Quantum Speed Reading சான்றிதழ் தயார்",
     "cardCta": "சான்றிதழைப் பார்",
-    "shareText": "நான் Mind Ur Mind உடன் Sharp Brain இன் 30 நாட்களை நிறைவு செய்தேன். சரிபார்க்க: {url}",
+    "shareText": "நான் Mind Ur Mind உடன் Quantum Speed Reading இன் 30 நாட்களை நிறைவு செய்தேன். சரிபார்க்க: {url}",
     "memorySectionTitle": "நினைவு",
     "memoryCheck": "நினைவுச் சோதனை",
     "memoryCheckSub": "100 இல் · நாள் {day} → நாள் 30",
@@ -507,7 +507,7 @@
     "cancel": "பதிவை ரத்து செய்",
     "sessionCancelled": "இந்த வகுப்பு ரத்து செய்யப்பட்டது",
     "closed": "பதிவு முடிந்தது",
-    "notEnrolled": "நேரலை வகுப்புகள் Sharp Brain கற்பவர்களுக்கானவை.",
+    "notEnrolled": "நேரலை வகுப்புகள் Quantum Speed Reading கற்பவர்களுக்கானவை.",
     "error": "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",
     "whatsapp": "வணக்கம், என் பெயர் {name}. நான் Class {n} – {topic} ({when}) இல் சேர விரும்புகிறேன். Email: {email}",
     "planLine": "7 இல் {classes} நேரலை வகுப்புகள்",
@@ -534,7 +534,7 @@
       "body": "7 நாட்களுக்குள் ₹6,000-க்கு நேரலை பேட்சுக்கு மாறுங்கள்.",
       "until": "{date} வரை திறந்திருக்கும்",
       "cta": "WhatsApp-இல் மேம்படுத்துங்கள்",
-      "whatsapp": "வணக்கம், நான் Sharp Brain Self-paced-இல் இருக்கிறேன் ({email}). ₹6,000-க்கு நேரலை பேட்சுக்கு மாற விரும்புகிறேன்."
+      "whatsapp": "வணக்கம், நான் Quantum Speed Reading Self-paced-இல் இருக்கிறேன் ({email}). ₹6,000-க்கு நேரலை பேட்சுக்கு மாற விரும்புகிறேன்."
     }
   },
   "memoryCheck": {

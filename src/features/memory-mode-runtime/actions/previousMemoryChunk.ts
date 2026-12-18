@@ -6,7 +6,7 @@ import { SessionIdSchema } from '@/features/learning-mode-runtime'
 import type { ModeSessionActionResult } from '@/features/learning-mode-runtime'
 
 // Memory Mode™ Sprint-1. Navigation — Previous. A thin wrapper around
-// LSE-2's own `previousChunk`, mirroring Quantum Speed Reading™'s own
+// LSE-2's own `previousChunk`, mirroring Quantum Speed Reading's own
 // `previousReadingChunk.ts`.
 export async function previousMemoryChunk(input: unknown): Promise<ModeSessionActionResult> {
   const parsed = SessionIdSchema.safeParse(input)

@@ -25,7 +25,7 @@ describe('lead WhatsApp messages', () => {
       name: 'Ravi', phone: '+916000000000', city: 'Surat', occupation: 'Teacher / Tuition', contact: 'Not yet', invest: 'I need EMI', start: 'This month',
       questions: { occupation: 'What do you do now?', contact: 'Do you have direct contact with children or parents?', invest: 'Are you ready to invest?', start: 'When would you like to start?' },
     })
-    for (const part of ['Sharp Brain Partner Program', 'Name: Ravi', 'City / Area: Surat', 'What do you do now? Teacher / Tuition', 'I need EMI', 'This month']) expect(msg).toContain(part)
+    for (const part of ['Quantum Speed Reading Partner Program', 'Name: Ravi', 'City / Area: Surat', 'What do you do now? Teacher / Tuition', 'I need EMI', 'This month']) expect(msg).toContain(part)
   })
 
   it('opens the owner’s WhatsApp number', () => {

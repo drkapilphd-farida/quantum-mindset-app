@@ -2,7 +2,7 @@ import type { UniversalLearningObject } from '@/core/universal-learning-engine/u
 import type { Json } from '@/lib/supabase/types'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved verbatim from Quantum Speed Reading™'s own `persistence/uloRecord.ts`
+// Moved verbatim from Quantum Speed Reading's own `persistence/uloRecord.ts`
 // (Sprint-1) — the Learning Mode Loader's own record shape, matching
 // `universal_learning_objects`
 // (supabase/migrations/20260717000001_create_universal_learning_objects.sql)

@@ -12,7 +12,7 @@ import { fillTemplate, formatSessionDate, formatSessionTime, isClassNumber } fro
 
 // "Next class: Class 1 · Foundation · Sat, 18 Oct, 7:00 pm → Register" —
 // replaces "0 of 7 live classes" on the dashboard and the plan page. Only
-// for Sharp Brain learners; registering happens on the Live Classes page.
+// for Quantum Speed Reading learners; registering happens on the Live Classes page.
 // Self-paced learners (13 Nov 2026) see no live class: a link to the Class
 // Recordings instead, plus the ₹6,000 upgrade card during their first 7 days.
 export async function NextClassCard(): Promise<React.JSX.Element | null> {

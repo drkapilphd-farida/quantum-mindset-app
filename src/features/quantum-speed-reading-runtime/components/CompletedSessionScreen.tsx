@@ -17,7 +17,7 @@ type CompletedSessionScreenProps = {
   completedAt: string | null
 }
 
-// Quantum Speed Reading™ Production Sprint-2. Completed Session Screen —
+// Quantum Speed Reading Production Sprint-2. Completed Session Screen —
 // shown once the real, persisted `SessionSnapshot.status === 'completed'`
 // (LSE-1's own real completion detection, reached via `completeRuntime`
 // or real natural exhaustion). No score, no grade, no gamification — a

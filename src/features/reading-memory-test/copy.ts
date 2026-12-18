@@ -169,7 +169,7 @@ export const memoryTestCopy: Record<'en' | 'hi', MemoryTestCopy> = {
     shareWhatsapp: 'Share on WhatsApp',
     programTitle: 'Want to train these skills?',
     programLines: [
-      'Sharp Brain is a 30-day program for reading, focus and memory.',
+      'Quantum Speed Reading is a 30-day program for reading, focus and memory.',
       '7 live classes with Dr. Kapil Dev Sharma + 10–15 minutes of guided app practice a day.',
       '8 memory methods for names, numbers, chapters and more — practised on real lists and books.',
     ],
@@ -261,7 +261,7 @@ export const memoryTestCopy: Record<'en' | 'hi', MemoryTestCopy> = {
     shareWhatsapp: 'WhatsApp पर शेयर करें',
     programTitle: 'क्या आप ये कौशल ट्रेन करना चाहते हैं?',
     programLines: [
-      'Sharp Brain पढ़ने, फ़ोकस और याददाश्त का 30 दिन का प्रोग्राम है।',
+      'Quantum Speed Reading पढ़ने, फ़ोकस और याददाश्त का 30 दिन का प्रोग्राम है।',
       'डॉ. कपिल देव शर्मा के साथ 7 लाइव क्लास + रोज़ 10–15 मिनट ऐप में गाइडेड अभ्यास।',
       'नाम, अंक, चैप्टर और बहुत कुछ के लिए याद रखने के 8 तरीके — असली सूचियों और किताबों पर अभ्यास।',
     ],

@@ -1,4 +1,4 @@
-// Sharp Brain 30-Day Program batches and prices — pure functions of `now`
+// Quantum Speed Reading 30-Day Program batches and prices — pure functions of `now`
 // and the config in site.config.ts (sharpBrainEnrolment). IST has no
 // daylight saving, so every date here is plain UTC arithmetic shifted by
 // +05:30. The server decides `now`; the browser clock is never used.

@@ -1,4 +1,4 @@
-// "Sharp Brain for Schools" (/schools) — page copy, English and Hindi
+// "Quantum Speed Reading for Schools" (/schools) — page copy, English and Hindi
 // (founder brief, 15 Nov 2026). Rules this file must keep (tested in
 // copy.test.ts):
 // - "EEG headband", never a device brand name.
@@ -102,7 +102,7 @@ export type SchoolRole = (typeof SCHOOL_ROLES)[number];
 
 const en: SchoolsCopy = {
   meta: {
-    title: "Sharp Brain for Schools: EEG Brain & Focus Assessment | Mind Ur Mind",
+    title: "Quantum Speed Reading for Schools: EEG Brain & Focus Assessment | Mind Ur Mind",
     description:
       "An 8-minute EEG Brain & Focus Assessment for every student, a personal Brain Passport for parents and a class dashboard for the school, then 30 days to grow focus, memory and reading speed. Book a free pilot for one class.",
   },
@@ -110,12 +110,12 @@ const en: SchoolsCopy = {
   disclaimer: "Educational assessment, not a medical test.",
   example: "Example",
   hero: {
-    eyebrow: "Sharp Brain for Schools",
+    eyebrow: "Quantum Speed Reading for Schools",
     h1: "See your students' Focus, Memory and Reading Speed with EEG, and grow them in 30 days.",
     sub: "An 8-minute EEG Brain & Focus Assessment · a personal Brain Passport for every student · a class dashboard for the school",
     book: "Book a free pilot for your school",
     whatsapp: "WhatsApp us",
-    whatsappText: "Hello, I'm from [school], interested in Sharp Brain for Schools",
+    whatsappText: "Hello, I'm from [school], interested in Quantum Speed Reading for Schools",
     mediaAlt: "A student wearing the EEG headband during the assessment",
   },
   challenge: {
@@ -150,7 +150,7 @@ const en: SchoolsCopy = {
       {
         who: "Students",
         title: "Brain Passport",
-        items: ["Sharp Brain Score", "Focus, Memory, Reading Speed, Retention", "A fun Brain Type", "Badges to unlock"],
+        items: ["Quantum Speed Reading Score", "Focus, Memory, Reading Speed, Retention", "A fun Brain Type", "Badges to unlock"],
       },
       {
         who: "Parents",
@@ -208,7 +208,7 @@ const en: SchoolsCopy = {
       },
       {
         id: "program",
-        name: "Sharp Brain 30-Day Program",
+        name: "Quantum Speed Reading 30-Day Program",
         who: "The full 30-day journey",
         includes: [
           "Everything in the Camp",
@@ -233,7 +233,7 @@ const en: SchoolsCopy = {
     coachLine: COACH_LINE_EN,
     bio: [
       "Dr. Kapil has spent more than 12 years helping students and professionals focus better, read faster and remember more.",
-      "He created the Sharp Brain program that this assessment and the 30-day plan are built on.",
+      "He created the Quantum Speed Reading program that this assessment and the 30-day plan are built on.",
     ],
     photoAlt: "Dr. Kapil Dev Sharma",
   },
@@ -323,14 +323,14 @@ const en: SchoolsCopy = {
       text: "We have your request and will contact you soon. For a faster reply, message us on WhatsApp.",
       whatsapp: "Message us on WhatsApp",
       whatsappText: (school) =>
-        `Hello, I'm from ${school}, interested in Sharp Brain for Schools. I have just booked a free pilot on your website.`,
+        `Hello, I'm from ${school}, interested in Quantum Speed Reading for Schools. I have just booked a free pilot on your website.`,
     },
   },
 };
 
 const hi: SchoolsCopy = {
   meta: {
-    title: "Sharp Brain for Schools: EEG Brain & Focus Assessment | Mind Ur Mind",
+    title: "Quantum Speed Reading for Schools: EEG Brain & Focus Assessment | Mind Ur Mind",
     description:
       "हर student के लिए 8 मिनट का EEG Brain & Focus Assessment, parents के लिए personal Brain Passport और school के लिए class dashboard, फिर 30 दिन में focus, memory और reading speed बढ़ाइए। एक class के लिए मुफ़्त pilot बुक कीजिए।",
   },
@@ -338,12 +338,12 @@ const hi: SchoolsCopy = {
   disclaimer: "शैक्षिक आकलन है, मेडिकल टेस्ट नहीं।",
   example: "उदाहरण",
   hero: {
-    eyebrow: "Sharp Brain for Schools",
+    eyebrow: "Quantum Speed Reading for Schools",
     h1: "अपने students का Focus, Memory और Reading Speed EEG से देखिए, और 30 दिन में बढ़ाइए।",
     sub: "8 मिनट का EEG Brain & Focus Assessment · हर student के लिए personal Brain Passport · school के लिए class dashboard",
     book: "अपने school के लिए मुफ़्त pilot बुक करें",
     whatsapp: "WhatsApp करें",
-    whatsappText: "नमस्ते, मैं [school] से हूँ, Sharp Brain for Schools के बारे में जानना चाहता/चाहती हूँ",
+    whatsappText: "नमस्ते, मैं [school] से हूँ, Quantum Speed Reading for Schools के बारे में जानना चाहता/चाहती हूँ",
     mediaAlt: "Assessment के दौरान EEG headband पहने एक student",
   },
   challenge: {
@@ -378,7 +378,7 @@ const hi: SchoolsCopy = {
       {
         who: "Students",
         title: "Brain Passport",
-        items: ["Sharp Brain Score", "Focus, Memory, Reading Speed, Retention", "एक मज़ेदार Brain Type", "Badges"],
+        items: ["Quantum Speed Reading Score", "Focus, Memory, Reading Speed, Retention", "एक मज़ेदार Brain Type", "Badges"],
       },
       {
         who: "Parents",
@@ -436,7 +436,7 @@ const hi: SchoolsCopy = {
       },
       {
         id: "program",
-        name: "Sharp Brain 30-Day Program",
+        name: "Quantum Speed Reading 30-Day Program",
         who: "30 दिन की पूरी यात्रा",
         includes: [
           "Camp की हर चीज़",
@@ -462,7 +462,7 @@ const hi: SchoolsCopy = {
       "Dr. Kapil Dev Sharma, Brain, Mind & Meditation Coach · 12+ साल की mind coaching · 15 साल professor · 500+ workshops · 10,000+ learners",
     bio: [
       "Dr. Kapil 12 साल से ज़्यादा समय से students और professionals को बेहतर ध्यान, तेज़ पढ़ाई और ज़्यादा याद रखने में मदद कर रहे हैं।",
-      "उन्होंने Sharp Brain program बनाया है, जिस पर यह assessment और 30 दिन का plan आधारित है।",
+      "उन्होंने Quantum Speed Reading program बनाया है, जिस पर यह assessment और 30 दिन का plan आधारित है।",
     ],
     photoAlt: "Dr. Kapil Dev Sharma",
   },
@@ -552,7 +552,7 @@ const hi: SchoolsCopy = {
       text: "आपकी request हमें मिल गई है। हम जल्द संपर्क करेंगे। जल्दी जवाब के लिए हमें WhatsApp करें।",
       whatsapp: "WhatsApp पर संदेश भेजें",
       whatsappText: (school) =>
-        `नमस्ते, मैं ${school} से हूँ, Sharp Brain for Schools के बारे में जानना चाहता/चाहती हूँ। मैंने अभी आपकी website पर मुफ़्त pilot बुक किया है।`,
+        `नमस्ते, मैं ${school} से हूँ, Quantum Speed Reading for Schools के बारे में जानना चाहता/चाहती हूँ। मैंने अभी आपकी website पर मुफ़्त pilot बुक किया है।`,
     },
   },
 };

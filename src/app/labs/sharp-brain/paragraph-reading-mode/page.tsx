@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ParagraphReadingModeExperience } from '@/features/paragraph-reading-mode/components/ParagraphReadingModeExperience'
 
 export const metadata: Metadata = {
-  title: 'Paragraph Reading — Sharp Brain Lab',
+  title: 'Paragraph Reading — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

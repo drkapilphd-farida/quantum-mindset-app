@@ -9,7 +9,7 @@ type SessionProgressBarProps = {
 }
 
 // Shared Learning Runtime — Memory Mode™ Sprint-2 shared-extraction.
-// Moved verbatim from Quantum Speed Reading™'s own
+// Moved verbatim from Quantum Speed Reading's own
 // `components/SessionProgressBar.tsx` (Sprint-2/3) — already fully
 // mode-agnostic, name included. `completionPercentage`/`completedChunks`
 // reuse LSE-2's and LSE-3's own real fields directly; `estimatedTimeLeftSeconds`

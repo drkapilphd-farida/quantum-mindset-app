@@ -1,6 +1,6 @@
 import { SHARP_BRAIN_PRICES } from '@/config/site.config'
 
-// Sharp Brain's two plans — pure rules shared by the webhook, checkout,
+// Quantum Speed Reading's two plans — pure rules shared by the webhook, checkout,
 // admin and learner pages. Access is the same for both (one shared check,
 // getIsPaidUser); the plan only decides what the learner sees.
 

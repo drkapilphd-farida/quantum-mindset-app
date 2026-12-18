@@ -34,7 +34,7 @@ export async function readEvents(
   return { rows, truncated: rows.length >= MAX_ROWS };
 }
 
-/** Sessions whose Brain Unlock lead later paid for Sharp Brain (matched by phone or email, after the lead). */
+/** Sessions whose Brain Unlock lead later paid for Quantum Speed Reading (matched by phone or email, after the lead). */
 export async function paidSessions(
   fromIso: string,
   toIso: string,

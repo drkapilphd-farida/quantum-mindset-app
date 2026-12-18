@@ -122,7 +122,7 @@ export const CURRICULUM_DAY_THEMES: readonly CurriculumDayTheme[] = [
   {
     day: 30,
     title: 'Final Certification',
-    focus: 'Complete your final WPM and comprehension assessment and claim your Sharp Brain certification.',
+    focus: 'Complete your final WPM and comprehension assessment and claim your Quantum Speed Reading certification.',
   },
 ]
 

@@ -19,12 +19,12 @@ describe('homepage upgrade', () => {
     expect(homeV2.meet.lines.map((l) => l.en)).toEqual([
       '15 years as a professor (PhD, English Literature).',
       '2016: a full year of sadhana in the Himalayas.',
-      'Since 2015: Sharp Brain; 12+ years of 1-on-1 mind coaching.',
+      'Since 2015: Quantum Speed Reading; 12+ years of 1-on-1 mind coaching.',
     ])
     expect(homeV2.meet.story.en).toBe('My story →')
     expect(homeV2.finalCta.heading.hi).toBe('आपका पहला कदम आज।')
     expect(homeV2.finalCta.clarity.en).toBe('Book Clarity Session — ₹1,100')
-    expect(homeV2.finalCta.sharpBrain.en).toBe('Explore Sharp Brain')
+    expect(homeV2.finalCta.sharpBrain.en).toBe('Explore Quantum Speed Reading')
   })
 
   it('puts the Clarity Session question first in the FAQ, in both languages', () => {
@@ -36,7 +36,7 @@ describe('homepage upgrade', () => {
     expect(homeCopy.hi.faq.items[0]?.question).toBe('क्लैरिटी सेशन में क्या होता है?')
   })
 
-  it('shows only Personal Sessions review Shorts in the second reviews row (no Sharp Brain)', () => {
+  it('shows only Personal Sessions review Shorts in the second reviews row (no Quantum Speed Reading)', () => {
     const sharpBrain = new Set(SHARP_BRAIN_VIDEO_REVIEWS.map((v) => v.videoId))
     for (const id of HOME_SESSION_REVIEW_IDS) {
       const video = REVIEW_VIDEOS.find((v) => v.id === id)

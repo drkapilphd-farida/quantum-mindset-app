@@ -164,7 +164,7 @@ export function LearningBlueprintExperience({
   const recommendation = goalId
     ? { modeId: GOAL_MODE_MAP[goalId], reason: `You told us you want to ${GOAL_REASON_PHRASE[goalId]} — we recommend the mode below to start.` }
     : engineRecommendation
-  // QSR-INTEGRATION-1 — Quantum Speed Reading™ is always the primary,
+  // QSR-INTEGRATION-1 — Quantum Speed Reading is always the primary,
   // first, largest card; every other real mode (including whichever one
   // the AI Recommendation Engine picked) moves into the secondary row
   // below. `recommendLearningMode`/`goalId` are still computed above and
@@ -178,7 +178,7 @@ export function LearningBlueprintExperience({
   // and always real alongside, `blueprint`'s own now-real
   // Claude-enriched fields (Production AI Integration).
   const contentAnalysis = analyzeDocumentContent({ mimeType: documentMimeType, sizeBytes: documentSizeBytes })
-  // QSR-INTEGRATION-1 — Quantum Speed Reading™ is now always the
+  // QSR-INTEGRATION-1 — Quantum Speed Reading is now always the
   // Blueprint's primary CTA, regardless of what the AI Recommendation
   // Engine picks (`recommendLearningMode`/`selectPrimaryLearningMode`
   // remain real and unmodified — they now only decide the *reason

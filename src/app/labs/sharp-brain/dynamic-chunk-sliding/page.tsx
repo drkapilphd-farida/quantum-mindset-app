@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { DynamicChunkSlidingExperience } from '@/features/dynamic-chunk-sliding/components/DynamicChunkSlidingExperience'
 
 export const metadata: Metadata = {
-  title: 'Dynamic Chunk Sliding — Sharp Brain Lab',
+  title: 'Dynamic Chunk Sliding — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

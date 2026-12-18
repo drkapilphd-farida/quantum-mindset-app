@@ -1,4 +1,4 @@
-// Reading Mode Selection™ — Sprint 1 of the Quantum Speed Reading™ session
+// Reading Mode Selection™ — Sprint 1 of the Quantum Speed Reading session
 // setup flow. Presentational only this sprint: selecting a mode carries it
 // forward via the URL (`?mode=...`) for Sprint 2's Adaptive Engine to
 // eventually consume — it does not filter Passage Selection or affect

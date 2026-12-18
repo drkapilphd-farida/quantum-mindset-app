@@ -1,6 +1,6 @@
 import type { ReadingUnit } from '@/features/reading-engine/types'
 
-// Guided Paragraph Reading Mode™ dataset — Quantum Speed Reading™ V2, the
+// Guided Paragraph Reading Mode™ dataset — Quantum Speed Reading V2, the
 // Master Reading Engine's fifth mode. Deliberately its own folder/content,
 // separate from every other mode's dataset (including Paragraph Reading
 // Mode's own passages) — no shared files, no route collision, no topic

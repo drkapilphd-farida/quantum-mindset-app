@@ -434,7 +434,7 @@
     "oneTimeStart": "Take the test now",
     "tomorrow": "Tomorrow",
     "error": "Something went wrong. Please try again.",
-    "shareText": "My reading after 30 days of Sharp Brain: {effective} effective words per minute ({change}).",
+    "shareText": "My reading after 30 days of Quantum Speed Reading: {effective} effective words per minute ({change}).",
     "cardTitle": "30-day reading result"
   },
   "certificate": {
@@ -481,9 +481,9 @@
     "copied": "Copied",
     "preparing": "Preparing your certificate…",
     "error": "Something went wrong. Please try again.",
-    "cardTitle": "Your Sharp Brain certificate is ready",
+    "cardTitle": "Your Quantum Speed Reading certificate is ready",
     "cardCta": "View certificate",
-    "shareText": "I completed 30 days of Sharp Brain with Mind Ur Mind. Verify: {url}",
+    "shareText": "I completed 30 days of Quantum Speed Reading with Mind Ur Mind. Verify: {url}",
     "memorySectionTitle": "Memory",
     "memoryCheck": "Memory check",
     "memoryCheckSub": "out of 100 · Day {day} → Day 30",
@@ -507,7 +507,7 @@
     "cancel": "Cancel registration",
     "sessionCancelled": "This class is cancelled",
     "closed": "Registration closed",
-    "notEnrolled": "Live classes are for Sharp Brain learners.",
+    "notEnrolled": "Live classes are for Quantum Speed Reading learners.",
     "error": "Something went wrong. Please try again.",
     "whatsapp": "Hello, my name is {name}. I would like to join Class {n} – {topic} ({when}). Email: {email}",
     "planLine": "{classes} of 7 live classes",
@@ -534,7 +534,7 @@
       "body": "Upgrade to the live batch within 7 days for ₹6,000.",
       "until": "Open until {date}",
       "cta": "Upgrade on WhatsApp",
-      "whatsapp": "Hi, I am on Sharp Brain Self-paced ({email}). I want to upgrade to the live batch for ₹6,000."
+      "whatsapp": "Hi, I am on Quantum Speed Reading Self-paced ({email}). I want to upgrade to the live batch for ₹6,000."
     }
   },
   "memoryCheck": {

@@ -5,30 +5,30 @@ import type { EventCopy } from './types'
 
 export const RISHIKESH_PATH = '/rishikesh-retreat'
 
-/** Rishikesh residential retreat — 26–29 March 2027, ₹24,999 with stay and food. No venue name on the site (owner). */
+/** Rishikesh residential retreat — 14–19 March 2027, ₹31,000 with stay and food. No venue name on the site (owner). */
 export const RISHIKESH_COPY: EventCopy = {
   meta: {
-    title: { en: 'Rishikesh Meditation Retreat, 26–29 March 2027 — with Dr. Kapil | ₹24,999', hi: 'ऋषिकेश मेडिटेशन रिट्रीट, 26–29 मार्च 2027 — डॉ. कपिल के साथ | ₹24,999' },
+    title: { en: 'Rishikesh Meditation Retreat, 14–19 March 2027 — with Dr. Kapil | ₹31,000', hi: 'ऋषिकेश मेडिटेशन रिट्रीट, 14–19 मार्च 2027 — डॉ. कपिल के साथ | ₹31,000' },
     description: {
-      en: '4 days by the Ganga in Rishikesh: morning meditation, Kriya and pranayama, silence, satsang with Dr. Kapil. Stay and food included. ₹24,999. Small group.',
-      hi: 'ऋषिकेश में गंगा किनारे 4 दिन: सुबह का मेडिटेशन, क्रिया और प्राणायाम, मौन, डॉ. कपिल के साथ सत्संग। रहना और खाना शामिल। ₹24,999। छोटा ग्रुप।',
+      en: '5 days by the Ganga in Rishikesh: morning meditation, Kriya and pranayama, silence, satsang with Dr. Kapil. Stay and food included. ₹31,000. Small group.',
+      hi: 'ऋषिकेश में गंगा किनारे 5 दिन: सुबह का मेडिटेशन, क्रिया और प्राणायाम, मौन, डॉ. कपिल के साथ सत्संग। रहना और खाना शामिल। ₹31,000। छोटा ग्रुप।',
     },
   },
-  pill: { en: 'RESIDENTIAL RETREAT · 26–29 MARCH 2027', hi: 'रेजिडेंशियल रिट्रीट · 26–29 मार्च 2027' },
-  h1: { en: '4 days of deep meditation by the Ganga, in Rishikesh', hi: 'ऋषिकेश में गंगा किनारे, 4 दिन का गहरा मेडिटेशन' },
+  pill: { en: 'RESIDENTIAL RETREAT · 14–19 MARCH 2027', hi: 'रेजिडेंशियल रिट्रीट · 14–19 मार्च 2027' },
+  h1: { en: '5 days of deep meditation by the Ganga, in Rishikesh', hi: 'ऋषिकेश में गंगा किनारे, 5 दिन का गहरा मेडिटेशन' },
   sub: {
     en: 'Step away from the phone and the noise. Meditate, breathe and rest in the Himalayan foothills with Dr. Kapil and a small group — stay and food included.',
     hi: 'फ़ोन और शोर से दूर। हिमालय की गोद में डॉ. कपिल और एक छोटे ग्रुप के साथ मेडिटेशन, साँस और आराम — रहना और खाना शामिल।',
   },
   facts: [
-    { en: '26–29 March 2027', hi: '26–29 मार्च 2027' },
+    { en: '14–19 March 2027', hi: '14–19 मार्च 2027' },
     { en: 'Rishikesh, by the Ganga', hi: 'ऋषिकेश, गंगा किनारे' },
     { en: 'Stay + all meals', hi: 'रहना + सारा खाना' },
     { en: 'Small group', hi: 'छोटा ग्रुप' },
   ],
-  priceLine: { en: '₹24,999 · stay and food included', hi: '₹24,999 · रहना और खाना शामिल' },
+  priceLine: { en: '₹31,000 · stay and food included', hi: '₹31,000 · रहना और खाना शामिल' },
   book: { en: 'Reserve my place', hi: 'मेरी जगह पक्की करें' },
-  bookMessage: 'Hi Dr. Kapil, I want to reserve a place in the Rishikesh Retreat (26–29 March 2027, ₹24,999).',
+  bookMessage: 'Hi Dr. Kapil, I want to reserve a place in the Rishikesh Retreat (14–19 March 2027, ₹31,000).',
   forWhom: {
     heading: { en: 'Who it is for', hi: 'यह किसके लिए है' },
     items: [
@@ -39,7 +39,7 @@ export const RISHIKESH_COPY: EventCopy = {
     ],
   },
   plan: {
-    heading: { en: 'Your 4 days', hi: 'आपके 4 दिन' },
+    heading: { en: 'Your days', hi: 'आपके दिन' },
     steps: [
       { title: { en: 'Day 1 — Arrive and settle', hi: 'दिन 1 — पहुँचना और ठहरना' }, line: { en: 'Check-in, opening circle, an evening meditation to slow down.', hi: 'चेक-इन, शुरुआती सर्कल, मन धीमा करने वाला शाम का मेडिटेशन।' } },
       { title: { en: 'Day 2 — Breath and body', hi: 'दिन 2 — साँस और शरीर' }, line: { en: 'Sunrise meditation, Kriya and pranayama, a silent walk by the Ganga.', hi: 'सूर्योदय मेडिटेशन, क्रिया और प्राणायाम, गंगा किनारे मौन सैर।' } },
@@ -48,11 +48,11 @@ export const RISHIKESH_COPY: EventCopy = {
     ],
   },
   price: {
-    title: { en: 'Rishikesh Retreat · 26–29 March 2027', hi: 'ऋषिकेश रिट्रीट · 26–29 मार्च 2027' },
-    amount: '₹24,999',
+    title: { en: 'Rishikesh Retreat · 14–19 March 2027', hi: 'ऋषिकेश रिट्रीट · 14–19 मार्च 2027' },
+    amount: '₹31,000',
     sub: { en: 'per person · stay and food included', hi: 'प्रति व्यक्ति · रहना और खाना शामिल' },
     included: [
-      { en: '3 nights stay', hi: '3 रात रहना' },
+      { en: 'Stay', hi: 'रहना' },
       { en: 'All meals', hi: 'सारा खाना' },
       { en: 'All sessions', hi: 'सारे सेशन' },
       { en: 'Small group', hi: 'छोटा ग्रुप' },
@@ -62,11 +62,11 @@ export const RISHIKESH_COPY: EventCopy = {
   faqHeading: { en: 'Questions', hi: 'सवाल' },
   faq: [
     { q: { en: 'Do I need meditation experience?', hi: 'क्या मेडिटेशन का अनुभव चाहिए?' }, a: { en: 'No. Every session is guided; beginners are welcome.', hi: 'नहीं। हर सेशन गाइडेड है; शुरुआत करने वाले भी आ सकते हैं।' } },
-    { q: { en: 'What is included in ₹24,999?', hi: '₹24,999 में क्या शामिल है?' }, a: { en: 'Your stay for 3 nights, all meals and all sessions. Travel to Rishikesh is not included.', hi: '3 रात रहना, सारा खाना और सारे सेशन। ऋषिकेश तक आने-जाने का ख़र्च शामिल नहीं।' } },
+    { q: { en: 'What is included in ₹31,000?', hi: '₹31,000 में क्या शामिल है?' }, a: { en: 'Your stay, all meals and all sessions. Travel to Rishikesh is not included.', hi: 'रहना, सारा खाना और सारे सेशन। ऋषिकेश तक आने-जाने का ख़र्च शामिल नहीं।' } },
     { q: { en: 'Where exactly is it?', hi: 'जगह ठीक कहाँ है?' }, a: { en: 'In Rishikesh, close to the Ganga. The full address is shared with you after you reserve.', hi: 'ऋषिकेश में, गंगा के पास। पूरा पता जगह पक्की होने के बाद भेजा जाता है।' } },
     { q: { en: 'What language is it in?', hi: 'किस भाषा में है?' }, a: { en: 'Simple Hindi and English.', hi: 'आसान हिंदी और अंग्रेज़ी।' } },
   ],
-  finalHeading: { en: '4 days that stay with you for years.', hi: '4 दिन जो सालों तक आपके साथ रहें।' },
+  finalHeading: { en: '5 days that stay with you for years.', hi: '5 दिन जो सालों तक आपके साथ रहें।' },
   heroImage: '/gallery/retreats/rishikesh-ganga-group.jpg',
   photos: {
     heading: { en: 'From our earlier retreats', hi: 'हमारे पिछले रिट्रीट से' },

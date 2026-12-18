@@ -5,7 +5,7 @@ import { OpenPlansButton } from '@/features/sharp-brain-enrol/components/OpenPla
 import { getRecordingsView } from '../recordings'
 import { ClassRecordingsList } from './ClassRecordingsList'
 
-// "Class recordings" in the Sharp Brain area (/masterclasses#recordings).
+// "Class recordings" in the Quantum Speed Reading area (/masterclasses#recordings).
 // Live and self-paced learners see the players; everyone else sees the
 // locked state with both plans one tap away.
 export async function ClassRecordings(): Promise<React.JSX.Element> {

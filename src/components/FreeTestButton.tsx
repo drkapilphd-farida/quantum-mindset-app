@@ -28,7 +28,7 @@ export function FreeTestButton({
   test: FreeTest;
   lang: Lang;
   className?: string;
-  /** Match the page's own button corners (home/Sharp Brain: rounded-sm; program pages: rounded-[10px]). */
+  /** Match the page's own button corners (home/Quantum Speed Reading: rounded-sm; program pages: rounded-[10px]). */
   rounded?: string;
   align?: "start" | "center";
   /** Time line colour: on a light or a dark background. */
