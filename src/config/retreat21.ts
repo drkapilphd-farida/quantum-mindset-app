@@ -72,18 +72,29 @@ export const REVIEW_VIDEO_NUMBER: Record<ReviewVideoKey, number> = {
   overthinking: 1, chakra: 2, aura: 3, cosmic: 4, telepathy: 5, mindReading: 6, intuition: 7, samadhi: 8, kundalini: 9, astral: 10,
 }
 
-export const REVIEW_VIDEO_IDS: Record<ReviewVideoKey, string> = {
-  overthinking: '',
-  chakra: '',
-  aura: '',
-  cosmic: '',
-  telepathy: '',
-  mindReading: '',
-  intuition: '',
-  samadhi: '',
-  kundalini: '',
-  astral: '',
+/** YouTube ID per skill box. Empty ID = box hidden on the live page; add the ID and it shows again. `short` = vertical (9:16) video. */
+export const REVIEW_VIDEOS: Record<ReviewVideoKey, { id: string; short: boolean }> = {
+  overthinking: { id: 'FqZEOE00sJU', short: true },
+  chakra: { id: 'YM0va9vJgOY', short: true },
+  aura: { id: 'GghDO-_t0bU', short: true },
+  cosmic: { id: 'Go9QZBTDeO8', short: true },
+  telepathy: { id: 'Mc795RsxQVU', short: false },
+  mindReading: { id: 'cxgi_wFaaio', short: false },
+  intuition: { id: 'SI_vVsuWDGk', short: false },
+  samadhi: { id: 'uNWLFqACpDU', short: true },
+  kundalini: { id: 'EIqr4G3xewY', short: true },
+  astral: { id: 'vsWI5fSTtH8', short: false },
 }
+
+/** "What participants say" videos, in page order. Titles live in src/content/retreat21.ts (participants.items, same order). */
+export const PARTICIPANT_VIDEOS: ReadonlyArray<{ id: string; short: boolean }> = [
+  { id: 'aaXbVSt_xsg', short: true },
+  { id: 'lqepnUkMQSk', short: false },
+  { id: 'l_3qAC_pgPI', short: true },
+  { id: 'pRG3sdsXiHM', short: false },
+  { id: 'EHSSIf7deLw', short: true },
+  { id: 's87Pxs0EP58', short: true },
+]
 
 /** Batch facts shared by the page and its Event schema. */
 export const RETREAT_BATCH = {

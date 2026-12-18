@@ -60,6 +60,7 @@ export type Retreat21Copy = {
   }
   part2: { eyebrow: string; title: string; whyLabel: string; why: string; skills: SkillCopy[] }
   part3: { eyebrow: string; title: string; whyLabel: string; why: string; skills: SkillCopy[] }
+  participants: { title: string; items: string[] }
   plan: {
     title: string
     dates: string
@@ -225,6 +226,17 @@ const en: Retreat21Copy = {
         benefits: ['Experience consciousness beyond the body'],
         videoLabel: 'Review video: Astral Projection',
       },
+    ],
+  },
+  participants: {
+    title: 'What participants say',
+    items: [
+      'Spiritual experience and peace',
+      'I Found Myself Again: Retreat Review',
+      "It's just like a live workshop",
+      "A Christian Priest's Experience with Dr. Kapil Sharma",
+      'Everyone should learn this from childhood',
+      'Cosmic Fusion experience',
     ],
   },
   plan: {
@@ -445,6 +457,17 @@ const hi: Retreat21Copy = {
         benefits: ['शरीर से परे चेतना का अनुभव'],
         videoLabel: 'Review video: Astral Projection',
       },
+    ],
+  },
+  participants: {
+    title: 'Participants की ज़ुबानी',
+    items: [
+      'Spiritual अनुभव और शांति मिली',
+      'मैंने खुद को फिर से पाया: Retreat Review',
+      'बिल्कुल live workshop जैसा अनुभव',
+      'एक Christian Priest का अनुभव',
+      'ये हर किसी को बचपन से सीखना चाहिए',
+      'Cosmic Fusion का अनुभव',
     ],
   },
   plan: {
