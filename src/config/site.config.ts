@@ -201,14 +201,8 @@ const programsData = {
     outcome: 'Read faster with understanding, focus longer, remember more — measured from your own Day 1 to Day 30.',
     audience: 'School and college students, competitive-exam aspirants, working professionals — and parents enrolling their child',
     format: 'Online · 7 live classes + 30 days of app practice',
-    // Owner (Nov 2026): two offers, one price each, the same everywhere
-    // (SHARP_BRAIN_PRICES below): Self-paced ₹2,999 · Live batch ₹8,999.
-    prices: [
-      { label: '2-day online workshop', amountInr: 499 },
-      { label: 'Self-paced', amountInr: 2999 },
-      { label: 'Live online', amountInr: 4999 },
-      { label: 'Offline workshop + EEG', amountInr: 8999 },
-    ],
+    // Owner (Dec 2026): one offer, one price, everywhere — ₹9,999 (SHARP_BRAIN_PRICES below).
+    prices: [{ label: '30 days · 7 live classes + app practice', amountInr: 9999 }],
     // Every "Enrol" button leads to the batch picker on the program page;
     // the price (early-bird / regular / test offer) and the Razorpay link
     // are decided on the server there — see sharpBrainEnrolment below and
@@ -630,27 +624,25 @@ export const qsrGuarantee: Widen<typeof qsrGuaranteeData> = qsrGuaranteeData
  */
 const sharpBrainEnrolmentData = {
   batchStartDays: [15, 25],
+  // Owner (Dec 2026): one batch, Sat–Sun 11 AM — 9, 10, 16, 17, 23, 24, 30 January 2027.
+  fixedStarts: ['2027-01-09'] as readonly string[],
   earlyBirdEndsDaysBefore: 5,
-  // Owner (Nov 2026): the live batch is ₹8,999, always — no early-bird or
-  // regular price above it, so no countdown is shown.
-  regularInr: 8999,
-  earlyBirdInr: 8999,
-  floorInr: 8999,
+  // Owner (Dec 2026): the one offer is ₹9,999 — no early-bird or discount, no countdown.
+  regularInr: 9999,
+  earlyBirdInr: 9999,
+  floorInr: 9999,
   testOffer: { discountInr: 1000, validHours: 48 },
   seatsPerBatch: null as number | null,
   fallbackLinks: {
-    // Owner (Nov 2026): the Live batch's fixed ₹8,999 link. The program
-    // webhook unlocks the app for payments through this same link (it reads
-    // fallbackLinks). The old ₹9,999 link (masterclassPaymentLink.ts) is no
-    // longer sold.
+    // Old ₹8,999 link — NOT sold any more (Dec 2026), kept only so the program
+    // webhook still recognises and unlocks payments made through it earlier.
     regular: LINKS.rzpSharpBrainLive8999,
-    // TODO(business): Dr. Kapil to create a fixed ₹8,999 Razorpay link
-    // (used for early-bird and the test offer while the API keys are missing).
     discounted: null as string | null,
   },
 } as const
 
 export const sharpBrainEnrolment: Widen<typeof sharpBrainEnrolmentData> & {
+  readonly fixedStarts: readonly string[]
   readonly seatsPerBatch: number | null
   readonly fallbackLinks: { readonly regular: string; readonly discounted: string | null }
 } = sharpBrainEnrolmentData
@@ -765,7 +757,6 @@ export const SESSION_PLAN_PRICES: Record<SessionPlanId, { feeInr: number; perSes
 export const READING_TEST_OFFER_ENABLED = false
 
 export const SHARP_BRAIN_PRICES = {
-  selfPacedInr: 2999,
   liveInr: sharpBrainEnrolmentData.regularInr,
 } as const
 

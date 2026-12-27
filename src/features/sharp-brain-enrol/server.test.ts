@@ -26,11 +26,11 @@ function fakeOffers(rows: Row[]): { from: (t: string) => unknown } {
 
 // The early-bird / regular engine is tested with a two-price fixture
 // (₹9,999 regular, ₹8,999 early-bird). The real config is one flat
-// ₹8,999 since Nov 2026 — see the "real price" test at the bottom.
+// ₹9,999 with one fixed batch since Dec 2026 — see the "real price" test at the bottom.
 function mockTwoPriceConfig(): void {
   vi.doMock('@/config/site.config', async (importOriginal) => {
     const original = await importOriginal<typeof import('@/config/site.config')>()
-    return { ...original, sharpBrainEnrolment: { ...original.sharpBrainEnrolment, regularInr: 9999 } }
+    return { ...original, sharpBrainEnrolment: { ...original.sharpBrainEnrolment, regularInr: 9999, earlyBirdInr: 8999, floorInr: 8999, fixedStarts: [] } }
   })
 }
 
@@ -121,16 +121,17 @@ describe('server clock', () => {
   })
 })
 
-describe('real price (owner, Nov 2026)', () => {
-  it('charges one flat ₹8,999 for the live batch, with no early-bird countdown', async () => {
+describe('real price (owner, Dec 2026)', () => {
+  it('charges one flat ₹9,999 for the one fixed batch, with no early-bird countdown', async () => {
     vi.resetModules()
     vi.doUnmock('@/config/site.config')
     vi.doMock('@/lib/supabase/service', () => ({ createServiceClient: () => fakeOffers([]) }))
     vi.stubEnv('VERCEL_ENV', 'preview')
     const { pricingSnapshot } = await import('./server')
-    for (const at of ['2026-11-07T10:00:00', '2026-11-12T10:00:00', '2026-11-22T10:00:00']) {
-      const batch = pricingSnapshot(new Date(`${at}+05:30`).getTime()).batches[0]
-      expect(batch).toMatchObject({ amountInr: 8999, regularInr: 8999, offer: 'regular' })
+    for (const at of ['2026-12-28T10:00:00', '2027-01-03T10:00:00', '2027-01-08T10:00:00']) {
+      const batches = pricingSnapshot(new Date(`${at}+05:30`).getTime()).batches
+      expect(batches.map((b) => b.start)).toEqual(['2027-01-09'])
+      expect(batches[0]).toMatchObject({ amountInr: 9999, regularInr: 9999, offer: 'regular', endsAtMs: null })
     }
     vi.unstubAllEnvs()
   })

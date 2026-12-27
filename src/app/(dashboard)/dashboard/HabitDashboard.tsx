@@ -77,10 +77,10 @@ export async function HabitDashboard(): Promise<React.JSX.Element> {
           <p className="mt-2 text-sm text-muted-foreground">{t('dashboard.habit.programOutcome')}</p>
           <p className="mt-2 text-sm text-foreground">{t('dashboard.habit.programFormat')}</p>
           <p className="mt-2 text-sm font-semibold text-foreground" data-both-prices="true">
-            {enrolT(lang)('plans.bothPrices', { live: currentProgramPriceLabel(), self: `₹${SHARP_BRAIN_PRICES.selfPacedInr.toLocaleString('en-IN')}` })}
+            {enrolT(lang)('plans.live.name')} · {currentProgramPriceLabel()}
           </p>
           <OpenPlansButton
-            label={enrolT(lang)('plans.seeBoth')}
+            label={enrolT(lang)('plans.live.cta')}
             dataLocation="habit_dashboard"
             className="mt-3 inline-flex rounded-full bg-gradient-to-r from-indigo-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:from-indigo-500 hover:to-indigo-400"
           />

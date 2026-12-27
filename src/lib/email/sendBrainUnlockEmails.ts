@@ -91,7 +91,7 @@ export async function sendBrainUnlockReportEmail(input: {
   facts: ReportFacts;
   settings: BuSettings;
   role: "parent" | "student" | "professional";
-  links: { report: string; selfPaced: string; live: string };
+  links: { report: string; live: string };
 }): Promise<void> {
   const c = client();
   if (c === null) return;
@@ -129,8 +129,7 @@ export async function sendBrainUnlockReportEmail(input: {
           ? `ये सिर्फ़ 5 मिनट थे। Quantum Speed Reading में यही 30 दिन रोज़ होता है, Dr. Kapil के साथ।`
           : `This was just 5 minutes. In Quantum Speed Reading, this happens every day for 30 days, with Dr. Kapil.`,
         ``,
-        `Self-paced ₹2,999: ${input.links.selfPaced}`,
-        `Live batch ₹8,999: ${input.links.live}`,
+        `Quantum Speed Reading ₹9,999: ${input.links.live}`,
         ``,
         hi
           ? `Brain Types नतीजा दिखाने का एक मज़ेदार तरीका हैं, कोई medical या psychological test नहीं।`

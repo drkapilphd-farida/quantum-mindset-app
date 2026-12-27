@@ -2,7 +2,7 @@
 
 import { VideoEmbed } from './ReviewVideo'
 
-export type RailVideo = { id: string; short: boolean; title: string }
+export type RailVideo = { id: string; short: boolean; title: string; thumb?: string }
 
 // Video cards, each with its title in small text under it. Swipe sideways on
 // phones, a 3-column grid on desktop. Used by /21-day-retreat ("What
@@ -15,7 +15,7 @@ export function VideoRail({ videos, playLabel }: { videos: ReadonlyArray<RailVid
           <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white p-3">
             <div className="flex flex-1 items-center">
               <div className="w-full">
-                <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={playLabel} showLabel={false} />
+                <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={playLabel} showLabel={false} {...(v.thumb !== undefined ? { thumb: v.thumb } : {})} />
               </div>
             </div>
             <p className="px-1 pb-1 pt-3 text-[14px] leading-snug text-r21-ink">{v.title}</p>

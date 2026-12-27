@@ -24,7 +24,6 @@ const ctx: FollowupContext = {
   lang: "en",
   links: {
     report: "https://x.test/r?view=offer",
-    selfPaced: "https://x.test/r?plan=self",
     live: "https://x.test/r?plan=live",
     retake: "https://x.test/r?utm_source=whatsapp",
   },
@@ -82,9 +81,10 @@ describe("follow-up messages (sent by hand from /admin/followups)", () => {
       expect(t).toContain("160 → 290 WPM");
       expect(t).toContain("2/5 → 5/5");
       expect(t).toContain("18.2s → 11.4s");
-      expect(t).toContain("₹2,999");
-      expect(t).toContain("₹8,999");
-      expect(t).toContain("https://x.test/r?plan=self");
+      expect(t).toContain("₹9,999");
+      expect(t).not.toContain("₹2,999");
+      expect(t).not.toContain("₹8,999");
+      expect(t).not.toContain("plan=self");
       expect(t).toContain("https://x.test/r?plan=live");
       expect(t).toContain("धन्यवाद");
       expect(t.toLowerCase()).not.toContain("guarantee");

@@ -34,8 +34,6 @@ export default async function BrainUnlockSettingsPage(): Promise<React.JSX.Eleme
     settings,
     links: {
       report: "https://www.mindurmind.org.in/reading-memory-test?view=offer",
-      selfPaced:
-        "https://www.mindurmind.org.in/reading-memory-test?view=offer&plan=self",
       live: "https://www.mindurmind.org.in/reading-memory-test?view=offer&plan=live",
       retake: "https://www.mindurmind.org.in/reading-memory-test",
     },

@@ -130,7 +130,7 @@ describe("saveBrainUnlockLead", () => {
         memoryBackward: number;
         speedCounted: boolean;
       }[];
-      links: { selfPaced: string };
+      links: { live: string };
     };
     expect(details.runs[0]).toMatchObject({
       memoryBefore: 2,
@@ -138,8 +138,8 @@ describe("saveBrainUnlockLead", () => {
       memoryBackward: 5,
       speedCounted: true,
     });
-    expect(details.links.selfPaced).toContain("utm_campaign=sb_free_test_en");
-    expect(details.links.selfPaced).toContain(
+    expect(details.links.live).toContain("utm_campaign=sb_free_test_en");
+    expect(details.links.live).toContain(
       "https://www.example.test/reading-memory-test",
     );
     expect(typeof row.brain_type).toBe("string");

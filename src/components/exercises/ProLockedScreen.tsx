@@ -21,13 +21,12 @@ type ProLockedScreenProps = {
 // paywall or vice versa.
 //
 // Both plans (13 Nov 2026): the button opens the in-app plan chooser —
-// Live batch (₹8,999) and Self-paced (₹2,999) side by side.
+// the one live-batch offer (one price).
 
 // Name, prices and links from the programs registry (site.config.ts).
 export async function ProLockedScreen({ title }: ProLockedScreenProps): Promise<React.JSX.Element> {
   const { t, lang } = await getAppT()
   const live = currentProgramPriceLabel()
-  const self = `₹${SHARP_BRAIN_PRICES.selfPacedInr.toLocaleString('en-IN')}`
   return (
     <div className={EXERCISE_SCREEN_CLASSNAME}>
       <div className="mx-auto max-w-sm">
@@ -35,9 +34,9 @@ export async function ProLockedScreen({ title }: ProLockedScreenProps): Promise<
           <Lock className="size-6 text-primary" />
         </div>
         <h1 className={EXERCISE_TITLE_CLASSNAME}>{t('welcome.lock.partOf', { title, program: programs.sharpBrain.name })}</h1>
-        <p className={cn('mt-4', EXERCISE_BODY_CLASSNAME)}>{t('welcome.lock.enrolPlans', { live, self })}</p>
+        <p className={cn('mt-4', EXERCISE_BODY_CLASSNAME)}>{t('welcome.lock.enrolOnce', { price: live })}</p>
         <OpenPlansButton
-          label={enrolT(lang)('plans.seeBoth')}
+          label={enrolT(lang)('plans.live.cta')}
           dataLocation="pro_locked_screen"
           className="mt-10 inline-flex min-h-11 min-w-[200px] items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90"
         />

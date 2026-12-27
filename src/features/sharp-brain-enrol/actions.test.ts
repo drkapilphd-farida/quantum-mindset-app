@@ -5,20 +5,21 @@ const OFFER_ID = '7f0c2f5e-9a51-4c43-9d8a-2a9c4b1f0e11'
 
 type Offer = { id: string; whatsapp_number: string; expires_at: string; redeemed_at: string | null }
 
-// The early-bird / regular engine is tested with a two-price fixture
-// (₹9,999 regular, ₹8,999 early-bird). The real config is one flat
-// ₹8,999 since Nov 2026 — see the "real price" test at the bottom.
+// The early-bird / regular engine is tested with a two-price, monthly-batch fixture
+// (₹9,999 regular, ₹8,999 early-bird, batches on the 15th and 25th). The real config is
+// one flat ₹9,999 with one fixed batch since Dec 2026 — see "the real offer" at the bottom.
 function mockTwoPriceConfig(): void {
   vi.doMock('@/config/site.config', async (importOriginal) => {
     const original = await importOriginal<typeof import('@/config/site.config')>()
-    return { ...original, sharpBrainEnrolment: { ...original.sharpBrainEnrolment, regularInr: 9999 } }
+    return { ...original, sharpBrainEnrolment: { ...original.sharpBrainEnrolment, regularInr: 9999, earlyBirdInr: 8999, floorInr: 8999, fixedStarts: [] } }
   })
 }
 
-async function load(options: { api: boolean; offer?: Offer | null }): Promise<{ actions: typeof import('./actions'); created: unknown[] }> {
+async function load(options: { api: boolean; offer?: Offer | null; realConfig?: boolean }): Promise<{ actions: typeof import('./actions'); created: unknown[] }> {
   const created: unknown[] = []
   vi.resetModules()
-  mockTwoPriceConfig()
+  if (options.realConfig === true) vi.doUnmock('@/config/site.config')
+  else mockTwoPriceConfig()
   vi.stubEnv('VERCEL_ENV', 'preview')
   vi.doMock('@/lib/rateLimit', () => ({ checkRateLimit: () => ({ allowed: true, retryAfterMs: 0 }), getClientIp: () => Promise.resolve('1.1.1.1') }))
   vi.doMock('@/lib/razorpay/paymentLinksApi', () => ({
@@ -103,44 +104,27 @@ describe('startSharpBrainCheckout', () => {
     expect(second.created[0]).toMatchObject({ amountInr: 9999 })
   })
 
-  it('without API keys uses the fixed regular link', async () => {
+  it('without API keys the checkout is unavailable — the old fixed ₹8,999 link is never offered', async () => {
     const { actions, created } = await load({ api: false })
-    const result = await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2026-10-15', simulateNow: '2026-10-12T10:00:00+05:30' })
-    expect(result).toEqual({ ok: true, url: 'https://rzp.io/rzp/hx46Vs5f' })
+    for (const at of ['2026-10-12T10:00:00+05:30', '2026-10-05T10:00:00+05:30']) {
+      expect(await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2026-10-15', simulateNow: at })).toEqual({ ok: false, reason: 'unavailable' })
+    }
     expect(created).toHaveLength(0)
-  })
-
-  it('without API keys and without a fixed ₹8,999 link, a discounted checkout is unavailable (WhatsApp instead)', async () => {
-    const { actions } = await load({ api: false })
-    expect(await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2026-10-15', simulateNow: '2026-10-05T10:00:00+05:30' })).toEqual({ ok: false, reason: 'unavailable' })
   })
 })
 
-describe('startSharpBrainCheckout — Self-paced ₹2,999', () => {
+describe('startSharpBrainCheckout — Self-paced is retired', () => {
   afterEach(() => vi.unstubAllEnvs())
 
-  it('charges ₹2,999 decided on the server — never an amount from the browser — with plan self_paced in the notes, no batch needed', async () => {
-    const { actions, created } = await load({ api: true })
-    const result = await actions.startSharpBrainCheckout({ plan: 'self_paced', email: 'Self@Example.com', name: 'Meera', amountInr: 1 })
-    expect(result).toEqual({ ok: true, url: 'https://rzp.io/rzp/NEW' })
-    expect(created).toHaveLength(1)
-    expect(created[0]).toMatchObject({ amountInr: 2999, notes: { program: 'sharp_brain_30', plan: 'self_paced' }, customerEmail: 'self@example.com', customerName: 'Meera' })
-    expect((created[0] as { notes: Record<string, string> }).notes).not.toHaveProperty('batch')
+  it('refuses a new self-paced checkout, with or without API keys, and never creates a link', async () => {
+    for (const api of [true, false]) {
+      const { actions, created } = await load({ api })
+      expect(await actions.startSharpBrainCheckout({ plan: 'self_paced', email: 'self@example.com', name: 'Meera' })).toEqual({ ok: false, reason: 'unavailable' })
+      expect(created).toHaveLength(0)
+    }
   })
 
-  it('needs a valid sign-in email, like the live checkout', async () => {
-    const { actions, created } = await load({ api: true })
-    expect(await actions.startSharpBrainCheckout({ plan: 'self_paced', email: 'nope' })).toEqual({ ok: false, reason: 'invalid_email' })
-    expect(created).toHaveLength(0)
-  })
-
-  it('without API keys sends the buyer to the website’s fixed ₹2,999 link (the webhook recognises it)', async () => {
-    const { actions, created } = await load({ api: false })
-    expect(await actions.startSharpBrainCheckout({ plan: 'self_paced', email: 'self@example.com' })).toEqual({ ok: true, url: 'https://rzp.io/rzp/9RmomzjS' })
-    expect(created).toHaveLength(0)
-  })
-
-  it('the live checkout is unchanged: still the batch price, now also marked plan live', async () => {
+  it('the live checkout is unchanged: still the batch price, marked plan live', async () => {
     const { actions, created } = await load({ api: true })
     await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2026-10-15', simulateNow: '2026-10-12T10:00:00+05:30' })
     expect(created[0]).toMatchObject({ amountInr: 9999, notes: { program: 'sharp_brain_30', plan: 'live', batch: '2026-10-15', offer: 'regular' } })
@@ -153,22 +137,46 @@ describe('startSharpBrainCheckout — Self-paced ₹2,999', () => {
   })
 })
 
+describe('the real offer (Dec 2026): ₹9,999, one batch from 9 January 2027', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('charges exactly ₹9,999, no discount, for the 2027-01-09 batch, with the batch in the notes', async () => {
+    const { actions, created } = await load({ api: true, realConfig: true })
+    expect(await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2027-01-09', simulateNow: '2026-12-28T10:00:00+05:30' })).toEqual({ ok: true, url: 'https://rzp.io/rzp/NEW' })
+    expect(created[0]).toMatchObject({ amountInr: 9999, notes: { program: 'sharp_brain_30', plan: 'live', batch: '2027-01-09', offer: 'regular' } })
+  })
+
+  it('refuses any other batch date, and a test-offer discount never lowers the price below ₹9,999', async () => {
+    const { actions, created } = await load({ api: true, realConfig: true })
+    expect(await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2027-01-15', simulateNow: '2026-12-28T10:00:00+05:30' })).toEqual({ ok: false, reason: 'batch_closed' })
+    expect(created).toHaveLength(0)
+    const offer = { id: OFFER_ID, whatsapp_number: '919876543210', expires_at: '2027-01-05T04:30:00.000Z', redeemed_at: null }
+    const withOffer = await load({ api: true, realConfig: true, offer })
+    await withOffer.actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2027-01-09', offerId: OFFER_ID, simulateNow: '2026-12-28T10:00:00+05:30' })
+    expect((withOffer.created[0] as { amountInr: number }).amountInr).toBeGreaterThanOrEqual(9999)
+  })
+
+  it('stays open through the second class day, then closes', async () => {
+    const { actions } = await load({ api: true, realConfig: true })
+    expect(await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2027-01-09', simulateNow: '2027-01-10T20:00:00+05:30' })).toEqual({ ok: true, url: 'https://rzp.io/rzp/NEW' })
+    expect(await actions.startSharpBrainCheckout({ email: 'Buyer@Example.com', batch: '2027-01-09', simulateNow: '2027-01-11T00:00:01+05:30' })).toEqual({ ok: false, reason: 'batch_closed' })
+  })
+})
+
 describe('UTM kept to checkout (Brain Unlock)', () => {
   afterEach(() => vi.unstubAllEnvs())
 
-  it('puts the visit’s utm_* tags and the page section into the Razorpay notes, for both plans', async () => {
+  it('puts the visit’s utm_* tags and the page section into the Razorpay notes', async () => {
     const { actions, created } = await load({ api: true })
     const utm = { utm_source: 'meta', utm_medium: 'whatsapp', utm_campaign: 'sb_free_test_en', other: 'ignored' }
-    await actions.startSharpBrainCheckout({ plan: 'self_paced', email: 'a@b.co', utm, from: 'brain_unlock_self' })
     await actions.startSharpBrainCheckout({ email: 'a@b.co', batch: '2026-10-15', simulateNow: '2026-10-05T10:00:00+05:30', utm, from: 'brain_unlock_live' })
-    expect(created[0]).toMatchObject({ notes: { program: 'sharp_brain_30', plan: 'self_paced', utm_source: 'meta', utm_medium: 'whatsapp', utm_campaign: 'sb_free_test_en', checkout_from: 'brain_unlock_self' } })
-    expect(created[1]).toMatchObject({ notes: { program: 'sharp_brain_30', plan: 'live', utm_campaign: 'sb_free_test_en', checkout_from: 'brain_unlock_live' } })
+    expect(created[0]).toMatchObject({ notes: { program: 'sharp_brain_30', plan: 'live', utm_source: 'meta', utm_medium: 'whatsapp', utm_campaign: 'sb_free_test_en', checkout_from: 'brain_unlock_live' } })
     expect((created[0] as { notes: Record<string, string> }).notes).not.toHaveProperty('other')
   })
 
-  it('without UTM the notes are unchanged', async () => {
+  it('without UTM the notes carry only the program, plan, batch and offer', async () => {
     const { actions, created } = await load({ api: true })
-    await actions.startSharpBrainCheckout({ plan: 'self_paced', email: 'a@b.co' })
-    expect((created[0] as { notes: Record<string, string> }).notes).toEqual({ program: 'sharp_brain_30', plan: 'self_paced' })
+    await actions.startSharpBrainCheckout({ email: 'a@b.co', batch: '2026-10-15', simulateNow: '2026-10-12T10:00:00+05:30' })
+    expect((created[0] as { notes: Record<string, string> }).notes).toEqual({ program: 'sharp_brain_30', plan: 'live', batch: '2026-10-15', offer: 'regular' })
   })
 })

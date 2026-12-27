@@ -1,6 +1,5 @@
 import { SHARP_BRAIN_PRICES, trainer } from '@/config/site.config'
 import type { Lang } from '@/lib/i18n'
-import { LINKS } from '@/data/links'
 
 // Copy for /programs/quantum-speed-reading, EN + HI (rewritten 1 Oct 2026: one
 // universal positioning, one offer). Quantum Speed Reading is a 30-day brain-skills
@@ -39,56 +38,18 @@ export type SharpBrainCopy = {
   final: { title: string; speedTest: string }
   sticky: { cta: string }
   reviews: { metaTitle: string; eyebrow: string; h1: string; sub: string; programLink: string }
-  /** Phase 6B — two offers on one page: live batch and self-paced. */
+  /** Short lines used by /reviews (no prices except the one ₹9,999). */
   offers: OffersCopy
 }
 
-/** A comparison-table cell: a short text, included / not included, or included with a short note (e.g. "offline"). */
-export type OfferCell = string | true | false | { included: true; note: string }
-
 export type OffersCopy = {
-  hero: { h1: string; sub: string; liveButton: (price: string) => string; selfButton: string; seats: string }
-  /** Owner (Nov 2026): rolling admission — replaces every batch date. */
+  /** Rolling admission line. */
   rolling: string
-  table: {
-    title: string
-    feature: string
-    included: string
-    notIncluded: string
-    /** card: how a row reads on the plan card when it differs from the table label (shown highlighted, with a small note). */
-    rows: { feature: string; self: OfferCell; live: OfferCell; card?: { text: string; note: string } }[]
-  }
-  live: { name: string; badge: string; perDay: (price: string) => string; cta: string }
-  self: { name: string; price: string; noLive: string; recordings: string; cta: string; upgrade: string }
-  /** Owner (Nov 2026): four ways to join, cheapest first. */
-  plansTitle: string
-  plansSub: string
-  plans: SharpBrainPlan[]
-  /** Comparison table across the four plans (columns follow `plans`). */
-  plansTable: { title: string; feature: string; included: string; notIncluded: string; rows: { feature: string; cells: OfferCell[] }[] }
-  refund: { title: string; text: string }
   heroPlansButton: string
   heroTestButton: string
   heroLine: string
   stickyFrom: string
 }
-
-export type SharpBrainPlan = {
-  id: 'workshop' | 'self' | 'live' | 'offline'
-  name: string
-  price: string
-  /** Short line under the price. */
-  note: string
-  badge: string | null
-  points: string[]
-  cta: string
-  /** A WhatsApp message (opens WhatsApp) or a direct payment link. */
-  href: { kind: 'whatsapp'; message: string } | { kind: 'link'; url: string }
-  featured: boolean
-}
-
-// Self-paced price (Razorpay payment link LINKS.rzpSharpBrainSelfPaced2999).
-const selfPacedPrice = `₹${SHARP_BRAIN_PRICES.selfPacedInr.toLocaleString('en-IN')}`
 
 const en: SharpBrainCopy = {
   hero: {
@@ -260,10 +221,6 @@ const en: SharpBrainCopy = {
     eyebrow: 'Questions',
     title: 'Before you enrol',
     items: [
-      { question: 'Do I get the certificate with self-paced?', answer: 'Yes — the same certificate.' },
-      { question: 'Are there live classes in self-paced?', answer: 'No. All 7 classes are recorded.' },
-      { question: 'How do I upgrade?', answer: 'Within 7 days of buying, pay ₹6,000 and move to the live batch. Message us on WhatsApp for the link.' },
-      { question: 'Can I download the recorded classes?', answer: 'No. You can watch them in the app for 30 days.' },
       {
         question: 'What is the EEG brain test?',
         answer:
@@ -281,132 +238,11 @@ const en: SharpBrainCopy = {
     programLink: 'See what’s in the 30-Day Program →',
   },
   offers: {
-    hero: {
-      h1: 'Reading speed, focus and memory — in 30 days, measured.',
-      sub: '10–15 minutes of app practice a day · Your own numbers on Day 1 and Day 30',
-      liveButton: (price) => `Live batch · ${price}`,
-      selfButton: `Self-paced · ${selfPacedPrice}`,
-      seats: '40 seats per live batch · Join anytime — start with the next live class.',
-    },
     rolling: 'Join anytime — start with the next live class.',
-    table: {
-      title: 'Self-paced or live batch',
-      feature: 'Feature',
-      included: 'Included',
-      notIncluded: 'Not included',
-      rows: [
-        { feature: 'The 7 classes', self: 'Recorded', live: 'Live' },
-        // Owner (Nov 2026): EEG brain test — Live batch only, offline.
-        {
-          feature: 'EEG Brain Test (Day 1 & Day 30)',
-          self: false,
-          live: { included: true, note: 'offline' },
-          card: {
-            text: '🧠 EEG Brain Test on Day 1 & Day 30 (EEG headband) — see your focus change on a graph',
-            note: 'Offline, at in-person workshops. Online students take the regular Day 1 & Day 30 Quantum Speed Reading test.',
-          },
-        },
-        { feature: '30 days of app practice', self: true, live: true },
-        { feature: 'Day 1 / Day 30 test + certificate', self: true, live: true },
-      ],
-    },
-    live: { name: 'Live batch', badge: 'Includes live classes', perDay: (price) => `≈ ${price}/day`, cta: 'Take a seat in the live batch' },
-    self: {
-      name: 'Self-paced',
-      price: selfPacedPrice,
-      noLive: 'No live classes — all 7 classes are recorded.',
-      recordings: 'Class recordings unlock instantly in the app.',
-      cta: 'Start self-paced',
-      upgrade: 'Upgrade to the live batch within 7 days by paying ₹6,000 — message us on WhatsApp.',
-    },
-
-    plansTitle: 'Choose how you want to join',
-    plansSub: 'Start small with the 2-day workshop, or go straight to the full 30-day program.',
-    plans: [
-      {
-        id: 'workshop',
-        name: '2-Day Online Workshop',
-        price: '₹499',
-        note: '2 live online sessions · max 50 per batch',
-        badge: 'Start here',
-        points: [
-          '2 live online sessions with Dr. Kapil Dev Sharma',
-          'Focus, memory and smart-reading techniques you can use the same day',
-          'See how the full program works before you decide',
-        ],
-        cta: 'Pay ₹499 & book my seat',
-        href: { kind: 'link', url: LINKS.rzpSharpBrainWorkshop499 },
-        featured: false,
-      },
-      {
-        id: 'self',
-        name: 'Self-paced',
-        price: selfPacedPrice,
-        note: 'Learn on your own time',
-        badge: null,
-        points: ['All 7 classes, recorded — unlock instantly', '30 days of guided app practice', 'Day 1 & Day 30 test + certificate'],
-        cta: `Start self-paced · ${selfPacedPrice}`,
-        href: { kind: 'link', url: LINKS.rzpSharpBrainSelfPaced2999 },
-        featured: false,
-      },
-      {
-        id: 'live',
-        name: 'Live Online',
-        price: '₹4,999',
-        note: 'Next batch: Mon 14 Dec 2026 · then 11 Jan 2027',
-        badge: 'Most popular',
-        points: [
-          '7 live classes on Zoom with Dr. Kapil — Mon & Wed, 8 PM',
-          'Missed a class? Watch the recording',
-          '30 days of guided app practice',
-          'Day 1 & Day 30 test + certificate',
-          'Not satisfied after the first 2 classes? Full refund.',
-        ],
-        cta: 'Pay ₹4,999 & join Live Online',
-        href: { kind: 'link', url: LINKS.rzpSharpBrainLiveOnline4999 },
-        featured: true,
-      },
-      {
-        id: 'offline',
-        name: 'Offline Workshop + EEG',
-        price: '₹8,999',
-        note: 'Vadodara & Ahmedabad · register now with ₹3,000',
-        badge: 'With EEG brain test',
-        points: [
-          'Register with ₹3,000 now — pay the remaining ₹5,999 when your date is confirmed',
-          'The workshop is held as soon as 10 seats fill in your city; we confirm the date with you on WhatsApp',
-          'No batch within 60 days? Choose a full refund of ₹3,000 or keep it for the next date',
-          '2-day in-person workshop, 10 AM – 4 PM, lunch included',
-          'Live EEG brain test before and after — see your focus on a graph',
-          'The remaining 5 classes live online',
-          '30 days of guided app practice + certificate',
-        ],
-        cta: 'Pay ₹3,000 & register',
-        href: { kind: 'link', url: LINKS.rzpSharpBrainOfflineReg3000 },
-        featured: false,
-      },
-    ],
-    plansTable: {
-      title: 'Compare the plans',
-      feature: 'What you get',
-      included: 'Included',
-      notIncluded: 'Not included',
-      rows: [
-        { feature: 'Classes with Dr. Kapil', cells: ['2 live', '7 recorded', '7 live', '2 days in person + 5 live'] },
-        { feature: '30 days of app practice', cells: [false, true, true, true] },
-        { feature: 'Day 1 & Day 30 test + certificate', cells: [false, true, true, true] },
-        { feature: 'EEG brain test', cells: [false, false, false, { included: true, note: 'in person' }] },
-        { feature: 'Refund after first 2 classes', cells: [false, false, true, false] },
-      ],
-    },
-    refund: {
-      title: 'Refund policy — Live Online',
-      text: 'Join the first 2 live classes. If you are not satisfied, message us on WhatsApp before the 3rd class and we refund your full fee.',
-    },
-    heroPlansButton: 'See plans — from ₹499',
-    heroTestButton: 'Take the free Brain Test',
-    heroLine: '4 ways to join · Start with the ₹499 workshop or go straight to the 30-day program.',
-    stickyFrom: 'from ₹499',
+    heroPlansButton: 'Enrol now',
+    heroTestButton: 'Take the Brain Test',
+    heroLine: '30 days · 7 live classes · 30 days of app practice',
+    stickyFrom: `₹${SHARP_BRAIN_PRICES.liveInr.toLocaleString('en-IN')}`,
   },
 }
 
@@ -579,10 +415,6 @@ const hi: SharpBrainCopy = {
     eyebrow: 'सवाल',
     title: 'नामांकन से पहले',
     items: [
-      { question: 'क्या सेल्फ़-पेस्ड में सर्टिफ़िकेट मिलेगा?', answer: 'हाँ — वही सर्टिफ़िकेट।' },
-      { question: 'क्या सेल्फ़-पेस्ड में लाइव क्लास मिलेंगी?', answer: 'नहीं। सातों क्लास रिकॉर्डेड हैं।' },
-      { question: 'अपग्रेड कैसे करूँ?', answer: 'खरीदने के 7 दिन के भीतर ₹6,000 देकर लाइव बैच में जा सकते हैं। लिंक के लिए वॉट्सऐप कीजिए।' },
-      { question: 'क्या रिकॉर्डेड क्लास डाउनलोड हो सकती हैं?', answer: 'नहीं। 30 दिन तक ऐप में देख सकते हैं।' },
       {
         question: 'EEG ब्रेन टेस्ट क्या है?',
         answer:
@@ -600,132 +432,11 @@ const hi: SharpBrainCopy = {
     programLink: '30-दिवसीय प्रोग्राम में क्या है, देखें →',
   },
   offers: {
-    hero: {
-      h1: 'पढ़ने की रफ़्तार, ध्यान और याददाश्त — 30 दिन में, नाप कर।',
-      sub: 'ऐप पर रोज़ 10–15 मिनट अभ्यास · Day 1 और Day 30 पर आपके अपने नंबर',
-      liveButton: (price) => `लाइव बैच · ${price}`,
-      selfButton: `सेल्फ़-पेस्ड · ${selfPacedPrice}`,
-      seats: 'हर लाइव बैच में 40 सीट · कभी भी जुड़िए — अगली लाइव क्लास से शुरू कीजिए।',
-    },
     rolling: 'कभी भी जुड़िए — अगली लाइव क्लास से शुरू कीजिए।',
-    table: {
-      title: 'सेल्फ़-पेस्ड या लाइव बैच',
-      feature: 'सुविधा',
-      included: 'शामिल',
-      notIncluded: 'शामिल नहीं',
-      rows: [
-        { feature: 'सातों क्लास', self: 'रिकॉर्डेड', live: 'लाइव' },
-        // Owner (Nov 2026): EEG ब्रेन टेस्ट — सिर्फ़ लाइव बैच, ऑफ़लाइन।
-        {
-          feature: 'EEG ब्रेन टेस्ट (Day 1 & Day 30)',
-          self: false,
-          live: { included: true, note: 'ऑफ़लाइन' },
-          card: {
-            text: '🧠 EEG ब्रेन टेस्ट — Day 1 और Day 30 पर (EEG हेडबैंड से) — अपने फ़ोकस का बदलाव ग्राफ़ में देखें',
-            note: 'ऑफ़लाइन — आमने-सामने की वर्कशॉप में। ऑनलाइन छात्रों के लिए Day 1 और Day 30 का Quantum Speed Reading टेस्ट।',
-          },
-        },
-        { feature: '30 दिन ऐप अभ्यास', self: true, live: true },
-        { feature: 'Day 1 / Day 30 टेस्ट + सर्टिफ़िकेट', self: true, live: true },
-      ],
-    },
-    live: { name: 'लाइव बैच', badge: 'लाइव क्लास के साथ', perDay: (price) => `≈ ${price}/दिन`, cta: 'लाइव बैच में सीट लें' },
-    self: {
-      name: 'सेल्फ़-पेस्ड',
-      price: selfPacedPrice,
-      noLive: 'लाइव क्लास नहीं हैं — सातों क्लास रिकॉर्डेड।',
-      recordings: 'क्लास की रिकॉर्डिंग ऐप में तुरंत खुल जाती है।',
-      cta: 'सेल्फ़-पेस्ड शुरू करें',
-      upgrade: '7 दिन के भीतर ₹6,000 देकर लाइव बैच में बदल सकते हैं — वॉट्सऐप पर बताइए।',
-    },
-
-    plansTitle: 'जुड़ने का तरीक़ा चुनिए',
-    plansSub: '₹499 की 2 दिन की वर्कशॉप से शुरू करें, या सीधे 30 दिन का पूरा प्रोग्राम लें।',
-    plans: [
-      {
-        id: 'workshop',
-        name: '2 दिन की ऑनलाइन वर्कशॉप',
-        price: '₹499',
-        note: '2 लाइव ऑनलाइन सेशन · हर बैच में अधिकतम 50',
-        badge: 'यहाँ से शुरू करें',
-        points: [
-          'डॉ. कपिल देव शर्मा के साथ 2 लाइव ऑनलाइन सेशन',
-          'फ़ोकस, याददाश्त और स्मार्ट रीडिंग की तकनीकें, जो उसी दिन काम आएँ',
-          'फ़ैसला लेने से पहले देखें कि पूरा प्रोग्राम कैसे चलता है',
-        ],
-        cta: '₹499 पे करें और सीट बुक करें',
-        href: { kind: 'link', url: LINKS.rzpSharpBrainWorkshop499 },
-        featured: false,
-      },
-      {
-        id: 'self',
-        name: 'सेल्फ़-पेस्ड',
-        price: selfPacedPrice,
-        note: 'अपने समय पर सीखें',
-        badge: null,
-        points: ['सातों क्लास रिकॉर्डेड — तुरंत खुल जाती हैं', '30 दिन का गाइडेड ऐप अभ्यास', 'Day 1 और Day 30 टेस्ट + सर्टिफ़िकेट'],
-        cta: `सेल्फ़-पेस्ड शुरू करें · ${selfPacedPrice}`,
-        href: { kind: 'link', url: LINKS.rzpSharpBrainSelfPaced2999 },
-        featured: false,
-      },
-      {
-        id: 'live',
-        name: 'लाइव ऑनलाइन',
-        price: '₹4,999',
-        note: 'अगला बैच: सोम 14 दिसंबर 2026 · फिर 11 जनवरी 2027',
-        badge: 'सबसे लोकप्रिय',
-        points: [
-          'डॉ. कपिल के साथ Zoom पर 7 लाइव क्लास — सोम और बुध, रात 8 बजे',
-          'क्लास छूटी? रिकॉर्डिंग देख लें',
-          '30 दिन का गाइडेड ऐप अभ्यास',
-          'Day 1 और Day 30 टेस्ट + सर्टिफ़िकेट',
-          'पहली 2 क्लास के बाद संतुष्ट नहीं? पूरी फ़ीस वापस।',
-        ],
-        cta: '₹4,999 पे करें और लाइव ऑनलाइन जुड़ें',
-        href: { kind: 'link', url: LINKS.rzpSharpBrainLiveOnline4999 },
-        featured: true,
-      },
-      {
-        id: 'offline',
-        name: 'ऑफ़लाइन वर्कशॉप + EEG',
-        price: '₹8,999',
-        note: 'वडोदरा और अहमदाबाद · अभी ₹3,000 में रजिस्टर करें',
-        badge: 'EEG ब्रेन टेस्ट के साथ',
-        points: [
-          'अभी ₹3,000 में रजिस्टर करें — बाक़ी ₹5,999 तारीख़ पक्की होने पर',
-          'आपके शहर में 10 सीटें भरते ही वर्कशॉप होगी; तारीख़ WhatsApp पर आपसे पूछकर तय होगी',
-          '60 दिन में बैच नहीं बना? पूरे ₹3,000 वापस लें या अगली तारीख़ के लिए रखें',
-          '2 दिन की आमने-सामने वर्कशॉप, सुबह 10 से शाम 4, लंच शामिल',
-          'पहले और बाद में लाइव EEG ब्रेन टेस्ट — अपना फ़ोकस ग्राफ़ पर देखें',
-          'बाक़ी 5 क्लास लाइव ऑनलाइन',
-          '30 दिन का गाइडेड ऐप अभ्यास + सर्टिफ़िकेट',
-        ],
-        cta: '₹3,000 पे करें और रजिस्टर करें',
-        href: { kind: 'link', url: LINKS.rzpSharpBrainOfflineReg3000 },
-        featured: false,
-      },
-    ],
-    plansTable: {
-      title: 'प्लान की तुलना',
-      feature: 'आपको क्या मिलता है',
-      included: 'शामिल',
-      notIncluded: 'शामिल नहीं',
-      rows: [
-        { feature: 'डॉ. कपिल के साथ क्लास', cells: ['2 लाइव', '7 रिकॉर्डेड', '7 लाइव', '2 दिन आमने-सामने + 5 लाइव'] },
-        { feature: '30 दिन ऐप अभ्यास', cells: [false, true, true, true] },
-        { feature: 'Day 1 और Day 30 टेस्ट + सर्टिफ़िकेट', cells: [false, true, true, true] },
-        { feature: 'EEG ब्रेन टेस्ट', cells: [false, false, false, { included: true, note: 'आमने-सामने' }] },
-        { feature: 'पहली 2 क्लास के बाद रिफ़ंड', cells: [false, false, true, false] },
-      ],
-    },
-    refund: {
-      title: 'रिफ़ंड नीति — लाइव ऑनलाइन',
-      text: 'पहली 2 लाइव क्लास में शामिल हों। संतुष्ट न हों तो तीसरी क्लास से पहले WhatsApp पर बता दें, हम पूरी फ़ीस लौटा देंगे।',
-    },
-    heroPlansButton: 'प्लान देखें — ₹499 से',
-    heroTestButton: 'मुफ़्त Brain Test दें',
-    heroLine: 'जुड़ने के 4 तरीक़े · ₹499 की वर्कशॉप से शुरू करें या सीधे 30 दिन का प्रोग्राम लें।',
-    stickyFrom: '₹499 से',
+    heroPlansButton: 'अभी जुड़ें',
+    heroTestButton: 'Brain Test दें',
+    heroLine: '30 दिन · 7 लाइव क्लास · 30 दिन ऐप पर अभ्यास',
+    stickyFrom: `₹${SHARP_BRAIN_PRICES.liveInr.toLocaleString('en-IN')}`,
   },
 }
 

@@ -205,7 +205,7 @@ export type FollowupContext = {
   /** The lead's language: the message is written in it. */
   lang: BuLangCode;
   /** Absolute URLs (UTM kept). */
-  links: { report: string; selfPaced: string; live: string; retake: string };
+  links: { report: string; live: string; retake: string };
 };
 
 const yt = (id: string): string => `https://youtu.be/${id}`;
@@ -273,8 +273,7 @@ export function followupText(
               ``,
               `🔁 30वें दिन का मुफ़्त re-test: ${c.links.retake}`,
               ``,
-              `▶ Self-paced ₹2,999: ${c.links.selfPaced}`,
-              `▶ Live batch ₹8,999: ${c.links.live}`,
+              `▶ Quantum Speed Reading ₹9,999: ${c.links.live}`,
               ``,
               `(ये messages नहीं चाहिए तो STOP लिख दीजिए।)`,
             ]
@@ -296,8 +295,7 @@ export function followupText(
               ``,
               `🔁 Your free Day-30 re-test: ${c.links.retake}`,
               ``,
-              `▶ Self-paced ₹2,999: ${c.links.selfPaced}`,
-              `▶ Live batch ₹8,999: ${c.links.live}`,
+              `▶ Quantum Speed Reading ₹9,999: ${c.links.live}`,
               ``,
               `(Reply STOP if you’d rather not get these messages.)`,
             ]
@@ -350,8 +348,7 @@ export function followupText(
               `Quantum Speed Reading: 30 दिन, रोज़ कुछ मिनट, Dr. Kapil के साथ।`,
               ...(batch === null ? [] : [batch]),
               ``,
-              `▶ Self-paced ₹2,999: ${c.links.selfPaced}`,
-              `▶ Live batch ₹8,999 (recommended): ${c.links.live}`,
+              `▶ Quantum Speed Reading ₹9,999: ${c.links.live}`,
               ``,
               `कोई सवाल हो तो यहीं पूछिए 🙏`,
             ]
@@ -360,8 +357,7 @@ export function followupText(
               `Quantum Speed Reading: 30 days, a few minutes a day, with Dr. Kapil.`,
               ...(batch === null ? [] : [batch]),
               ``,
-              `▶ Self-paced ₹2,999: ${c.links.selfPaced}`,
-              `▶ Live batch ₹8,999 (recommended): ${c.links.live}`,
+              `▶ Quantum Speed Reading ₹9,999: ${c.links.live}`,
               ``,
               `Questions? Just reply here 🙏`,
             ]
