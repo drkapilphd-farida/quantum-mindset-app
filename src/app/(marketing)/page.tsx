@@ -16,15 +16,15 @@ export const metadata: Metadata = {
     description: homeDescription,
   }), '/', '/hi'),
   keywords: [
-    'speed reading for students',
-    'exam preparation reading speed',
-    'competitive exam study techniques',
-    'reading and memory test India',
-    'memory test India',
-    'quantum speed reading program online',
+    '4 day live meditation class',
+    'overthinking to calm',
+    'online meditation class on Zoom',
+    'telepathy workshop',
+    'Heart-Brain Coherence',
     'Dr. Kapil Dev Sharma',
-    '21 day online meditation retreat',
+    'pay as you wish workshop',
   ],
+
 }
 
 // Homepage V3™ — conversion-focused rewrite (see the "Homepage & QSR

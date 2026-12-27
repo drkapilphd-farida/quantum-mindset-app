@@ -12,6 +12,8 @@ export const fourDayMeta = {
   description: 'Live Zoom क्लास। Pay As You Wish.',
 }
 
+export type ClassVideo = { id: string; short: boolean; title: string }
+
 export const fourDay = {
   ui: {
     skip: 'सीधे पेज पर जाइए',
@@ -22,9 +24,9 @@ export const fourDay = {
     waNote: 'WhatsApp खुलेगा, बस message भेज दीजिए',
   },
   hero: {
-    live: 'LIVE on Zoom',
-    nextBatch: 'अगला batch',
     time: 'रात 8–10',
+    zoom: 'Zoom Live',
+    photoAlt: 'Dr. Kapil Dev Sharma अपनी workshop में, ध्यान करते प्रतिभागियों के साथ',
     h1: 'जिस शांति को आप बाहर ढूँढ रहे हैं, वह 4 रातों में भीतर मिल सकती है।',
     workshop: 'पूरी 4 रातों की Live workshop',
     sub: 'Overthinking को शांत कीजिए। रिश्तों में फिर से जुड़िए। Telepathy और Cosmic Fusion को ख़ुद अनुभव कीजिए।',
@@ -40,6 +42,7 @@ export const fourDay = {
       'कुछ भी "अगली paid class" के लिए रोका नहीं जाएगा',
       'आख़िरी रात तक आपके पास अपनी रोज़ की साधना होगी',
     ],
+    doing: 'आप सिर्फ़ सुनेंगे नहीं, आँखें बंद करके ख़ुद करेंगे।',
   },
   pain: {
     title: 'रात के 2 बजे हैं। घर सो रहा है, आपका मन नहीं।',
@@ -83,10 +86,6 @@ export const fourDay = {
       { icon: '✨', title: 'Cosmic Fusion', text: 'अपने प्राण को ब्रह्मांड की ऊर्जा से जोड़ने की साधना।', carry: 'रोज़ की 15 मिनट की साधना।' },
     ],
   },
-  full: {
-    title: 'हर रात 2 घंटे, पूरा अभ्यास',
-    text: 'आप सिर्फ़ सुनेंगे नहीं, आँखें बंद करके ख़ुद करेंगे।',
-  },
   about: {
     title: 'मेरे बारे में',
     photoAlt: 'Dr. Kapil Dev Sharma',
@@ -94,12 +93,15 @@ export const fourDay = {
   },
   reviews: {
     title: 'उन्हीं से सुनिए, जिन्होंने अनुभव किया',
+    titleMore: 'और लोगों के अनुभव',
     // Real videos already on this site (src/config/retreat21.ts); titles are plain descriptions of what each one is.
-    items: [
+    first: [
       { id: 'FqZEOE00sJU', short: true, title: 'Overthinking और stress से शांति' },
-      { id: 'aaXbVSt_xsg', short: true, title: 'आध्यात्मिक अनुभव और शांति' },
       { id: 'lqepnUkMQSk', short: false, title: '"मैं फिर से ख़ुद को मिल गया"' },
       { id: 'Mc795RsxQVU', short: false, title: 'Telepathy का अनुभव' },
+    ],
+    second: [
+      { id: 'aaXbVSt_xsg', short: true, title: 'आध्यात्मिक अनुभव और शांति' },
       { id: 'pRG3sdsXiHM', short: false, title: 'एक ईसाई पादरी का अनुभव' },
       { id: 's87Pxs0EP58', short: true, title: 'Cosmic Fusion का अनुभव' },
     ],
@@ -125,3 +127,17 @@ export const fourDay = {
   },
   legal: { privacy: 'Privacy', refund: 'Refund policy', terms: 'Terms', copyright: '© Mind Ur Mind · Dr. Kapil Dev Sharma' },
 } as const
+
+/** What the shared page sections (hero, pain, 4 nights, reviews, about, FAQ) read: Hindi on /4-day-class and /hi, English on /. */
+export type ClassCopy = {
+  hero: { time: string; zoom: string; photoAlt: string; h1: string; workshop: string; sub: string; trust: string; cta: string; small: string }
+  pain: { title: string; lead: string; items: readonly string[]; note: string }
+  nights: { title: string; carry: string; items: ReadonlyArray<{ icon: string; title: string; text: string; carry: string }> }
+  reviews: { title: string; titleMore: string; first: ReadonlyArray<ClassVideo>; second: ReadonlyArray<ClassVideo> }
+  ui: { play: string; waNote: string }
+  about: { title: string; photoAlt: string; text: string }
+  faq: { title: string; items: ReadonlyArray<{ q: string; a: string }> }
+}
+
+/** The workshop photo in the hero (a real photo from the site's own gallery). */
+export const CLASS_HERO_PHOTO = '/gallery/workshop-2026-ws18.jpg'

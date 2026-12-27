@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import Link from 'next/link'
 import { ArrowRight, BookOpen, Check, Sparkles } from 'lucide-react'
 import { track } from '@/lib/fbq'
 
@@ -82,6 +83,7 @@ export function GoldButton({
   className = '',
   onClick,
   trackCheckout = false,
+  newTab = true,
 }: {
   href: string
   children: ReactNode
@@ -89,7 +91,18 @@ export function GoldButton({
   onClick?: () => void
   /** Payment buttons: the site-wide tracker already reports InitiateCheckout for Razorpay links; this covers the WhatsApp fallback. */
   trackCheckout?: boolean
+  /** false = a link inside this site (same tab). */
+  newTab?: boolean
 }): React.JSX.Element {
+  const cls = `group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-r21-gold px-7 py-3.5 text-center text-[17px] font-semibold leading-snug text-r21-deep shadow-[0_10px_30px_-10px_rgba(232,163,61,0.7)] transition-all hover:-translate-y-0.5 hover:bg-r21-gold-hover active:translate-y-0 ${className}`
+  if (!newTab) {
+    return (
+      <Link href={href} {...(onClick !== undefined ? { onClick } : {})} className={cls}>
+        <span>{children}</span>
+        <ArrowRight className="h-5 w-5 flex-none transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </Link>
+    )
+  }
   return (
     <a
       href={href}
@@ -99,7 +112,7 @@ export function GoldButton({
         if (trackCheckout && href.includes('wa.me')) track('InitiateCheckout', { content_name: '21-Day Online Retreat', currency: 'INR', value: 9999 })
         onClick?.()
       }}
-      className={`group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-r21-gold px-7 py-3.5 text-center text-[17px] font-semibold leading-snug text-r21-deep shadow-[0_10px_30px_-10px_rgba(232,163,61,0.7)] transition-all hover:-translate-y-0.5 hover:bg-r21-gold-hover active:translate-y-0 ${className}`}
+      className={cls}
     >
       <span>{children}</span>
       <ArrowRight className="h-5 w-5 flex-none transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
