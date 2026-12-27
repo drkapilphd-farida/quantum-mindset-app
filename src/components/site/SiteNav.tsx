@@ -67,13 +67,13 @@ export default function SiteNav({
 
   return (
     <header className={`sticky top-0 ${mobileOpen ? "z-[60]" : "z-50"} border-b border-line bg-void/90 backdrop-blur-md`}>
-      <nav ref={navRef} aria-label="Main" className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
+      <nav ref={navRef} aria-label="Main" className="mx-auto flex max-w-content items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
         <Link href={lang === "hi" ? "/hi" : "/"} className="flex flex-none items-center gap-2.5 font-mono text-sm tracking-[0.06em] text-ink">
           <LivingBrainLogo size={24} decorative={false} animated={false} />
           MIND UR MIND
         </Link>
 
-        <div className="hidden items-center gap-7 text-[13.5px] text-ink-dim lg:flex">
+        <div className="hidden items-center gap-5 whitespace-nowrap text-[13.5px] text-ink-dim lg:flex xl:gap-7">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -93,7 +93,7 @@ export default function SiteNav({
           )}
           <Link
             href={secondary.href}
-            className="hidden whitespace-nowrap rounded-sm border border-ink/40 px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-panel2 md:inline-flex"
+            className="hidden whitespace-nowrap rounded-sm border border-ink/40 px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-panel2 xl:inline-flex"
           >
             {secondary.label}
           </Link>

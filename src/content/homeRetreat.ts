@@ -51,9 +51,9 @@ export const homeRetreat = {
   why21: {
     title: { en: 'Why 21 days?', hi: '21 दिन ही क्यों?' } satisfies Bi,
     points: [
-      { en: 'Every new habit starts with daily, steady practice. 21 days are enough to lay that foundation.', hi: 'किसी भी नई आदत की शुरुआत के लिए दिमाग़ को रोज़ लगातार अभ्यास चाहिए। 21 दिन उस नींव के लिए काफ़ी हैं।' },
+      { en: 'Every new habit starts with steady practice. 21 class days are enough to lay that foundation.', hi: 'किसी भी नई आदत की शुरुआत के लिए दिमाग़ को लगातार अभ्यास चाहिए। 21 class दिन उस नींव के लिए काफ़ी हैं।' },
       { en: 'Listening alone does not change you. Change comes when the understanding and the experience go deep inside.', hi: 'सिर्फ़ सुनने से बदलाव नहीं आता। बदलाव तब आता है जब बात और अनुभव अंदर तक उतरते हैं।' },
-      { en: 'That is why every day is live practice, not just a lecture.', hi: 'इसीलिए हर दिन live अभ्यास होता है, सिर्फ़ lecture नहीं।' },
+      { en: 'That is why every class is live practice, not just a lecture.', hi: 'इसीलिए हर class में live अभ्यास होता है, सिर्फ़ lecture नहीं।' },
     ] satisfies Bi[],
   },
   reviews: {
@@ -65,6 +65,7 @@ export const homeRetreat = {
   more: {
     title: { en: 'More ways to join', hi: 'और तरीके' } satisfies Bi,
     items: [
+      { id: 'retreat21', href: '/21-day-retreat', title: { en: '21-Day Online Retreat', hi: '21-Day Online Retreat' }, line: { en: '1–29 January 2027 · 21 class days · ₹9,999', hi: '1–29 जनवरी 2027 · 21 class days · ₹9,999' } },
       { id: 'sessions', href: '/personal-sessions', title: { en: 'Personal Sessions (1-on-1)', hi: 'पर्सनल सेशन (1-on-1)' }, line: null as Bi | null },
       { id: 'overthinking', href: '/mentoring/overthinking-course', title: { en: 'Overthinking Course', hi: 'Overthinking Course' }, line: { en: '₹499', hi: '₹499' } },
       { id: 'rishikesh', href: '/rishikesh-retreat', title: { en: 'Residential Retreat, Rishikesh', hi: 'Residential Retreat, ऋषिकेश' }, line: { en: '14–19 March 2027 · 5 days · ₹31,000 with stay and food', hi: '14–19 मार्च 2027 · 5 दिन · ₹31,000, रहना और खाना शामिल' } },

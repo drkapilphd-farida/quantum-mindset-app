@@ -25,7 +25,7 @@ export default function Image(): ImageResponse {
         <div style={{ display: 'flex', fontSize: 28, letterSpacing: 6, color: '#E8A33D', fontFamily: 'sans-serif', fontWeight: 700 }}>MIND UR MIND</div>
         <div style={{ display: 'flex', fontSize: 70, lineHeight: 1.12, marginTop: 28, fontWeight: 700 }}>Your most important resolution for 2027: a calm mind</div>
         <div style={{ display: 'flex', fontSize: 38, marginTop: 34, color: '#E8A33D' }}>21-Day Online Retreat with Dr. Kapil Dev Sharma</div>
-        <div style={{ display: 'flex', fontSize: 30, marginTop: 18, fontFamily: 'sans-serif', color: '#C9C7DC' }}>From 1 January 2027 · Daily, 7:30 to 10 PM</div>
+        <div style={{ display: 'flex', fontSize: 30, marginTop: 18, fontFamily: 'sans-serif', color: '#C9C7DC' }}>1–29 January 2027 · Class days, 7:30 to 10 PM</div>
       </div>
     ),
     size,

@@ -129,7 +129,7 @@ export function HomeMoreWays(): React.JSX.Element {
     <section className="border-b border-line px-4 py-12 sm:px-8 sm:py-14" aria-labelledby="home-more" data-home-more>
       <div className="mx-auto max-w-content">
         <h2 id="home-more" className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.08em] text-ink-faint">{c.title[lang]}</h2>
-        <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {c.items.map((item) => (
             <li key={item.id}>
               <Link href={hiQ(item.href)} className="group flex h-full items-center justify-between gap-3 rounded-sm border border-line-strong bg-void px-5 py-4 transition-colors hover:border-teal/50 hover:bg-panel" data-home-more-item={item.id}>

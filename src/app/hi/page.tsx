@@ -2,11 +2,10 @@ import type { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { withLanguageAlternates } from '@/lib/seo/languageAlternates'
 import HomePageContent from '@/components/home/HomePageContent'
-import { homeV2 } from '@/lib/homeV2Copy'
 
 // /hi — the homepage in Hindi (Phase 4.3: the site opens in English at `/`;
 // "हिंदी" in the nav leads here). Same page component as `/`.
-export const metadata: Metadata = withLanguageAlternates(buildPageMetadata({ path: '/hi', title: homeV2.meta.title.hi, description: homeV2.meta.description.hi }), '/', '/hi')
+export const metadata: Metadata = withLanguageAlternates(buildPageMetadata({ path: '/hi', title: 'Overthinking से शांति तक: 4 Live रातें | Dr. Kapil', description: 'Live Zoom क्लास। Pay As You Wish.' }), '/', '/hi')
 
 // Same as `/`: re-render at least hourly (date-bound sections).
 export const revalidate = 3600

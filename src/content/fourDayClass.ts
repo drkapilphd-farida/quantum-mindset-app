@@ -19,16 +19,27 @@ export const fourDay = {
     play: 'वीडियो चलाइए',
     stickyLabel: '4 रातें',
     stickyButton: 'मेरी जगह रखें',
+    waNote: 'WhatsApp खुलेगा, बस message भेज दीजिए',
   },
   hero: {
     live: 'LIVE on Zoom',
     nextBatch: 'अगला batch',
     time: 'रात 8–10',
     h1: 'जिस शांति को आप बाहर ढूँढ रहे हैं, वह 4 रातों में भीतर मिल सकती है।',
+    workshop: 'पूरी 4 रातों की Live workshop',
     sub: 'Overthinking को शांत कीजिए। रिश्तों में फिर से जुड़िए। Telepathy और Cosmic Fusion को ख़ुद अनुभव कीजिए।',
     trust: '2014 से 10,000+ लोग · 300+ video reviews',
     cta: 'मेरी जगह रखें',
     small: 'Pay As You Wish: क्लास के बाद, जितना मन कहे।',
+  },
+  whole: {
+    title: 'यह demo या preview class नहीं, पूरी workshop है',
+    items: [
+      '4 रातें × 2 घंटे = 8 घंटे, Live',
+      'पूरा अभ्यास: ध्यान, Heart-Brain Coherence, Telepathy, Cosmic Fusion',
+      'कुछ भी "अगली paid class" के लिए रोका नहीं जाएगा',
+      'आख़िरी रात तक आपके पास अपनी रोज़ की साधना होगी',
+    ],
   },
   pain: {
     title: 'रात के 2 बजे हैं। घर सो रहा है, आपका मन नहीं।',
@@ -49,10 +60,15 @@ export const fourDay = {
     calm: 'जब मन शांत है',
     captionRunning: 'मन दौड़ रहा है: Amygdala लाल और धड़कती हुई, Prefrontal cortex धूसर, Vagus nerve धीमी, SNS हावी, दिल तेज़।',
     captionCalm: 'मन शांत है: Amygdala शांत, Prefrontal cortex और Vagus nerve हरे, PNS हावी, दिल धीमा।',
-    steps: [
+    stepsRunning: [
       { n: '1', text: 'Amygdala अलार्म बजाती है: "कुछ ग़लत होने वाला है।"' },
       { n: '2', text: 'SNS शरीर को दौड़ा देता है: तेज़ धड़कन, उड़ी हुई नींद।' },
       { n: '3', text: 'Prefrontal cortex, यानी आपकी समझ, पीछे छूट जाती है।' },
+    ],
+    stepsCalm: [
+      { n: '1', text: 'Vagus nerve शांति का संकेत देती है' },
+      { n: '2', text: 'PNS शरीर को ठहराता है: धीमी धड़कन, गहरी साँस' },
+      { n: '3', text: 'Prefrontal cortex लौटती है: साफ़ फ़ैसला' },
     ],
     way: 'लौटने का रास्ता: गहरी साँस और ध्यान से Vagus nerve शांति का संकेत देती है, PNS शरीर को ठहराता है, और समझ फिर आपके हाथ में आती है।',
     labels: { amygdala: 'Amygdala', pfc: 'Prefrontal cortex', vagus: 'Vagus nerve', heart: 'दिल', sns: 'SNS', pns: 'PNS' },

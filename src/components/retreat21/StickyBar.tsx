@@ -5,7 +5,7 @@ import { GoldButton } from './ui'
 
 // Mobile-only bottom CTA. Appears once the hero has scrolled out of view and
 // hides while the Fee section, the final CTA or the footer is on screen.
-export function StickyBar({ label, button, href }: { label: string; button: string; href: string }): React.JSX.Element {
+export function StickyBar({ label, button, href, note }: { label: string; button: string; href: string; note?: string }): React.JSX.Element {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -45,6 +45,7 @@ export function StickyBar({ label, button, href }: { label: string; button: stri
           {button}
         </GoldButton>
       </div>
+      {note !== undefined && <p className="mx-auto mt-1.5 max-w-[480px] text-center text-[12.5px] leading-snug text-r21-cream-dim">{note}</p>}
     </div>
   )
 }

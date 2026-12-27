@@ -7,15 +7,16 @@ import { homeCopy } from '@/lib/homeCopy'
 import SiteNav from '@/components/site/SiteNav'
 import HomeAnnouncementStrip from '@/components/HomeAnnouncementStrip'
 import HomeFourDayHero from '@/components/home/HomeFourDayHero'
-import HomeHero from '@/components/home/HomeHero'
 import HomeFaq from '@/components/home/HomeFaq'
 import { HomeMeetKapil } from '@/components/home/HomeTrustMeet'
 import { HomeFinalRetreatCta, HomeMoreWays, HomeParticipants, HomeProblems, HomeTransformations, HomeWhy21 } from '@/components/home/HomeRetreatSections'
 import WhatsAppWidget from '@/components/WhatsAppWidget'
 import Footer from '@/components/Footer'
+import { FOUR_DAY_PATH } from '@/content/fourDayClass'
 
-// The 4-night live class (/4-day-class) is the first thing on the page; below it,
-// the 21-Day Online Retreat hero and its sections are unchanged.
+// The 4-night live class (/4-day-class) is the first thing on the page and the
+// header's "Book your seat" button goes there; the 21-Day Online Retreat is a
+// small card under "More ways to join".
 // The homepage, shared by `/` (English) and `/hi` (Hindi), built around the
 // 21-Day Online Retreat (Dec 2026). LanguageOverride fixes the page's language
 // whatever language is stored (the stored choice, shared with the app, is left
@@ -34,10 +35,9 @@ export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Ele
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personSchema }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />
         <HomeAnnouncementStrip lang={lang} />
-        <SiteNav />
+        <SiteNav cta={{ label: lang === 'hi' ? 'अपनी seat book करें' : 'Book your seat', href: FOUR_DAY_PATH }} />
         <main>
           <HomeFourDayHero />
-          <HomeHero />
           <HomeProblems />
           <HomeTransformations />
           <HomeWhy21 />

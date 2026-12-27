@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo/metadata'
-import { homeV2 } from '@/lib/homeV2Copy'
 import { withLanguageAlternates } from '@/lib/seo/languageAlternates'
 import HomePageContent from '@/components/home/HomePageContent'
 
 // Phase 4.2: title from copy/meta.md, description from the Phase 4.2
 // prompt (all cities + online, no hotel). Keywords unchanged.
 // Phase 4.3: `/` is the English homepage (English by default); Hindi is /hi.
-const homeTitle = homeV2.meta.title.en
-const homeDescription = homeV2.meta.description.en
+const homeTitle = 'From Overthinking to Calm: 4 Live Nights | Dr. Kapil'
+const homeDescription = '4 live nights on Zoom with Dr. Kapil Dev Sharma. Pay As You Wish.'
 
 export const metadata: Metadata = {
   ...withLanguageAlternates(buildPageMetadata({

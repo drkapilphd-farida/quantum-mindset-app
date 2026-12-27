@@ -111,7 +111,7 @@ const en: Retreat21Copy = {
     program: '21-Day Online Retreat with Dr. Kapil Dev Sharma',
     sub: 'From overthinking to peace, and from peace to deep spiritual experiences, all in one program.',
     from: 'From 1 January 2027',
-    time: 'Daily, 7:30 to 10 PM',
+    time: 'Class days, 7:30 to 10 PM',
     trust: ['10,000+ people since 2014', '300+ video reviews', '100% Result Guarantee: not satisfied in 2 days? Full money back'],
     cta: 'Change your 2027: Book your seat, ₹9,999',
   },
@@ -248,8 +248,8 @@ const en: Retreat21Copy = {
   },
   plan: {
     title: 'How the 21 days work',
-    dates: '1 to 21 January 2027',
-    time: 'Daily, 7:30 to 10 PM (Live)',
+    dates: '1–29 January 2027 (21 class days)',
+    time: 'Class days, 7:30 to 10 PM (Live)',
     weeks: [
       { label: 'Week 1', title: 'Calm the mind', text: 'Overthinking, stress, anxiety: Psychotherapy + Kriya Yoga + Telepathy' },
       { label: 'Week 2', title: 'Awaken energy', text: 'Aura reading and protection, Intuition, Cosmic Fusion, Chakra Activation' },
@@ -261,7 +261,7 @@ const en: Retreat21Copy = {
   get: {
     title: 'What you get',
     items: [
-      '21 days of live classes with Dr. Kapil (2.5 hours daily)',
+      '21 days of live classes with Dr. Kapil (2.5 hours each class day)',
       'Psychotherapy sessions',
       'Kriya Yoga practices',
       'Live partner practice (Telepathy, Mind Reading)',
@@ -348,7 +348,7 @@ const hi: Retreat21Copy = {
     program: '21-Day Online Retreat with Dr. Kapil Dev Sharma',
     sub: 'Overthinking से शांति तक, और शांति से गहरे spiritual अनुभव तक, सब एक ही program में।',
     from: '1 जनवरी 2027 से',
-    time: 'रोज़ शाम 7:30 से 10 बजे तक',
+    time: 'क्लास वाले दिन शाम 7:30 से 10 बजे तक',
     trust: ['10,000+ लोग 2014 से', '300+ video reviews', '100% Result Guarantee: 2 दिन में संतुष्ट नहीं, तो पूरा पैसा वापस'],
     cta: 'अपना 2027 बदलिए: Seat book करें, ₹9,999',
   },
@@ -485,8 +485,8 @@ const hi: Retreat21Copy = {
   },
   plan: {
     title: '21 दिन कैसे चलेंगे',
-    dates: '1 जनवरी से 21 जनवरी 2027',
-    time: 'रोज़ शाम 7:30 से 10 बजे तक (Live)',
+    dates: '1–29 जनवरी 2027 (21 class days)',
+    time: 'क्लास वाले दिन शाम 7:30 से 10 बजे तक (Live)',
     weeks: [
       { label: 'Week 1', title: 'मन को शांत करना', text: 'Overthinking, stress, anxiety पर काम: Psychotherapy + Kriya Yoga + Telepathy' },
       { label: 'Week 2', title: 'Energy जगाना', text: 'Aura reading और protection, Intuition, Cosmic Fusion, Chakra Activation' },
@@ -498,7 +498,7 @@ const hi: Retreat21Copy = {
   get: {
     title: 'आपको क्या-क्या मिलेगा',
     items: [
-      '21 दिन की live classes, Dr. Kapil के साथ (रोज़ 2.5 घंटे)',
+      '21 दिन की live classes, Dr. Kapil के साथ (हर class दिन 2.5 घंटे)',
       'Psychotherapy sessions',
       'Kriya Yoga practices',
       'Live partner practice (Telepathy, Mind Reading)',

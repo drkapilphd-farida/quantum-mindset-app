@@ -1,25 +1,33 @@
 import { describe, expect, it } from 'vitest'
-import { batchLabelHi, nextBatch } from './fourDayBatch'
+import { batchLabelEn, batchLabelHi, nextBatch } from './fourDayBatch'
 
 // All instants below are written in IST (+05:30).
 const at = (iso: string): Date => new Date(`${iso}+05:30`)
+const hi = (iso: string): string => batchLabelHi(nextBatch(at(iso)))
 
 describe('nextBatch (IST)', () => {
-  it('shows 7–10 January on 27 December after the last night', () => {
-    expect(batchLabelHi(nextBatch(at('2026-12-27T22:00:00')))).toBe('7–10 जनवरी')
+  it('the first batch is 7–10 January 2027, whatever the date before it (never December)', () => {
+    expect(hi('2026-12-27T21:00:00')).toBe('7–10 जनवरी')
+    expect(hi('2026-12-01T09:00:00')).toBe('7–10 जनवरी')
+    expect(hi('2027-01-01T00:00:00')).toBe('7–10 जनवरी')
+    expect(batchLabelEn(nextBatch(at('2026-12-27T21:00:00')))).toBe('7–10 January')
   })
-  it('still shows 24–27 December at 9:59 PM on the fourth night', () => {
-    expect(batchLabelHi(nextBatch(at('2026-12-27T21:59:00')))).toBe('24–27 दिसंबर')
+  it('stays on 7–10 January until 8 PM on its first night, then moves to 24–27 January', () => {
+    expect(hi('2027-01-07T19:59:00')).toBe('7–10 जनवरी')
+    expect(hi('2027-01-07T20:00:00')).toBe('24–27 जनवरी')
+    expect(hi('2027-01-09T12:00:00')).toBe('24–27 जनवरी')
   })
-  it('moves from 7–10 to 24–27 of the same month after the tenth', () => {
-    expect(batchLabelHi(nextBatch(at('2027-01-10T22:00:00')))).toBe('24–27 जनवरी')
-    expect(batchLabelHi(nextBatch(at('2027-01-11T09:00:00')))).toBe('24–27 जनवरी')
+  it('then 7–10 of the next month, switching at 8 PM on the 24th', () => {
+    expect(hi('2027-01-24T19:59:00')).toBe('24–27 जनवरी')
+    expect(hi('2027-01-24T20:00:00')).toBe('7–10 फ़रवरी')
+    expect(hi('2027-02-07T20:00:00')).toBe('24–27 फ़रवरी')
   })
-  it('moves to the next month after the 27th and across the year end', () => {
-    expect(batchLabelHi(nextBatch(at('2027-01-28T00:30:00')))).toBe('7–10 फ़रवरी')
-    expect(batchLabelHi(nextBatch(at('2026-12-28T10:00:00')))).toBe('7–10 जनवरी')
+  it('crosses the year end (later Decembers show December, because they are real batches)', () => {
+    expect(hi('2027-11-24T20:00:00')).toBe('7–10 दिसंबर')
+    expect(hi('2027-12-24T20:00:00')).toBe('7–10 जनवरी')
   })
-  it('uses the IST date, not UTC (late evening IST on the 10th is still the 10th)', () => {
-    expect(batchLabelHi(nextBatch(at('2027-03-10T21:00:00')))).toBe('7–10 मार्च')
+  it('uses the IST date, not UTC', () => {
+    expect(hi('2027-03-07T19:00:00')).toBe('7–10 मार्च')
+    expect(hi('2027-03-07T21:00:00')).toBe('24–27 मार्च')
   })
 })

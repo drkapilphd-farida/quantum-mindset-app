@@ -57,9 +57,9 @@ export default function HomeFourDayHero(): React.JSX.Element {
         <h1 id="home-four-day" className="mx-auto mt-6 max-w-3xl text-balance text-[34px] font-extrabold leading-[1.15] tracking-tight sm:text-[50px]" data-home-h1>
           {c.h1}
         </h1>
-        <p className="mt-5 inline-flex items-center gap-2 text-[16.5px] font-semibold sm:text-[18px]">
-          <Check className="h-4 w-4 flex-none text-gold" strokeWidth={3} aria-hidden="true" />
-          {c.trust}
+        <p className="mx-auto mt-5 flex max-w-xl items-start justify-center gap-2 text-left text-[16.5px] font-semibold sm:text-[18px]">
+          <Check className="mt-[5px] h-4 w-4 flex-none text-gold" strokeWidth={3} aria-hidden="true" />
+          <span>{c.trust}</span>
         </p>
         <div className="mt-7">
           <Link

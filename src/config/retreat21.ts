@@ -99,5 +99,5 @@ export const PARTICIPANT_VIDEOS: ReadonlyArray<{ id: string; short: boolean }> =
 /** Batch facts shared by the page and its Event schema. */
 export const RETREAT_BATCH = {
   startDate: '2027-01-01T19:30:00+05:30',
-  endDate: '2027-01-21T22:00:00+05:30',
+  endDate: '2027-01-29T22:00:00+05:30',
 } as const

@@ -5,12 +5,13 @@ import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { whatsappHref } from '@/config/retreat21'
 import { fourDay, FOUR_DAY_WA_MESSAGE } from '@/content/fourDayClass'
 import { batchLabelHi, nextBatch } from '@/lib/fourDayBatch'
-import { GoldButton, H2, Pill, Reveal, Section } from '@/components/retreat21/ui'
+import { H2, Pill, Reveal, Section } from '@/components/retreat21/ui'
 import { VideoRail } from '@/components/retreat21/VideoRail'
 import { StickyBar } from '@/components/retreat21/StickyBar'
 import { Faq } from '@/components/retreat21/Faq'
 import { BrainGraph } from './BrainGraph'
 import { BatchLabel } from './BatchLabel'
+import { CtaBlock } from './CtaBlock'
 
 // /4-day-class: the 4-night live class, Hindi, one purpose (a WhatsApp message).
 // Same look as /21-day-retreat. No site menu and no program links: the header is
@@ -56,19 +57,37 @@ export default function FourDayClassPage(): React.JSX.Element {
               <Pill icon={<Clock className="h-[18px] w-[18px]" />}>{c.hero.time}</Pill>
             </div>
             <h1 className="r21-h mt-6 text-[30px] text-r21-cream sm:text-[46px] lg:text-[52px]">{c.hero.h1}</h1>
-            <p className="r21-body mx-auto mt-5 max-w-2xl text-[17px] leading-[1.8] text-r21-cream-dim sm:text-[19px]">{c.hero.sub}</p>
-            <p className="mt-5 inline-flex items-center gap-2 text-[16px] font-semibold text-r21-gold">
-              <Check className="h-4 w-4 flex-none" strokeWidth={3} aria-hidden="true" />
-              {c.hero.trust}
+            <p className="r21-h mt-5 text-[20px] text-r21-gold sm:text-[24px]">{c.hero.workshop}</p>
+            <p className="r21-body mx-auto mt-3 max-w-2xl text-[17px] leading-[1.8] text-r21-cream-dim sm:text-[19px]">{c.hero.sub}</p>
+            <p className="mx-auto mt-5 flex max-w-xl items-start justify-center gap-2 text-left text-[16px] font-semibold text-r21-gold">
+              <Check className="mt-[5px] h-4 w-4 flex-none" strokeWidth={3} aria-hidden="true" />
+              <span>{c.hero.trust}</span>
             </p>
             <div className="mt-7">
-              <GoldButton href={wa} className="w-full sm:w-auto sm:min-w-[300px]">
-                {c.hero.cta}
-              </GoldButton>
+              <CtaBlock href={wa} label={c.hero.cta} tone="dark" />
               <p className="mt-3 text-[15.5px] text-r21-cream-dim">{c.hero.small}</p>
             </div>
           </div>
         </section>
+
+        {/* Not a demo: the whole workshop */}
+        <Section tone="ivory" labelledBy="c4-whole" className="!pb-0 !pt-10 sm:!pt-14">
+          <Reveal className="mx-auto max-w-3xl">
+            <div className="rounded-3xl border-2 border-r21-gold/60 bg-white p-6 shadow-[0_10px_40px_-18px_rgba(27,31,74,0.25)] sm:p-8">
+              <H2 id="c4-whole" className="!text-[24px] sm:!text-[30px]">{c.whole.title}</H2>
+              <ul className="mt-5 space-y-3">
+                {c.whole.items.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-[6px] flex h-6 w-6 flex-none items-center justify-center rounded-full bg-r21-teal/15 text-r21-teal">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    <span className="r21-body font-medium">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </Section>
 
         {/* Pain */}
         <Section tone="ivory" labelledBy="c4-pain">
@@ -96,16 +115,8 @@ export default function FourDayClassPage(): React.JSX.Element {
           <Reveal className="mt-8">
             <BrainGraph />
           </Reveal>
-          <Reveal className="mx-auto mt-10 max-w-3xl">
-            <ol className="space-y-3">
-              {c.graph.steps.map((s) => (
-                <li key={s.n} className="flex items-start gap-4 rounded-2xl border border-r21-night/10 bg-white p-4 shadow-sm">
-                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-r21-night text-[16px] font-bold text-r21-gold">{s.n}</span>
-                  <span className="r21-body font-medium">{s.text}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="r21-body mt-6 rounded-2xl border border-r21-teal/30 bg-r21-teal/10 p-5 font-medium">{c.graph.way}</p>
+          <Reveal className="mt-10">
+            <CtaBlock href={wa} label={c.hero.cta} />
           </Reveal>
         </Section>
 
@@ -128,6 +139,9 @@ export default function FourDayClassPage(): React.JSX.Element {
               </Reveal>
             ))}
           </div>
+          <Reveal className="mt-10">
+            <CtaBlock href={wa} label={c.hero.cta} />
+          </Reveal>
         </Section>
 
         {/* Full class */}
@@ -160,6 +174,9 @@ export default function FourDayClassPage(): React.JSX.Element {
             <H2 id="c4-reviews">{c.reviews.title}</H2>
           </Reveal>
           <VideoRail videos={c.reviews.items.map((v) => ({ ...v }))} playLabel={c.ui.play} />
+          <Reveal className="mt-10">
+            <CtaBlock href={wa} label={c.hero.cta} tone="dark" />
+          </Reveal>
         </Section>
 
         {/* Fee */}
@@ -168,9 +185,7 @@ export default function FourDayClassPage(): React.JSX.Element {
             <H2 id="c4-fee">{c.fee.title}</H2>
             <p className="r21-body mt-4 text-[19px] font-medium">{c.fee.text}</p>
             <p className="r21-body mt-2 text-r21-muted">{c.fee.note}</p>
-            <GoldButton href={wa} className="mt-7 w-full sm:w-auto sm:min-w-[300px]">
-              {c.hero.cta}
-            </GoldButton>
+            <CtaBlock href={wa} label={c.hero.cta} className="mt-7" />
           </Reveal>
         </Section>
 
@@ -189,9 +204,7 @@ export default function FourDayClassPage(): React.JSX.Element {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(232,163,61,0.2),transparent_60%),radial-gradient(ellipse_at_80%_100%,rgba(200,87,122,0.14),transparent_55%)]" />
           <Reveal className="relative mx-auto max-w-[760px]">
             <h2 id="c4-final" className="r21-h text-[28px] sm:text-[40px]">{c.final.title}</h2>
-            <GoldButton href={wa} className="mt-8 w-full sm:w-auto sm:min-w-[340px] !text-[18px]">
-              {c.final.cta}
-            </GoldButton>
+            <CtaBlock href={wa} label={c.final.cta} tone="dark" className="mt-8" />
           </Reveal>
         </Section>
       </main>
@@ -215,7 +228,7 @@ export default function FourDayClassPage(): React.JSX.Element {
         <p className="mt-6 text-center text-[13.5px] md:text-left">{c.legal.copyright}</p>
       </footer>
 
-      <StickyBar label={c.ui.stickyLabel} button={c.ui.stickyButton} href={wa} />
+      <StickyBar label={c.ui.stickyLabel} button={c.ui.stickyButton} href={wa} note={c.ui.waNote} />
     </div>
   )
 }
