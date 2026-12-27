@@ -9,7 +9,7 @@ import { REVIEW_VIDEOS, type ReviewVideoKey } from '@/config/retreat21'
 // (privacy-friendly domain) loads only when the visitor taps it.
 // The thumbnail is YouTube's own mid-video frame (hq2), so no custom thumbnail text shows.
 // Shorts → vertical 9:16 box (max 300px, centered). Normal videos → 16:9.
-export function VideoEmbed({ id, short, label, playLabel, showLabel = true, thumb, maxWidthClass = 'max-w-[300px]' }: { id: string; short: boolean; label: string; playLabel: string; showLabel?: boolean; thumb?: string; maxWidthClass?: string }): React.JSX.Element {
+export function VideoEmbed({ id, short, label, playLabel, showLabel = true, thumb, maxWidthClass = 'max-w-[300px]', zoomTop = false }: { id: string; short: boolean; label: string; playLabel: string; showLabel?: boolean; thumb?: string; maxWidthClass?: string; zoomTop?: boolean }): React.JSX.Element {
   const [playing, setPlaying] = useState(false)
   const box = short ? `mx-auto aspect-[9/16] w-full ${maxWidthClass}` : 'aspect-video w-full'
 
@@ -34,7 +34,7 @@ export function VideoEmbed({ id, short, label, playLabel, showLabel = true, thum
       aria-label={`${playLabel}: ${label}`}
       className={`group relative block ${box} overflow-hidden rounded-2xl bg-r21-night`}
     >
-      <Image src={thumb ?? `https://img.youtube.com/vi/${id}/hq2.jpg`} alt="" fill sizes={short ? '300px' : '(min-width: 1024px) 520px, 92vw'} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
+      <Image src={thumb ?? `https://img.youtube.com/vi/${id}/hq2.jpg`} alt="" fill sizes={short ? '300px' : '(min-width: 1024px) 520px, 92vw'} className={zoomTop ? "origin-top scale-[1.7] object-cover" : "object-cover transition-transform duration-500 group-hover:scale-[1.03]"} loading="lazy" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
       <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-r21-gold text-r21-deep shadow-xl transition-transform group-hover:scale-110">
         <Play className="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true" />

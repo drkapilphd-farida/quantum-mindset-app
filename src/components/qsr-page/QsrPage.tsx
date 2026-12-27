@@ -16,7 +16,7 @@ import { JoinBlock, QsrJoinProvider, QsrStickyBar } from './QsrJoin'
 // The /4-day-class look (deep blue + gold, same fonts). Wording: src/content/qsrPage.ts.
 
 /** YouTube's own mid-video frame (hq2): no title text; the box crops it to the picture itself. */
-const thumb = (id: string): string => `https://i.ytimg.com/vi/${id}/hq2.jpg`
+const thumb = (id: string, frame: 1 | 2 | 3 = 2): string => `https://i.ytimg.com/vi/${id}/hq${frame}.jpg`
 
 const ICONS = { eye: Eye, image: ImageIcon, mic: Mic, sparkles: Sparkles, layers: Layers, repeat: Repeat } as const
 type IconKey = keyof typeof ICONS
@@ -30,7 +30,7 @@ function Icon({ name, className = 'h-6 w-6' }: { name: IconKey; className?: stri
 function Clip({ v, maxWidthClass, className = '' }: { v: QsrVideo; maxWidthClass?: string; className?: string }): React.JSX.Element {
   return (
     <figure className={className}>
-      <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(v.id)} {...(maxWidthClass !== undefined ? { maxWidthClass } : {})} />
+      <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(v.id, v.frame)} zoomTop={v.zoomTop === true} {...(maxWidthClass !== undefined ? { maxWidthClass } : {})} />
       <figcaption className="mx-auto mt-3 max-w-[300px] text-center text-[14px] leading-snug text-r21-cream-dim">{v.title}</figcaption>
     </figure>
   )
@@ -107,13 +107,10 @@ export default function QsrPage(): React.JSX.Element {
               <H2 id="qsr-watch">{qsr.watch.title}</H2>
               <p className="r21-body mt-3 text-r21-cream-dim">{qsr.watch.lead}</p>
             </Reveal>
-            <div className="mx-auto mt-8 max-w-[760px]">
-              <Clip v={qsr.watch.wide} />
-            </div>
-            <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
-              {qsr.watch.items.map((v) => (
-                <li key={v.id} className="w-[62%] max-w-[260px] flex-none snap-center sm:w-[34%] lg:w-auto lg:max-w-none">
-                  <Clip v={v} maxWidthClass="max-w-[260px]" />
+            <ul className="-mx-5 mt-8 flex snap-x snap-mandatory items-center gap-5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0" data-watch-rail>
+              {[qsr.watch.wide, ...qsr.watch.items].map((v) => (
+                <li key={v.id} className={`flex-none snap-center ${v.short ? 'w-[58%] max-w-[230px] sm:w-[230px]' : 'w-[88%] max-w-[420px] sm:w-[420px]'}`}>
+                  <Clip v={v} maxWidthClass="max-w-[230px]" />
                 </li>
               ))}
             </ul>
@@ -210,20 +207,18 @@ export default function QsrPage(): React.JSX.Element {
             <Reveal className="mx-auto max-w-3xl text-center">
               <H2 id="qsr-app">{qsr.app.title}</H2>
             </Reveal>
-            <ol className="relative mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-4">
-              <span aria-hidden="true" className="absolute left-[12%] right-[12%] top-[22px] hidden h-[2px] bg-gradient-to-r from-r21-gold/20 via-r21-gold to-r21-gold/20 sm:block" />
+            <ol className="relative mx-auto mt-8 grid max-w-3xl grid-cols-4" data-timeline>
+              <span aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-[13px] h-px bg-r21-gold/60" />
               {qsr.app.steps.map((st, i) => (
-                <Reveal key={st.title} delayMs={i * 80}>
-                  <li className="relative list-none text-center">
-                    <span className="relative mx-auto flex h-11 min-w-[44px] items-center justify-center rounded-full bg-r21-gold px-3 text-[14px] font-bold text-r21-deep">{st.n}</span>
-                    <h3 className="r21-h mt-3 text-[19px]">{st.title}</h3>
-                    <p className="r21-body mt-1 text-[15px] text-r21-cream-dim">{st.text}</p>
-                  </li>
-                </Reveal>
+                <li key={st.title} className="relative list-none px-1 text-center">
+                  <span className="relative mx-auto flex h-[26px] w-[26px] items-center justify-center rounded-full bg-r21-gold text-[13px] font-bold leading-none text-r21-deep">{i + 1}</span>
+                  <span className="mt-2 block text-[12.5px] leading-tight text-r21-cream-dim sm:text-[14px]">{st.n}</span>
+                  <span className="block text-[13.5px] font-semibold leading-tight text-r21-cream sm:text-[15px]">{st.title}</span>
+                </li>
               ))}
             </ol>
-            <Reveal className="mt-14">
-              <h3 className="r21-h text-center text-[21px] sm:text-[24px]">{qsr.app.screensTitle}</h3>
+            <Reveal className="mt-10">
+              <h3 className="r21-h text-center text-[19px] sm:text-[22px]">{qsr.app.screensTitle}</h3>
               <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0">
                 {qsr.app.screens.map((s) => (
                   <li key={s.src} className="w-[56%] max-w-[220px] flex-none snap-center sm:w-[30%] lg:w-auto lg:max-w-none">
@@ -261,7 +256,7 @@ export default function QsrPage(): React.JSX.Element {
           </Section>
 
           <Section tone="night" labelledBy="qsr-eeg">
-            <div className="grid items-start gap-12 md:grid-cols-2">
+            <div className="grid items-start gap-8 md:grid-cols-2">
               <Reveal>
                 <h2 id="qsr-eeg" className="r21-h text-center text-[24px] sm:text-[30px]">{qsr.eeg.title}</h2>
                 <div className="mt-6">

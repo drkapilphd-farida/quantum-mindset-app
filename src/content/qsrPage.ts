@@ -17,7 +17,7 @@ export const qsrMeta = {
 }
 
 /** short: a vertical (YouTube Shorts) video: a full 9:16 box, never white bars. */
-export type QsrVideo = { id: string; title: string; short: boolean }
+export type QsrVideo = { id: string; title: string; short: boolean; /** Which YouTube frame to show (hq1/hq2/hq3); the cleanest one. Default 2. */ frame?: 1 | 2 | 3; /** Zoom in on the top of the frame (crops a watermark at the bottom). */ zoomTop?: boolean }
 
 export const qsr = {
   ui: {
@@ -41,10 +41,10 @@ export const qsr = {
     lead: 'बच्चे और बड़े, किताब पढ़ने के बाद अपने शब्दों में कहानी सुनाते हुए।',
     wide: { id: 'AHaffaoTuWM', title: 'Student का अनुभव: Focus, पढ़ना और सीखना', short: false },
     items: [
-      { id: 'WCt_kzlmdj8', title: 'Student ने जंगल की एक साहसिक कहानी सुनाई', short: true },
+      { id: 'WCt_kzlmdj8', title: 'Student ने जंगल की एक साहसिक कहानी सुनाई', short: true, zoomTop: true },
       { id: 'FyOm01mfBf0', title: 'Student ने Monster story book की कहानी सुनाई', short: true },
       { id: '1pvc5yHgJGU', title: 'कोलकाता के student ने कहानी की किताब सुनाई', short: true },
-      { id: 'R2icA1-gbTY', title: 'Student ने मेडिटेशन की किताब की तकनीकें समझाईं', short: true },
+      { id: 'R2icA1-gbTY', title: 'Student ने मेडिटेशन की किताब की तकनीकें समझाईं', short: true, frame: 3 },
       { id: 'RX7t26jYNUg', title: 'Student ने Chakra Bible की बातें समझाईं', short: true },
     ],
     note: 'हर व्यक्ति का नतीजा उम्र, किताब और अभ्यास पर निर्भर है।',
@@ -60,8 +60,8 @@ export const qsr = {
     note: 'यह एक अभ्यास है, जो Live classes में सिखाया और कराया जाता है।',
   },
   practice: {
-    title: 'चमत्कार जैसा अनुभव, पीछे रोज़ का अभ्यास',
-    lead: 'जो बाहर से जादू लगता है, उसके पीछे रोज़ का छोटा अभ्यास है।',
+    title: '30 दिन में हम किस पर काम करेंगे',
+    lead: 'चमत्कार जैसा अनुभव, पीछे रोज़ का अभ्यास।',
     items: [
       { icon: 'sparkles', title: 'Visualisation', text: 'पढ़ी बात का चित्र मन में बनाना।' },
       { icon: 'layers', title: 'शब्दों के समूह पढ़ना', text: 'एक-एक शब्द नहीं, शब्दों के समूह एक साथ पढ़ना।' },
@@ -83,10 +83,10 @@ export const qsr = {
   app: {
     title: 'App में आपका Day 1 से Day 30 तक का सफ़र',
     steps: [
-      { n: 'Day 1', title: 'पहला टेस्ट', text: 'अपनी शुरुआत नापिए।' },
-      { n: 'हर दिन', title: '10–15 मिनट', text: 'App में छोटी practice।' },
-      { n: 'Day 30', title: 'दूसरा टेस्ट', text: 'वही टेस्ट फिर से। अपना बदलाव ख़ुद देखिए।' },
-      { n: 'अंत में', title: 'Certificate', text: 'Day 30 पूरा करने पर पूर्णता प्रमाणपत्र।' },
+      { n: 'Day 1', title: 'पहला टेस्ट' },
+      { n: 'हर दिन', title: '10–15 मिनट' },
+      { n: 'Day 30', title: 'दूसरा टेस्ट' },
+      { n: 'अंत में', title: 'Certificate' },
     ],
     screensTitle: 'रोज़ की practice में ऐसी screens',
     screens: [
