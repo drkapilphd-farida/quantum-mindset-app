@@ -24,9 +24,9 @@ export default function HomeHero(): React.JSX.Element {
     <section id="top" className="warm-dark hero-vivid relative overflow-hidden border-b border-line px-4 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16" data-home-hero>
       <div className="relative mx-auto grid max-w-content grid-cols-1 items-center gap-y-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-x-14">
         <div>
-          <h1 className="text-balance text-[34px] font-extrabold leading-[1.15] tracking-tight sm:text-[50px]" data-home-h1>
+          <h2 className="text-balance text-[34px] font-extrabold leading-[1.15] tracking-tight sm:text-[50px]" data-home-h1>
             {c.hero.h1}
-          </h1>
+          </h2>
           <div className="mt-6 flex flex-wrap gap-2.5" data-home-dateline>
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-white/10 px-4 py-2 text-[15px] font-semibold">
               <Calendar className="h-[18px] w-[18px] text-gold" aria-hidden="true" />

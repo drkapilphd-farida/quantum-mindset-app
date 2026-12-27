@@ -277,6 +277,9 @@ export default function Retreat21Page(): React.JSX.Element {
                 {c.plan.time}
               </Pill>
             </div>
+            <p className="r21-body mt-4 max-w-3xl rounded-2xl border border-r21-gold/50 bg-r21-gold/15 px-5 py-4 font-medium" data-r21-batch-note>
+              {c.plan.batchNote}
+            </p>
           </Reveal>
           <ol className="relative mt-10 space-y-8 pl-14 sm:pl-16">
             <span aria-hidden="true" className="absolute bottom-6 left-[21px] top-6 w-0.5 bg-gradient-to-b from-r21-teal via-r21-gold to-r21-rose sm:left-[25px]" />

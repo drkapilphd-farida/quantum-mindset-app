@@ -6,6 +6,7 @@ import { buildFaqPageSchema } from '@/lib/seo/faqSchema'
 import { homeCopy } from '@/lib/homeCopy'
 import SiteNav from '@/components/site/SiteNav'
 import HomeAnnouncementStrip from '@/components/HomeAnnouncementStrip'
+import HomeFourDayHero from '@/components/home/HomeFourDayHero'
 import HomeHero from '@/components/home/HomeHero'
 import HomeFaq from '@/components/home/HomeFaq'
 import { HomeMeetKapil } from '@/components/home/HomeTrustMeet'
@@ -13,6 +14,8 @@ import { HomeFinalRetreatCta, HomeMoreWays, HomeParticipants, HomeProblems, Home
 import WhatsAppWidget from '@/components/WhatsAppWidget'
 import Footer from '@/components/Footer'
 
+// The 4-night live class (/4-day-class) is the first thing on the page; below it,
+// the 21-Day Online Retreat hero and its sections are unchanged.
 // The homepage, shared by `/` (English) and `/hi` (Hindi), built around the
 // 21-Day Online Retreat (Dec 2026). LanguageOverride fixes the page's language
 // whatever language is stored (the stored choice, shared with the app, is left
@@ -33,6 +36,7 @@ export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Ele
         <HomeAnnouncementStrip lang={lang} />
         <SiteNav />
         <main>
+          <HomeFourDayHero />
           <HomeHero />
           <HomeProblems />
           <HomeTransformations />

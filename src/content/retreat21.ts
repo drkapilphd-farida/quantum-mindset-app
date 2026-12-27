@@ -68,6 +68,7 @@ export type Retreat21Copy = {
     time: string
     weeks: { label: string; title: string; text: string }[]
     missed: { bold: string; text: string }
+    batchNote: string
   }
   get: { title: string; items: string[] }
   about: { title: string; photoAlt: string; points: string[]; handle: string }
@@ -255,6 +256,7 @@ const en: Retreat21Copy = {
       { label: 'Week 3', title: 'Deep experience', text: 'Samadhi, Kundalini Meditation, Astral Projection' },
     ],
     missed: { bold: 'Missed a class?', text: 'No problem. The recording comes in the WhatsApp group the next day.' },
+    batchNote: 'January batch dates: 1–6, 11–23 and 28–29 January. There will be no retreat class on 7–10 and 24–27 January.',
   },
   get: {
     title: 'What you get',
@@ -491,6 +493,7 @@ const hi: Retreat21Copy = {
       { label: 'Week 3', title: 'गहरा अनुभव', text: 'Samadhi, Kundalini Meditation, Astral Projection' },
     ],
     missed: { bold: 'Class miss हो गई?', text: 'कोई बात नहीं। Recording अगले दिन WhatsApp group में मिल जाएगी।' },
+    batchNote: 'जनवरी batch की तारीख़ें: 1–6, 11–23, 28–29 जनवरी। 7–10 और 24–27 को retreat की क्लास नहीं होगी।',
   },
   get: {
     title: 'आपको क्या-क्या मिलेगा',
