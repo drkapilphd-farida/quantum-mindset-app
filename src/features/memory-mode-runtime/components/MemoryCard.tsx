@@ -34,7 +34,7 @@ function keyConceptChips(chunk: ModeChunkView): readonly string[] {
 // interaction pattern — there is no front/back, no flip, no "reveal
 // answer." The chunk's real content (`ModeChunkView.content`, resolved
 // server-side from the same ULO/LSE-2 scheduling QSR uses) is always
-// fully visible. Mirrors Quantum Speed Reading™'s own
+// fully visible. Mirrors Quantum Speed Reading's own
 // `ReadingChunkViewer.tsx` structurally (aria-live region, remount-on-
 // chunk-change transition, checkpoint badge) while giving Memory Mode its
 // own distinct visual identity — a centered, more deeply rounded card

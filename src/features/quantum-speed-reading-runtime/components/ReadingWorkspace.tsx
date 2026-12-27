@@ -67,7 +67,7 @@ type LiveState =
 
 const THEME_CLASS: Record<ReadingTheme, string> = { light: '', dark: 'dark', sepia: 'reading-theme-sepia' }
 
-// Quantum Speed Reading™ Production Sprint-2, amended in Sprint-3. The
+// Quantum Speed Reading Production Sprint-2, amended in Sprint-3. The
 // Reading Workspace — the one client-side orchestrator every sub-
 // component reports to. Owns exactly the state a browser tab genuinely
 // needs to hold: the current `SessionSnapshot` + current chunk view
@@ -267,7 +267,7 @@ export function ReadingWorkspace({ documentId, documentTitle, chunkStrategy, ini
         <EmptyStateCard
           icon={BookOpen}
           title={documentTitle}
-          description="Start your first Sharp Brain™ session for this document."
+          description="Start your first Quantum Speed Reading session for this document."
           action={
             <Button disabled={pending} onClick={() => runAction(() => startReadingSession({ documentId, chunkStrategy }))}>
               {pending ? 'Starting…' : 'Start Reading'}

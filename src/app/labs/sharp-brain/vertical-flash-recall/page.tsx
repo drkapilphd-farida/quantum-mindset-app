@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { VerticalFlashRecallExperience } from '@/features/vertical-flash-recall/components/VerticalFlashRecallExperience'
 
 export const metadata: Metadata = {
-  title: 'Vertical Flash Recall — Sharp Brain Lab',
+  title: 'Vertical Flash Recall — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

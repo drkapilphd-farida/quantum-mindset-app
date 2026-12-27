@@ -2,8 +2,8 @@ import { SHARP_BRAIN_PRICES, trainer } from '@/config/site.config'
 import type { Lang } from '@/lib/i18n'
 import { LINKS } from '@/data/links'
 
-// Copy for /programs/sharp-brain, EN + HI (rewritten 1 Oct 2026: one
-// universal positioning, one offer). Sharp Brain™ is a 30-day brain-skills
+// Copy for /programs/quantum-speed-reading, EN + HI (rewritten 1 Oct 2026: one
+// universal positioning, one offer). Quantum Speed Reading is a 30-day brain-skills
 // training for anyone who learns — not a kids' program, not a speed-reading
 // course. Prices, batch dates and countdowns are NOT here: they come from
 // the server (src/features/sharp-brain-enrol).
@@ -30,7 +30,7 @@ export type SharpBrainCopy = {
   classes: { eyebrow: string; title: string; items: { title: string; desc: string }[]; note: string }
   audiences: { eyebrow: string; title: string; cards: { title: string; desc: string }[]; line: string }
   how: { eyebrow: string; title: string; steps: { title: string; desc: string }[] }
-  /** "Your Sharp Brain certificate" — samples only, no speed or percentage promises (see sharpBrainCopy.test.ts). */
+  /** "Your Quantum Speed Reading certificate" — samples only, no speed or percentage promises (see sharpBrainCopy.test.ts). */
   certificate: { eyebrow: string; title: string; intro: string; points: { title: string; desc: string }[]; vary: string; caption: string; certAlt: string; shareAlt: string; enlarge: string }
   proof: { eyebrow: string; title: string; oldLabel: string; playlistCta: string }
   trainer: { eyebrow: string; readStory: string }
@@ -93,7 +93,7 @@ const selfPacedPrice = `₹${SHARP_BRAIN_PRICES.selfPacedInr.toLocaleString('en-
 const en: SharpBrainCopy = {
   hero: {
     eyebrow: 'Brain skills training · 30 days · Live + App',
-    h1: 'Sharp Brain™ — Read faster. Focus longer. Remember more.',
+    h1: 'Quantum Speed Reading — Read faster. Focus longer. Remember more.',
     sub: `A 30-day brain-skills program for students, exam aspirants and working professionals. 7 live classes with ${trainer.name} + 10–15 minutes of daily app practice — with your progress measured from Day 1 to Day 30.`,
     speedTest: 'Take the free Reading & Memory Test →',
     trust: (nextBatch) => `${trainer.years.total} years in education & mind training · ${trainer.learners} learners · Next batch: ${nextBatch}`,
@@ -112,7 +112,7 @@ const en: SharpBrainCopy = {
   why: {
     eyebrow: 'Why it happens — and what we train',
     title: 'Five skills, trained every day',
-    intro: 'Your brain gets better at whatever it practises. Sharp Brain gives it 30 days of the right practice.',
+    intro: 'Your brain gets better at whatever it practises. Quantum Speed Reading gives it 30 days of the right practice.',
     headings: { skill: 'Skill', wrong: 'What usually goes wrong', train: 'What we train', change: 'What changes for you' },
     rows: [
       {
@@ -222,7 +222,7 @@ const en: SharpBrainCopy = {
   },
   certificate: {
     eyebrow: 'Your certificate',
-    title: 'Your Sharp Brain certificate',
+    title: 'Your Quantum Speed Reading certificate',
     intro: 'Finish Day 30 and you receive a certificate with your own before-and-after numbers.',
     points: [
       { title: 'Your own numbers', desc: 'Reading speed, comprehension and effective speed on Day 1 and Day 30, plus your Memory and Retention scores.' },
@@ -232,7 +232,7 @@ const en: SharpBrainCopy = {
     ],
     vary: 'Results vary from learner to learner.',
     caption: 'Sample. Your certificate shows your own name and your own results.',
-    certAlt: 'Sample Sharp Brain certificate, marked SAMPLE, with "Your Name" and blank results',
+    certAlt: 'Sample Quantum Speed Reading certificate, marked SAMPLE, with "Your Name" and blank results',
     shareAlt: 'Sample share image for WhatsApp and Instagram, marked SAMPLE, with blank results',
     enlarge: 'Tap to view full size.',
   },
@@ -245,7 +245,7 @@ const en: SharpBrainCopy = {
   trainer: { eyebrow: 'Your trainer', readStory: 'Read his full story →' },
   offer: {
     eyebrow: 'Enrol',
-    title: 'Everything in the Sharp Brain 30-Day Program',
+    title: 'Everything in the Quantum Speed Reading 30-Day Program',
     items: [
       `7 live classes with ${trainer.name}`,
       '30 days of guided app practice (all exercises)',
@@ -274,9 +274,9 @@ const en: SharpBrainCopy = {
   final: { title: 'Your brain can learn better. Start in the next batch.', speedTest: 'Take the free Reading & Memory Test →' },
   sticky: { cta: 'Enrol' },
   reviews: {
-    metaTitle: 'Video Reviews — Sharp Brain™ | Mind Ur Mind',
+    metaTitle: 'Video Reviews — Quantum Speed Reading | Mind Ur Mind',
     eyebrow: 'Real learners',
-    h1: 'Sharp Brain™ video reviews',
+    h1: 'Quantum Speed Reading video reviews',
     sub: 'Learners from earlier batches talk about their experience in their own words. Watch them here or on our YouTube channel.',
     programLink: 'See what’s in the 30-Day Program →',
   },
@@ -303,7 +303,7 @@ const en: SharpBrainCopy = {
           live: { included: true, note: 'offline' },
           card: {
             text: '🧠 EEG Brain Test on Day 1 & Day 30 (EEG headband) — see your focus change on a graph',
-            note: 'Offline, at in-person workshops. Online students take the regular Day 1 & Day 30 Sharp Brain test.',
+            note: 'Offline, at in-person workshops. Online students take the regular Day 1 & Day 30 Quantum Speed Reading test.',
           },
         },
         { feature: '30 days of app practice', self: true, live: true },
@@ -413,7 +413,7 @@ const en: SharpBrainCopy = {
 const hi: SharpBrainCopy = {
   hero: {
     eyebrow: 'ब्रेन स्किल्स ट्रेनिंग · 30 दिन · लाइव + ऐप',
-    h1: 'Sharp Brain™ — तेज़ पढ़ें। ज़्यादा देर फोकस करें। ज़्यादा याद रखें।',
+    h1: 'Quantum Speed Reading — तेज़ पढ़ें। ज़्यादा देर फोकस करें। ज़्यादा याद रखें।',
     sub: `विद्यार्थियों, प्रतियोगी परीक्षा की तैयारी करने वालों और कामकाजी लोगों के लिए 30 दिन का ब्रेन-स्किल्स प्रोग्राम। ${trainer.nameHi} के साथ 7 लाइव क्लासेस + रोज़ 10–15 मिनट ऐप पर अभ्यास — और Day 1 से Day 30 तक आपकी प्रगति नापी जाती है।`,
     speedTest: 'मुफ़्त Reading और Memory Test दें →',
     trust: (nextBatch) => `शिक्षा और माइंड ट्रेनिंग में ${trainer.years.total} वर्ष · ${trainer.learners} विद्यार्थी · अगला बैच: ${nextBatch}`,
@@ -432,7 +432,7 @@ const hi: SharpBrainCopy = {
   why: {
     eyebrow: 'ऐसा क्यों होता है — और हम क्या सिखाते हैं',
     title: 'पाँच स्किल्स, हर दिन का अभ्यास',
-    intro: 'दिमाग़ जिस चीज़ का अभ्यास करता है, उसी में बेहतर होता जाता है। Sharp Brain उसे 30 दिन का सही अभ्यास देता है।',
+    intro: 'दिमाग़ जिस चीज़ का अभ्यास करता है, उसी में बेहतर होता जाता है। Quantum Speed Reading उसे 30 दिन का सही अभ्यास देता है।',
     headings: { skill: 'स्किल', wrong: 'आम तौर पर क्या गड़बड़ होता है', train: 'हम क्या सिखाते हैं', change: 'आपके लिए क्या बदलता है' },
     rows: [
       {
@@ -541,7 +541,7 @@ const hi: SharpBrainCopy = {
   },
   certificate: {
     eyebrow: 'आपका प्रमाणपत्र',
-    title: 'आपका Sharp Brain प्रमाणपत्र',
+    title: 'आपका Quantum Speed Reading प्रमाणपत्र',
     intro: 'Day 30 पूरा करने पर आपको प्रमाणपत्र मिलता है, जिसमें आपके अपने पहले और बाद के नंबर होते हैं।',
     points: [
       { title: 'आपके अपने नंबर', desc: 'Day 1 और Day 30 पर पढ़ने की गति, समझ और प्रभावी गति, साथ में आपके याददाश्त (Memory) और टिकाव (Retention) स्कोर।' },
@@ -551,7 +551,7 @@ const hi: SharpBrainCopy = {
     ],
     vary: 'नतीजे हर विद्यार्थी के लिए अलग होते हैं।',
     caption: 'नमूना। आपके प्रमाणपत्र पर आपका अपना नाम और आपके अपने नतीजे होंगे।',
-    certAlt: 'Sharp Brain प्रमाणपत्र का नमूना, SAMPLE चिह्न के साथ, "आपका नाम" और खाली नतीजे',
+    certAlt: 'Quantum Speed Reading प्रमाणपत्र का नमूना, SAMPLE चिह्न के साथ, "आपका नाम" और खाली नतीजे',
     shareAlt: 'WhatsApp और Instagram के लिए शेयर इमेज का नमूना, SAMPLE चिह्न के साथ, खाली नतीजे',
     enlarge: 'पूरा आकार देखने के लिए टैप करें।',
   },
@@ -564,7 +564,7 @@ const hi: SharpBrainCopy = {
   trainer: { eyebrow: 'आपके ट्रेनर', readStory: 'पूरी कहानी पढ़ें →' },
   offer: {
     eyebrow: 'नामांकन',
-    title: 'Sharp Brain 30-दिवसीय प्रोग्राम में सब कुछ',
+    title: 'Quantum Speed Reading 30-दिवसीय प्रोग्राम में सब कुछ',
     items: [
       `${trainer.nameHi} के साथ 7 लाइव क्लासेस`,
       '30 दिन का गाइडेड ऐप अभ्यास (सभी एक्सरसाइज़)',
@@ -593,9 +593,9 @@ const hi: SharpBrainCopy = {
   final: { title: 'आपका दिमाग़ बेहतर सीख सकता है। अगले बैच से शुरू करें।', speedTest: 'मुफ़्त Reading और Memory Test दें →' },
   sticky: { cta: 'नामांकन' },
   reviews: {
-    metaTitle: 'Video Reviews — Sharp Brain™ | Mind Ur Mind',
+    metaTitle: 'Video Reviews — Quantum Speed Reading | Mind Ur Mind',
     eyebrow: 'असली विद्यार्थी',
-    h1: 'Sharp Brain™ वीडियो रिव्यूज़',
+    h1: 'Quantum Speed Reading वीडियो रिव्यूज़',
     sub: 'पहले के बैचों के विद्यार्थी अपने शब्दों में अपना अनुभव बताते हैं। यहाँ देखें या हमारे YouTube चैनल पर।',
     programLink: '30-दिवसीय प्रोग्राम में क्या है, देखें →',
   },
@@ -622,7 +622,7 @@ const hi: SharpBrainCopy = {
           live: { included: true, note: 'ऑफ़लाइन' },
           card: {
             text: '🧠 EEG ब्रेन टेस्ट — Day 1 और Day 30 पर (EEG हेडबैंड से) — अपने फ़ोकस का बदलाव ग्राफ़ में देखें',
-            note: 'ऑफ़लाइन — आमने-सामने की वर्कशॉप में। ऑनलाइन छात्रों के लिए Day 1 और Day 30 का Sharp Brain टेस्ट।',
+            note: 'ऑफ़लाइन — आमने-सामने की वर्कशॉप में। ऑनलाइन छात्रों के लिए Day 1 और Day 30 का Quantum Speed Reading टेस्ट।',
           },
         },
         { feature: '30 दिन ऐप अभ्यास', self: true, live: true },

@@ -25,8 +25,8 @@ export const WHATSAPP_ENROLLMENT_INQUIRY_LINK =
 export function buildOfflineEegWorkshopWhatsAppLink(city: string, status: 'waitlist' | 'confirmed'): string {
   const intent =
     status === 'confirmed'
-      ? `I want to register for the 2-day Sharp Brain Workshop in ${city}`
-      : `I want to join the waitlist for the 2-day Sharp Brain Workshop in ${city}`
+      ? `I want to register for the 2-day Quantum Speed Reading Workshop in ${city}`
+      : `I want to join the waitlist for the 2-day Quantum Speed Reading Workshop in ${city}`
   return `https://wa.me/919173943555?text=${encodeURIComponent(`Hi Dr. Kapil, ${intent}`)}`
 }
 

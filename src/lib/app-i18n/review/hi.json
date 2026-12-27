@@ -20,7 +20,7 @@
   "enrol.errors.batch_closed": "That batch has just closed for enrolment. Please choose the next one.",
   "enrol.errors.unavailable": "Online checkout is not available for this price right now. Please message us on WhatsApp and we will send your payment link.",
   "enrol.errors.rate_limited": "Too many attempts. Please wait a minute and try again.",
-  "enrol.whatsappEnrol": "Hi, I want to enrol in the Sharp Brain 30-Day Program (batch starting {date}, {price}). Please send me the payment link.",
+  "enrol.whatsappEnrol": "Hi, I want to enrol in the Quantum Speed Reading 30-Day Program (batch starting {date}, {price}). Please send me the payment link.",
   "enrol.chatOnWhatsapp": "Chat on WhatsApp",
   "enrol.units.d": "d",
   "enrol.units.h": "h",

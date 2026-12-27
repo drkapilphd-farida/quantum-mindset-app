@@ -1,6 +1,6 @@
 import type { LearningMode } from '@/core/learning-mode-integration'
 
-// Quantum Speed Reading™ — Production Sprint-1. The first real,
+// Quantum Speed Reading — Production Sprint-1. The first real,
 // registrable Learning Mode™, built against the locked Learning Mode
 // Runtime Contract™ (LSE-5). No `adapter` is registered this sprint —
 // Sprint-1 delivers only session lifecycle, navigation, progress, and

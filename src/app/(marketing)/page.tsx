@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo/metadata'
-import { homeV2 } from '@/lib/homeV2Copy'
 import { withLanguageAlternates } from '@/lib/seo/languageAlternates'
 import HomePageContent from '@/components/home/HomePageContent'
 
 // Phase 4.2: title from copy/meta.md, description from the Phase 4.2
 // prompt (all cities + online, no hotel). Keywords unchanged.
 // Phase 4.3: `/` is the English homepage (English by default); Hindi is /hi.
-const homeTitle = homeV2.meta.title.en
-const homeDescription = homeV2.meta.description.en
+const homeTitle = 'From Overthinking to Calm: 4 Live Nights | Dr. Kapil'
+const homeDescription = '4 live nights on Zoom with Dr. Kapil Dev Sharma. Pay As You Wish.'
 
 export const metadata: Metadata = {
   ...withLanguageAlternates(buildPageMetadata({
@@ -17,15 +16,15 @@ export const metadata: Metadata = {
     description: homeDescription,
   }), '/', '/hi'),
   keywords: [
-    'speed reading for students',
-    'exam preparation reading speed',
-    'competitive exam study techniques',
-    'reading and memory test India',
-    'memory test India',
-    'sharp brain program online',
+    '4 day live meditation class',
+    'overthinking to calm',
+    'online meditation class on Zoom',
+    'telepathy workshop',
+    'Heart-Brain Coherence',
     'Dr. Kapil Dev Sharma',
-    '21 day online meditation retreat',
+    'pay as you wish workshop',
   ],
+
 }
 
 // Homepage V3™ — conversion-focused rewrite (see the "Homepage & QSR
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
 // The Mumbai in-person workshop banner (previously rendered here via
 // HomeMumbaiWorkshopFeature) is removed from the homepage entirely per
 // that task — the component file and its own page
-// (/programs/sharp-brain) are untouched and still
+// (/programs/quantum-speed-reading) are untouched and still
 // directly reachable, just not linked from here until the batch is
 // confirmed. HomeGalleryGlimpse is still not rendered here (unrelated to
 // this pass — see the prior architecture note this replaces).

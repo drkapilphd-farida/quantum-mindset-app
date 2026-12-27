@@ -12,7 +12,7 @@ import { countdownParts, inr, istDayMonth, istDeadline } from "../copy";
 import { enrolT } from "@/lib/app-i18n/enrol";
 import { useUiLang } from "@/lib/app-i18n/client";
 
-// Sharp Brain prices on the page. The server renders a first snapshot;
+// Quantum Speed Reading prices on the page. The server renders a first snapshot;
 // on mount it is refreshed from the server, and the countdown runs on the
 // server's clock (offset = server time − this device's time), so it shows
 // the same remaining time on every device, whatever its own clock says.
@@ -182,7 +182,7 @@ export function BatchCheckout({
   async function pay(selected: PricedBatch | null): Promise<void> {
     setPending(true);
     setError(null);
-    trackInitiateCheckout(selfPaced ? "Sharp Brain 30-Day Program (Self-paced)" : "Sharp Brain 30-Day Program", amountInr);
+    trackInitiateCheckout(selfPaced ? "Quantum Speed Reading 30-Day Program (Self-paced)" : "Quantum Speed Reading 30-Day Program", amountInr);
     trackGaEvent("razorpay_checkout_click", selfPaced ? { location, plan: "self_paced" } : { location, offer: selected?.offer ?? "regular", batch: selected?.start ?? "" });
     // UTM tags + the page section travel in the Razorpay notes (attribution).
     const utm = readUtmParams();

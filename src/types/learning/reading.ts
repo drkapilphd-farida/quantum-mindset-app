@@ -1,4 +1,4 @@
-// Quantum Speed Reading™ (Sprint LW-2) reading-passage types. The passage
+// Quantum Speed Reading (Sprint LW-2) reading-passage types. The passage
 // is entirely mock-generated from a LearningBlueprint (see
 // src/lib/reading/generateReadingPassage.ts) — never the uploaded
 // document's real text, since no format stores real content anywhere yet

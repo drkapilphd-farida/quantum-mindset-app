@@ -3,7 +3,7 @@
 // A lead gets its first step (Instant) when saved; in /admin/followups Dr.
 // Kapil taps "Send on WhatsApp" (wa.me with the message typed in), then Done
 // or Skip — only then does the next step get its due time. Nothing is sent
-// automatically. A lead who has bought Sharp Brain, or whom he marks Stop
+// automatically. A lead who has bought Quantum Speed Reading, or whom he marks Stop
 // (or who replied STOP), gets nothing more.
 import { createServiceClient } from "@/lib/supabase/service";
 import { logger } from "@/lib/logger";
@@ -127,7 +127,7 @@ export type LeadContact = {
   created_at: string;
 };
 
-/** Leads who paid for Sharp Brain after their test (same phone or email). Pure (tested). */
+/** Leads who paid for Quantum Speed Reading after their test (same phone or email). Pure (tested). */
 export function boughtLeadIds(
   leads: readonly LeadContact[],
   payments: readonly PaymentRow[],
@@ -150,7 +150,7 @@ export function boughtLeadIds(
 }
 
 /**
- * Sharp Brain payments (masterclass_payments: Razorpay webhook payments and
+ * Quantum Speed Reading payments (masterclass_payments: Razorpay webhook payments and
  * manual enrolments) since the earliest of these leads.
  */
 export async function paymentsSince(sinceIso: string): Promise<PaymentRow[]> {

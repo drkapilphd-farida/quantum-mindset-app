@@ -23,7 +23,7 @@ type MemorySessionSummaryScreenProps = {
 // Memory Mode™ Sprint-2 — Session Summary Screen. Shown once the real,
 // persisted `SessionSnapshot.status === 'completed'` (LSE-1's own real
 // completion detection, reached via `completeRuntime` or real natural
-// exhaustion) — the same trigger Quantum Speed Reading™'s own
+// exhaustion) — the same trigger Quantum Speed Reading's own
 // `CompletedSessionScreen` uses. Every figure here is a real,
 // already-computed field: `metrics.completedChunks`/`totalChunks`/
 // `revisitedChunks` (LSE-3's own `RuntimeMetrics`, mode-agnostic, no new
@@ -47,7 +47,7 @@ type MemorySessionSummaryScreenProps = {
 // AI Learning Studio™ Sprint ALS-19 — Production Polish™. Icon swapped
 // from `Sparkles` to `CheckCircle2`, matching the "session complete"
 // checkmark every other stepped-session mode's own summary screen uses
-// (Quantum Speed Reading™, Focus Mode™, MCQs™, Revision Mode™) — a
+// (Quantum Speed Reading, Focus Mode™, MCQs™, Revision Mode™) — a
 // production consistency audit found this was the one real deviation
 // from an otherwise-unanimous icon convention. Purely cosmetic.
 export function MemorySessionSummaryScreen({ documentTitle, totalChunks, metrics, startedAt, completedAt, method, projectId }: MemorySessionSummaryScreenProps): React.JSX.Element {

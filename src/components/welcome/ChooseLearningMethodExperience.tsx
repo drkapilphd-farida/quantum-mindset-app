@@ -52,10 +52,10 @@ type ChooseLearningMethodExperienceProps = {
   isAuthenticated: boolean
   appDomain: AppDomain
   // habit host only: the Practice Journey is shown only to learners who
-  // already started it; everyone else is offered the Sharp Brain program.
+  // already started it; everyone else is offered the Quantum Speed Reading program.
   hasStartedJourney: boolean
   /**
-   * The Sharp Brain price right now, decided on the server (early-bird /
+   * The Quantum Speed Reading price right now, decided on the server (early-bird /
    * regular, next batch) — the same logic as the program page and checkout.
    */
   programPrice: { amountInr: number; regularInr: number; earlyBird: boolean; batchLabel: string }
@@ -122,7 +122,7 @@ function SharpBrainCard({ planStep, onStart }: { planStep: { day: number | null;
   return (
     <div className="flex w-full flex-col gap-5 rounded-3xl border-2 border-violet-300 bg-card px-6 py-8 text-left shadow-sm dark:border-violet-800" data-sharp-brain-card="true">
       <div className="text-center">
-        <p className="text-[1.75rem] leading-tight text-foreground">Sharp Brain™</p>
+        <p className="text-[1.75rem] leading-tight text-foreground">Quantum Speed Reading</p>
         <p className="mt-2 text-base text-muted-foreground">{t('welcome.app.card.line')}</p>
       </div>
       <ul className="flex flex-wrap justify-center gap-2" aria-label={t('curriculum.overview.skillsTitle')}>
@@ -240,7 +240,7 @@ export function ChooseLearningMethodExperience({ isAuthenticated, appDomain, has
                 ctaLabel={enrolT(lang)('enrolNow', { price: inr(programPrice.amountInr) })}
                 onSelect={() => {
                   // InitiateCheckout fires only on the batch picker's Pay button, just before Razorpay.
-                  trackViewContent('Sharp Brain Batch Picker')
+                  trackViewContent('Quantum Speed Reading Batch Picker')
                   window.open(PROGRAM_CHECKOUT_HREF, '_blank', 'noopener,noreferrer')
                 }}
               />

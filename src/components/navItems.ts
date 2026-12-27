@@ -35,7 +35,7 @@ const HABIT_NAV_ITEMS = [
 // Coach dashboard, Reading DNA hub, Reports, Right Brain/Reading/
 // Visualization/Intuition hubs) is retired — its training content lives
 // only inside the 30-Day Masterclass's own daily missions now, never as
-// a separate browsable catalog. "Sharp Brain" opens the 30-day plan (the
+// a separate browsable catalog. "Quantum Speed Reading" opens the 30-day plan (the
 // daily practice); live classes, recordings and the Parents Dashboard tab
 // sit under their own "Live Classes" item. Document Studio left the learner
 // menu on 13 Oct 2026 (founder's decision).

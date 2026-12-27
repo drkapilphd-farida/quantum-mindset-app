@@ -19,8 +19,8 @@ const STATUS: Record<string, { label: string; className: string }> = {
   refunded: { label: 'Refunded', className: 'text-muted-foreground line-through' },
 }
 
-// Sharp Brain payments taken by GPay, cash or bank transfer. Each one is a
-// sale (it also appears in Sharp Brain Enrolments) with a 7-day refund window.
+// Quantum Speed Reading payments taken by GPay, cash or bank transfer. Each one is a
+// sale (it also appears in Quantum Speed Reading Enrolments) with a 7-day refund window.
 export default async function ManualEnrolmentsPage(): Promise<React.JSX.Element> {
   const today = todayIst()
   const rows = await listManualEnrolments()
@@ -35,7 +35,7 @@ export default async function ManualEnrolmentsPage(): Promise<React.JSX.Element>
       <div>
         <h1 className="text-2xl font-semibold">Manual enrolments</h1>
         <p className="text-sm text-muted-foreground">
-          Sharp Brain 30-Day Program payments by GPay, cash or bank transfer. “Give full access” switches the program and app on now if they already have an account (any sign-in, including Google) — otherwise as soon as they sign up or log in with this email. One active entry per email: use Edit to correct it, Delete for an entry made by mistake. Every entry is a sale (also listed in Sharp Brain Enrolments) with a
+          Quantum Speed Reading 30-Day Program payments by GPay, cash or bank transfer. “Give full access” switches the program and app on now if they already have an account (any sign-in, including Google) — otherwise as soon as they sign up or log in with this email. One active entry per email: use Edit to correct it, Delete for an entry made by mistake. Every entry is a sale (also listed in Quantum Speed Reading Enrolments) with a
           7-day refund window.
         </p>
       </div>

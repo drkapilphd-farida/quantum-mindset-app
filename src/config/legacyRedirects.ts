@@ -1,6 +1,6 @@
 // Permanent 301 redirects for renamed URLs — loaded by next.config.ts.
 //
-// site-rebuild Phase 5B: "Quantum Speed Reading" was renamed Sharp Brain™,
+// site-rebuild Phase 5B: the program was renamed (Sharp Brain in Oct 2026, back to Quantum Speed Reading in Dec 2026),
 // and the word "Quantum" was removed from every visible URL. Old links
 // (bookmarks, ads, WhatsApp messages, emails, app deep links built from
 // saved exercise IDs) keep working through these redirects. Specific paths
@@ -40,20 +40,23 @@ const WORDPRESS_REDIRECTS: Redirect[] = [
 ].map(([source, destination]) => ({ source: source as string, destination: destination as string, statusCode: 301 as const }))
 
 export const LEGACY_REDIRECTS: Redirect[] = [
+  { source: '/telepathy-online-workshop', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/telepathy-online-workshop/:path*', destination: '/21-day-retreat', statusCode: 301 },
   // The ₹99 Starter / Habit Builder is closed to new buyers (2026-09-29):
-  // its landing page now leads to the one Sharp Brain program.
-  { source: '/programs/habit-builder', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/habit-builder/:path*', destination: '/programs/sharp-brain', statusCode: 301 },
+  // its landing page now leads to the one Quantum Speed Reading program.
+  { source: '/programs/habit-builder', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  { source: '/programs/habit-builder/:path*', destination: '/programs/quantum-speed-reading', statusCode: 301 },
   // Marketing: the program page (and its sub-pages such as the speed test)
   // /pricing retired (2 Oct 2026): app subscription plans (Starter / Family Pro) are not sold.
-  { source: '/pricing', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/quantum-speed-reading-mumbai', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/quantum-speed-reading', destination: '/programs/sharp-brain', statusCode: 301 },
-  { source: '/programs/quantum-speed-reading/:path*', destination: '/programs/sharp-brain/:path*', statusCode: 301 },
+  { source: '/pricing', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  { source: '/programs/quantum-speed-reading-mumbai', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  // Renamed from Sharp Brain: the old URL (and every sub-path, e.g. /speed-test, /offer/<id>) → the new one.
+  { source: '/programs/sharp-brain', destination: '/programs/quantum-speed-reading', statusCode: 301 },
+  { source: '/programs/sharp-brain/:path*', destination: '/programs/quantum-speed-reading/:path*', statusCode: 301 },
   // App: exercises whose slug itself changed (old base and new base)
   ...exerciseRedirects('/labs/quantum-speed-reading'),
   ...exerciseRedirects('/labs/sharp-brain'),
-  // Eye-movement and staring drills removed from Sharp Brain (Oct 2026):
+  // Eye-movement and staring drills removed from Quantum Speed Reading (Oct 2026):
   // old links land on the current Focus Warm-ups menu.
   ...['saccadic-eye-jump', 'peripheral-expanding-circle', 'after-image-gazing', 'brain-gym-circuit'].map((slug) => ({
     source: `/labs/sharp-brain/${slug}`,
@@ -107,17 +110,21 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   { source: '/telepathy-workshop', destination: '/telepathy', statusCode: 301 },
   { source: '/telepathy-workshop/en', destination: '/telepathy', statusCode: 301 },
   { source: '/telepathy-workshop/hi', destination: '/telepathy?lang=hi', statusCode: 301 },
-  { source: '/telepathy-workshop/online', destination: '/telepathy-online-workshop', statusCode: 301 },
+  // The ₹999 online Telepathy & Intuition workshop was retired (Dec 2026): the 21-Day Online Retreat is the one main program.
+  { source: '/telepathy-workshop/online', destination: '/21-day-retreat', statusCode: 301 },
   { source: '/telepathy-workshop/booked', destination: '/telepathy', statusCode: 301 },
   { source: '/telepathy-workshop/traders', destination: '/intuition-for-traders', statusCode: 301 },
   { source: '/vadodara', destination: '/', statusCode: 301 },
   // Offer ladder (owner, 23 Nov 2026): one name per program. The 21-Day
   // Online Retreat replaces the Calm Mind batch and the Mind Reset course;
   // Rishikesh is the residential retreat.
-  { source: '/retreats', destination: '/online-retreat', statusCode: 301 },
-  { source: '/retreats/online-11-day', destination: '/online-retreat', statusCode: 301 },
+  { source: '/online-retreat', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind-batch', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind-batch/en', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind-batch/hi', destination: '/21-day-retreat?lang=hi', statusCode: 301 },
+  { source: '/retreats', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/retreats/online-11-day', destination: '/21-day-retreat', statusCode: 301 },
   { source: '/retreats/residential', destination: '/rishikesh-retreat', statusCode: 301 },
-  { source: '/mentoring/overthinking-course', destination: '/online-retreat', statusCode: 301 },
-  { source: '/mentoring/mind-reset-system', destination: '/online-retreat', statusCode: 301 },
-  { source: '/calm-mind', destination: '/online-retreat', statusCode: 301 },
+  { source: '/mentoring/mind-reset-system', destination: '/21-day-retreat', statusCode: 301 },
+  { source: '/calm-mind', destination: '/21-day-retreat', statusCode: 301 },
 ]

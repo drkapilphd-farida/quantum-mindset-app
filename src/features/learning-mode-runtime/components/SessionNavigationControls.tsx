@@ -14,7 +14,7 @@ type SessionNavigationControlsProps = {
 }
 
 // Shared Learning Runtime — Memory Mode™ Sprint-2 shared-extraction.
-// Moved from Quantum Speed Reading™'s own
+// Moved from Quantum Speed Reading's own
 // `components/ReadingNavigationControls.tsx` (Sprint-2/3) — Previous /
 // Next / Continue / Finish, each a direct call into one of the Shared
 // Learning Runtime's real session-lifecycle actions (wired by the parent

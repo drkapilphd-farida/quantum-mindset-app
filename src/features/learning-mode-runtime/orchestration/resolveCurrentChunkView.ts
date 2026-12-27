@@ -3,7 +3,7 @@ import type { UniversalLearningObject } from '@/core/universal-learning-engine/u
 import type { ModeChunkView } from '../types/ModeChunkView'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved verbatim from Quantum Speed Reading™'s own
+// Moved verbatim from Quantum Speed Reading's own
 // `orchestration/resolveCurrentChunkView.ts` (Sprint-1/2) — already fully
 // mode-agnostic; only the return type's name changed
 // (`ReadingChunkView` → `ModeChunkView`).

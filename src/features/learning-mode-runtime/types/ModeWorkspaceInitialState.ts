@@ -2,7 +2,7 @@ import type { SessionSnapshot } from '@/core/learning-session-runtime'
 import type { ModeChunkView } from './ModeChunkView'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-2 shared-extraction.
-// Moved from Quantum Speed Reading™'s own
+// Moved from Quantum Speed Reading's own
 // `types/ReadingWorkspaceInitialState.ts` (Sprint-2) — already fully
 // mode-agnostic. The one shape any Learning Mode's server-rendered
 // initial workspace data takes — computed once, server-side, in that

@@ -1,5 +1,5 @@
 {
-  "eyebrow": "Sharp Brain 30-Day Curriculum",
+  "eyebrow": "Quantum Speed Reading 30-Day Curriculum",
   "title": "Your daily roadmap",
   "intro": "30 days in 4 phases, mixing focus warm-ups, visual memory and attention, visualisation and reading practice into one balanced circuit — with real WPM and comprehension checkpoints along the way.",
   "metrics": {
@@ -37,7 +37,7 @@
     "uploadStarted": "Chapter upload started for Day {day}",
     "uploadStartedHint": "Go back to Upload & Learn any time to pick up where you left off.",
     "uploadToday": "Upload today’s chapter",
-    "uploadTodayHint": "Bring real reading material for “{title}” and practise Sharp Brain on the real thing.",
+    "uploadTodayHint": "Bring real reading material for “{title}” and practise Quantum Speed Reading on the real thing.",
     "uploadLink": "Upload & Learn →"
   },
   "player": {

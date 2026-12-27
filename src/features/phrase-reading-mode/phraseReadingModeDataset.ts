@@ -1,6 +1,6 @@
 import type { ReadingUnit } from '@/features/reading-engine/types'
 
-// Phrase Reading Mode™ dataset — Quantum Speed Reading™ V2, Master Reading
+// Phrase Reading Mode™ dataset — Quantum Speed Reading V2, Master Reading
 // Engine mode #2. Deliberately its own folder/content, separate from the
 // unrelated, protected V1 "Phrase Reading™" exercise
 // (src/features/phrase-reading/) — no shared files, no route collision.

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { CalmBreathingExperience } from '@/features/calm-breathing/components/CalmBreathingExperience'
 
 export const metadata: Metadata = {
-  title: 'Calm Breathing — Sharp Brain Lab',
+  title: 'Calm Breathing — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

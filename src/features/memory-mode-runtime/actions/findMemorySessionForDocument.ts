@@ -11,7 +11,7 @@ import { findModeSessionForDocument } from '@/features/learning-mode-runtime'
 // thin filter over it, for the one real question a future Memory
 // workspace will need answered before it can show a Resume Banner or
 // start a fresh session: "does this learner already have a memory
-// session for this specific document?" Mirrors Quantum Speed Reading™'s
+// session for this specific document?" Mirrors Quantum Speed Reading's
 // own `findReadingSessionForDocument.ts`.
 export async function findMemorySessionForDocument(supabase: SupabaseClient<Database>, learnerId: string, documentId: string): Promise<SessionSnapshot | null> {
   return findModeSessionForDocument(supabase, learnerId, documentId, memoryLearningMode.capabilities.sessionType)

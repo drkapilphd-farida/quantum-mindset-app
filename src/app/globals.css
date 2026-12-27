@@ -255,7 +255,7 @@
   }
 }
 
-/* Phase 6B — a dark panel inside a .warm-light page (Sharp Brain live batch
+/* Phase 6B — a dark panel inside a .warm-light page (Quantum Speed Reading live batch
    block): the site's own dark palette values from @theme above. */
 .warm-light .warm-dark {
   /* Deep brand navy (logo blue, darkened) for the highlighted offer panel. */
@@ -1421,6 +1421,19 @@
   .play *, .play *::before, .play *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 /* A reading step inside the play scope: the light tokens again, even in dark. */
+/* Brain Test v2 (25 Nov 2026): calm deep-navy page, one yellow action colour. */
+.dark .play.bt2 {
+  --background: #0b1533;
+  --card: #15224d;
+  --muted: #1c2b5e;
+  --secondary: #1c2b5e;
+  --accent: #1c2b5e;
+  --primary: #ffc400;
+  --primary-foreground: #14142b;
+  --ring: #ffc400;
+}
+.play.bt2 .btn-finish { background: #ffc400; color: #14142b; box-shadow: 0 4px 0 #b38900; }
+.play.bt2 .btn-finish:active { transform: translateY(2px); box-shadow: 0 2px 0 #b38900; }
 .play .play-paper, .dark .play .play-paper {
   --background: #fffdf6;
   --foreground: #1b1b2f;
@@ -1524,4 +1537,90 @@
 @media (prefers-reduced-motion: reduce) {
   .bu-pop, .bu-nudge { animation: none; }
   .bu-dot { transition: none; }
+}
+
+/* Brain Test v3 (?v=3): tap pop, wrong-tap shake, "+1s" float, score pop-in.
+   Nothing moves when the visitor asks for reduced motion. */
+@keyframes v3-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes v3-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes v3-float { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-18px); } }
+@keyframes v3-in { 0% { opacity: 0; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1); } }
+.v3-pop { animation: v3-pop 180ms ease-out; }
+.v3-shake { animation: v3-shake 260ms ease-in-out; }
+.v3-float { animation: v3-float 700ms ease-out forwards; }
+.v3-in { animation: v3-in 320ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .v3-pop, .v3-shake, .v3-float, .v3-in { animation: none; }
+}
+
+/* ── 21-Day Online Retreat landing page (/21-day-retreat) ─────────────────
+   Colour tokens (Tailwind theme: bg-r21-night, text-r21-gold, …). Namespaced
+   r21- so they never collide with the site's own gold/ink/void tokens. */
+@theme {
+  --color-r21-night: #1b1f4a;
+  --color-r21-deep: #12153a;
+  --color-r21-gold: #e8a33d;
+  --color-r21-gold-hover: #d18e28;
+  --color-r21-ivory: #fbf7f0;
+  --color-r21-sand: #f3ebdd;
+  --color-r21-rose: #c8577a;
+  --color-r21-teal: #2f8f83;
+  --color-r21-ink: #1e1e2a;
+  --color-r21-muted: #4a4a5e; /* body-secondary on ivory/sand: 7.6:1 */
+  --color-r21-cream: #f5f1e8;
+  --color-r21-cream-dim: #d9d4e8; /* secondary text on indigo: ~10:1 */
+  --animate-r21-glow: r21-glow 14s ease-in-out infinite alternate;
+}
+
+.r21 {
+  font-family: var(--font-homepage-sans), var(--font-homepage-devanagari), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #1e1e2a;
+  background: #fbf7f0;
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 768px) {
+  .r21 { font-size: 18px; }
+}
+.r21[lang='hi'] {
+  font-family: var(--font-homepage-devanagari), var(--font-homepage-sans), system-ui, sans-serif;
+  line-height: 1.8;
+}
+.r21[lang='hi'] .r21-body { font-size: 17px; line-height: 1.8; }
+.r21[lang='hi'] .r21-point { font-size: 17px; line-height: 1.8; }
+.r21[lang='hi'] .r21-point-label { text-transform: none; font-weight: 500; font-size: 16px; letter-spacing: 0; }
+.r21 .r21-h {
+  font-family: var(--font-r21-fraunces), Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.r21[lang='hi'] .r21-h {
+  font-family: var(--font-r21-deva-serif), var(--font-r21-fraunces), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.r21 :focus-visible {
+  outline: 3px solid #e8a33d;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.r21 .r21-on-light :focus-visible { outline-color: #1b1f4a; }
+
+@keyframes r21-glow {
+  from { transform: translate3d(-2%, 0, 0) scale(1); opacity: 0.9; }
+  to { transform: translate3d(2%, -2%, 0) scale(1.08); opacity: 1; }
+}
+
+/* Gentle fade-up on scroll (Reveal). Visible by default; the component only
+   hides below-the-fold blocks after hydration, so no-JS and crawlers see it all. */
+.r21-reveal[data-r21-hidden='true'] { opacity: 0; transform: translate3d(0, 18px, 0); }
+.r21-reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .r21-reveal[data-r21-hidden='true'] { opacity: 1; transform: none; }
+  .r21-reveal { transition: none; }
+  .r21 * { animation: none !important; scroll-behavior: auto !important; }
 }

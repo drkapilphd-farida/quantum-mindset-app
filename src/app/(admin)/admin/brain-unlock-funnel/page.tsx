@@ -43,7 +43,7 @@ const LABELS: Record<string, string> = {
   lead_save_failed: "Send failed",
   share_clicked: "Shared",
   plan_clicked: "Clicked a plan",
-  payment_success: "Paid for Sharp Brain",
+  payment_success: "Paid for Quantum Speed Reading",
 };
 
 type Search = Record<string, string | string[] | undefined>;
@@ -342,7 +342,7 @@ export default async function BrainUnlockFunnelPage({
         <p className="max-w-3xl text-sm text-muted-foreground">
           Where people drop off, step by step (unique visitors; a reload never
           counts twice). Dates are IST. Paid = a Brain Unlock lead whose phone
-          or email later paid for Sharp Brain.
+          or email later paid for Quantum Speed Reading.
         </p>
       </div>
 

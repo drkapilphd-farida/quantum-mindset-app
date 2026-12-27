@@ -16,7 +16,7 @@ import { PurchaseTracker } from "./PurchaseTracker";
 
 
 function payMode(): PayMode {
-  // Razorpay Checkout needs both keys (the same RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET as Sharp Brain).
+  // Razorpay Checkout needs both keys (the same RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET as Quantum Speed Reading).
   if (hasPaymentLinksApi()) return { kind: "checkout" };
   if (CLARITY_BOOKING.paymentLink !== null) return { kind: "link", href: CLARITY_BOOKING.paymentLink };
   return { kind: "whatsapp" };

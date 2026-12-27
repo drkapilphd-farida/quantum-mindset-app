@@ -1,6 +1,6 @@
 // Sprint-2.6 FIX-01/FIX-13 (CRITICAL) — "Current implementation displays
 // extremely high WPM values... If users see 500+ WPM, they will believe
-// they no longer need Quantum Speed Reading™." This exercise measures
+// they no longer need Quantum Speed Reading." This exercise measures
 // exposure-duration on individual flashed words/phrases/sentences, not
 // continuous free reading — at the fast end of Progressive Pace™'s own
 // real ramp, that raw math can produce a number far outside believable

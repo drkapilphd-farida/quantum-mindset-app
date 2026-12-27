@@ -118,7 +118,7 @@
     },
     "d30": {
       "title": "Final Certification",
-      "focus": "Complete your final WPM and comprehension assessment and claim your Sharp Brain certification."
+      "focus": "Complete your final WPM and comprehension assessment and claim your Quantum Speed Reading certification."
     }
   },
   "phases": {
@@ -187,6 +187,7 @@
     "keyword-method": "Keyword method",
     "my-palaces": "My memory palaces",
     "chapter-book": "Chapter & Book",
-    "acronyms": "Acronyms"
+    "acronyms": "Acronyms",
+    "daily-rsvp": "Daily Speed Read"
   }
 }

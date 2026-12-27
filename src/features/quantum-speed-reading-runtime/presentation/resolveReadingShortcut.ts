@@ -7,7 +7,7 @@ export type ReadingKeyEvent = {
   altKey: boolean
 }
 
-// Quantum Speed Reading™ Production Sprint-3. Pure. Maps a real keyboard
+// Quantum Speed Reading Production Sprint-3. Pure. Maps a real keyboard
 // event's real fields to at most one real reading action — never fires
 // with any modifier key held (avoids hijacking a browser/OS shortcut
 // that happens to share a key), and only recognizes the exact keys this

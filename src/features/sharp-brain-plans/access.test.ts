@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { LiveClassesView } from '@/features/live-classes/actions'
 
 // Access rules for the two plans and the recordings:
-// - recordings never leave the server without Sharp Brain access;
+// - recordings never leave the server without Quantum Speed Reading access;
 // - self-paced learners cannot register for live classes (the Zoom link is sent on registration);
 // - live learners register exactly as before.
 
@@ -65,7 +65,7 @@ const livePaid = [{ plan_type: 'live', created_at: '2026-10-20T10:00:00Z', paid_
 describe('Class Recordings access', () => {
   afterEach(() => vi.restoreAllMocks())
 
-  it('without Sharp Brain access: locked, and the recordings table is never read', async () => {
+  it('without Quantum Speed Reading access: locked, and the recordings table is never read', async () => {
     const { serviceReads } = await setup({ access: false, payments: [] })
     const { getRecordingsView } = await import('./recordings')
     expect(await getRecordingsView()).toEqual({ access: false })

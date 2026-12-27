@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { ChunkStrategySchema } from '@/features/learning-mode-runtime/validation/schemas'
 
-// Quantum Speed Reading™ Production Sprint-1, refactored during Memory
+// Quantum Speed Reading Production Sprint-1, refactored during Memory
 // Mode™ Sprint-1's shared-extraction. `SessionIdSchema`/`ChunkStrategySchema`
 // were already fully mode-agnostic and now live in the Shared Learning
 // Runtime — re-exported here under their original names/path so every

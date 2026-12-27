@@ -2,7 +2,7 @@ import type { LearningMode } from '@/core/learning-mode-integration'
 
 // Smart Notes™ — Sprint-1. The third real, registrable Learning Mode™,
 // built against the same locked Learning Mode Runtime Contract™ (LSE-5)
-// Quantum Speed Reading™ and Memory Mode™ already proved out — reusing
+// Quantum Speed Reading and Memory Mode™ already proved out — reusing
 // the exact same Shared Learning Runtime
 // (`src/features/learning-mode-runtime/`), never a second runtime/
 // session-engine/persistence/analytics/AI pipeline. No `adapter` is

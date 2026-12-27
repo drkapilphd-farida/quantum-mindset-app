@@ -24,7 +24,7 @@ type PageProps = {
 }
 
 // Smart Notes™ Sprint-1 — the real smart notes session route,
-// structurally identical to Quantum Speed Reading™'s own real reading
+// structurally identical to Quantum Speed Reading's own real reading
 // route and Memory Mode™'s own real memory route: same auth + ownership
 // pattern as every other `/preview/learning-projects/*` route. What
 // renders depends entirely on real, checked state: an existing real

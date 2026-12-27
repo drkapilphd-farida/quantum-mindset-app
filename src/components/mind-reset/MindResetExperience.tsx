@@ -1,6 +1,6 @@
 "use client";
 
-import { Video, GraduationCap, Wind, ListChecks, FileText, Sparkles } from "lucide-react";
+import { Video, GraduationCap, Wind, ListChecks, FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Eyebrow } from "../ui";
 
@@ -38,13 +38,6 @@ export default function MindResetExperience(): React.JSX.Element {
           })}
         </div>
 
-        <div className="mx-auto mt-6 flex max-w-2xl items-start gap-3 rounded-sm border-2 border-gold/50 bg-gold-soft/40 px-6 py-5">
-          <Sparkles className="mt-0.5 h-5 w-5 flex-none text-gold-dim" aria-hidden="true" />
-          <div>
-            <p className="text-[14.5px] font-bold text-ink">{section.liveSessionsNote.title}</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-dim">{section.liveSessionsNote.desc}</p>
-          </div>
-        </div>
       </div>
     </section>
   );

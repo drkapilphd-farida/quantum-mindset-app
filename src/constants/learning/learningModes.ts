@@ -15,7 +15,7 @@ export type LearningModeDefinition = {
 // Research Mode™ gained a real runtime in Production AI Integration
 // (ALS-24) — see UNAVAILABLE_MODE_IDS below.
 export const LEARNING_MODES: readonly LearningModeDefinition[] = [
-  { id: 'quantum-speed-reading', emoji: '📖', title: 'Sharp Brain™', description: 'Read using the AI Reading Engine.' },
+  { id: 'quantum-speed-reading', emoji: '📖', title: 'Quantum Speed Reading', description: 'Read using the AI Reading Engine.' },
   { id: 'memory-mode', emoji: '🧠', title: 'Memory Mode™', description: 'Improve long-term retention using AI-guided memory strategies.' },
   { id: 'smart-notes', emoji: '📝', title: 'Smart Notes™', description: 'Structured AI-generated notes.' },
   // AI Learning Studio™ Sprint ALS-16 — a real, stepped session like the
@@ -57,14 +57,14 @@ export const LEARNING_MODES: readonly LearningModeDefinition[] = [
 // ULO/session model at all (see docs/PRODUCTION_HANDOFF_AI_MENTOR_FINAL.md).
 // Every other mode routes to the universal Learning Workspace™
 // (`/workspace?mode=...`), which honestly shows either a real, connected
-// session (Quantum Speed Reading™, Memory Mode™, Smart Notes™, Focus
+// session (Quantum Speed Reading, Memory Mode™, Smart Notes™, Focus
 // Mode™), a real generate-once-and-cache view (Mind Map™, Flashcards™ —
 // see resolveLearningWorkspaceState), or "Coming in a future production
 // sprint" for every mode with no real runtime yet — one single,
 // consistent entry point for all eleven modes, never a second fallback
 // screen or a stale demo link.
 // Sprint QSR-3.5 — Unified Entry Experience & Workspace Integration™.
-// Quantum Speed Reading™ is a real, second special case alongside AI
+// Quantum Speed Reading is a real, second special case alongside AI
 // Mentor™ — it has its own real, dedicated experience (the Quantum
 // Reading Journey™, /quantum-journey) rather than the generic
 // /workspace?mode=X shell every other mode uses. Before this, this mode

@@ -7,7 +7,7 @@ import { dispatchAfterDecision } from '@/core/learning-mode-integration'
 import type { RuntimeActionError } from '@/core/adaptive-learning-runtime'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved and renamed from Quantum Speed Reading™'s own
+// Moved and renamed from Quantum Speed Reading's own
 // `orchestration/applyReadingSessionDecision.ts` (Sprint-1) — already
 // fully mode-agnostic (took `mode: LearningMode` as an explicit parameter
 // from day one). Restore-from-snapshot → apply one real LSE-2 decision →

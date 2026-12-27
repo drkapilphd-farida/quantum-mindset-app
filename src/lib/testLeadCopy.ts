@@ -1,6 +1,6 @@
 // Phase 5 — the screen after a free test's result (copy/tests.md; English
 // from PHASE-5 part C): name + WhatsApp number, then "Sent".
-// Nov 2026 (owner): the next step is Sharp Brain after the Reading & Memory
+// Nov 2026 (owner): the next step is Quantum Speed Reading after the Reading & Memory
 // Test and Personal Sessions after the Overthinking Test — no workshop.
 
 type Lang = 'en' | 'hi'
@@ -15,7 +15,7 @@ export const testLeadCopy = {
     small: 'No spam. Never more than one message a day.',
     sent: 'Sent. Your report is on WhatsApp.',
     nextStep: 'Your next step:',
-    seeSharpBrain: 'See Sharp Brain',
+    seeSharpBrain: 'See Quantum Speed Reading',
     seeSessions: 'See Personal Sessions',
   },
   hi: {
@@ -27,13 +27,13 @@ export const testLeadCopy = {
     small: 'कोई स्पैम नहीं। दिन में एक मैसेज से ज़्यादा नहीं।',
     sent: 'भेज दिया। आपकी रिपोर्ट वॉट्सऐप पर है।',
     nextStep: 'आपका अगला कदम:',
-    seeSharpBrain: 'Sharp Brain देखिए',
+    seeSharpBrain: 'Quantum Speed Reading देखिए',
     seeSessions: 'पर्सनल सेशन देखिए',
   },
 } as const satisfies Record<Lang, Record<string, string>>
 
-/** After the Reading & Memory Test: Sharp Brain in the visitor's language. */
-export const sharpBrainHref = (lang: Lang): string => (lang === 'hi' ? '/programs/sharp-brain?lang=hi' : '/programs/sharp-brain')
+/** After the Reading & Memory Test: Quantum Speed Reading in the visitor's language. */
+export const sharpBrainHref = (lang: Lang): string => (lang === 'hi' ? '/programs/quantum-speed-reading?lang=hi' : '/programs/quantum-speed-reading')
 
 /** After the Overthinking Test: Personal Sessions (English page). */
 export const sessionsHref = '/personal-sessions'

@@ -19,15 +19,18 @@ describe('legacy redirects', () => {
       '/telepathy-workshop': '/telepathy',
       '/telepathy-workshop/en': '/telepathy',
       '/telepathy-workshop/hi': '/telepathy?lang=hi',
-      '/telepathy-workshop/online': '/telepathy-online-workshop',
+      '/telepathy-workshop/online': '/21-day-retreat',
+      '/telepathy-online-workshop': '/21-day-retreat',
       '/telepathy-workshop/booked': '/telepathy',
       '/telepathy-workshop/traders': '/intuition-for-traders',
       '/vadodara': '/',
       '/telepathycourse': '/telepathy',
       '/telepathy-mind-reading-offline': '/telepathy',
       '/about-us-telepathy': '/telepathy',
-      '/retreats': '/online-retreat',
-      '/retreats/online-11-day': '/online-retreat',
+      '/retreats': '/21-day-retreat',
+      '/online-retreat': '/21-day-retreat',
+      '/calm-mind-batch': '/21-day-retreat',
+      '/retreats/online-11-day': '/21-day-retreat',
       '/retreats/residential': '/rishikesh-retreat',
       '/workshops': '/personal-sessions',
     }
@@ -61,10 +64,21 @@ describe('legacy redirects', () => {
   })
 })
 
+describe('Sharp Brain renamed back to Quantum Speed Reading', () => {
+  it('301s the old program URL and every sub-path to the new one', () => {
+    expect(find('/programs/sharp-brain')?.destination).toBe('/programs/quantum-speed-reading')
+    expect(find('/programs/sharp-brain/:path*')?.destination).toBe('/programs/quantum-speed-reading/:path*')
+  })
+  it('has no redirect from the new URL (no loop)', () => {
+    expect(find('/programs/quantum-speed-reading')).toBeUndefined()
+    expect(find('/programs/quantum-speed-reading/:path*')).toBeUndefined()
+  })
+})
+
 describe('Starter closed to new buyers', () => {
-  it('sends the old Starter landing page and its sub-paths to the Sharp Brain program', () => {
-    expect(find('/programs/habit-builder')?.destination).toBe('/programs/sharp-brain')
-    expect(find('/programs/habit-builder/:path*')?.destination).toBe('/programs/sharp-brain')
+  it('sends the old Starter landing page and its sub-paths to the Quantum Speed Reading program', () => {
+    expect(find('/programs/habit-builder')?.destination).toBe('/programs/quantum-speed-reading')
+    expect(find('/programs/habit-builder/:path*')?.destination).toBe('/programs/quantum-speed-reading')
   })
 
   it('sends the old Eye Foundation pages to their current replacements (Phase 2)', () => {

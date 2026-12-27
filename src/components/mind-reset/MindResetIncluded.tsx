@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Eyebrow } from "../ui";
 
@@ -21,7 +21,7 @@ export default function MindResetIncluded(): React.JSX.Element {
           <h2 className="mt-4 text-[26px] font-extrabold leading-tight sm:text-[32px]">{section.title}</h2>
         </div>
 
-        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-5 lg:grid-cols-[1.3fr_1fr]">
+        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-5">
           <div className="rounded-sm border border-line-strong bg-panel2 p-7">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-faint">
               {section.universalLabel}
@@ -36,15 +36,6 @@ export default function MindResetIncluded(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="flex flex-col justify-center rounded-sm border-2 border-gold/50 bg-gold-soft/40 p-7 text-center">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-gold-soft">
-              <Sparkles className="h-5 w-5 text-gold-dim" aria-hidden="true" />
-            </div>
-            <p className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-gold-dim">
-              {section.extraLabel}
-            </p>
-            <p className="mt-2 text-[16px] font-bold leading-snug text-ink">{section.extraItem}</p>
-          </div>
         </div>
       </div>
     </section>

@@ -55,7 +55,7 @@ export function ThirtyDayMasterclassHeroCard({ nextDay, completedDays, currentSt
                 </span>
               )}
             </div>
-            <h2 className="mt-2 font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">⚡ Sharp Brain 30-Day Program</h2>
+            <h2 className="mt-2 font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">⚡ Quantum Speed Reading 30-Day Program</h2>
           </div>
         </div>
 

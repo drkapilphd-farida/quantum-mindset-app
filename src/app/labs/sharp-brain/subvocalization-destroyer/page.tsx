@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { SubvocalizationDestroyerExperience } from '@/features/subvocalization-destroyer/components/SubvocalizationDestroyerExperience'
 
 export const metadata: Metadata = {
-  title: 'Inner Voice Control — Sharp Brain Lab',
+  title: 'Inner Voice Control — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { programs, SHARP_BRAIN_PRICES } from '@/config/site.config'
 import { absoluteUrl } from '@/lib/seo/siteUrl'
 
-// Locked days lead to the Sharp Brain 30-Day Program (the ₹99 Starter
+// Locked days lead to the Quantum Speed Reading 30-Day Program (the ₹99 Starter
 // unlock is closed to new buyers; existing holders already have access).
 const PROGRAM_OFFER_HREF = absoluteUrl(`${programs.sharpBrain.url}#enrol`)
 
@@ -51,7 +51,7 @@ function journeyDayHref(day: number): string {
 // Development, Right Brain Activation, and Visualisation exercise (which
 // exact exercises per day is QuantumJourneySession's own, real, deterministic
 // day-parity rotation — never fabricated). Locked days (Day 8+ without
-// Starter access) link to the Sharp Brain 30-Day Program page in a new tab.
+// Starter access) link to the Quantum Speed Reading 30-Day Program page in a new tab.
 export async function TwentyOneDayJourneyCard({
   isPaidUser,
   isDevUnlocked,
@@ -164,7 +164,7 @@ export async function TwentyOneDayJourneyCard({
               {day}
             </Link>
           ) : (
-            // Locked days link to the Sharp Brain program page, not dead
+            // Locked days link to the Quantum Speed Reading program page, not dead
             // <div>s. Opened in a new tab so the dashboard stays put.
             <a
               key={day}

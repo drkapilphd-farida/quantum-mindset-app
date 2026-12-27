@@ -2,7 +2,7 @@ import type { SessionSnapshot } from '@/core/learning-session-runtime'
 import type { Json } from '@/lib/supabase/types'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved from Quantum Speed Reading™'s own
+// Moved from Quantum Speed Reading's own
 // `persistence/sessionSnapshotRecord.ts` (Sprint-1) — the concrete
 // `SessionPersistenceAdapter` record shape, matching the already-existing
 // `learning_sessions` table (ADR 0001, `supabase/migrations/
@@ -12,7 +12,7 @@ import type { Json } from '@/lib/supabase/types'
 // Generalized during Memory Mode™ Sprint-1's extraction: `session_type`
 // was a hardcoded `'reading'` literal (both in the type and in
 // `toSessionRecord`'s return value), since this file previously only
-// ever served Quantum Speed Reading™. Widened then to the table's own
+// ever served Quantum Speed Reading. Widened then to the table's own
 // real CHECK-constraint union so any Learning Mode's snapshot round-trips
 // through its own real `session_type`, derived from `snapshot.sessionType`
 // rather than assumed. For QSR, `snapshot.sessionType` is always

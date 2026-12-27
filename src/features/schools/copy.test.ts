@@ -50,7 +50,7 @@ describe("Schools page copy rules", () => {
   it("uses the founder's hero lines", () => {
     expect(SCHOOLS_COPY.en.hero.h1).toBe("See your students' Focus, Memory and Reading Speed with EEG, and grow them in 30 days.");
     expect(SCHOOLS_COPY.hi.hero.h1).toBe("अपने students का Focus, Memory और Reading Speed EEG से देखिए, और 30 दिन में बढ़ाइए।");
-    expect(SCHOOLS_COPY.en.hero.whatsappText).toBe("Hello, I'm from [school], interested in Sharp Brain for Schools");
+    expect(SCHOOLS_COPY.en.hero.whatsappText).toBe("Hello, I'm from [school], interested in Quantum Speed Reading for Schools");
   });
 
   it("English and Hindi have the same structure (same number of points, steps, cards, packages, FAQ)", () => {
@@ -78,7 +78,7 @@ describe("Schools page copy rules", () => {
 
 describe("Parent consent form", () => {
   it("is the founder's English text", () => {
-    expect(CONSENT.en.title).toBe("Sharp Brain EEG Brain & Focus Assessment, Mind Ur Mind: Parent Consent");
+    expect(CONSENT.en.title).toBe("Quantum Speed Reading EEG Brain & Focus Assessment, Mind Ur Mind: Parent Consent");
     expect(CONSENT.en.points).toHaveLength(5);
     expect(CONSENT.en.boxes).toHaveLength(2);
     expect(CONSENT.en.fields).toEqual(["Student name", "Class & section", "Age", "Parent/guardian name", "WhatsApp number", "Signature", "Date"]);

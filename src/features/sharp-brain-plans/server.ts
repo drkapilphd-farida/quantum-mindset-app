@@ -4,7 +4,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { logger } from '@/lib/logger'
 import { resolveLearnerPlan, type LearnerPlan } from './rules'
 
-// The signed-in learner's Sharp Brain plan (live or self-paced), from their
+// The signed-in learner's Quantum Speed Reading plan (live or self-paced), from their
 // program payments. Payments are service-role only, so this reads them on
 // the server for the signed-in learner's own id. Access is NOT decided here
 // — that stays getIsPaidUser; callers check access first.

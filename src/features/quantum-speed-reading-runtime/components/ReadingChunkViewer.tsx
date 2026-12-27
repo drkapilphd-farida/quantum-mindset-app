@@ -6,7 +6,7 @@ type ReadingChunkViewerProps = {
   chunk: ReadingChunkView
 }
 
-// Quantum Speed Reading™ Production Sprint-3.
+// Quantum Speed Reading Production Sprint-3.
 //
 // Typography System — comfortable reading width (`max-w-[65ch]`, the
 // real, commonly-cited optimal measure for sustained reading, applied to

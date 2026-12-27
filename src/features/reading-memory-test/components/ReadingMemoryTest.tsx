@@ -37,7 +37,7 @@ type Stage =
   | { name: 'invalid'; result: MemoryTestResult }
 
 const SEEN_KEY = 'reading-memory-test-seen'
-const PROGRAM_HREF = '/programs/sharp-brain'
+const PROGRAM_HREF = '/programs/quantum-speed-reading'
 const TEST_PATH = '/reading-memory-test'
 
 function readSeen(): string[] {
@@ -530,7 +530,7 @@ function LeadCapture({ c, lang, result, resultToken, profileName }: { c: MemoryT
           </a>
           <p className="text-sm text-muted-foreground">{lm.leadSendNote}</p>
           {offer !== null && (
-            <Link href={`/programs/sharp-brain/offer/${offer.id}`} className="text-base font-bold text-primary underline underline-offset-4" data-use-offer>
+            <Link href={`/programs/quantum-speed-reading/offer/${offer.id}`} className="text-base font-bold text-primary underline underline-offset-4" data-use-offer>
               {lm.useOffer}
             </Link>
           )}

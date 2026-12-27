@@ -11,6 +11,8 @@ import { buildPageMetadata } from '@/lib/seo/metadata'
 
 // The classic test (?v=classic, kept two weeks) is its own chunk: Brain Unlock visitors never download it.
 const ReadingMemoryTest = dynamic(() => import('@/features/reading-memory-test/components/ReadingMemoryTest'))
+// Brain Test v3 (founder spec, 26 Nov 2026), the default since the founder approved it; its own chunk.
+const BrainTestV3 = dynamic(() => import('@/features/brain-unlock/v3/components/BrainTestV3').then((m) => m.BrainTestV3))
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/reading-memory-test',
@@ -22,7 +24,7 @@ export const metadata: Metadata = buildPageMetadata({
 // Brain Unlock (founder spec, 13 Nov 2026) replaced the Free Reading & Memory
 // Test at the same URL, because the ads point here. The old test stays at
 // ?v=classic for two weeks. ?view=offer opens the plans directly (links in
-// the WhatsApp report). Old links (/test, /programs/sharp-brain/speed-test)
+// the WhatsApp report). Old links (/test, /programs/quantum-speed-reading/speed-test)
 // forward here with their utm_* tags.
 
 type Search = Record<string, string | string[] | undefined>
@@ -30,6 +32,20 @@ const one = (v: string | string[] | undefined): string | undefined => (Array.isA
 
 export default async function ReadingMemoryTestPage({ searchParams }: { searchParams: Promise<Search> }): Promise<React.JSX.Element> {
   const sp = await searchParams
+  // Brain Test v3 is the default (founder, 26 Nov 2026). v2 stays at ?v=2, and
+  // for links only v2 understands: ?view=offer (plans), ?plan=, ?retake=.
+  const v = one(sp.v)
+  const v2Only = one(sp.view) === 'offer' || one(sp.plan) !== undefined || one(sp.retake) !== undefined
+  if (v !== '2' && v !== 'classic' && !v2Only) {
+    const lang = one(sp.lang)
+    const v3Lang = lang === 'hi' || lang === 'en' ? lang : (langFromCampaign(one(sp.utm_campaign)) ?? 'en')
+    // Only the test on screen: no site menu, footer or prices.
+    return (
+      <main className="min-h-dvh font-sans antialiased">
+        <BrainTestV3 initialLang={v3Lang} />
+      </main>
+    )
+  }
   const classic = one(sp.v) === 'classic'
   let body: React.JSX.Element
   if (classic) {
@@ -45,6 +61,9 @@ export default async function ReadingMemoryTestPage({ searchParams }: { searchPa
     const langParam = one(sp.lang)
     const initialLang = langParam === 'hi' || langParam === 'en' ? langParam : (langFromCampaign(one(sp.utm_campaign)) ?? 'en')
     const plan = one(sp.plan)
+    // Brain Test v2: no "who is this for" screen; the WhatsApp link may say ?role=.
+    const roleParam = one(sp.role)
+    const role = roleParam === 'parent' || roleParam === 'professional' ? roleParam : 'student'
     body = (
       <BrainUnlock
         content={content}
@@ -54,9 +73,13 @@ export default async function ReadingMemoryTestPage({ searchParams }: { searchPa
         initialView={one(sp.view) === 'offer' ? 'offer' : 'flow'}
         initialPlan={plan === 'self' || plan === 'live' ? plan : null}
         retakeOf={retakeOf}
+        initialRole={role}
       />
     )
   }
+  // Brain Test v2 (founder, 25 Nov 2026): only the test on screen, no site
+  // menu or footer. The classic test keeps the site frame.
+  if (!classic) return <main className="min-h-dvh font-sans antialiased">{body}</main>
   return (
     <div className="warm-light min-h-screen font-sans antialiased">
       <SharpBrainNav />

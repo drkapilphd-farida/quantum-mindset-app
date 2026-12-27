@@ -4,7 +4,7 @@ import { hasQuantumSpeedReadingProAccess } from '@/lib/subscription/hasQuantumSp
 import { getReviewSession } from '@/features/memory-studio/actions'
 import { ReviewSession } from '@/features/memory-studio/components/ReviewSession'
 
-export const metadata: Metadata = { title: 'Review — Sharp Brain Lab', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Review — Quantum Speed Reading Lab', robots: { index: false, follow: false } }
 // Due cards change every day; never serve a stale review.
 export const dynamic = 'force-dynamic'
 

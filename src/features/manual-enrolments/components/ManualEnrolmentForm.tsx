@@ -11,7 +11,7 @@ const PLAN_LABEL: Record<PlanType, string> = { live: `Live batch · ₹${SHARP_B
 
 const field = 'min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground'
 
-// Founder-only: record a GPay / cash / bank payment for the Sharp Brain 30-Day Program.
+// Founder-only: record a GPay / cash / bank payment for the Quantum Speed Reading 30-Day Program.
 export function ManualEnrolmentForm({ batches, defaultBatch, today }: { batches: { start: string; label: string }[]; defaultBatch: string; today: string }): React.JSX.Element {
   const [pending, start] = useTransition()
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null)
@@ -71,7 +71,7 @@ export function ManualEnrolmentForm({ batches, defaultBatch, today }: { batches:
         <input type="date" required max={today} value={form.paidOn} onChange={set('paidOn')} className={field} data-manual-date="true" />
       </label>
       <fieldset className="flex flex-col gap-1 text-sm font-medium">
-        <legend className="mb-1">Sharp Brain plan *</legend>
+        <legend className="mb-1">Quantum Speed Reading plan *</legend>
         <div className="flex gap-2">
           {(['live', 'self_paced'] as const).map((p) => (
             <button key={p} type="button" aria-pressed={plan === p} onClick={() => setPlan(p)} className={`min-h-11 flex-1 rounded-lg border px-2 text-sm ${plan === p ? 'border-primary bg-primary/10 font-semibold' : 'border-border'}`} data-manual-plan={p}>

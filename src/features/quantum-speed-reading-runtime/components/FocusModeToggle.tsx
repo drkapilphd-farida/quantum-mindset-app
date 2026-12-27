@@ -7,7 +7,7 @@ type FocusModeToggleProps = {
   onChange: (enabled: boolean) => void
 }
 
-// Quantum Speed Reading™ Production Sprint-3. Focus Mode — the in-page
+// Quantum Speed Reading Production Sprint-3. Focus Mode — the in-page
 // half (hides this page's own secondary chrome: title, timer, progress).
 // The outer app chrome (sidebar/topbar) is already hidden for this whole
 // route via AppShell's existing, reused `IMMERSIVE_ROUTE_PATTERNS`

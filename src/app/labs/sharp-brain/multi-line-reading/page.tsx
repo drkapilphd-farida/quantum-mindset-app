@@ -7,7 +7,7 @@ import { hasQuantumSpeedReadingProAccess } from '@/lib/subscription/hasQuantumSp
 import { READING_EXPANSION_MODULE } from '@/features/quantum-speed-reading/readingExpansionModule'
 
 export const metadata: Metadata = {
-  title: 'Multi-Line Reading — Sharp Brain Lab',
+  title: 'Multi-Line Reading — Quantum Speed Reading Lab',
   description: 'A real paragraph appears all at once — no highlighting. Recall exactly which line contained what. Trains spatial reading and eye navigation.',
   robots: { index: false, follow: false },
 }

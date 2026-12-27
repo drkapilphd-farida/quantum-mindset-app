@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react'
 import { Button } from '@/components/ui/button'
 import { grantAccessForUnmatched, markUnmatchedReviewed } from './unmatchedActions'
 
-/** Row buttons: give Sharp Brain access (Live / Self-paced) or mark reviewed. */
+/** Row buttons: give Quantum Speed Reading access (Live / Self-paced) or mark reviewed. */
 export function UnmatchedRowActions({ id, hasEmail }: { id: string; hasEmail: boolean }): React.JSX.Element {
   const [pending, start] = useTransition()
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null)
@@ -25,7 +25,7 @@ export function UnmatchedRowActions({ id, hasEmail }: { id: string; hasEmail: bo
               variant="outline"
               disabled={pending}
               onClick={() => {
-                if (window.confirm('Give Sharp Brain LIVE batch access for this payment?')) run(() => grantAccessForUnmatched({ id, plan: 'live' }))
+                if (window.confirm('Give Quantum Speed Reading LIVE batch access for this payment?')) run(() => grantAccessForUnmatched({ id, plan: 'live' }))
               }}
             >
               Give access · Live
@@ -35,7 +35,7 @@ export function UnmatchedRowActions({ id, hasEmail }: { id: string; hasEmail: bo
               variant="outline"
               disabled={pending}
               onClick={() => {
-                if (window.confirm('Give Sharp Brain SELF-PACED access for this payment?')) run(() => grantAccessForUnmatched({ id, plan: 'self_paced' }))
+                if (window.confirm('Give Quantum Speed Reading SELF-PACED access for this payment?')) run(() => grantAccessForUnmatched({ id, plan: 'self_paced' }))
               }}
             >
               Give access · Self-paced

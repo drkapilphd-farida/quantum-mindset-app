@@ -33,7 +33,7 @@ import { waLink } from "@/config/site.config";
 // capture, and only then a soft program section. An invalid result shows
 // no price and no enrol button — only an explanation and a retry.
 
-const PROGRAM_HREF = "/programs/sharp-brain";
+const PROGRAM_HREF = "/programs/quantum-speed-reading";
 const SEEN_KEY = "reading-speed-test-seen";
 
 type Shown = { question: string; options: string[] };
@@ -745,7 +745,7 @@ function ProgramSection({ lm, offer }: { lm: LeadMagnetCopy; offer: SpeedTestOff
           {lm.seeProgram}
         </a>
         {offer !== null && (
-          <a href={`/programs/sharp-brain/offer/${offer.id}`} onClick={() => trackSpeedTest({ name: "offer_used" })} className={primaryBtn}>
+          <a href={`/programs/quantum-speed-reading/offer/${offer.id}`} onClick={() => trackSpeedTest({ name: "offer_used" })} className={primaryBtn}>
             {lm.useOffer}
           </a>
         )}

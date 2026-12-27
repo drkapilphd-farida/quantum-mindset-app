@@ -270,11 +270,11 @@ export function localizeTestimonial(item: Testimonial, lang: 'en' | 'hi'): Local
 //   reference only. Several contain banned words ("Telepathy") or claims
 //   ("100% Results! Money Back Guarantee!"), so they are never rendered.
 // - `program: 'workshops'` marks the older live workshops and retreats.
-//   They are not Sharp Brain reviews, so they must not appear on
-//   /programs/sharp-brain.
+//   They are not Quantum Speed Reading reviews, so they must not appear on
+//   /programs/quantum-speed-reading.
 // - `hidden: true` keeps an entry as data without showing it. The earlier
 //   Learning-tab videos are kept that way; qsrVideoReviews.ts still feeds
-//   the Sharp Brain page.
+//   the Quantum Speed Reading page.
 // - Thumbnails for l_3qAC_pgPI and s87Pxs0EP58 are real frames from the
 //   video (YouTube's own mid-video frame), not the uploaded thumbnail,
 //   which carries a "Telepathy" banner.

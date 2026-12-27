@@ -1,6 +1,6 @@
 import { SHARP_BRAIN_PRICES } from './site.config'
 
-// Sharp Brain™ Partner Program (/partner) — every number on the page lives
+// Quantum Speed Reading Partner Program (/partner) — every number on the page lives
 // here, exactly as given by the owner in the partner brief (Nov 2026).
 
 export const PARTNER_PROGRAM = {
@@ -9,7 +9,7 @@ export const PARTNER_PROGRAM = {
   emi: { count: 3, amountInr: 15000 },
   /** Partner + EEG Brain State Demo package, plus GST. */
   eegPackageInr: 89000,
-  /** Sharp Brain prices the partner sells. */
+  /** Quantum Speed Reading prices the partner sells. */
   selfPriceInr: SHARP_BRAIN_PRICES.selfPacedInr,
   livePriceInr: SHARP_BRAIN_PRICES.liveInr,
   /** What the partner keeps per student, after royalty. */

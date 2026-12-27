@@ -9,7 +9,7 @@ type ReadingInsightCalloutProps = {
 // Restored (AI Learning Studio™ Sprint ALS-8) after being accidentally
 // removed along with the deleted mock `ReadingExperienceShell.tsx` — this
 // component is still real, load-bearing production code for the separate
-// legacy Quantum Speed Reading™ experience
+// legacy Quantum Speed Reading experience
 // (features/quantum-speed-reading/components/reading-experience/ReadingExperience.tsx),
 // which is out of AI Learning Studio's scope and was never meant to be
 // touched. A small, transient insight callout shown during an active

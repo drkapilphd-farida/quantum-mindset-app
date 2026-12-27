@@ -1,5 +1,5 @@
 {
-  "eyebrow": "Sharp Brain 30-Day Curriculum",
+  "eyebrow": "Quantum Speed Reading 30-Day Curriculum",
   "title": "আপনার দৈনিক রোডম্যাপ",
   "intro": "4টি পর্বে 30 দিন — ফোকাস ওয়ার্ম-আপ, দৃষ্টি-স্মৃতি ও মনোযোগ, কল্পনা আর পড়ার অনুশীলন একটি সুষম সার্কিটে, পথে পথে আসল WPM ও বোঝার চেকপয়েন্ট সহ।",
   "metrics": {
@@ -37,7 +37,7 @@
     "uploadStarted": "দিন {day}-এর জন্য অধ্যায় আপলোড শুরু হয়েছে",
     "uploadStartedHint": "যেখানে থেমেছিলেন সেখান থেকে চালিয়ে যেতে যেকোনো সময় Upload & Learn-এ ফিরে যান।",
     "uploadToday": "আজকের অধ্যায় আপলোড করুন",
-    "uploadTodayHint": "“{title}”-এর জন্য আসল পড়ার উপকরণ আনুন আর আসল লেখাতেই Sharp Brain অনুশীলন করুন।",
+    "uploadTodayHint": "“{title}”-এর জন্য আসল পড়ার উপকরণ আনুন আর আসল লেখাতেই Quantum Speed Reading অনুশীলন করুন।",
     "uploadLink": "Upload & Learn →"
   },
   "player": {

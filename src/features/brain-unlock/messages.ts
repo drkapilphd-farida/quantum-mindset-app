@@ -261,7 +261,7 @@ export function followupText(
               `आपका Brain Type: ${type} · Score ${f.score}/100`,
               nums + child,
               ``,
-              `ये सिर्फ़ 5 मिनट थे, और बदलाव आपने खुद देखा। Sharp Brain में यही practice 30 दिन रोज़ होती है, Dr. Kapil के साथ।`,
+              `ये सिर्फ़ 5 मिनट थे, और बदलाव आपने खुद देखा। Quantum Speed Reading में यही practice 30 दिन रोज़ होती है, Dr. Kapil के साथ।`,
               ``,
               `आपकी सबसे बड़ी कमी${gapWho}: ${gap.name}`,
               `ठीक करने का तरीका: ${gap.fix}`,
@@ -284,7 +284,7 @@ export function followupText(
               `Your Brain Type: ${type} · Score ${f.score}/100`,
               nums + child,
               ``,
-              `ये सिर्फ़ 5 मिनट थे, and you saw the change yourself. In Sharp Brain, this practice happens every day for 30 days, with Dr. Kapil.`,
+              `ये सिर्फ़ 5 मिनट थे, and you saw the change yourself. In Quantum Speed Reading, this practice happens every day for 30 days, with Dr. Kapil.`,
               ``,
               `Your biggest gap${gapWho}: ${gap.name}`,
               `How to fix it: ${gap.fix}`,
@@ -309,12 +309,12 @@ export function followupText(
         hi
           ? [
               `${hey}, एक छोटी-सी झलक 👀`,
-              `देखिए Sharp Brain का एक practice दिन कैसा होता है (2 मिनट):`,
+              `देखिए Quantum Speed Reading का एक practice दिन कैसा होता है (2 मिनट):`,
               yt(c.settings.demoVideoId),
             ]
           : [
               `${hey}, एक छोटी-सी झलक 👀`,
-              `See what a Sharp Brain practice day looks like (2 min):`,
+              `See what a Quantum Speed Reading practice day looks like (2 min):`,
               yt(c.settings.demoVideoId),
             ]
       ).join("\n");
@@ -347,7 +347,7 @@ export function followupText(
         hi
           ? [
               `${hey}, आपका ${type} दिमाग़ तैयार है 💪`,
-              `Sharp Brain: 30 दिन, रोज़ कुछ मिनट, Dr. Kapil के साथ।`,
+              `Quantum Speed Reading: 30 दिन, रोज़ कुछ मिनट, Dr. Kapil के साथ।`,
               ...(batch === null ? [] : [batch]),
               ``,
               `▶ Self-paced ₹2,999: ${c.links.selfPaced}`,
@@ -357,7 +357,7 @@ export function followupText(
             ]
           : [
               `${hey}, आपका ${type} दिमाग़ तैयार है 💪`,
-              `Sharp Brain: 30 days, a few minutes a day, with Dr. Kapil.`,
+              `Quantum Speed Reading: 30 days, a few minutes a day, with Dr. Kapil.`,
               ...(batch === null ? [] : [batch]),
               ``,
               `▶ Self-paced ₹2,999: ${c.links.selfPaced}`,

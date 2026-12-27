@@ -1,4 +1,4 @@
-// Reading DNA™ — Sprint 4 of Quantum Speed Reading™. Every dimension is
+// Reading DNA™ — Sprint 4 of Quantum Speed Reading. Every dimension is
 // recomputed fresh from the FULL session history each time this is called —
 // there is no stored/mutated "permanent label." Confidence starts low with
 // a single session and grows with more evidence, capped below 100% (never

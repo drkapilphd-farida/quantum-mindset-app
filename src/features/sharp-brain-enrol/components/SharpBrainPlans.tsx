@@ -9,7 +9,7 @@ import type { PlanType } from "@/features/sharp-brain-plans/rules";
 import { inr } from "../copy";
 import { BatchCheckout, useNextBatch } from "./SharpBrainPricing";
 
-// The app's two Sharp Brain plans side by side — same wording, features and
+// The app's two Quantum Speed Reading plans side by side — same wording, features and
 // prices as the website page. Live batch (₹8,999) first and recommended;
 // Self-paced (₹2,999) next to it. Choosing one opens the same checkout
 // (sign-in email + name → Razorpay); the server decides the amount.

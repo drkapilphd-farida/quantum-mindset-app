@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { NumberFlashGridExperience } from '@/features/number-flash-grid/components/NumberFlashGridExperience'
 
 export const metadata: Metadata = {
-  title: 'Number Flash Grid — Sharp Brain Lab',
+  title: 'Number Flash Grid — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

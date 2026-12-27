@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 export const fetchCache = 'force-no-store'
 
 export const metadata: Metadata = {
-  title: 'Sharp Brain Enrolments — Admin',
+  title: 'Quantum Speed Reading Enrolments — Admin',
   robots: { index: false, follow: false },
 }
 
@@ -23,7 +23,7 @@ function formatPaidAt(iso: string): string {
   return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' })
 }
 
-// Paid Sharp Brain 30-Day Program enrolments, one table per batch, so each
+// Paid Quantum Speed Reading 30-Day Program enrolments, one table per batch, so each
 // batch can be planned. Read-only.
 export default async function AdminSharpBrainEnrolmentsPage(): Promise<React.JSX.Element> {
   const groups = await getEnrolmentsByBatch()
@@ -31,7 +31,7 @@ export default async function AdminSharpBrainEnrolmentsPage(): Promise<React.JSX
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold">Sharp Brain Enrolments</h1>
+        <h1 className="text-2xl font-semibold">Quantum Speed Reading Enrolments</h1>
         <p className="text-sm text-muted-foreground">
           Paid 30-Day Program enrolments by batch (IST), newest batch first. Includes manual payments (GPay / cash / bank) from Manual enrolments; refunded manual payments are marked and left out of the total. Razorpay
           refunds remove access automatically.

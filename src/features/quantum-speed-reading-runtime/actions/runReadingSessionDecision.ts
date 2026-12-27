@@ -6,12 +6,12 @@ import { quantumSpeedReadingMode } from '@/core/learning-modes/quantum-speed-rea
 import { runModeSessionDecision, runModeSessionDecisionWithClient } from '@/features/learning-mode-runtime/actions/runModeSessionDecision'
 import type { ReadingSessionActionResult } from '../types/ReadingSessionActionResult'
 
-// Quantum Speed Reading™ Production Sprint-1, refactored during Memory
+// Quantum Speed Reading Production Sprint-1, refactored during Memory
 // Mode™ Sprint-1's shared-extraction. The real mechanics (auth, ownership
 // check, ULO load, decision + adapter dispatch, persistence, chunk-view
 // derivation) now live in the Shared Learning Runtime's
 // `runModeSessionDecision` — generalized to take an explicit
-// `mode: LearningMode` instead of hardcoding Quantum Speed Reading™. This
+// `mode: LearningMode` instead of hardcoding Quantum Speed Reading. This
 // thin wrapper preserves QSR's own exact original names and signatures —
 // every existing caller (nextReadingChunk, previousReadingChunk,
 // pauseReadingSession, resumeReadingSession, finishReadingSession,

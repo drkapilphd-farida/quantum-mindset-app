@@ -28,10 +28,10 @@ import { brand } from '@/config/site.config'
 // this exact page ("Keep Focus Mode active... Show only Living AI Symbol,
 // Blueprint, AI Recommendation, Learning Modes"), so it's added here.
 //
-// Sprint LW-2 — Quantum Speed Reading™ ("This experience runs entirely in
+// Sprint LW-2 — Quantum Speed Reading ("This experience runs entirely in
 // Focus Mode. Hide... Everything. Only show Reading Experience™").
 //
-// Quantum Speed Reading™ Production Sprint-3 — the real Reading Workspace
+// Quantum Speed Reading Production Sprint-3 — the real Reading Workspace
 // (`/preview/learning-projects/[id]/read`, distinct from the LW-2 mock
 // page above) reuses this exact mechanism rather than building a second
 // one. This only controls the *outer* app chrome (sidebar/topbar/footer);

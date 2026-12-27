@@ -17,8 +17,8 @@ type Lang = "en" | "hi";
 type RegionId = "focus" | "memory" | "calm";
 
 const REGIONS: { id: RegionId; color: [number, number, number]; anchor: [number, number, number]; label: { en: string; hi: string }; line: { en: string; hi: string } }[] = [
-  { id: "focus", color: [0.3, 0.5, 1], anchor: [0.2, 0.3, 1.0], label: { en: "Focus", hi: "फ़ोकस" }, line: { en: "Sharp Brain", hi: "Sharp Brain" } },
-  { id: "memory", color: [0.1, 0.9, 0.72], anchor: [0.85, -0.2, -0.2], label: { en: "Memory", hi: "याददाश्त" }, line: { en: "Sharp Brain", hi: "Sharp Brain" } },
+  { id: "focus", color: [0.3, 0.5, 1], anchor: [0.2, 0.3, 1.0], label: { en: "Focus", hi: "फ़ोकस" }, line: { en: "Quantum Speed Reading", hi: "Quantum Speed Reading" } },
+  { id: "memory", color: [0.1, 0.9, 0.72], anchor: [0.85, -0.2, -0.2], label: { en: "Memory", hi: "याददाश्त" }, line: { en: "Quantum Speed Reading", hi: "Quantum Speed Reading" } },
   { id: "calm", color: [0.8, 0.45, 1], anchor: [-0.3, 0.82, -0.25], label: { en: "Calm", hi: "शांति" }, line: { en: "Online Retreat", hi: "ऑनलाइन रिट्रीट" } },
 ];
 

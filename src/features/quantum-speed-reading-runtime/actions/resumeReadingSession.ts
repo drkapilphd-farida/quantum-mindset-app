@@ -5,7 +5,7 @@ import { runReadingSessionDecision } from './runReadingSessionDecision'
 import { SessionIdSchema } from '../types/schemas'
 import type { ReadingSessionActionResult } from '../types/ReadingSessionActionResult'
 
-// Quantum Speed Reading™ Production Sprint-1. Navigation — Resume: an
+// Quantum Speed Reading Production Sprint-1. Navigation — Resume: an
 // explicit un-pause during the same visit. Distinct from
 // continueReadingSession.ts (Session Recovery across visits) — this one
 // does not fall back to a no-op on a non-paused runtime; calling

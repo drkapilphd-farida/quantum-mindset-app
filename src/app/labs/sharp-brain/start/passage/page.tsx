@@ -14,7 +14,7 @@ import { PassageCard } from '@/features/quantum-speed-reading/components/Passage
 import { SprintStepIndicator } from '@/features/quantum-speed-reading/components/SprintStepIndicator'
 
 export const metadata: Metadata = {
-  title: 'Choose a Passage — Sharp Brain™',
+  title: 'Choose a Passage — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

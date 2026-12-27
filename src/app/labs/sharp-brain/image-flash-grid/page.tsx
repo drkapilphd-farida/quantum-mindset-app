@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ImageFlashGridExperience } from '@/features/image-flash-grid/components/ImageFlashGridExperience'
 
 export const metadata: Metadata = {
-  title: 'Image Flash Grid — Sharp Brain Lab',
+  title: 'Image Flash Grid — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

@@ -6,7 +6,7 @@ import { logger } from '@/lib/logger'
 import { fromSessionRecord, toSessionRecord } from './sessionSnapshotRecord'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved from Quantum Speed Reading™'s own
+// Moved from Quantum Speed Reading's own
 // `persistence/createSupabaseSessionPersistenceAdapter.ts` (Sprint-1) —
 // the first concrete implementation of LSE-3's reserved
 // `SessionPersistenceAdapter`. Backed by the already-existing
@@ -20,10 +20,10 @@ import { fromSessionRecord, toSessionRecord } from './sessionSnapshotRecord'
 //
 // Generalized during this extraction: `listByLearner` previously
 // hardcoded `.eq('session_type', 'reading')`, since this adapter
-// previously only ever served Quantum Speed Reading™. `sessionType` is
+// previously only ever served Quantum Speed Reading. `sessionType` is
 // now a required constructor parameter, used for that same filter — a
 // caller must say which mode's sessions it wants, rather than the
-// adapter silently assuming reading. Quantum Speed Reading™'s own thin
+// adapter silently assuming reading. Quantum Speed Reading's own thin
 // wrapper (`quantum-speed-reading-runtime/persistence/
 // createSupabaseSessionPersistenceAdapter.ts`) passes `'reading'`
 // explicitly, producing the exact same query QSR always ran.

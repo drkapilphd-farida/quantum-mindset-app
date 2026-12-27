@@ -23,7 +23,7 @@ type VideoReviewItem = {
   // and name (small, grey). Each line shows only when given.
   title?: string;
   name?: string;
-  // What the review is about (Sharp Brain reviews, owner Nov 2026): left-aligned
+  // What the review is about (Quantum Speed Reading reviews, owner Nov 2026): left-aligned
   // under the card, at most 2 lines (ellipsis only if longer).
   caption?: string;
   // Review frames (owner, Nov 2026): when set, thumbnailSrc is an in-video

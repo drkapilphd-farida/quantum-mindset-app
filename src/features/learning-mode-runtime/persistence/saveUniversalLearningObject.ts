@@ -5,7 +5,7 @@ import { logger } from '@/lib/logger'
 import { toUniversalLearningObjectRecord } from './uloRecord'
 
 // Shared Learning Runtime — Memory Mode™ Sprint-1 shared-extraction.
-// Moved verbatim from Quantum Speed Reading™'s own
+// Moved verbatim from Quantum Speed Reading's own
 // `persistence/saveUniversalLearningObject.ts` (Sprint-1) — persists an
 // already-built ULO (real output of UCE-1…6, built elsewhere) so the
 // Learning Mode Loader has something real to load. Never builds a ULO

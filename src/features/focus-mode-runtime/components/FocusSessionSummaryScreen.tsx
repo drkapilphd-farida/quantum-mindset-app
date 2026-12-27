@@ -22,7 +22,7 @@ type FocusSessionSummaryScreenProps = {
 
 // Focus Mode™ (Mini) Sprint ALS-16 — Session Summary Screen, structurally
 // mirroring Memory Mode™'s own `MemorySessionSummaryScreen.tsx` (and, one
-// layer further back, Quantum Speed Reading™'s `CompletedSessionScreen.tsx`).
+// layer further back, Quantum Speed Reading's `CompletedSessionScreen.tsx`).
 // Shown once the real, persisted `SessionSnapshot.status === 'completed'`.
 // Every figure is a real, already-computed field — no score, no grade, no
 // gamification, consistent with the platform's own Mastery Philosophy.

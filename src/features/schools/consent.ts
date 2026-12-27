@@ -14,9 +14,9 @@ export type ConsentText = {
 
 export const CONSENT: Record<"en" | "hi", ConsentText> = {
   en: {
-    title: "Sharp Brain EEG Brain & Focus Assessment, Mind Ur Mind: Parent Consent",
+    title: "Quantum Speed Reading EEG Brain & Focus Assessment, Mind Ur Mind: Parent Consent",
     intro:
-      "I, the parent/guardian named below, agree that my child may take part in the Sharp Brain EEG Brain & Focus Assessment at school.",
+      "I, the parent/guardian named below, agree that my child may take part in the Quantum Speed Reading EEG Brain & Focus Assessment at school.",
     understand: "I understand that:",
     points: [
       "It is an educational assessment of focus, memory and reading, not a medical test or diagnosis.",
@@ -33,9 +33,9 @@ export const CONSENT: Record<"en" | "hi", ConsentText> = {
     footer: "Mind Ur Mind · mindurmind.org.in · info@mindurmind.org.in · +91 91739 43555",
   },
   hi: {
-    title: "Sharp Brain EEG Brain & Focus Assessment, Mind Ur Mind: अभिभावक की सहमति",
+    title: "Quantum Speed Reading EEG Brain & Focus Assessment, Mind Ur Mind: अभिभावक की सहमति",
     intro:
-      "मैं, नीचे लिखे नाम वाला/वाली अभिभावक, सहमति देता/देती हूँ कि मेरा बच्चा school में Sharp Brain EEG Brain & Focus Assessment में भाग ले सकता है।",
+      "मैं, नीचे लिखे नाम वाला/वाली अभिभावक, सहमति देता/देती हूँ कि मेरा बच्चा school में Quantum Speed Reading EEG Brain & Focus Assessment में भाग ले सकता है।",
     understand: "मैं समझता/समझती हूँ कि:",
     points: [
       "यह focus, memory और reading का शैक्षिक आकलन है, कोई मेडिकल टेस्ट या निदान नहीं।",

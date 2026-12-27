@@ -2,7 +2,7 @@ import { FOUNDING_PARTNERS, PARTNER_PROGRAM } from '@/config/partnerProgram'
 import { EXPERIENCE_LINE } from '@/config/site.config'
 import { formatInr } from './earnings'
 
-// /partner — Sharp Brain™ Partner Program. English only, simple words.
+// /partner — Quantum Speed Reading Partner Program. English only, simple words.
 // Copy from the owner's partner brief (Nov 2026); the short lines that the
 // brief left to the design reference are translated from its Hindi.
 // Rules: no "guaranteed income", no "job"/"naukri"; every earning number is
@@ -13,15 +13,15 @@ const emi = `${PARTNER_PROGRAM.emi.count} × ${formatInr(PARTNER_PROGRAM.emi.amo
 
 export const partnerCopy = {
   meta: {
-    title: 'Sharp Brain™ Partner Program — Start Your Own Brain Training Business | Mind Ur Mind',
+    title: 'Quantum Speed Reading Partner Program — Start Your Own Brain Training Business | Mind Ur Mind',
     description:
-      "Bring Sharp Brain to your area: a measurable focus, memory and reading program with a Day 1 and Day 30 score. No shop or centre needed. Apply for a personal meeting with Dr. Kapil Dev Sharma.",
+      "Bring Quantum Speed Reading to your area: a measurable focus, memory and reading program with a Day 1 and Day 30 score. No shop or centre needed. Apply for a personal meeting with Dr. Kapil Dev Sharma.",
   },
   nav: { cta: 'Apply' },
   hero: {
-    eyebrow: 'SHARP BRAIN™ PARTNER PROGRAM · MIND UR MIND',
+    eyebrow: 'QUANTUM SPEED READING PARTNER PROGRAM · MIND UR MIND',
     h1: 'Solve the biggest problem of the mobile age — and start your own Brain Training business',
-    sub: "In every home, children's focus, memory and study habits are getting weaker. Sharp Brain is a measurable solution — with a Day 1 and Day 30 score. Now you can bring it to your area.",
+    sub: "In every home, children's focus, memory and study habits are getting weaker. Quantum Speed Reading is a measurable solution — with a Day 1 and Day 30 score. Now you can bring it to your area.",
     apply: 'Apply for a Personal Meeting',
     calc: 'Calculate Your Earnings ↓',
     card: {
@@ -46,23 +46,22 @@ export const partnerCopy = {
       { quote: 'Takes too long to read', line: 'Slow reading means the syllabus never gets finished.' },
     ],
     band: {
-      title: 'Sharp Brain™ — Focus · Memory · Smart Reading',
+      title: 'Quantum Speed Reading — Focus · Memory · Smart Reading',
       text: '7 live classes + app practice + Day 1 and Day 30 measurement. Parents see results, not just talk — that is why it is easy to sell.',
       prices: [
         { label: 'Self', price: formatInr(PARTNER_PROGRAM.selfPriceInr) },
         { label: 'Live', price: formatInr(PARTNER_PROGRAM.livePriceInr) },
       ],
     },
-    // Owner (Nov 2026): say clearly that Sharp Brain is not Midbrain or
-    // Quantum Speed Reading — respectfully, without running them down.
+    // Owner (Nov 2026): say clearly that Quantum Speed Reading is not Midbrain — respectfully, without running them down.
     different: {
-      title: 'Not Midbrain Activation. Not Quantum Speed Reading.',
-      text: 'Many parents have heard of those programs — they have their own approach. Sharp Brain is different: a science-backed, 100% results-oriented program. It uses proven learning methods — attention training, reading-skill practice, memory techniques, active recall and revision — and every child is tested on Day 1 and Day 30, so parents see their own child’s progress in numbers.',
+      title: 'Not Midbrain Activation.',
+      text: 'Many parents have heard of those programs — they have their own approach. Quantum Speed Reading is different: a science-backed, 100% results-oriented program. It uses proven learning methods — attention training, reading-skill practice, memory techniques, active recall and revision — and every child is tested on Day 1 and Day 30, so parents see their own child’s progress in numbers.',
     },
   },
   proof: {
     title: 'Real students. Real results.',
-    sub: 'Students of Sharp Brain talk about their experience in their own words.',
+    sub: 'Students of Quantum Speed Reading talk about their experience in their own words.',
     more: 'See more reviews',
     youtube: 'More reviews on our YouTube channel →',
   },
@@ -96,9 +95,9 @@ export const partnerCopy = {
   },
   compare: {
     title: 'Compared with a typical franchise',
-    caption: 'A typical Abacus or Brain franchise compared with the Sharp Brain Partner Program',
+    caption: 'A typical Abacus or Brain franchise compared with the Quantum Speed Reading Partner Program',
     typical: 'Typical Abacus/Brain franchise*',
-    ours: 'Sharp Brain Partner',
+    ours: 'Quantum Speed Reading Partner',
     rows: [
       { label: 'Space', typical: '300–1000 sq ft centre', ours: 'None — from home, in societies' },
       { label: 'Brand fee', typical: '₹25,000 to ₹2,00,000', ours: `${fee} (EMI available)` },
@@ -128,7 +127,7 @@ export const partnerCopy = {
     apply: 'Apply',
     items: [
       {
-        name: 'Sharp Brain Partner',
+        name: 'Quantum Speed Reading Partner',
         price: fee,
         sub: `or ${emi} EMI`,
         text: 'Training, app, dashboard, full marketing kit, your own area.',
@@ -147,7 +146,7 @@ export const partnerCopy = {
     eyebrow: 'Your mentor',
     name: 'Dr. Kapil Dev Sharma',
     photoAlt: 'Dr. Kapil Dev Sharma',
-    text: `${EXPERIENCE_LINE.en}. 500+ workshops, 10,000+ people trained. Working on Sharp Brain since 2015.`,
+    text: `${EXPERIENCE_LINE.en}. 500+ workshops, 10,000+ people trained. Working on Quantum Speed Reading since 2015.`,
     quote: '“I will give you not just a program, but a complete system — so you can change the lives of children in your area and earn well.”',
   },
   apply: {
@@ -180,9 +179,9 @@ export const partnerCopy = {
           'No. The 7-day training teaches you everything — the demo, the test, how to talk to parents and the app. If you already know children or parents, starting is easier.',
       },
       {
-        question: 'Is Sharp Brain like Midbrain Activation or Quantum Speed Reading?',
+        question: 'Is Quantum Speed Reading like Midbrain Activation?',
         answer:
-          'No. Those are different programs with their own approach. Sharp Brain is a science-backed, 100% results-oriented program: proven learning methods, and a Day 1 and Day 30 test that measures every child’s progress.',
+          'No. Those are different programs with their own approach. Quantum Speed Reading is a science-backed, 100% results-oriented program: proven learning methods, and a Day 1 and Day 30 test that measures every child’s progress.',
       },
       {
         question: 'How much time is needed?',
@@ -210,7 +209,7 @@ export const partnerCopy = {
   schools: {
     eyebrow: "For Schools",
     title: "Run a school, or know one?",
-    text: "Sharp Brain for Schools brings an EEG Brain & Focus Assessment, a Brain Passport for every student and a 30-day program into the school. The pilot for one class is free.",
-    button: "See Sharp Brain for Schools",
+    text: "Quantum Speed Reading for Schools brings an EEG Brain & Focus Assessment, a Brain Passport for every student and a 30-day program into the school. The pilot for one class is free.",
+    button: "See Quantum Speed Reading for Schools",
   },
 } as const

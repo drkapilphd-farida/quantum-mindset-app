@@ -1,4 +1,4 @@
-// Attribution notes for Sharp Brain checkouts (Brain Unlock spec, Nov 2026):
+// Attribution notes for Quantum Speed Reading checkouts (Brain Unlock spec, Nov 2026):
 // the visit's utm_* tags and the page section travel in the Razorpay payment
 // link's notes, so every payment can be traced to its campaign.
 

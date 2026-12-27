@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PictorialEssenceSprintExperience } from '@/features/pictorial-essence-sprint/components/PictorialEssenceSprintExperience'
 
 export const metadata: Metadata = {
-  title: 'High-Speed Pictorial Essence Sprint — Sharp Brain Lab',
+  title: 'High-Speed Pictorial Essence Sprint — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

@@ -1,4 +1,4 @@
-// Quantum Speed Reading™ Production Sprint-1 — the concrete, Supabase-
+// Quantum Speed Reading Production Sprint-1 — the concrete, Supabase-
 // backed engine behind the first real Learning Mode™. Everything under
 // `src/core/` stays framework-agnostic per the Learning Mode Runtime
 // Contract™ (LSE-5); this feature is where the reserved

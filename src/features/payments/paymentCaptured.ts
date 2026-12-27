@@ -71,7 +71,7 @@ export async function handlePaymentCaptured(
     await finalizeClarityPayment({ paymentId: p.id, orderId, email, phone, program: notes.program ?? null, utm: utmFrom(notes) }, 'webhook')
     return 'clarity'
   }
-  // Razorpay payment links (Sharp Brain ₹499 / ₹4,999 / ₹3,000 registration,
+  // Razorpay payment links (Quantum Speed Reading ₹499 / ₹4,999 / ₹3,000 registration,
   // Telepathy ₹999) carry no product note: match them by amount.
   if (product === '') {
     const linkProduct = linkProductForAmount(p.amount, p.currency)

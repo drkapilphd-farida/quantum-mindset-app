@@ -5,7 +5,7 @@ import { runReadingSessionDecision } from './runReadingSessionDecision'
 import { SessionIdSchema } from '../types/schemas'
 import type { ReadingSessionActionResult } from '../types/ReadingSessionActionResult'
 
-// Quantum Speed Reading™ Production Sprint-1. A thin wrapper naming which
+// Quantum Speed Reading Production Sprint-1. A thin wrapper naming which
 // real LSE-2 decision this action applies; all shared mechanics live in
 // runReadingSessionDecision.ts.
 export async function pauseReadingSession(input: unknown): Promise<ReadingSessionActionResult> {

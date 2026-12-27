@@ -4,7 +4,7 @@ import { ReadingModeCard } from '@/features/quantum-speed-reading/components/Rea
 import { SprintStepIndicator } from '@/features/quantum-speed-reading/components/SprintStepIndicator'
 
 export const metadata: Metadata = {
-  title: 'Choose Your Reading Mode — Sharp Brain™',
+  title: 'Choose Your Reading Mode — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

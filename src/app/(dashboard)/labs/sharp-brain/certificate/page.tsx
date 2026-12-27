@@ -9,11 +9,11 @@ import { createTranslator } from '@/lib/app-i18n/translate'
 import { SITE_URL } from '@/lib/seo/siteUrl'
 
 export const metadata: Metadata = {
-  title: 'Your certificate — Sharp Brain',
+  title: 'Your certificate — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 
-// Sharp Brain 30-day certificate (Phase 3, item 2). Unlocked by Day 30 alone
+// Quantum Speed Reading 30-day certificate (Phase 3, item 2). Unlocked by Day 30 alone
 // (a lapsed subscription never takes a certificate away). The certificate's
 // words are resolved here in the learner's language and in English, so the
 // learner can download either.

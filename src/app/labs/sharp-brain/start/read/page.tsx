@@ -4,7 +4,7 @@ import { getPassageById } from '@/features/quantum-speed-reading/passageLibrary'
 import { ReadingExperience } from '@/features/quantum-speed-reading/components/reading-experience/ReadingExperience'
 
 export const metadata: Metadata = {
-  title: 'Reading — Sharp Brain™',
+  title: 'Reading — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

@@ -32,7 +32,7 @@ export function leadWhatsappMessage(m: LeadMessageInput): string {
       m.retention ? `Retention: ${m.retention.total} में से ${m.retention.correct}` : null,
       m.memory ? `Memory: ${m.memory.total} में से ${m.memory.correct}` : null,
       m.profileName ? `Profile: ${m.profileName}` : null,
-      m.offer ? `ऑफ़र: Sharp Brain पर ₹1,000 की छूट — कोड ${m.offer.code}, ${expiry(m.offer.expiresAtMs, 'hi')} तक` : null,
+      m.offer ? `ऑफ़र: Quantum Speed Reading पर ₹1,000 की छूट — कोड ${m.offer.code}, ${expiry(m.offer.expiresAtMs, 'hi')} तक` : null,
       `कृपया मेरी पूरी रिपोर्ट और टिप्स भेजें।`,
     ]
       .filter((l): l is string => l !== null)
@@ -45,7 +45,7 @@ export function leadWhatsappMessage(m: LeadMessageInput): string {
     m.retention ? `Retention: ${m.retention.correct} of ${m.retention.total}` : null,
     m.memory ? `Memory: ${m.memory.correct} of ${m.memory.total}` : null,
     m.profileName ? `Profile: ${m.profileName}` : null,
-    m.offer ? `Offer: ₹1,000 off Sharp Brain — code ${m.offer.code}, valid till ${expiry(m.offer.expiresAtMs, 'en')}` : null,
+    m.offer ? `Offer: ₹1,000 off Quantum Speed Reading — code ${m.offer.code}, valid till ${expiry(m.offer.expiresAtMs, 'en')}` : null,
     `Please send my full report and tips.`,
   ]
     .filter((l): l is string => l !== null)

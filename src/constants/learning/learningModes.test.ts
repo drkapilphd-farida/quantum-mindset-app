@@ -18,7 +18,7 @@ describe('resolveLearningModeHref', () => {
     expect(resolveLearningModeHref(modeById('ai-mentor'), 'project-1')).toBe('/preview/ai-mentor')
   })
 
-  it('routes Quantum Speed Reading™ directly to the real Quantum Reading Journey, not the generic workspace shell', () => {
+  it('routes Quantum Speed Reading directly to the real Quantum Reading Journey, not the generic workspace shell', () => {
     expect(resolveLearningModeHref(modeById('quantum-speed-reading'), 'project-1')).toBe('/preview/learning-projects/project-1/learning-journey')
   })
 

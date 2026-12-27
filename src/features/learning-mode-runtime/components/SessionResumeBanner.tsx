@@ -5,7 +5,7 @@ type SessionResumeBannerProps = {
 }
 
 // Shared Learning Runtime — Memory Mode™ Sprint-2 shared-extraction.
-// Moved from Quantum Speed Reading™'s own `components/ResumeBanner.tsx`
+// Moved from Quantum Speed Reading's own `components/ResumeBanner.tsx`
 // (Sprint-2) — already fully mode-agnostic, including its own copy.
 // Shown once, only when a workspace's initial server load found a real,
 // already-persisted session for this document (Session Recovery, LSE-3's

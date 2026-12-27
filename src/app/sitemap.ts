@@ -28,7 +28,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: '/executive-brain-workshop', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/prefrontal-power-mumbai', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/mind-assessment', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/programs/sharp-brain', changeFrequency: 'weekly', priority: 1 },
+  { path: '/programs/quantum-speed-reading', changeFrequency: 'weekly', priority: 1 },
   { path: '/reading-memory-test', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/mentoring/overthinking-course', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/assessments', changeFrequency: 'monthly', priority: 0.6 },
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Program pages (owner, Nov 2026): the hub, the 15 1-on-1 program pages
   // and the 21-Day Calm Mind batch, each with its Hindi version (?lang=hi) as
   // an alternate.
-  const programUrls: MetadataRoute.Sitemap = ['/personal-sessions', ...PROGRAM_SLUGS.map((slug) => `/${slug}`), '/online-retreat'].map((path) => ({
+  const programUrls: MetadataRoute.Sitemap = ['/personal-sessions', ...PROGRAM_SLUGS.map((slug) => `/${slug}`), '/21-day-retreat', '/4-day-class'].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified,
     changeFrequency: 'weekly',

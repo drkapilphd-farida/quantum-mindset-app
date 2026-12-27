@@ -1,7 +1,7 @@
 import { LoadingCard } from '@/components/ui/loading-card'
 import { AIPresenceLoadingState } from '@/components/learning/AIPresenceLoadingState'
 
-// Quantum Speed Reading™ Production Sprint-2 — Loading States. Mirrors
+// Quantum Speed Reading Production Sprint-2 — Loading States. Mirrors
 // the real Reading Workspace's own layout rhythm (title + timer, progress
 // bar, chunk card, navigation row) so the real content swapping in causes
 // no visible layout shift, the same discipline every other

@@ -10,7 +10,7 @@ type MemorySessionHeaderProps = {
 // header naming what this session is for and, when the session has a
 // real `startedAt` (LSE-1's own, reused verbatim via the Shared Session
 // Timer), how long the learner has spent this visit. No new state, no
-// new metric — the same real fields Quantum Speed Reading™'s own inline
+// new metric — the same real fields Quantum Speed Reading's own inline
 // workspace header already reads, given their own named component per
 // this sprint's brief.
 //

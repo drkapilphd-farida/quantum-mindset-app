@@ -157,7 +157,7 @@ export function EarningsCalculator(): React.JSX.Element {
   );
 }
 
-/** The 7 Sharp Brain Shorts: 4 first, the rest behind "See more reviews". Thumbnail first, play on click. */
+/** The 7 Quantum Speed Reading Shorts: 4 first, the rest behind "See more reviews". Thumbnail first, play on click. */
 const FIRST_REVIEWS = 4;
 
 export function PartnerReviews(): React.JSX.Element {
@@ -250,7 +250,7 @@ export function PartnerApplyForm(): React.JSX.Element {
     const result = await submitPartnerApplication({ ...form, utm: readUtmParams() });
     setPending(false);
     if (result.success) {
-      trackLead("Sharp Brain Partner Program", "form");
+      trackLead("Quantum Speed Reading Partner Program", "form");
       finishWhatsAppHandoff(tab, waLink(message()));
       setDone(true);
     } else {

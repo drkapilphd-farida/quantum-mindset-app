@@ -52,7 +52,7 @@ export async function AppSidebar({ brandName = null, brandLogoUrl = null, appDom
         </Link>
       </div>
       {/* Consistent Branding — the one place a habit-domain visitor sees
-          "Sharp Brain 21-Day Starter" spelled out near the wordmark,
+          "Quantum Speed Reading 21-Day Starter" spelled out near the wordmark,
           never anything about document upload or speed reading. Own row
           below the h-14 header rather than crammed inline next to the
           wordmark — the full tagline is too long to fit that single row

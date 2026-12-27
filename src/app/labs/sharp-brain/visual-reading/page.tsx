@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PhotographicReadingExperience } from '@/features/photographic-reading/components/PhotographicReadingExperience'
 
 export const metadata: Metadata = {
-  title: 'Visual Memory Reading — Sharp Brain Lab',
+  title: 'Visual Memory Reading — Quantum Speed Reading Lab',
   robots: { index: false, follow: false },
 }
 

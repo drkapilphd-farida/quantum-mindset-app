@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { LivingBrainLogo } from "../brand/LivingBrainLogo";
-import { navLabels, siteNavCta, siteNavLinks, type NavLink } from "@/config/navigation";
+import { navLabels, siteNavCta, siteNavLinks, siteNavSecondary, type NavLink } from "@/config/navigation";
 
 // The one site-wide header (positioning rework, copy/header-footer.md):
 // at most 5 links + one button on the right. The button defaults to
-// "Sharp Brain से जुड़िए" / "Join Sharp Brain" (the Sharp Brain offers); a page may
+// "Book your seat" (the 21-Day Retreat, gold) plus an outline "Quantum Speed Reading" button; a page may
 // pass its own primary action instead (e.g. its enrol link). Hindi pages
 // show Hindi labels, English pages English ones (the page's
 // language, see LanguageOverride). No language toggle: `/` links to
@@ -50,6 +50,7 @@ export default function SiteNav({
   const navRef = useRef<HTMLElement>(null);
 
   const button: SiteNavCta = cta ?? siteNavCta(lang);
+  const secondary = siteNavSecondary(lang);
   const languageLink = !showLanguageToggle ? undefined : (pageLanguageLink ?? LANGUAGE_LINKS[pathname]);
 
   useEffect(() => {
@@ -66,15 +67,19 @@ export default function SiteNav({
 
   return (
     <header className={`sticky top-0 ${mobileOpen ? "z-[60]" : "z-50"} border-b border-line bg-void/90 backdrop-blur-md`}>
-      <nav ref={navRef} aria-label="Main" className="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
+      <nav ref={navRef} aria-label="Main" className="mx-auto flex max-w-content items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
         <Link href={lang === "hi" ? "/hi" : "/"} className="flex flex-none items-center gap-2.5 font-mono text-sm tracking-[0.06em] text-ink">
           <LivingBrainLogo size={24} decorative={false} animated={false} />
           MIND UR MIND
         </Link>
 
-        <div className="hidden items-center gap-7 text-[13.5px] text-ink-dim lg:flex">
+        <div className="hidden items-center gap-5 whitespace-nowrap text-[13.5px] text-ink-dim lg:flex xl:gap-7">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="transition-colors hover:text-ink">
+            <Link
+              key={link.href}
+              href={link.href}
+              className={link.highlight === true ? "rounded-full bg-gold/15 px-3.5 py-1.5 font-semibold text-ink ring-1 ring-gold/60 transition-colors hover:bg-gold/25" : "transition-colors hover:text-ink"}
+            >
               {link.label}
             </Link>
           ))}
@@ -86,6 +91,12 @@ export default function SiteNav({
               {languageLink.label}
             </Link>
           )}
+          <Link
+            href={secondary.href}
+            className="hidden whitespace-nowrap rounded-sm border border-ink/40 px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-panel2 xl:inline-flex"
+          >
+            {secondary.label}
+          </Link>
           <a
             href={button.href}
             onClick={button.onClick}
@@ -111,7 +122,7 @@ export default function SiteNav({
         <div id="nav-mobile" className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-line bg-void px-4 pb-6 pt-4 sm:px-8 lg:hidden">
           <div className="flex flex-col">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="py-2.5 text-[15px] text-ink-dim hover:text-ink">
+              <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className={link.highlight === true ? "my-1 rounded-sm bg-gold/15 px-3 py-2.5 text-[15px] font-semibold text-ink ring-1 ring-gold/60" : "py-2.5 text-[15px] text-ink-dim hover:text-ink"}>
                 {link.label}
               </Link>
             ))}
@@ -124,6 +135,13 @@ export default function SiteNav({
           >
             {button.label}
           </a>
+          <Link
+            href={secondary.href}
+            onClick={() => setMobileOpen(false)}
+            className="mt-3 flex items-center justify-center rounded-sm border border-ink/40 px-4 py-3 text-[14px] font-semibold text-ink"
+          >
+            {secondary.label}
+          </Link>
         </div>
       )}
     </header>

@@ -21,7 +21,7 @@ import { NeuralOrb } from "../fx/NeuralOrb";
 import TrainerBio from "../TrainerBio";
 import VideoReviewGrid from "../VideoReviewGrid";
 
-// Sections of /programs/sharp-brain. Page order (Phase 6B): hero → sound
+// Sections of /programs/quantum-speed-reading. Page order (Phase 6B): hero → sound
 // familiar? → five skills → inside the app → 7 classes → comparison table →
 // live batch + self-paced (#enrol) → certificate → video reviews → trainer →
 // FAQ → final two buttons. Prices and batch dates come from
@@ -36,7 +36,7 @@ const sectionClass = "border-b border-line px-4 py-16 sm:px-8 sm:py-20";
 const h2Class = "mt-4 text-[26px] font-extrabold leading-tight sm:text-[34px]";
 // Path + hash, so the same buttons work on /reviews; on the program page itself
 // it is a same-page jump to the batch picker.
-const ENROL_HREF = "/programs/sharp-brain#enrol";
+const ENROL_HREF = "/programs/quantum-speed-reading#enrol";
 
 // The two calls to action (hero and final): enrol (→ batch picker in the
 // offer section), or take the free Reading Speed Test.
@@ -282,7 +282,7 @@ export function SharpBrainHow(): React.JSX.Element {
   );
 }
 
-// "Your Sharp Brain certificate" — the certificate and share image shown as
+// "Your Quantum Speed Reading certificate" — the certificate and share image shown as
 // clearly marked SAMPLES ("Your Name", "—" for every number, no signature),
 // drawn by the app's own certificate code. No speed or percentage promises.
 const CERT_SAMPLES = {
@@ -356,7 +356,7 @@ export function SharpBrainProof(): React.JSX.Element {
           </div>
         )}
 
-        {/* Phase 4.5: the 7 new Sharp Brain Shorts (sharpBrainVideoReviews.ts)
+        {/* Phase 4.5: the 7 new Quantum Speed Reading Shorts (sharpBrainVideoReviews.ts)
             replace the older reviews and their "From earlier batches" label. */}
         <VideoReviewGrid videos={sharpBrainReviewCards(lang)} aspectRatioClassName="aspect-[9/16]" gridClassName={SHARP_BRAIN_REVIEW_GRID_CLASS} className="mt-8" />
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -503,9 +503,9 @@ export function SharpBrainOffersHero(): React.JSX.Element {
       <NeuralOrb className="-left-40 -top-24 opacity-60 sm:-left-24 lg:left-[30%] lg:top-[-140px] lg:opacity-70" />
       <div className="relative mx-auto grid max-w-content grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
-          <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] text-[#7ee0d4]">Sharp Brain™ · Focus · Memory · Smart Reading</p>
+          <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.1em] text-[#7ee0d4]">Quantum Speed Reading · Focus · Memory · Smart Reading</p>
           <h1 className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-[48px] lg:text-[56px]">{c.h1}</h1>
-          {/* Owner (Nov 2026): the Sharp Brain page video — under the headline on phones, beside it on desktop. */}
+          {/* Owner (Nov 2026): the Quantum Speed Reading page video — under the headline on phones, beside it on desktop. */}
           <PageVideo video={PAGE_VIDEOS.sharpBrain} lang={lang} tone="dark" priority className="mt-6 lg:hidden" />
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink sm:text-[18.5px]">{c.sub}</p>
           <OfferButtons location="sharp_brain_hero" className="mt-8" />

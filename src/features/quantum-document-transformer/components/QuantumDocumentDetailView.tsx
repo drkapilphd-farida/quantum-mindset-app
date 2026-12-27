@@ -332,7 +332,7 @@ export function QuantumDocumentDetailView({ document, initialOutcomeProfile }: Q
                   <QuickOverviewFeatureNotice label="The full Quiz session" />
                 ) : (
                   <Button type="button" size="lg" className="w-full rounded-full" onClick={() => setSessionPhase('reading')}>
-                    🚀 Start Sharp Brain ({document.quizQuestions.length} recall question{document.quizQuestions.length !== 1 ? 's' : ''})
+                    🚀 Start Quantum Speed Reading ({document.quizQuestions.length} recall question{document.quizQuestions.length !== 1 ? 's' : ''})
                   </Button>
                 )}
 

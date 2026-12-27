@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 type VerifyPageProps = { params: Promise<{ code: string }> }
 
-// Public verification of a Sharp Brain certificate. Shows only first name +
+// Public verification of a Quantum Speed Reading certificate. Shows only first name +
 // last initial (many learners are children), programme, date and ID — never
 // the full name, scores, email or contact details.
 export default async function VerifyCertificatePage({ params }: VerifyPageProps): Promise<React.JSX.Element> {

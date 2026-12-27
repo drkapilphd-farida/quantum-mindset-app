@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 // Razorpay Payment Links API — server only (uses RAZORPAY_KEY_SECRET).
 // https://razorpay.com/docs/api/payments/payment-links/create-standard/
-// Each Sharp Brain checkout creates its own single-use link, so the amount,
+// Each Quantum Speed Reading checkout creates its own single-use link, so the amount,
 // the chosen batch and the offer travel in the link's notes and come back
 // in the payment_link.paid webhook.
 

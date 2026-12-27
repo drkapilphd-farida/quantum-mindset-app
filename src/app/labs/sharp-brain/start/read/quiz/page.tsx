@@ -5,7 +5,7 @@ import { getComprehensionQuestions } from '@/features/quantum-speed-reading/comp
 import { ComprehensionQuizExperience } from '@/features/quantum-speed-reading/components/comprehension/ComprehensionQuizExperience'
 
 export const metadata: Metadata = {
-  title: 'Brain Challenge — Sharp Brain™',
+  title: 'Brain Challenge — Quantum Speed Reading',
   robots: { index: false, follow: false },
 }
 

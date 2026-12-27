@@ -1,4 +1,4 @@
-// Adaptive Intelligence Engine™ — Sprint 4 of Quantum Speed Reading™.
+// Adaptive Intelligence Engine™ — Sprint 4 of Quantum Speed Reading.
 // Shared types for the reading_intelligence_sessions table and everything
 // computed from it. Self-contained — never imported by Sprint 1-3.
 

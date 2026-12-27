@@ -1,5 +1,5 @@
 // Quantum Mental Object Rotation™ — the first Visualization Development
-// exercise for Quantum Speed Reading™ V2. Its own folder/content, no
+// exercise for Quantum Speed Reading V2. Its own folder/content, no
 // shared files with any sibling exercise.
 //
 // The object is modeled as a real 6-faced solid (Top/Bottom/Front/Back/

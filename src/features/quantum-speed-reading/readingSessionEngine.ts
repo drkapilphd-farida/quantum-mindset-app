@@ -1,4 +1,4 @@
-// Reading Session Engine™ — Sprint 2 of Quantum Speed Reading™'s Reading
+// Reading Session Engine™ — Sprint 2 of Quantum Speed Reading's Reading
 // Experience. Pure functions only; no cross-mission imports. Every mission
 // in this pack computes live/session WPM the same way
 // (`(words / elapsedMs) * 60000`, see phraseEngine.ts/paragraphEngine.ts) —

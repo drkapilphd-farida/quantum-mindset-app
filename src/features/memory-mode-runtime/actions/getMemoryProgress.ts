@@ -7,7 +7,7 @@ import type { SessionSnapshot } from '@/core/learning-session-runtime'
 
 // Memory Mode™ Sprint-1. Analytics — reuses LSE-3's own real,
 // already-persisted `SessionSnapshot.completionPercentage`/`metrics`
-// directly, mirroring Quantum Speed Reading™'s own
+// directly, mirroring Quantum Speed Reading's own
 // `getReadingProgress.ts`. No runtime restoration/replay here — a pure
 // progress read never needs to reconstruct the live
 // `AdaptiveRuntimeState`, only the already-derived summary already

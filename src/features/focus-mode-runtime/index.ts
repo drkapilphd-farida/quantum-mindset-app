@@ -3,7 +3,7 @@
 // AI Productivity Coach™, no Brain Profiling™. Session lifecycle,
 // navigation, progress, and persistence only, built entirely on the
 // Shared Learning Runtime (`src/features/learning-mode-runtime/`) — the
-// same one Quantum Speed Reading™/Memory Mode™ use. No duplicate runtime,
+// same one Quantum Speed Reading/Memory Mode™ use. No duplicate runtime,
 // session engine, persistence, or AI pipeline.
 export { startFocusSession } from './actions/startFocusSession'
 export { continueFocusSession } from './actions/continueFocusSession'

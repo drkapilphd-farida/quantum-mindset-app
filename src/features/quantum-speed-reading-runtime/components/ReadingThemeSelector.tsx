@@ -13,7 +13,7 @@ const THEMES = [
   { value: 'sepia' as const, label: 'Sepia', icon: Coffee },
 ]
 
-// Quantum Speed Reading™ Production Sprint-3. Reading Themes — a real
+// Quantum Speed Reading Production Sprint-3. Reading Themes — a real
 // `radiogroup` (one theme is always selected, exactly one at a time),
 // not a loose row of independent toggle buttons — the correct ARIA
 // pattern for a mutually exclusive choice, reusing the existing `Button`

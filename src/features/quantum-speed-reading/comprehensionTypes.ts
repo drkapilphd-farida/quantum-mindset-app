@@ -1,4 +1,4 @@
-// Comprehension Intelligence Engine™ — Sprint 3 of Quantum Speed Reading™.
+// Comprehension Intelligence Engine™ — Sprint 3 of Quantum Speed Reading.
 // Deliberately a separate file rather than a field added to `Passage`
 // (passageLibrary.ts) — Sprint-1/2 are locked, so this pack's questions
 // live in their own self-contained file (comprehensionQuestions.ts),
