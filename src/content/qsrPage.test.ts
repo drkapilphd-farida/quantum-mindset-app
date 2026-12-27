@@ -23,7 +23,11 @@ describe('/programs/quantum-speed-reading wording', () => {
   })
 
   it('never says free, and invents no statistic or result', () => {
-    for (const bad of ['free', 'Free', 'मुफ़्त', 'निःशुल्क', 'गारंटी', 'x faster', 'गुना', '%']) expect(all, bad).not.toContain(bad)
+    for (const bad of ['free', 'Free', 'मुफ़्त', 'निःशुल्क', 'x faster', 'गुना', '%']) expect(all, bad).not.toContain(bad)
+  })
+
+  it('only ever says गारंटी to deny it', () => {
+    for (const m of all.matchAll(/गारंटी/g)) expect(all.slice(m.index, m.index + 12)).toMatch(/गारंटी नहीं/)
   })
 
   it('has the 7 classes on the Saturday–Sunday dates, 11 AM', () => {
@@ -32,12 +36,22 @@ describe('/programs/quantum-speed-reading wording', () => {
     expect(qsr.hero.batch).toContain('सुबह 11 बजे')
   })
 
-  it('uses the owner’s videos: 3 + 4 student videos, the EEG demo (not a medical test) and the podcast', () => {
-    expect(qsr.videosFirst.items.map((v) => v.id)).toEqual(['AHaffaoTuWM', 'R2icA1-gbTY', 'RX7t26jYNUg'])
-    expect(qsr.videosMore.items.map((v) => v.id)).toEqual(['FLWCuByEXL4', 'WCt_kzlmdj8', 'FyOm01mfBf0', '1pvc5yHgJGU'])
+  it('uses the owner’s videos: Harry Potter in the hero, the see-for-yourself set, the EEG demo (not a medical test) and the podcast', () => {
+    expect(qsr.hero.video.id).toBe('FLWCuByEXL4')
+    expect(qsr.watch.wide).toMatchObject({ id: 'AHaffaoTuWM', short: false })
+    expect(qsr.watch.items.map((v) => v.id)).toEqual(['WCt_kzlmdj8', 'FyOm01mfBf0', '1pvc5yHgJGU', 'R2icA1-gbTY', 'RX7t26jYNUg'])
+    expect(qsr.watch.items.every((v) => v.short)).toBe(true)
     expect(qsr.eeg.id).toBe('noVPcufo8q0')
     expect(qsr.eeg.note).toBe('यह demo है, medical test नहीं।')
     expect(qsr.podcast.id).toBe('tOh0g5B0zqc')
+    expect(qsr.watch.note).toBe('हर व्यक्ति का नतीजा उम्र, किताब और अभ्यास पर निर्भर है।')
+  })
+
+  it('hero words and Flip Reading claims stay honest', () => {
+    expect(qsr.hero.h1).toBe('पन्ने पलटिए। पढ़िए। और अपने शब्दों में सुनाइए।')
+    expect(qsr.hero.line).toBe('लक्ष्य: 2 घंटे में एक किताब | Flip Reading · 8 साल से हर उम्र')
+    for (const bad of ['साबित', 'proven', 'research', 'विज्ञान', 'science']) expect(all, bad).not.toContain(bad)
+    expect(qsr.trainer.points).toEqual(['PhD', '15 साल प्रोफ़ेसर', '500+ workshops'])
   })
 
   it('guarantee: first 2 live classes, WhatsApp before the 3rd class, full refund', () => {

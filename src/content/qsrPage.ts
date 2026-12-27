@@ -1,7 +1,8 @@
-// /programs/quantum-speed-reading: every word on the page, Hindi only. Owner copy (Dec 2026).
+// /programs/quantum-speed-reading: every word on the page, Hindi only. Owner copy (Dec 2026, redesign).
 // One offer: Quantum Speed Reading · ₹9,999 · 30 दिन · 7 Live classes · 30 दिन app practice.
 // Rules (guarded by qsrPage.test.ts): no other price, no "upgrade", no "Sharp Brain", no "free" /
-// "मुफ़्त" / "निःशुल्क", no invented numbers or results; the EEG video is a demo, not a medical test.
+// "मुफ़्त" / "निःशुल्क", no invented numbers or results, never "science proved Flip Reading";
+// the EEG video is a demo, not a medical test.
 
 export const QSR_PATH = '/programs/quantum-speed-reading'
 /** Saturday–Sunday 11 AM, IST. The first date is the batch the checkout books. */
@@ -10,12 +11,12 @@ export const QSR_PRICE_LABEL = '₹9,999'
 export const QSR_WA_MESSAGE = 'Quantum Speed Reading'
 
 export const qsrMeta = {
-  title: 'Quantum Speed Reading · 30 दिन · 7 Live classes | Dr. Kapil Dev Sharma',
+  title: 'Flip Reading: पन्ने पलटिए, पढ़िए, सुनाइए | Quantum Speed Reading · Dr. Kapil Dev Sharma',
   description:
-    'पढ़िए तेज़, समझिए गहरा, याद रखिए लंबे समय तक। 8 साल से हर उम्र के लिए: 7 Live classes और 30 दिन की app practice। ₹9,999। शनिवार-रविवार सुबह 11 बजे, 9 जनवरी से।',
+    'पन्ने पलटिए। पढ़िए। और अपने शब्दों में सुनाइए। Flip Reading, 8 साल से हर उम्र के लिए: 7 Live classes और 30 दिन की app practice। ₹9,999। शनिवार-रविवार सुबह 11 बजे, 9 जनवरी से।',
 }
 
-/** short: a vertical (YouTube Shorts) video, shown in a 9:16 box so only the picture itself shows, never the blurry side bars. */
+/** short: a vertical (YouTube Shorts) video: a full 9:16 box, never white bars. */
 export type QsrVideo = { id: string; title: string; short: boolean }
 
 export const qsr = {
@@ -29,42 +30,63 @@ export const qsr = {
     payNote: 'सुरक्षित Razorpay भुगतान',
   },
   hero: {
-    h1: 'पढ़िए तेज़, समझिए गहरा, याद रखिए लंबे समय तक।',
-    ages: '8 साल से हर उम्र',
+    h1: 'पन्ने पलटिए। पढ़िए। और अपने शब्दों में सुनाइए।',
+    line: 'लक्ष्य: 2 घंटे में एक किताब | Flip Reading · 8 साल से हर उम्र',
     batch: 'शनिवार-रविवार · सुबह 11 बजे · 9 जनवरी से',
     small: '30 दिन · 7 Live classes · 30 दिन app practice',
-    photoAlt: 'Dr. Kapil Dev Sharma अपनी workshop में, ध्यान करते प्रतिभागियों के साथ',
+    video: { id: 'FLWCuByEXL4', title: 'बच्चे ने Harry Potter की कहानी अपने शब्दों में सुनाई', short: true },
   },
-  videosFirst: {
-    title: 'उन्हीं से सुनिए, जिन्होंने सीखा',
+  watch: {
+    title: 'ख़ुद देखिए',
+    lead: 'बच्चे और बड़े, किताब पढ़ने के बाद अपने शब्दों में कहानी सुनाते हुए।',
+    wide: { id: 'AHaffaoTuWM', title: 'Student का अनुभव: Focus, पढ़ना और सीखना', short: false },
     items: [
-      { id: 'AHaffaoTuWM', title: 'Student का अनुभव: Focus, पढ़ना और सीखना', short: false },
+      { id: 'WCt_kzlmdj8', title: 'Student ने जंगल की एक साहसिक कहानी सुनाई', short: true },
+      { id: 'FyOm01mfBf0', title: 'Student ने Monster story book की कहानी सुनाई', short: true },
+      { id: '1pvc5yHgJGU', title: 'कोलकाता के student ने कहानी की किताब सुनाई', short: true },
       { id: 'R2icA1-gbTY', title: 'Student ने मेडिटेशन की किताब की तकनीकें समझाईं', short: true },
       { id: 'RX7t26jYNUg', title: 'Student ने Chakra Bible की बातें समझाईं', short: true },
     ],
+    note: 'हर व्यक्ति का नतीजा उम्र, किताब और अभ्यास पर निर्भर है।',
   },
-  pain: {
-    title: 'क्या आपके साथ भी ऐसा होता है?',
-    items: ['जो पढ़ते हैं, वह थोड़ी देर में भूल जाते हैं।', 'पढ़ते समय ध्यान इधर-उधर भटकता है।', 'किताबें ज़्यादा हैं, समय कम है।'],
-    note: 'यह आपकी कमी नहीं है। पढ़ने का तरीक़ा सीखा जा सकता है।',
+  flip: {
+    title: 'Flip Reading',
+    lead: 'पन्ने पलटते जाइए। हर पन्ने को देखिए, मन में उसका चित्र बनाइए, और किताब बंद करके अपने शब्दों में सुनाइए।',
+    steps: [
+      { n: '1', icon: 'eye', title: 'देखो', text: 'पन्ना पलटते हुए ध्यान से देखिए।' },
+      { n: '2', icon: 'image', title: 'मन में चित्र बनाओ', text: 'जो देखा, उसका चित्र मन में बनाइए।' },
+      { n: '3', icon: 'mic', title: 'सुनाओ', text: 'किताब बंद कीजिए और अपने शब्दों में सुनाइए।' },
+    ],
+    note: 'यह एक अभ्यास है, जो Live classes में सिखाया और कराया जाता है।',
   },
-  strengths: {
-    title: 'चार ताक़तें, एक प्रोग्राम में',
+  practice: {
+    title: 'चमत्कार जैसा अनुभव, पीछे रोज़ का अभ्यास',
+    lead: 'जो बाहर से जादू लगता है, उसके पीछे रोज़ का छोटा अभ्यास है।',
     items: [
-      { icon: '🧠', title: 'Right Brain Activation & Focus', text: 'आँखें और ध्यान स्थिर करना, और दाएँ दिमाग़ की कल्पना शक्ति को जगाना।' },
-      { icon: '🏛️', title: 'Memory', text: 'चित्र, कहानी और Memory Palace से पढ़ा हुआ याद रखना।' },
-      { icon: '⚡', title: 'Speed Reading', text: 'हर शब्द मन में बोले बिना पढ़ना, ताकि पढ़ना तेज़ हो और समझ बनी रहे।' },
-      { icon: '📖', title: 'Flip Reading', text: 'किताब के पन्ने पलटते हुए पढ़ने और समझने का अभ्यास।' },
+      { icon: 'sparkles', title: 'Visualisation', text: 'पढ़ी बात का चित्र मन में बनाना।' },
+      { icon: 'layers', title: 'शब्दों के समूह पढ़ना', text: 'एक-एक शब्द नहीं, शब्दों के समूह एक साथ पढ़ना।' },
+      { icon: 'mic', title: 'याद करके सुनाना', text: 'किताब बंद करके याद से बोलना (active recall)।' },
+      { icon: 'repeat', title: 'दोहराव', text: 'रोज़ थोड़ा-थोड़ा अभ्यास, ताकि आदत बन जाए।' },
     ],
   },
+  journey: {
+    title: 'आपकी परेशानी → 30 दिन बाद का लक्ष्य',
+    from: 'आज',
+    to: '30 दिन बाद का लक्ष्य',
+    rows: [
+      { pain: 'जो पढ़ते हैं, वह थोड़ी देर में भूल जाते हैं।', goal: 'पढ़ी हुई बात अपने शब्दों में सुना पाना।' },
+      { pain: 'पढ़ते समय ध्यान इधर-उधर भटकता है।', goal: 'पढ़ते समय ध्यान टिकाना।' },
+      { pain: 'किताबें ज़्यादा हैं, समय कम है।', goal: 'कम समय में पूरी किताब से गुज़रना।' },
+    ],
+    note: 'लक्ष्य एक दिशा है, गारंटी नहीं। नतीजा हर व्यक्ति का अलग होता है।',
+  },
   app: {
-    title: 'App का नया रूप',
-    lead: 'क्लास के साथ रोज़ की practice, और आपकी अपनी शुरुआत और अपना नतीजा।',
+    title: 'App में आपका Day 1 से Day 30 तक का सफ़र',
     steps: [
-      { n: 'Day 1', title: 'पहला टेस्ट', text: 'अपनी पढ़ने की गति और समझ की शुरुआत नापिए।' },
-      { n: 'रोज़', title: '10–15 मिनट', text: 'हर दिन app में छोटी practice।' },
+      { n: 'Day 1', title: 'पहला टेस्ट', text: 'अपनी शुरुआत नापिए।' },
+      { n: 'हर दिन', title: '10–15 मिनट', text: 'App में छोटी practice।' },
       { n: 'Day 30', title: 'दूसरा टेस्ट', text: 'वही टेस्ट फिर से। अपना बदलाव ख़ुद देखिए।' },
-      { n: 'अंत में', title: 'Certificate', text: 'Day 30 पूरा करने पर आपका पूर्णता प्रमाणपत्र।' },
+      { n: 'अंत में', title: 'Certificate', text: 'Day 30 पूरा करने पर पूर्णता प्रमाणपत्र।' },
     ],
     screensTitle: 'रोज़ की practice में ऐसी screens',
     screens: [
@@ -75,8 +97,27 @@ export const qsr = {
       { src: '/assets/sharp-brain/app/calm-breath-balance.webp', alt: 'App की Breath practice screen', caption: 'Calm' },
     ],
   },
+  trainer: {
+    title: 'आपके Trainer',
+    photoAlt: 'Dr. Kapil Dev Sharma',
+    name: 'Dr. Kapil Dev Sharma',
+    points: ['PhD', '15 साल प्रोफ़ेसर', '500+ workshops'],
+  },
+  eeg: {
+    title: 'दिमाग़ का ध्यान, EEG पर Live',
+    id: 'noVPcufo8q0',
+    short: true,
+    videoTitle: 'EEG पर Live Brain Focus',
+    note: 'यह demo है, medical test नहीं।',
+  },
+  podcast: {
+    title: 'Podcast',
+    id: 'tOh0g5B0zqc',
+    short: false,
+    videoTitle: 'Podcast: Dr. Kapil Dev Sharma की बातचीत',
+  },
   classes: {
-    title: '7 Live classes: आपका 30 दिन का सफ़र',
+    title: '7 Live classes',
     note: 'Zoom पर Live · शनिवार-रविवार सुबह 11 बजे · कोई क्लास छूट जाए तो recording देखिए।',
     items: [
       { date: '9 जनवरी', day: 'शनिवार', title: 'शुरुआत', text: 'आपका Day 1 टेस्ट और 30 दिन की योजना' },
@@ -87,42 +128,6 @@ export const qsr = {
       { date: '24 जनवरी', day: 'रविवार', title: 'इस्तेमाल कीजिए', text: 'पढ़ाई, revision और काम में' },
       { date: '30 जनवरी', day: 'शनिवार', title: 'Day 30 नतीजा', text: 'दोबारा टेस्ट, certificate, आगे की योजना' },
     ],
-  },
-  who: {
-    title: 'यह किसके लिए है?',
-    items: [
-      { icon: '🧒', title: 'बच्चे (8 साल से)', text: 'ध्यान, याददाश्त और पढ़ने की अच्छी आदत बनाने के लिए।' },
-      { icon: '🎓', title: 'Students', text: 'स्कूल, कॉलेज और परीक्षा की पढ़ाई को हल्का और पक्का बनाने के लिए।' },
-      { icon: '💼', title: 'काम करने वाले लोग', text: 'रिपोर्ट, ईमेल और किताबें कम समय में पढ़ने और याद रखने के लिए।' },
-      { icon: '🌿', title: 'बड़े-बुज़ुर्ग', text: 'ध्यान और याददाश्त को सक्रिय रखने के लिए, आराम से अपनी गति से।' },
-    ],
-  },
-  videosMore: {
-    title: 'और विद्यार्थियों के अनुभव',
-    items: [
-      { id: 'FLWCuByEXL4', title: 'बच्चे ने Harry Potter की कहानी याद से सुनाई', short: true },
-      { id: 'WCt_kzlmdj8', title: 'Student ने जंगल की एक साहसिक कहानी सुनाई', short: true },
-      { id: 'FyOm01mfBf0', title: 'Student ने Monster story book की कहानी सुनाई', short: true },
-      { id: '1pvc5yHgJGU', title: 'कोलकाता के student ने कहानी की किताब सुनाई', short: true },
-    ],
-  },
-  eeg: {
-    title: 'दिमाग़ का ध्यान, EEG पर Live',
-    id: 'noVPcufo8q0',
-    short: true,
-    videoTitle: 'EEG पर Live Brain Focus',
-    note: 'यह demo है, medical test नहीं।',
-  },
-  podcast: {
-    title: 'Podcast: दिमाग़ की छिपी क्षमता',
-    id: 'tOh0g5B0zqc',
-    short: false,
-    videoTitle: 'Podcast: दिमाग़ की छिपी क्षमता, मिथक और विज्ञान',
-  },
-  trainer: {
-    title: 'आपके Trainer',
-    photoAlt: 'Dr. Kapil Dev Sharma',
-    text: '15 साल प्रोफ़ेसर, PhD, 500+ workshops। 2014 से 10,000+ लोग उनके साथ सीख चुके हैं।',
   },
   offer: {
     title: 'Quantum Speed Reading',
@@ -146,6 +151,8 @@ export const qsr = {
   faq: {
     title: 'अक्सर पूछे जाने वाले सवाल',
     items: [
+      { q: 'Flip Reading क्या है?', a: 'पन्ने पलटते हुए देखना, मन में चित्र बनाना, और फिर अपने शब्दों में सुनाना। यह एक अभ्यास है, जो Live classes में सिखाया और कराया जाता है।' },
+      { q: '"2 घंटे में एक किताब" क्या वादा है?', a: 'यह हमारा लक्ष्य है, गारंटी नहीं। हर व्यक्ति का नतीजा उम्र, किताब और अभ्यास पर निर्भर है।' },
       { q: 'कौन जुड़ सकता है?', a: '8 साल से किसी भी उम्र का व्यक्ति। बच्चे, students, काम करने वाले लोग और बड़े-बुज़ुर्ग।' },
       { q: 'Classes कब होती हैं?', a: 'शनिवार और रविवार, सुबह 11 बजे, Zoom पर Live। तारीख़ें: 9, 10, 16, 17, 23, 24 और 30 जनवरी।' },
       { q: 'कोई class छूट जाए तो?', a: 'Recording देख सकते हैं।' },
@@ -156,7 +163,7 @@ export const qsr = {
       { q: 'EEG वाला वीडियो क्या है?', a: 'वह एक demo है, जिसमें EEG पर ध्यान (focus) का संकेत दिखता है। यह medical test नहीं है।' },
     ],
   },
-  final: { title: 'अपने पढ़ने का तरीक़ा बदलिए। 9 जनवरी से शुरू कीजिए।' },
+  final: { title: 'पन्ने पलटिए। पढ़िए। सुनाइए। 9 जनवरी से शुरू कीजिए।' },
   legal: { privacy: 'Privacy', refund: 'Refund policy', terms: 'Terms', copyright: '© Mind Ur Mind · Dr. Kapil Dev Sharma' },
   join: {
     title: '₹9,999 में जुड़ें',

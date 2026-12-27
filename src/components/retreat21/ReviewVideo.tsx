@@ -9,9 +9,9 @@ import { REVIEW_VIDEOS, type ReviewVideoKey } from '@/config/retreat21'
 // (privacy-friendly domain) loads only when the visitor taps it.
 // The thumbnail is YouTube's own mid-video frame (hq2), so no custom thumbnail text shows.
 // Shorts → vertical 9:16 box (max 300px, centered). Normal videos → 16:9.
-export function VideoEmbed({ id, short, label, playLabel, showLabel = true, thumb }: { id: string; short: boolean; label: string; playLabel: string; showLabel?: boolean; thumb?: string }): React.JSX.Element {
+export function VideoEmbed({ id, short, label, playLabel, showLabel = true, thumb, maxWidthClass = 'max-w-[300px]' }: { id: string; short: boolean; label: string; playLabel: string; showLabel?: boolean; thumb?: string; maxWidthClass?: string }): React.JSX.Element {
   const [playing, setPlaying] = useState(false)
-  const box = short ? 'mx-auto aspect-[9/16] w-full max-w-[300px]' : 'aspect-video w-full'
+  const box = short ? `mx-auto aspect-[9/16] w-full ${maxWidthClass}` : 'aspect-video w-full'
 
   if (playing) {
     return (

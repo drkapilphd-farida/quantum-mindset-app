@@ -1,34 +1,52 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Calendar, Check, MessageCircle } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Eye, ImageIcon, Layers, MessageCircle, Mic, Repeat, Sparkles } from 'lucide-react'
 import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { whatsappHref } from '@/config/retreat21'
-import { CLASS_HERO_PHOTO } from '@/content/fourDayClass'
 import { qsr, QSR_WA_MESSAGE, type QsrVideo } from '@/content/qsrPage'
 import { Faq } from '@/components/retreat21/Faq'
 import { VideoEmbed } from '@/components/retreat21/ReviewVideo'
-import { VideoRail } from '@/components/retreat21/VideoRail'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
+import { FlipBook } from './FlipBook'
 import { JoinBlock, QsrJoinProvider, QsrStickyBar } from './QsrJoin'
 
-// /programs/quantum-speed-reading: one offer (₹9,999), Hindi, the /4-day-class look
-// (deep blue + gold, same fonts). Order: hero → 3 student videos → recognition → 4 strengths →
-// the app → 7 classes → who it is for → more videos + EEG demo + podcast → trainer → offer → guarantee →
-// FAQ → closing button. Wording: src/content/qsrPage.ts.
+// /programs/quantum-speed-reading, redesigned: "wow" first screen, then trust, then join.
+// Order: hero (Harry Potter video + headline) → see for yourself → Flip Reading → daily practice →
+// pain → 30-day goal → app → trainer + EEG demo + podcast → 7 classes → offer → 2-class refund → FAQ → button.
+// The /4-day-class look (deep blue + gold, same fonts). Wording: src/content/qsrPage.ts.
 
-/** YouTube's own mid-video frame (hq2): no title text; the 16:9 box shows its middle, so the blurry bars are cropped away. */
+/** YouTube's own mid-video frame (hq2): no title text; the box crops it to the picture itself. */
 const thumb = (id: string): string => `https://i.ytimg.com/vi/${id}/hq2.jpg`
 
-function Videos({ items }: { items: ReadonlyArray<QsrVideo> }): React.JSX.Element {
+const ICONS = { eye: Eye, image: ImageIcon, mic: Mic, sparkles: Sparkles, layers: Layers, repeat: Repeat } as const
+type IconKey = keyof typeof ICONS
+
+function Icon({ name, className = 'h-6 w-6' }: { name: IconKey; className?: string }): React.JSX.Element {
+  const C = ICONS[name]
+  return <C className={className} aria-hidden="true" />
+}
+
+/** A video that fills its whole box (no white card, no empty bars), title in small text under it. */
+function Clip({ v, maxWidthClass, className = '' }: { v: QsrVideo; maxWidthClass?: string; className?: string }): React.JSX.Element {
   return (
-    <ul className="mx-auto mt-8 grid max-w-[1000px] grid-cols-1 gap-5 min-[560px]:grid-cols-2 lg:grid-cols-4">
-      {items.map((v) => (
-        <li key={v.id} className="rounded-3xl border border-white/10 bg-white p-3">
-          <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(v.id)} />
-          <p className="px-1 pb-1 pt-3 text-[14px] leading-snug text-r21-ink">{v.title}</p>
-        </li>
-      ))}
-    </ul>
+    <figure className={className}>
+      <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(v.id)} {...(maxWidthClass !== undefined ? { maxWidthClass } : {})} />
+      <figcaption className="mx-auto mt-3 max-w-[300px] text-center text-[14px] leading-snug text-r21-cream-dim">{v.title}</figcaption>
+    </figure>
+  )
+}
+
+/** A dark phone frame around one real app screen. */
+function Phone({ src, alt, caption }: { src: string; alt: string; caption: string }): React.JSX.Element {
+  return (
+    <figure data-phone className="mx-auto w-full max-w-[210px]">
+      <div className="rounded-[2.1rem] border border-white/15 bg-[#0B0D2A] p-[9px] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] ring-1 ring-r21-gold/30">
+        <div className="relative overflow-hidden rounded-[1.6rem] bg-white">
+          <Image src={src} alt={alt} width={540} height={960} sizes="210px" className="aspect-[9/16] w-full object-cover" />
+        </div>
+      </div>
+      <figcaption className="mt-3 text-center text-[14px] font-semibold text-r21-cream">{caption}</figcaption>
+    </figure>
   )
 }
 
@@ -58,33 +76,24 @@ export default function QsrPage(): React.JSX.Element {
         </header>
 
         <main id="qsr-main">
-          {/* 1. Hero */}
-          <section id="r21-hero" className="relative overflow-hidden bg-r21-night px-5 pb-10 pt-5 text-r21-cream sm:px-8 sm:pb-20 sm:pt-14">
+          {/* 1. Hero: the Harry Potter video, big, with the headline */}
+          <section id="r21-hero" className="relative overflow-hidden bg-r21-night px-5 pb-10 pt-5 text-r21-cream sm:px-8 sm:pb-20 sm:pt-12">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              <div className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 animate-r21-glow rounded-full bg-[radial-gradient(closest-side,rgba(232,163,61,0.22),transparent)]" />
-              <div className="absolute -right-40 top-24 h-[460px] w-[620px] animate-r21-glow rounded-full bg-[radial-gradient(closest-side,rgba(200,87,122,0.16),transparent)]" />
+              <div className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 animate-r21-glow rounded-full bg-[radial-gradient(closest-side,rgba(232,163,61,0.26),transparent)]" />
+              <div className="absolute -right-40 top-24 h-[460px] w-[620px] animate-r21-glow rounded-full bg-[radial-gradient(closest-side,rgba(200,87,122,0.18),transparent)]" />
             </div>
-            <div className="relative mx-auto grid max-w-[1120px] grid-cols-1 gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-14 lg:gap-y-6">
-              <p className="mx-auto inline-flex items-center gap-2 self-start rounded-full border border-r21-gold/50 bg-white/[0.07] px-4 py-1.5 text-[14.5px] font-semibold leading-snug sm:text-[15.5px] lg:col-start-1 lg:row-start-1 lg:mx-0 lg:self-end" data-hero-line>
-                <Calendar className="h-[17px] w-[17px] flex-none text-r21-gold" aria-hidden="true" />
-                <span>{qsr.hero.batch}</span>
-              </p>
-              <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-                <div aria-hidden="true" className="absolute -inset-2 rounded-[1.6rem] bg-gradient-to-br from-r21-gold/60 to-r21-rose/40 blur-sm" />
-                <Image
-                  src={CLASS_HERO_PHOTO}
-                  alt={qsr.hero.photoAlt}
-                  width={1600}
-                  height={1200}
-                  priority
-                  sizes="(min-width: 1024px) 520px, 92vw"
-                  className="relative aspect-[16/9] w-full rounded-[1.3rem] object-cover object-[40%_58%] shadow-xl lg:aspect-[4/3]"
-                  data-hero-photo
-                />
+            <div className="relative mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-14">
+              <div className="text-center lg:text-left">
+                <h1 className="r21-h text-[28px] text-r21-cream sm:text-[44px] lg:text-[52px]">{qsr.hero.h1}</h1>
               </div>
-              <div className="text-center lg:col-start-1 lg:row-start-2 lg:self-start lg:text-left">
-                <h1 className="r21-h text-[27px] text-r21-cream sm:text-[44px] lg:text-[48px]">{qsr.hero.h1}</h1>
-                <p className="r21-h mt-2 text-[18px] text-r21-gold sm:mt-4 sm:text-[24px]">{qsr.hero.ages}</p>
+              <div className="relative lg:col-start-2 lg:row-span-3 lg:row-start-1">
+                <div aria-hidden="true" className="absolute -inset-2 mx-auto max-w-[280px] rounded-[1.8rem] bg-gradient-to-br from-r21-gold/60 to-r21-rose/40 blur-md lg:max-w-[380px]" />
+                <div className="relative" data-hero-video>
+                  <VideoEmbed id={qsr.hero.video.id} short label={qsr.hero.video.title} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(qsr.hero.video.id)} maxWidthClass="max-w-[250px] lg:max-w-[370px]" />
+                </div>
+              </div>
+              <div className="text-center lg:text-left">
+                <p className="r21-h text-[16px] text-r21-gold sm:text-[22px]" data-hero-line>{qsr.hero.line}</p>
                 <div className="mt-4 sm:mt-6">
                   <JoinBlock location="hero" tone="dark" className="lg:items-start" />
                 </div>
@@ -92,168 +101,207 @@ export default function QsrPage(): React.JSX.Element {
             </div>
           </section>
 
-          {/* 2. Three student videos */}
-          <Section tone="night" labelledBy="qsr-videos">
-            <Reveal className="text-center">
-              <H2 id="qsr-videos">{qsr.videosFirst.title}</H2>
+          {/* 2. See for yourself */}
+          <Section tone="night" labelledBy="qsr-watch">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <H2 id="qsr-watch">{qsr.watch.title}</H2>
+              <p className="r21-body mt-3 text-r21-cream-dim">{qsr.watch.lead}</p>
             </Reveal>
-            <VideoRail videos={qsr.videosFirst.items.map((v) => ({ id: v.id, short: v.short, title: v.title, thumb: thumb(v.id) }))} playLabel={qsr.ui.play} />
+            <div className="mx-auto mt-8 max-w-[760px]">
+              <Clip v={qsr.watch.wide} />
+            </div>
+            <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+              {qsr.watch.items.map((v) => (
+                <li key={v.id} className="w-[62%] max-w-[260px] flex-none snap-center sm:w-[34%] lg:w-auto lg:max-w-none">
+                  <Clip v={v} maxWidthClass="max-w-[260px]" />
+                </li>
+              ))}
+            </ul>
+            <p className="r21-body mt-8 text-center font-semibold text-r21-gold">{qsr.watch.note}</p>
           </Section>
 
-          {/* 3. Recognition */}
-          <Section tone="ivory" labelledBy="qsr-pain">
-            <Reveal className="mx-auto max-w-3xl">
-              <H2 id="qsr-pain">{qsr.pain.title}</H2>
-              <ul className="mt-6 space-y-3">
-                {qsr.pain.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3 rounded-2xl border border-r21-night/10 bg-white p-4 shadow-sm">
-                    <span className="mt-[9px] h-2.5 w-2.5 flex-none rounded-full bg-r21-rose" aria-hidden="true" />
-                    <span className="r21-body font-medium">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="r21-h mt-8 rounded-2xl bg-r21-night px-6 py-5 text-center text-[19px] text-r21-cream sm:text-[22px]">{qsr.pain.note}</p>
+          {/* 3. Flip Reading */}
+          <Section tone="ivory" labelledBy="qsr-flip">
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Reveal>
+                <FlipBook />
+              </Reveal>
+              <Reveal>
+                <H2 id="qsr-flip" className="!text-[34px] sm:!text-[48px]">{qsr.flip.title}</H2>
+                <p className="r21-body mt-4 text-[18px]">{qsr.flip.lead}</p>
+                <ol className="mt-6 space-y-3">
+                  {qsr.flip.steps.map((st) => (
+                    <li key={st.n} className="flex items-start gap-4 rounded-2xl border border-r21-night/10 bg-white p-4 shadow-sm">
+                      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-r21-night text-r21-gold">
+                        <Icon name={st.icon as IconKey} />
+                      </span>
+                      <span>
+                        <span className="r21-h block text-[20px]">
+                          {st.n}. {st.title}
+                        </span>
+                        <span className="r21-body block text-[16px] text-r21-muted">{st.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="r21-body mt-4 text-[15px] text-r21-muted">{qsr.flip.note}</p>
+              </Reveal>
+            </div>
+            <Reveal className="mt-12">
+              <JoinBlock location="flip" />
             </Reveal>
           </Section>
 
-          {/* 4. Four strengths */}
-          <Section tone="sand" labelledBy="qsr-strengths">
-            <Reveal className="text-center">
-              <H2 id="qsr-strengths">{qsr.strengths.title}</H2>
+          {/* 4. Daily practice behind the "miracle" */}
+          <Section tone="sand" labelledBy="qsr-practice">
+            <Reveal className="mx-auto max-w-3xl text-center">
+              <H2 id="qsr-practice">{qsr.practice.title}</H2>
+              <p className="r21-body mt-3 text-r21-muted">{qsr.practice.lead}</p>
             </Reveal>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              {qsr.strengths.items.map((item, i) => (
-                <Reveal key={item.title} delayMs={(i % 2) * 90}>
-                  <article className="flex h-full flex-col rounded-3xl border border-r21-night/10 bg-white p-6 shadow-[0_10px_40px_-18px_rgba(27,31,74,0.25)] sm:p-7">
-                    <span className="text-[34px] leading-none" aria-hidden="true">{item.icon}</span>
-                    <h3 className="r21-h mt-3 text-[22px] sm:text-[24px]">{item.title}</h3>
-                    <p className="r21-body mt-3 text-r21-muted">{item.text}</p>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {qsr.practice.items.map((it, i) => (
+                <Reveal key={it.title} delayMs={i * 70}>
+                  <article className="h-full rounded-3xl border border-r21-night/10 bg-white p-6 shadow-sm">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-r21-gold/20 text-r21-night">
+                      <Icon name={it.icon as IconKey} />
+                    </span>
+                    <h3 className="r21-h mt-4 text-[20px]">{it.title}</h3>
+                    <p className="r21-body mt-2 text-[16px] text-r21-muted">{it.text}</p>
                   </article>
                 </Reveal>
               ))}
             </div>
-            <Reveal className="mt-10">
-              <JoinBlock location="strengths" />
-            </Reveal>
           </Section>
 
-          {/* 5. The app */}
-          <Section tone="ivory" labelledBy="qsr-app">
+          {/* 5. Pain → 30-day goal */}
+          <Section tone="ivory" labelledBy="qsr-journey">
+            <Reveal className="text-center">
+              <H2 id="qsr-journey">{qsr.journey.title}</H2>
+            </Reveal>
+            <div className="mx-auto mt-10 max-w-4xl space-y-4">
+              <div className="hidden grid-cols-[1fr_auto_1fr] gap-4 px-2 text-[14px] font-semibold text-r21-muted md:grid">
+                <span>{qsr.journey.from}</span>
+                <span aria-hidden="true" />
+                <span>{qsr.journey.to}</span>
+              </div>
+              {qsr.journey.rows.map((r, i) => (
+                <Reveal key={r.pain} delayMs={i * 70}>
+                  <div className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr]">
+                    <p className="r21-body flex items-center rounded-2xl border border-r21-night/10 bg-white p-4 font-medium shadow-sm">
+                      <span className="mr-3 h-2.5 w-2.5 flex-none rounded-full bg-r21-rose" aria-hidden="true" />
+                      {r.pain}
+                    </p>
+                    <span className="flex items-center justify-center text-r21-gold" aria-hidden="true">
+                      <ArrowRight className="h-6 w-6 rotate-90 md:rotate-0" />
+                    </span>
+                    <p className="r21-body flex items-center rounded-2xl bg-r21-night p-4 font-medium text-r21-cream">
+                      <Check className="mr-3 h-5 w-5 flex-none text-r21-gold" strokeWidth={3} aria-hidden="true" />
+                      {r.goal}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+              <p className="r21-body pt-2 text-center text-[15px] text-r21-muted">{qsr.journey.note}</p>
+            </div>
+          </Section>
+
+          {/* 6. App: phone frames, Day 1 → Day 30 */}
+          <Section tone="night" labelledBy="qsr-app">
             <Reveal className="mx-auto max-w-3xl text-center">
               <H2 id="qsr-app">{qsr.app.title}</H2>
-              <p className="r21-body mt-3 text-[18px] font-semibold">{qsr.app.lead}</p>
             </Reveal>
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {qsr.app.steps.map((s, i) => (
-                <Reveal key={s.title} delayMs={i * 70}>
-                  <li className="relative h-full list-none rounded-3xl border border-r21-night/10 bg-white p-5 shadow-sm">
-                    <span className="inline-flex rounded-full bg-r21-gold/20 px-3 py-1 text-[14px] font-bold text-r21-night">{s.n}</span>
-                    <h3 className="r21-h mt-3 text-[21px]">{s.title}</h3>
-                    <p className="r21-body mt-2 text-[16px] text-r21-muted">{s.text}</p>
+            <ol className="relative mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-4">
+              <span aria-hidden="true" className="absolute left-[12%] right-[12%] top-[22px] hidden h-[2px] bg-gradient-to-r from-r21-gold/20 via-r21-gold to-r21-gold/20 sm:block" />
+              {qsr.app.steps.map((st, i) => (
+                <Reveal key={st.title} delayMs={i * 80}>
+                  <li className="relative list-none text-center">
+                    <span className="relative mx-auto flex h-11 min-w-[44px] items-center justify-center rounded-full bg-r21-gold px-3 text-[14px] font-bold text-r21-deep">{st.n}</span>
+                    <h3 className="r21-h mt-3 text-[19px]">{st.title}</h3>
+                    <p className="r21-body mt-1 text-[15px] text-r21-cream-dim">{st.text}</p>
                   </li>
                 </Reveal>
               ))}
             </ol>
-            <Reveal className="mt-12">
+            <Reveal className="mt-14">
               <h3 className="r21-h text-center text-[21px] sm:text-[24px]">{qsr.app.screensTitle}</h3>
-              <ul className="-mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0">
+              <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0">
                 {qsr.app.screens.map((s) => (
-                  <li key={s.src} className="w-[52%] max-w-[240px] flex-none snap-center sm:w-[30%] lg:w-auto lg:max-w-none">
-                    <figure className="overflow-hidden rounded-2xl border border-r21-night/10 bg-white shadow-sm">
-                      <Image src={s.src} alt={s.alt} width={540} height={960} sizes="(min-width: 1024px) 200px, 52vw" className="aspect-[9/16] w-full object-cover" />
-                      <figcaption className="px-3 py-2 text-center text-[14px] font-semibold">{s.caption}</figcaption>
-                    </figure>
+                  <li key={s.src} className="w-[56%] max-w-[220px] flex-none snap-center sm:w-[30%] lg:w-auto lg:max-w-none">
+                    <Phone {...s} />
                   </li>
                 ))}
               </ul>
             </Reveal>
-          </Section>
-
-          {/* 6. Timeline of the 7 classes */}
-          <Section tone="sand" labelledBy="qsr-classes">
-            <Reveal className="text-center">
-              <H2 id="qsr-classes">{qsr.classes.title}</H2>
-              <p className="r21-body mt-3 text-r21-muted">{qsr.classes.note}</p>
-            </Reveal>
-            <ol className="relative mx-auto mt-10 max-w-3xl space-y-4 border-l-2 border-r21-gold/60 pl-6 sm:pl-8">
-              {qsr.classes.items.map((c, i) => (
-                <Reveal key={c.date} delayMs={(i % 3) * 60}>
-                  <li className="relative list-none rounded-2xl border border-r21-night/10 bg-white p-4 shadow-sm sm:p-5">
-                    <span aria-hidden="true" className="absolute -left-[34px] top-5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-r21-gold ring-4 ring-r21-sand sm:-left-[42px]" />
-                    <p className="text-[14.5px] font-semibold text-r21-muted">
-                      क्लास {i + 1} · {c.date}, {c.day} · सुबह 11 बजे
-                    </p>
-                    <h3 className="r21-h mt-1 text-[20px] sm:text-[22px]">{c.title}</h3>
-                    <p className="r21-body mt-1 text-[16px]">{c.text}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
-            <Reveal className="mt-10">
-              <JoinBlock location="classes" />
+            <Reveal className="mt-12">
+              <JoinBlock location="app" tone="dark" />
             </Reveal>
           </Section>
 
-          {/* 7. Who it is for */}
-          <Section tone="ivory" labelledBy="qsr-who">
-            <Reveal className="text-center">
-              <H2 id="qsr-who">{qsr.who.title}</H2>
-            </Reveal>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              {qsr.who.items.map((item, i) => (
-                <Reveal key={item.title} delayMs={(i % 2) * 90}>
-                  <article className="flex h-full items-start gap-4 rounded-3xl border border-r21-night/10 bg-white p-6 shadow-sm">
-                    <span className="text-[34px] leading-none" aria-hidden="true">{item.icon}</span>
-                    <div>
-                      <h3 className="r21-h text-[21px]">{item.title}</h3>
-                      <p className="r21-body mt-2 text-r21-muted">{item.text}</p>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </Section>
-
-          {/* 8. More videos, EEG demo, podcast */}
-          <Section tone="night" labelledBy="qsr-more">
-            <Reveal className="text-center">
-              <H2 id="qsr-more">{qsr.videosMore.title}</H2>
-            </Reveal>
-            <Videos items={qsr.videosMore.items} />
-
-            <Reveal className="mx-auto mt-14 max-w-3xl">
-              <h3 className="r21-h text-center text-[24px] sm:text-[30px]">{qsr.eeg.title}</h3>
-              <div className="mt-6 rounded-3xl border border-white/10 bg-white p-3">
-                <VideoEmbed id={qsr.eeg.id} short={qsr.eeg.short} label={qsr.eeg.videoTitle} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(qsr.eeg.id)} />
-              </div>
-              <p className="r21-body mt-4 text-center font-semibold text-r21-gold">{qsr.eeg.note}</p>
-            </Reveal>
-
-            <Reveal className="mx-auto mt-14 max-w-3xl">
-              <h3 className="r21-h text-center text-[24px] sm:text-[30px]">{qsr.podcast.title}</h3>
-              <div className="mt-6 rounded-3xl border border-white/10 bg-white p-3">
-                <VideoEmbed id={qsr.podcast.id} short={qsr.podcast.short} label={qsr.podcast.videoTitle} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(qsr.podcast.id)} />
-              </div>
-            </Reveal>
-          </Section>
-
-          {/* 9. Trainer → offer → guarantee → FAQ → button */}
+          {/* 7. Trainer, EEG demo, podcast */}
           <Section tone="sand" labelledBy="qsr-trainer">
             <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] lg:gap-16">
               <Reveal>
-                <div className="relative mx-auto w-full max-w-[460px]">
+                <div className="relative mx-auto w-full max-w-[420px]">
                   <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-r21-gold/60 to-r21-rose/40 blur-sm" />
-                  <Image src="/dr-kapil-real.jpg" alt={qsr.trainer.photoAlt} width={1374} height={1145} sizes="(min-width: 768px) 460px, 90vw" className="relative aspect-[1374/1145] w-full rounded-[1.6rem] object-cover shadow-xl" />
+                  <Image src="/dr-kapil-real.jpg" alt={qsr.trainer.photoAlt} width={1374} height={1145} sizes="(min-width: 768px) 420px, 90vw" className="relative aspect-[1374/1145] w-full rounded-[1.6rem] object-cover shadow-xl" />
                 </div>
               </Reveal>
               <Reveal>
                 <H2 id="qsr-trainer">{qsr.trainer.title}</H2>
-                <p className="r21-body mt-5">{qsr.trainer.text}</p>
+                <p className="r21-h mt-3 text-[24px] text-r21-night">{qsr.trainer.name}</p>
+                <ul className="mt-5 flex flex-wrap gap-3">
+                  {qsr.trainer.points.map((p) => (
+                    <li key={p} className="rounded-full bg-r21-night px-5 py-2.5 text-[17px] font-semibold text-r21-cream">
+                      {p}
+                    </li>
+                  ))}
+                </ul>
               </Reveal>
             </div>
           </Section>
 
-          <Section id="enrol" tone="ivory" labelledBy="qsr-offer">
+          <Section tone="night" labelledBy="qsr-eeg">
+            <div className="grid items-start gap-12 md:grid-cols-2">
+              <Reveal>
+                <h2 id="qsr-eeg" className="r21-h text-center text-[24px] sm:text-[30px]">{qsr.eeg.title}</h2>
+                <div className="mt-6">
+                  <Clip v={{ id: qsr.eeg.id, title: qsr.eeg.videoTitle, short: qsr.eeg.short }} maxWidthClass="max-w-[280px]" />
+                </div>
+                <p className="r21-body mt-3 text-center font-semibold text-r21-gold">{qsr.eeg.note}</p>
+              </Reveal>
+              <Reveal>
+                <h2 className="r21-h text-center text-[24px] sm:text-[30px]">{qsr.podcast.title}</h2>
+                <div className="mt-6">
+                  <Clip v={{ id: qsr.podcast.id, title: qsr.podcast.videoTitle, short: qsr.podcast.short }} />
+                </div>
+              </Reveal>
+            </div>
+          </Section>
+
+          {/* 8. 7 classes, small and collapsible */}
+          <Section tone="ivory" labelledBy="qsr-classes">
+            <Reveal className="text-center">
+              <H2 id="qsr-classes">{qsr.classes.title}</H2>
+              <p className="r21-body mt-3 text-r21-muted">{qsr.classes.note}</p>
+            </Reveal>
+            <Reveal className="mx-auto mt-8 max-w-[780px] space-y-2.5">
+              {qsr.classes.items.map((c, i) => (
+                <details key={c.date} className="group rounded-2xl border border-r21-night/10 bg-white shadow-sm open:shadow-md" data-class-row>
+                  <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
+                    <span>
+                      <span className="text-r21-muted">क्लास {i + 1} · {c.date}, {c.day}</span>
+                      <span className="block r21-h text-[18px]">{c.title}</span>
+                    </span>
+                    <ChevronDown className="h-5 w-5 flex-none transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="r21-body px-4 pb-4 text-[16px] text-r21-muted">{c.text} · सुबह 11 बजे</p>
+                </details>
+              ))}
+            </Reveal>
+          </Section>
+
+          {/* 9. Offer → refund → FAQ → button */}
+          <Section id="enrol" tone="sand" labelledBy="qsr-offer">
             <Reveal className="mx-auto max-w-xl">
               <div className="rounded-3xl border-2 border-r21-gold/60 bg-white p-6 text-center shadow-[0_10px_40px_-18px_rgba(27,31,74,0.25)] sm:p-8">
                 <h2 id="qsr-offer" className="r21-h text-[26px] sm:text-[32px]">{qsr.offer.title}</h2>
@@ -275,7 +323,7 @@ export default function QsrPage(): React.JSX.Element {
             </Reveal>
           </Section>
 
-          <Section id="guarantee" tone="sand" labelledBy="qsr-guarantee" className="text-center">
+          <Section id="guarantee" tone="ivory" labelledBy="qsr-guarantee" className="text-center">
             <Reveal className="mx-auto max-w-2xl">
               <H2 id="qsr-guarantee">{qsr.guarantee.title}</H2>
               <p className="r21-body mt-4 text-[18px] font-medium">{qsr.guarantee.text}</p>
@@ -286,7 +334,7 @@ export default function QsrPage(): React.JSX.Element {
             </Reveal>
           </Section>
 
-          <Section tone="ivory" labelledBy="qsr-faq">
+          <Section tone="sand" labelledBy="qsr-faq">
             <Reveal className="text-center">
               <H2 id="qsr-faq">{qsr.faq.title}</H2>
             </Reveal>
