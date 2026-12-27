@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { SHARP_BRAIN_PRICES, sharpBrainEnrolment, waLink } from "@/config/site.config";
+import { sharpBrainEnrolment, waLink } from "@/config/site.config";
 import type { PlanType } from "@/features/sharp-brain-plans/rules";
 import { trackGaEvent } from "@/lib/analytics/ga4";
 import { trackInitiateCheckout } from "@/lib/analytics/conversions";
@@ -177,7 +177,7 @@ export function BatchCheckout({
 
   if (!selfPaced && (snapshot === null || batch === null)) return <div className="h-[168px]" aria-busy="true" />;
   const date = batch !== null ? istDayMonth(batch.startsAtMs, lang) : "";
-  const amountInr = selfPaced ? SHARP_BRAIN_PRICES.selfPacedInr : (batch?.amountInr ?? sharpBrainEnrolment.regularInr);
+  const amountInr = batch?.amountInr ?? sharpBrainEnrolment.regularInr;
 
   async function pay(selected: PricedBatch | null): Promise<void> {
     setPending(true);

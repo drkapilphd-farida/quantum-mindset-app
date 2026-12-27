@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button'
 import { recordManualEnrolment } from '../actions'
 import { PAYMENT_MODE_LABEL, PAYMENT_MODES, type PaymentMode } from '../rules'
 import { SHARP_BRAIN_PRICES } from '@/config/site.config'
-import type { PlanType } from '@/features/sharp-brain-plans/rules'
+import { LEGACY_SELF_PACED_AMOUNT_INR, type PlanType } from '@/features/sharp-brain-plans/rules'
 
-const PLAN_LABEL: Record<PlanType, string> = { live: `Live batch · ₹${SHARP_BRAIN_PRICES.liveInr.toLocaleString('en-IN')}`, self_paced: `Self-paced · ₹${SHARP_BRAIN_PRICES.selfPacedInr.toLocaleString('en-IN')}` }
+const PLAN_LABEL: Record<PlanType, string> = { live: `Live batch · ₹${SHARP_BRAIN_PRICES.liveInr.toLocaleString('en-IN')}`, self_paced: `Self-paced (old plan) · ₹${LEGACY_SELF_PACED_AMOUNT_INR.toLocaleString('en-IN')}` }
 
 const field = 'min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground'
 
@@ -54,7 +54,7 @@ export function ManualEnrolmentForm({ batches, defaultBatch, today }: { batches:
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Amount (₹) *
-        <input inputMode="numeric" required value={form.amount} onChange={set('amount')} placeholder={plan === 'live' ? String(SHARP_BRAIN_PRICES.liveInr) : String(SHARP_BRAIN_PRICES.selfPacedInr)} className={field} data-manual-amount="true" />
+        <input inputMode="numeric" required value={form.amount} onChange={set('amount')} placeholder={plan === 'live' ? String(SHARP_BRAIN_PRICES.liveInr) : String(LEGACY_SELF_PACED_AMOUNT_INR)} className={field} data-manual-amount="true" />
       </label>
       <fieldset className="flex flex-col gap-1 text-sm font-medium">
         <legend className="mb-1">Payment mode *</legend>

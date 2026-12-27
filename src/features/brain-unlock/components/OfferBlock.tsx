@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import VideoReviewGrid from "@/components/VideoReviewGrid";
 import {
-  qsrGuarantee,
   SHARP_BRAIN_PRICES,
   SITE_CONFIG_WHATSAPP_NUMBER,
   waLink,
@@ -19,7 +18,7 @@ import type { BuCopy } from "../copy";
 import { reportChatText, type ReportFacts } from "../messages";
 import type { BuSettings } from "../settings";
 import { trackBu, type TrackContext } from "../tracking";
-import { primaryBtn, secondaryBtn } from "./ui";
+import { primaryBtn } from "./ui";
 
 // The offer, on the SAME page right after the report: real reviews (privacy-
 // enhanced embeds, IDs from admin), the real-numbers strip, both plans side
@@ -62,7 +61,8 @@ export function OfferBlock({
   track: TrackContext;
   initialPlan: "self" | "live" | null;
 }): React.JSX.Element {
-  const [chosen, setChosen] = useState<"self" | "live" | null>(initialPlan);
+  // One plan only (Dec 2026): an old ?plan=self link opens the same live-batch checkout.
+  const [chosen, setChosen] = useState<"live" | null>(initialPlan === null ? null : "live");
   const reviews = [
     settings.reviewVideoIds.parent,
     settings.reviewVideoIds.student,
@@ -85,38 +85,26 @@ export function OfferBlock({
       : lang === "hi"
         ? "नमस्ते Dr. Kapil, मुझे Quantum Speed Reading के बारे में जानना है।"
         : "Hi Dr. Kapil, I want to know about Quantum Speed Reading.";
-  const choose = (plan: "self" | "live"): void => {
+  const choose = (plan: "live"): void => {
     setChosen(plan);
     trackBu("plan_clicked", track, { plan });
   };
 
-  const planCard = (plan: "self" | "live"): React.JSX.Element => {
-    const live = plan === "live";
+  const planCard = (plan: "live"): React.JSX.Element => {
     return (
       <article
-        className={`flex flex-col rounded-3xl border-2 p-5 ${live ? "border-[#16a34a] bg-[#16a34a]/5" : "border-border bg-card"}`}
+        className="flex flex-col rounded-3xl border-2 border-[#16a34a] bg-[#16a34a]/5 p-5"
         data-bu-plan={plan}
       >
-        {live && (
-          <span className="self-start rounded-full bg-[#15803d] px-3 py-1 text-xs font-bold text-white uppercase">
-            {c.offer.recommended}
-          </span>
-        )}
-        <h3 className="mt-2 text-xl text-foreground">
-          {live ? c.offer.liveName : c.offer.selfName}
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          {live ? c.offer.liveSub : c.offer.selfSub}
-        </p>
+        <h3 className="mt-2 text-xl text-foreground">{c.offer.liveName}</h3>
+        <p className="text-sm text-muted-foreground">{c.offer.liveSub}</p>
         <p className="mt-3 font-heading text-[2rem] leading-none text-foreground tabular-nums">
-          {inr(
-            live ? SHARP_BRAIN_PRICES.liveInr : SHARP_BRAIN_PRICES.selfPacedInr,
-          )}{" "}
+          {inr(SHARP_BRAIN_PRICES.liveInr)}{" "}
           <span className="text-sm font-medium text-muted-foreground">
             · {c.offer.oneTime}
           </span>
         </p>
-        {live && batchDate !== null && (
+        {batchDate !== null && (
           <p
             className="mt-2 text-sm font-semibold text-foreground"
             data-bu-batch
@@ -131,17 +119,17 @@ export function OfferBlock({
               tone="app"
               hidePicker
               hideRegularPrice
-              plan={live ? "live" : "self_paced"}
-              buttonLabel={live ? c.offer.liveCta : c.offer.selfCta}
+              plan="live"
+              buttonLabel={c.offer.liveCta}
             />
           ) : (
             <button
               type="button"
-              className={live ? primaryBtn : secondaryBtn}
+              className={primaryBtn}
               onClick={() => choose(plan)}
               data-bu-choose={plan}
             >
-              {live ? c.offer.liveCta : c.offer.selfCta}
+              {c.offer.liveCta}
             </button>
           )}
         </div>
@@ -186,12 +174,11 @@ export function OfferBlock({
 
       <div className="flex flex-col gap-3">
         <h2 className="text-2xl text-foreground">{c.offer.plansTitle}</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {planCard("self")}
-          {planCard("live")}
-        </div>
+        <div className="grid grid-cols-1 gap-4">{planCard("live")}</div>
         <p className="text-sm text-muted-foreground" data-bu-guarantee>
-          {qsrGuarantee[lang].short}{" "}
+          {lang === "hi"
+            ? "पहली 2 Live classes में शामिल होइए। ठीक न लगे तो तीसरी class से पहले WhatsApp कर दीजिए: पूरे पैसे वापस।"
+            : "Join the first 2 live classes. If it isn’t right for you, WhatsApp us before the 3rd class for a full refund."}{" "}
           <Link
             href="/programs/quantum-speed-reading#guarantee"
             className="font-semibold text-foreground underline underline-offset-2"

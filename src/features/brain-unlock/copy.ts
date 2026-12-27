@@ -164,12 +164,9 @@ export type BuCopy = {
     stripTitle: string;
     plansTitle: string;
     recommended: string;
-    selfName: string;
-    selfSub: string;
     liveName: string;
     liveSub: string;
     oneTime: string;
-    selfCta: string;
     liveCta: string;
     whatsapp: string;
     batch: (date: string, seats: number | null) => string;
@@ -408,12 +405,9 @@ const en: BuCopy = {
     stripTitle: "Real students’ reading speed, before → after:",
     plansTitle: "Choose your Quantum Speed Reading plan",
     recommended: "Recommended",
-    selfName: "Self-paced",
-    selfSub: "All 7 classes recorded · 30 days of app practice",
     liveName: "Live batch",
     liveSub: "7 live classes with Dr. Kapil · 30 days of app practice",
     oneTime: "one-time",
-    selfCta: "Start Self-paced ₹2,999",
     liveCta: "Join the Live Batch",
     whatsapp: "Talk on WhatsApp",
     batch: (date, seats) =>
@@ -685,12 +679,9 @@ const hi: BuCopy = {
     stripTitle: "असली students की reading speed, पहले → बाद में:",
     plansTitle: "अपना Quantum Speed Reading plan चुनिए",
     recommended: "Recommended",
-    selfName: "Self-paced",
-    selfSub: "सभी 7 classes recorded · 30 दिन app practice",
     liveName: "Live batch",
     liveSub: "Dr. Kapil के साथ 7 live classes · 30 दिन app practice",
     oneTime: "एक बार",
-    selfCta: "Self-paced शुरू करें ₹2,999",
     liveCta: "Live Batch join करें",
     whatsapp: "WhatsApp पर बात करें",
     batch: (date, seats) =>

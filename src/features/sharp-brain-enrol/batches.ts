@@ -10,6 +10,8 @@ export type OfferKind = 'earlybird' | 'regular' | 'test1000'
 
 export type BatchConfig = {
   batchStartDays: readonly number[]
+  /** Exact start dates ("YYYY-MM-DD", IST). When set, these are the batches — batchStartDays is not used. Enrolment stays open through the batch's second day (the guarantee covers the first 2 live classes). */
+  fixedStarts?: readonly string[]
   earlyBirdEndsDaysBefore: number
   regularInr: number
   earlyBirdInr: number
@@ -52,20 +54,30 @@ export function isoDate(year: number, month0: number, day: number): string {
   return `${String(year).padStart(4, '0')}-${String(month0 + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 }
 
-function makeBatch(year: number, month0: number, day: number, earlyBirdEndsDaysBefore: number): Batch {
+function makeBatch(year: number, month0: number, day: number, earlyBirdEndsDaysBefore: number, openDays = 1): Batch {
   const startsAtMs = istMidnight(year, month0, day)
   const normalised = istDate(startsAtMs)
   return {
     start: isoDate(normalised.year, normalised.month0, normalised.day),
     startsAtMs,
-    enrolmentClosesAtMs: startsAtMs + DAY_MS,
+    enrolmentClosesAtMs: startsAtMs + openDays * DAY_MS,
     // The deadline day ends at the next midnight: start − N days + 1 day.
     earlyBirdEndsAtMs: istMidnight(year, month0, day - earlyBirdEndsDaysBefore + 1),
   }
 }
 
 /** The next `count` batches still open for enrolment at `now`, soonest first. */
-export function upcomingBatches(now: number, config: Pick<BatchConfig, 'batchStartDays' | 'earlyBirdEndsDaysBefore'>, count = 2): Batch[] {
+export function upcomingBatches(now: number, config: Pick<BatchConfig, 'batchStartDays' | 'earlyBirdEndsDaysBefore' | 'fixedStarts'>, count = 2): Batch[] {
+  if (config.fixedStarts !== undefined && config.fixedStarts.length > 0) {
+    return [...config.fixedStarts]
+      .sort()
+      .flatMap((iso) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
+        return m === null ? [] : [makeBatch(Number(m[1]), Number(m[2]) - 1, Number(m[3]), config.earlyBirdEndsDaysBefore, 2)]
+      })
+      .filter((b) => now < b.enrolmentClosesAtMs)
+      .slice(0, count)
+  }
   const days = [...new Set(config.batchStartDays)].filter((d) => Number.isInteger(d) && d >= 1 && d <= 28).sort((a, b) => a - b)
   if (days.length === 0) return []
   const today = istDate(now)

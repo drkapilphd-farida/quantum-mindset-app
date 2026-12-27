@@ -1,8 +1,10 @@
-import { SHARP_BRAIN_PRICES } from '@/config/site.config'
 
 // Quantum Speed Reading's two plans — pure rules shared by the webhook, checkout,
 // admin and learner pages. Access is the same for both (one shared check,
 // getIsPaidUser); the plan only decides what the learner sees.
+
+/** The retired self-paced price (not sold since Dec 2026). Used ONLY to recognise old payments of exactly this amount as self-paced. */
+export const LEGACY_SELF_PACED_AMOUNT_INR = 2999
 
 export const PLAN_TYPES = ['live', 'self_paced'] as const
 export type PlanType = (typeof PLAN_TYPES)[number]
@@ -22,7 +24,7 @@ export const UPGRADE_WINDOW_DAYS = 7
  */
 export function planForPayment(amountPaise: number, notesPlan: unknown): PlanType {
   if (isPlanType(notesPlan)) return notesPlan
-  return amountPaise === SHARP_BRAIN_PRICES.selfPacedInr * 100 ? 'self_paced' : 'live'
+  return amountPaise === LEGACY_SELF_PACED_AMOUNT_INR * 100 ? 'self_paced' : 'live'
 }
 
 export type PlanPaymentRow = { plan_type: string | null; created_at: string; paid_on: string | null; refunded_at: string | null }

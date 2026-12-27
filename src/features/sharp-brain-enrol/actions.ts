@@ -1,8 +1,6 @@
 'use server'
 
 import { z } from 'zod'
-import { SHARP_BRAIN_PRICES, sharpBrainEnrolment } from '@/config/site.config'
-import { LINKS } from '@/data/links'
 import { PLAN_TYPES } from '@/features/sharp-brain-plans/rules'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 import { logger } from '@/lib/logger'
@@ -83,12 +81,9 @@ export async function startSharpBrainCheckout(input: unknown): Promise<CheckoutR
     testOfferExpiresAtMs: chargeable ? (offer?.expiresAtMs ?? null) : null,
   })
 
-  if (!hasPaymentLinksApi()) {
-    // Fixed links from site.config until the API keys are set. They cannot
-    // carry the batch; the team confirms it with the buyer.
-    const url = price.offer === 'regular' ? sharpBrainEnrolment.fallbackLinks.regular : sharpBrainEnrolment.fallbackLinks.discounted
-    return url === null ? { ok: false, reason: 'unavailable' } : { ok: true, url }
-  }
+  // The one offer is ₹9,999 and only the server-made link can charge it (it carries the
+  // batch). The old fixed ₹8,999 link is never offered; without the API the page says "unavailable".
+  if (!hasPaymentLinksApi()) return { ok: false, reason: 'unavailable' }
 
   const expireAtMs = price.endsAtMs ?? batch.enrolmentClosesAtMs
   const link = await createPaymentLink(
@@ -117,23 +112,7 @@ export async function startSharpBrainCheckout(input: unknown): Promise<CheckoutR
   return { ok: true, url: link.url }
 }
 
-/** ₹2,999, decided here. Without the Payment Links API, the website's fixed ₹2,999 link (the webhook knows it). */
-async function startSelfPacedCheckout(email: string, name: string | undefined, attribution: Record<string, string>): Promise<CheckoutResult> {
-  if (!hasPaymentLinksApi()) return { ok: true, url: LINKS.rzpSharpBrainSelfPaced2999 }
-  const link = await createPaymentLink(
-    {
-      amountInr: SHARP_BRAIN_PRICES.selfPacedInr,
-      description: 'Quantum Speed Reading 30-Day Program — Self-paced',
-      notes: { program: PROGRAM_NOTE, plan: 'self_paced', ...attribution },
-      expireAtMs: Date.now() + 24 * 60 * 60_000,
-      customerEmail: email,
-      ...(name !== undefined ? { customerName: name } : {}),
-    },
-    Date.now(),
-  )
-  if (!link.ok) {
-    logger.error('startSharpBrainCheckout: self-paced payment link not created', { status: link.status })
-    return { ok: false, reason: 'unavailable' }
-  }
-  return { ok: true, url: link.url }
+/** Self-paced is no longer sold (Dec 2026): old buyers keep their access (webhook + rules unchanged), new checkouts are refused. */
+async function startSelfPacedCheckout(_email: string, _name: string | undefined, _attribution: Record<string, string>): Promise<CheckoutResult> {
+  return { ok: false, reason: 'unavailable' }
 }

@@ -288,7 +288,6 @@ export async function saveBrainUnlockLead(input: unknown): Promise<SavedLead> {
     const leadId = randomUUID();
     const links = {
       report: withUtm(report, utm, { view: "offer" }),
-      selfPaced: withUtm(report, utm, { view: "offer", plan: "self" }),
       live: withUtm(report, utm, { view: "offer", plan: "live" }),
       retake: withUtm(
         report,
