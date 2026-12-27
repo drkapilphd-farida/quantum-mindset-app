@@ -61,11 +61,13 @@ export function ClassHero({ c, lang, h1, batchInitial, ctaHref, ctaNote, ctaNewT
   )
 }
 
-export function PainSection({ c }: Pick<Props, 'c'>): React.JSX.Element {
+/** `heading` (home page): a question above the 2 AM line, which then reads as the opening of the story. */
+export function PainSection({ c, heading }: Pick<Props, 'c'> & { heading?: string }): React.JSX.Element {
   return (
     <Section tone="ivory" labelledBy="c4-pain">
       <Reveal className="mx-auto max-w-3xl">
-        <H2 id="c4-pain">{c.pain.title}</H2>
+        {heading !== undefined && <H2 id="c4-pain">{heading}</H2>}
+        {heading !== undefined ? <p className="r21-h mt-4 text-[21px] leading-snug sm:text-[25px]">{c.pain.title}</p> : <H2 id="c4-pain">{c.pain.title}</H2>}
         <p className="r21-body mt-4 text-r21-muted">{c.pain.lead}</p>
         <ul className="mt-6 space-y-3">
           {c.pain.items.map((item) => (
@@ -138,7 +140,7 @@ export function AboutSection({ c }: Pick<Props, 'c'>): React.JSX.Element {
   )
 }
 
-export function FaqSection({ c }: Pick<Props, 'c'>): React.JSX.Element {
+export function FaqSection({ c, children }: Pick<Props, 'c'> & { children?: React.ReactNode }): React.JSX.Element {
   return (
     <Section tone="sand" labelledBy="c4-faq">
       <Reveal className="mb-8 text-center">
@@ -147,6 +149,7 @@ export function FaqSection({ c }: Pick<Props, 'c'>): React.JSX.Element {
       <Reveal>
         <Faq items={c.faq.items.map((i) => ({ ...i }))} />
       </Reveal>
+      {children}
     </Section>
   )
 }

@@ -4,6 +4,7 @@ import { prebuiltCopyRedirect, prebuiltRewritePath } from '@/config/prebuiltLang
 import { updateSession } from '@/lib/supabase/middleware'
 import { APP_DOMAIN_HEADER, resolveAppDomain, isAppSubdomain, type AppDomain } from '@/lib/domains/appDomain'
 import { SITE_URL } from '@/lib/seo/siteUrl'
+import { apexToWwwTarget } from '@/lib/seo/wwwRedirect'
 import { ACTIVE_SESSION_COOKIE, ACTIVE_SESSION_COOKIE_MAX_AGE_SECONDS, resolveActiveSession } from '@/lib/activeSessions/activeSessionGate'
 import { DEVICE_CHECK_COOKIE, DEVICE_CHECK_INTERVAL_MS, deviceCheckIsFresh, makeDeviceCheckStamp } from '@/lib/activeSessions/deviceCheckStamp'
 
@@ -72,6 +73,10 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
   // already uses, for the same reason.
   const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
   const appDomain = resolveAppDomain(host)
+
+  // The bare domain (no www) is the same site twice for Google: send it to www with a permanent redirect.
+  const wwwTarget = apexToWwwTarget(host, pathname, request.nextUrl.search)
+  if (wwwTarget !== null) return NextResponse.redirect(wwwTarget, 301)
 
   // Website-only campaign pages: on app.mindurmind.org.in, send them to the
   // same address on www (query string — ?lang, utm_* — kept).

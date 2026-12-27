@@ -7,7 +7,7 @@ import HomePageContent from '@/components/home/HomePageContent'
 // prompt (all cities + online, no hotel). Keywords unchanged.
 // Phase 4.3: `/` is the English homepage (English by default); Hindi is /hi.
 const homeTitle = 'From Overthinking to Calm: 4 Live Nights | Dr. Kapil'
-const homeDescription = '4 live nights on Zoom with Dr. Kapil Dev Sharma. Pay As You Wish.'
+const homeDescription = 'A 4-night live Zoom workshop with Dr. Kapil Dev Sharma, 8–10 PM: calm your overthinking, reconnect in relationships, experience Telepathy. Pay As You Wish.'
 
 export const metadata: Metadata = {
   ...withLanguageAlternates(buildPageMetadata({

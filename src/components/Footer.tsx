@@ -20,7 +20,7 @@ export default function Footer(): React.JSX.Element {
   const gbp: string = LINKS.googleBusinessProfile;
 
   return (
-    <footer className="px-4 pb-40 pt-16 sm:px-8 sm:pb-24">
+    <footer id="site-footer" className="px-4 pb-40 pt-16 sm:px-8 sm:pb-24">
       <div className="mx-auto max-w-content">
         <div className="mb-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           <div className="col-span-2 lg:col-span-1">

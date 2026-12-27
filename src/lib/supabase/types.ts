@@ -3163,6 +3163,111 @@ export type Database = {
           },
         ]
       }
+      site_events: {
+        Row: {
+          created_at: string
+          event: string
+          id: number
+          lang: string | null
+          page: string
+          session_id: string
+          source: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          created_at?: string
+          event: string
+          id?: number
+          lang?: string | null
+          page: string
+          session_id: string
+          source?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          created_at?: string
+          event?: string
+          id?: number
+          lang?: string | null
+          page?: string
+          session_id?: string
+          source?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
+      site_leads: {
+        Row: {
+          batch: string | null
+          city: string | null
+          consent: boolean
+          created_at: string
+          id: string
+          kind: string
+          lang: string
+          name: string
+          notes: string | null
+          page: string | null
+          phone: string
+          source: string | null
+          status: string
+          updated_at: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+        }
+        Insert: {
+          batch?: string | null
+          city?: string | null
+          consent?: boolean
+          created_at?: string
+          id?: string
+          kind: string
+          lang?: string
+          name: string
+          notes?: string | null
+          page?: string | null
+          phone: string
+          source?: string | null
+          status?: string
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Update: {
+          batch?: string | null
+          city?: string | null
+          consent?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          lang?: string
+          name?: string
+          notes?: string | null
+          page?: string | null
+          phone?: string
+          source?: string | null
+          status?: string
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Relationships: []
+      }
       school_leads: {
         Row: {
           city: string

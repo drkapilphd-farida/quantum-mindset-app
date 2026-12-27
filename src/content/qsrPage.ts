@@ -11,7 +11,7 @@ export const QSR_PRICE_LABEL = '₹9,999'
 export const QSR_WA_MESSAGE = 'Quantum Speed Reading'
 
 export const qsrMeta = {
-  title: 'Flip Reading: पन्ने पलटिए, पढ़िए, सुनाइए | Quantum Speed Reading · Dr. Kapil Dev Sharma',
+  title: 'Quantum Speed Reading: पन्ने पलटिए, पढ़िए, सुनाइए | Dr. Kapil Dev Sharma',
   description:
     'पन्ने पलटिए। पढ़िए। और अपने शब्दों में सुनाइए। Flip Reading, 8 साल से हर उम्र के लिए: 7 Live classes और 30 दिन की app practice। ₹9,999। शनिवार-रविवार सुबह 11 बजे, 9 जनवरी से।',
 }

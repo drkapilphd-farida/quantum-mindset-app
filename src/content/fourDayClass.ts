@@ -9,7 +9,7 @@ export const FOUR_DAY_WA_MESSAGE = '4 रातें'
 
 export const fourDayMeta = {
   title: '4 रातें: Overthinking से शांति तक | Dr. Kapil',
-  description: 'Live Zoom क्लास। Pay As You Wish.',
+  description: 'Dr. Kapil Dev Sharma के साथ 4 रातों की Live Zoom workshop, रात 8–10। Overthinking से शांति, रिश्तों में जुड़ाव, Telepathy का अनुभव। Pay As You Wish.',
 }
 
 export type ClassVideo = { id: string; short: boolean; title: string }

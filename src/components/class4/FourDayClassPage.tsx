@@ -4,6 +4,7 @@ import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { whatsappHref } from '@/config/retreat21'
 import { fourDay, FOUR_DAY_WA_MESSAGE } from '@/content/fourDayClass'
 import { batchLabelHi, nextBatch } from '@/lib/fourDayBatch'
+import { buildClassEventSchema } from '@/lib/seo/eventSchema'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
 import { BrainGraph } from './BrainGraph'
 import { ClassStickyBar } from './ClassStickyBar'
@@ -20,9 +21,11 @@ export default function FourDayClassPage(): React.JSX.Element {
   const wa = whatsappHref(FOUR_DAY_WA_MESSAGE)
   const batch = batchLabelHi(nextBatch(new Date()))
   const note = c.ui.waNote
+  const eventSchema = buildClassEventSchema(nextBatch(new Date()), 'hi')
 
   return (
     <div lang="hi" className="r21 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventSchema }} />
       <a href="#c4-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-md focus:bg-r21-gold focus:px-4 focus:py-2 focus:font-semibold focus:text-r21-deep">
         {c.ui.skip}
       </a>

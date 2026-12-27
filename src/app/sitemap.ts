@@ -56,8 +56,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: { en: `${SITE_URL}${path}`, hi: `${SITE_URL}${path}?lang=hi` } },
   }))
 
+  // Home and /offline, each with its Hindi page as the hreflang alternate (and the reverse).
+  const hindiPairs: MetadataRoute.Sitemap = [
+    { en: '/', hi: '/hi', priority: 1 },
+    { en: '/offline', hi: '/hi/offline', priority: 0.8 },
+  ].flatMap(({ en, hi, priority }) =>
+    [en, hi].map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified,
+      changeFrequency: 'weekly' as const,
+      priority,
+      alternates: { languages: { en: `${SITE_URL}${en}`, hi: `${SITE_URL}${hi}` } },
+    })),
+  )
+
   // The legacy course marketplace (/courses/*) is deliberately NOT
   // listed: it is noindex and disallowed in robots.ts, so listing it only
   // produced "submitted URL marked noindex" errors in Search Console.
-  return [...staticUrls, ...programUrls]
+  return [...staticUrls.filter((route) => route.url !== SITE_URL + '/'), ...hindiPairs, ...programUrls]
 }

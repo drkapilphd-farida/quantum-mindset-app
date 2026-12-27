@@ -8,7 +8,7 @@ import { WHATSAPP_GENERAL_INQUIRY_LINK } from './whatsappSupportLink'
 
 type Lang = 'en' | 'hi'
 
-export type NavLink = { label: string; href: string; external?: boolean; /** Shown as the highlighted (gold) item in the main menu. */ highlight?: boolean }
+export type NavLink = { label: string; href: string; external?: boolean; /** Shown as the highlighted (gold) item in the main menu. */ highlight?: boolean; /** A dropdown: the links under this item. */ children?: NavLink[] }
 export type NavGroup = { heading: string; links: NavLink[] }
 
 export const FREE_TEST_LINKS = {
@@ -102,26 +102,50 @@ function schoolsUrl(lang: Lang): string {
   return lang === 'hi' ? `${SCHOOLS_HREF}?lang=hi` : SCHOOLS_HREF
 }
 
-/** Main nav (owner's offer ladder, Nov 2026): the three main programs first, then trust and organisations. */
+/** The 4-night live class: what every "Book your seat" button is for. */
+const FOUR_DAY_HREF = '/4-day-class'
+export const OFFLINE_HREF = '/offline'
+export const offlineHref = (lang: Lang): string => (lang === 'hi' ? '/hi/offline' : OFFLINE_HREF)
+
+/** A page of the personal-sessions family, in the visitor's language (Hindi is ?lang=hi). */
+function programUrl(lang: Lang, path: string): string {
+  return lang === 'hi' ? `${path}?lang=hi` : path
+}
+
+/**
+ * Main menu (owner, Dec 2026): Online Retreat · Quantum Speed Reading · Offline · More Programs ▾ ·
+ * Reviews · Contact · Personal Sessions. (Language link and "Book your seat" are added by SiteNav.)
+ * For Organisations, Schools and Partner live in the footer only.
+ */
 export function siteNavLinks(lang: Lang): NavLink[] {
   const hi = lang === 'hi'
   return [
-    { label: hi ? '21 दिन का रिट्रीट' : '21-Day Retreat', href: retreat21Href(lang), highlight: true },
-    { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
+    { label: hi ? 'ऑनलाइन रिट्रीट' : 'Online Retreat', href: retreat21Href(lang) },
+    { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) },
+    { label: hi ? 'ऑफ़लाइन' : 'Offline', href: offlineHref(lang) },
+    {
+      label: hi ? 'और प्रोग्राम' : 'More Programs',
+      href: '#',
+      children: [
+        { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
+        { label: 'Overthinking Course', href: programs.overthinkingReset.url },
+        { label: 'Telepathy', href: programUrl(lang, '/telepathy') },
+        { label: 'Cosmic Fusion', href: programUrl(lang, '/cosmic-fusion') },
+        { label: hi ? 'Samadhi मेडिटेशन' : 'Samadhi Meditation', href: programUrl(lang, '/samadhi-meditation') },
+      ],
+    },
     { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
-    { label: hi ? 'संस्थाओं के लिए' : 'For Organisations', href: ORGANISATIONS_HREF },
     { label: hi ? 'संपर्क' : 'Contact', href: '/contact' },
+    { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
   ]
 }
 
-/** The primary (gold) nav button on pages that don't pass their own: the 21-Day Online Retreat. */
-export function siteNavCta(lang: Lang): NavLink {
-  return { label: lang === 'hi' ? 'अपनी seat book करें' : 'Book your seat', href: retreat21Href(lang) }
-}
+/** The one site-wide button name for reserving a seat in the 4-night class. */
+export const BOOK_YOUR_SEAT_LABEL = 'Book your seat'
 
-/** The secondary (outline) nav button on every page: Quantum Speed Reading. */
-export function siteNavSecondary(lang: Lang): NavLink {
-  return { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) }
+/** The primary (gold) nav button on pages that don't pass their own: "Book your seat" opens the seat form. */
+export function siteNavCta(): NavLink & { seat: true } {
+  return { label: BOOK_YOUR_SEAT_LABEL, href: FOUR_DAY_HREF, seat: true }
 }
 
 /** Footer column 1 (programs) and column 2 (more). Hindi column headings only — the English copy has none. */
@@ -133,6 +157,8 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
       links: [
         { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) },
         { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: programs.onlineRetreat.url },
+        { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
+        { label: hi ? 'ऑफ़लाइन वर्कशॉप और रिट्रीट' : 'Offline workshops & retreats', href: offlineHref(lang) },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },
         { label: hi ? 'ऋषिकेश रिट्रीट' : 'Rishikesh Retreat', href: programs.residentialRetreat.url },

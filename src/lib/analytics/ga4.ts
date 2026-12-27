@@ -38,6 +38,8 @@ export type GaEventName =
   | 'corporate_enquiry_submit'
   // /schools "Book a free pilot" (custom, never generate_lead — founder, 15 Nov 2026).
   | 'school_lead'
+  // "Book your seat" button taps (home, menu, sticky bar).
+  | 'seat_cta_click'
   // Site-wide conversion events (src/lib/analytics/conversions.ts), mirroring
   // the Meta Pixel standard events ViewContent / InitiateCheckout / Lead.
   | 'view_item'
