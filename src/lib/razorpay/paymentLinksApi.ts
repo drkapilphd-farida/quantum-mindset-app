@@ -38,6 +38,11 @@ export function hasPaymentLinksApi(): boolean {
 
 export function buildPaymentLinkBody(input: CreatePaymentLinkInput, now: number): Record<string, unknown> {
   const expireBy = Math.max(input.expireAtMs, now + MIN_EXPIRY_LEAD_MS)
+  const customer = {
+    ...(input.customerName !== undefined ? { name: input.customerName } : {}),
+    ...(input.customerEmail !== undefined ? { email: input.customerEmail } : {}),
+    ...(input.customerContact !== undefined ? { contact: `+${input.customerContact}` } : {}),
+  }
   return {
     amount: Math.round(input.amountInr * 100),
     currency: 'INR',
@@ -48,11 +53,8 @@ export function buildPaymentLinkBody(input: CreatePaymentLinkInput, now: number)
     notify: { sms: false, email: false },
     notes: input.notes,
     ...(input.referenceId !== undefined ? { reference_id: input.referenceId } : {}),
-    customer: {
-      ...(input.customerName !== undefined ? { name: input.customerName } : {}),
-      ...(input.customerEmail !== undefined ? { email: input.customerEmail } : {}),
-      ...(input.customerContact !== undefined ? { contact: `+${input.customerContact}` } : {}),
-    },
+    // Razorpay rejects an empty customer object ("faulty key: customer"), so it is sent only when it has a field.
+    ...(Object.keys(customer).length > 0 ? { customer } : {}),
   }
 }
 
