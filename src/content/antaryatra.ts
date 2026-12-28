@@ -1,6 +1,7 @@
 // /antaryatra and /hi/antaryatra ("The Inner Journey"): every practice in one place, and where it is taught.
 // The words for practices taught in the 14-Day Online Retreat come from retreat21.ts (the owner's approved copy).
 import { retreat21 } from '@/content/retreat21'
+import { REVIEW_VIDEOS } from '@/features/programs/reviewVideos'
 
 type Lang = 'en' | 'hi'
 type Bi = { en: string; hi: string }
@@ -62,7 +63,34 @@ export function practices(lang: Lang): Practice[] {
   ]
 }
 
+/** Video reviews shown on this page, from the reviews master list (its captions are the participants' words). */
+const REVIEW_IDS = ['NubHGGlQdo8', 'QjoJl5R0bBk', 'Dp2aE_-aZ0g', 'X66b3WfrsZw', 'vbNGdtGRxeQ', 'ZyD_iQTOR60', 'TG4grL3AnDw', '8a3vd3ep7QY', 'yQzvY-YDaM0'] as const
+
+export function antaryatraReviews(lang: Lang): { id: string; short: boolean; title: string }[] {
+  return REVIEW_IDS.map((id) => {
+    const video = REVIEW_VIDEOS.find((x) => x.id === id)
+    if (video === undefined) throw new Error(`Unknown review video: ${id}`)
+    return { id, short: video.type === 'S', title: video.caption[lang] }
+  })
+}
+
+const photo = (name: string, en: string, hi: string): { src: string; alt: Bi } => ({ src: `/antaryatra/${name}.jpg`, alt: { en, hi } })
+
 export const antaryatra = {
+  hero: photo('gangotri-cliff', 'Dr. Kapil Dev Sharma in meditation below a mountain cliff at Gangotri', 'गंगोत्री में पहाड़ के नीचे ध्यान में Dr. Kapil Dev Sharma'),
+  gallery: {
+    title: { en: 'In the Himalayas: Gangotri', hi: 'हिमालय में: गंगोत्री' },
+    photos: [
+      photo('gangotri-snow', 'Meditating before snow-covered mountains at Gangotri', 'गंगोत्री में बर्फ़ीले पहाड़ों के सामने ध्यान'),
+      photo('gangotri-village', 'Meditating above a mountain village', 'पहाड़ी गाँव के ऊपर ध्यान'),
+      photo('gangotri-stillness', 'Sitting still among rocks below snow-covered slopes', 'बर्फ़ीली ढलानों के नीचे चट्टानों के बीच स्थिर बैठे हुए'),
+    ],
+  },
+  reviews: {
+    title: { en: 'What participants say', hi: 'प्रतिभागियों के अनुभव' },
+    play: { en: 'Play video', hi: 'Video चलाइए' },
+    line: { en: "Individual experiences of past participants. Every person's experience is different.", hi: 'पिछले प्रतिभागियों के व्यक्तिगत अनुभव। हर व्यक्ति का अनुभव अलग होता है।' },
+  },
   meta: {
     title: { en: 'The Inner Journey: Kriya Yoga to Samadhi | Dr. Kapil Dev Sharma', hi: 'अंतर्यात्रा: Kriya Yoga से Samadhi तक | Dr. Kapil Dev Sharma' },
     description: {

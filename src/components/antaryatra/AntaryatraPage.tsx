@@ -1,12 +1,14 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Lang } from '@/lib/i18n'
 import { LanguageOverride } from '@/context/LanguageContext'
-import { antaryatra, practices } from '@/content/antaryatra'
+import { antaryatra, antaryatraReviews, practices } from '@/content/antaryatra'
 import { buildOrganizationSchema } from '@/lib/seo/organizationSchema'
 import { r21FontClasses } from '@/lib/r21Fonts'
 import SiteNav from '@/components/site/SiteNav'
 import Footer from '@/components/Footer'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
+import { VideoRail } from '@/components/retreat21/VideoRail'
 
 const card = 'rounded-3xl border border-r21-night/10 bg-white p-6 shadow-[0_10px_40px_-18px_rgba(27,31,74,0.25)]'
 
@@ -24,6 +26,7 @@ export default function AntaryatraPage({ lang }: { lang: Lang }): React.JSX.Elem
               <h1 className="r21-h text-[36px] sm:text-[52px]">{a.name[lang]}</h1>
               <p className="r21-body mt-2 text-[19px] text-r21-gold sm:text-[22px]">{a.sub[lang]}</p>
               <p className="r21-body mx-auto mt-4 max-w-2xl text-r21-cream-dim">{a.intro[lang]}</p>
+              <Image src={a.hero.src} alt={a.hero.alt[lang]} width={1440} height={1080} priority sizes="(min-width: 1024px) 760px, 92vw" className="mx-auto mt-8 aspect-[4/3] w-full max-w-[760px] rounded-[1.3rem] object-cover shadow-xl" />
             </section>
             <Section tone="ivory">
               <ul className="grid gap-5 sm:grid-cols-2">
@@ -42,7 +45,26 @@ export default function AntaryatraPage({ lang }: { lang: Lang }): React.JSX.Elem
                 ))}
               </ul>
             </Section>
-            <Section tone="sand" labelledBy="ay-start">
+            <Section tone="sand" labelledBy="ay-photos">
+              <Reveal>
+                <H2 id="ay-photos">{a.gallery.title[lang]}</H2>
+              </Reveal>
+              <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+                {a.gallery.photos.map((p) => (
+                  <li key={p.src}>
+                    <Image src={p.src} alt={p.alt[lang]} width={900} height={1200} sizes="(min-width: 640px) 360px, 92vw" className="aspect-[3/4] w-full rounded-3xl object-cover shadow-lg" />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+            <Section tone="night" labelledBy="ay-reviews">
+              <Reveal className="text-center">
+                <H2 id="ay-reviews">{a.reviews.title[lang]}</H2>
+                <p className="r21-body mt-2 text-[15px] text-r21-cream-dim">{a.reviews.line[lang]}</p>
+              </Reveal>
+              <VideoRail videos={antaryatraReviews(lang)} playLabel={a.reviews.play[lang]} />
+            </Section>
+            <Section tone="ivory" labelledBy="ay-start">
               <Reveal>
                 <H2 id="ay-start">{a.startTitle[lang]}</H2>
               </Reveal>
