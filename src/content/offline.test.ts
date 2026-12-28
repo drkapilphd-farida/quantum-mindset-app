@@ -14,15 +14,13 @@ describe('/offline copy', () => {
     expect([...CITIES]).toEqual(['Mumbai', 'Ahmedabad', 'Delhi NCR', 'Pune', 'Bangalore', 'Hyderabad'])
     expect(text).not.toMatch(/Vadodara|वडोदरा/i)
   })
-  it('both retreats carry the owner\'s dates, and Lonavala links to its own page', () => {
+  it('both retreats carry the owner\'s dates, on the one page', () => {
     const lonavala = offline.retreats.items.find((i) => i.id === 'lonavala')
     const rishikesh = offline.retreats.items.find((i) => i.id === 'rishikesh')
     expect(lonavala?.dates.en).toContain('19 January')
     expect(lonavala?.dates.en).toContain('20–23 January')
     expect(rishikesh?.dates.en).toContain('14 March')
     expect(rishikesh?.dates.en).toContain('15–18 March')
-    expect(lonavala?.href).toBe('/retreats/lonavala')
-    expect(lonavala?.hiHref).toBe('/hi/retreats/lonavala')
   })
   it('written prices are only the workshop ones (8,999 and 8,099); retreat fees come from the clock helper', () => {
     const prices = text.match(/₹\s?[\d,]+/g) ?? []

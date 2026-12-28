@@ -6,6 +6,7 @@ import { SharpBrainPricingProvider } from '@/features/sharp-brain-enrol/componen
 import SharpBrainNav from '@/components/sharp-brain/SharpBrainNav'
 import { SharpBrainFinal, SharpBrainProof, SharpBrainReviewsHero, SharpBrainStickyBar } from '@/components/sharp-brain/SharpBrainSections'
 import { ReviewsPersonalSessions, ReviewsTabs } from '@/features/programs/components/ReviewsPersonalSessions'
+import { QsrBatchVideos } from '@/components/qsr-page/QsrBatchVideos'
 import Footer from '@/components/Footer'
 import WhatsAppWidget from '@/components/WhatsAppWidget'
 
@@ -34,6 +35,7 @@ export default function ReviewsPage(): React.JSX.Element {
           <ReviewsTabs />
           <SharpBrainReviewsHero />
           <SharpBrainProof />
+          <QsrBatchVideos />
           {/* Owner (Nov 2026): Personal Sessions reviews, separate from Quantum Speed Reading. */}
           <ReviewsPersonalSessions />
           <SharpBrainFinal />

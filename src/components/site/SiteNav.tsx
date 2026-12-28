@@ -30,6 +30,8 @@ export type SiteNavCta = {
 const LANGUAGE_LINKS_EXTRA: Record<string, NavLink> = {
   "/offline": { label: "हिंदी", href: "/hi/offline" },
   "/hi/offline": { label: "English", href: "/offline" },
+  "/antaryatra": { label: "हिंदी", href: "/hi/antaryatra" },
+  "/hi/antaryatra": { label: "English", href: "/antaryatra" },
   "/retreats/lonavala": { label: "हिंदी", href: "/hi/retreats/lonavala" },
   "/hi/retreats/lonavala": { label: "English", href: "/retreats/lonavala" },
 };

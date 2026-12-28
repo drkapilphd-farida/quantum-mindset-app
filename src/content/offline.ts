@@ -3,8 +3,6 @@
 // ₹8,999 with an early-bird 10% off = ₹8,099 up to 15 days before the workshop, and NO lower discount;
 // Vadodara is not shown; the form takes no payment. Nothing is invented.
 
-import { programs } from '@/config/site.config'
-
 type Bi = { en: string; hi: string }
 
 export const OFFLINE_PATH = { en: '/offline', hi: '/hi/offline' } as const
@@ -20,7 +18,7 @@ const inr = (n: number): string => `₹${n.toLocaleString('en-IN')}`
 
 export const offline = {
   meta: {
-    title: { en: 'Offline Workshops & Retreats | Dr. Kapil Dev Sharma', hi: 'ऑफ़लाइन Workshop और Retreat | Dr. Kapil Dev Sharma' } satisfies Bi,
+    title: { en: 'Rishikesh & Lonavala Retreats, Offline Workshops | Dr. Kapil Dev Sharma', hi: 'ऋषिकेश और लोनावला Retreat, Offline Workshop | Dr. Kapil Dev Sharma' } satisfies Bi,
     description: {
       en: 'In-person meditation retreats in Rishikesh and Lonavala, and offline workshops in Mumbai, Ahmedabad, Delhi NCR, Pune, Bangalore and Hyderabad, with Dr. Kapil Dev Sharma.',
       hi: 'ऋषिकेश और लोनावला में आमने-सामने meditation retreat, और मुंबई, अहमदाबाद, दिल्ली NCR, पुणे, बेंगलुरु और हैदराबाद में offline workshop, Dr. Kapil Dev Sharma के साथ।',
@@ -37,25 +35,19 @@ export const offline = {
     title: { en: 'Retreats', hi: 'Retreats' } satisfies Bi,
     items: [
       {
-        id: 'rishikesh',
+        id: 'rishikesh' as const,
         name: { en: 'Rishikesh', hi: 'ऋषिकेश' } satisfies Bi,
         dates: { en: 'Arrive 14 March · training 15–18 March 2027 · 4 days', hi: '14 मार्च को पहुँचना · training 15–18 मार्च 2027 · 4 दिन' } satisfies Bi,
         /** The fee is worked out from the clock (early bird, then regular): see RetreatFeeText. */
         fee: null as Bi | null,
-        retreatId: 'rishikesh' as 'rishikesh' | 'lonavala' | null,
-        href: programs.residentialRetreat.url as string | null,
-        hiHref: null as string | null,
-        more: { en: 'See Rishikesh details', hi: 'ऋषिकेश की जानकारी देखिए' } satisfies Bi as Bi | null,
+        retreatId: 'rishikesh' as const,
       },
       {
-        id: 'lonavala',
+        id: 'lonavala' as const,
         name: { en: 'Lonavala', hi: 'लोनावला' } satisfies Bi,
         dates: { en: 'Arrive 19 January · training 20–23 January 2027 · 4 days', hi: '19 जनवरी को पहुँचना · training 20–23 जनवरी 2027 · 4 दिन' } satisfies Bi,
         fee: null as Bi | null,
-        retreatId: 'lonavala' as 'rishikesh' | 'lonavala' | null,
-        href: '/retreats/lonavala' as string | null,
-        hiHref: '/hi/retreats/lonavala' as string | null,
-        more: { en: 'See Lonavala details', hi: 'लोनावला की जानकारी देखिए' } satisfies Bi as Bi | null,
+        retreatId: 'lonavala' as const,
       },
     ],
   },

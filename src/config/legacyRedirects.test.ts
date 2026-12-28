@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { LEGACY_REDIRECTS } from './legacyRedirects'
 
-const find = (source: string): { destination: string; statusCode: number } | undefined => LEGACY_REDIRECTS.find((r) => r.source === source)
+const find = (source: string): { destination: string; statusCode: number } | undefined => LEGACY_REDIRECTS.find((r) => r.source === source && r.has === undefined)
 
 describe('legacy redirects', () => {
   it('sends each indexed old WordPress URL to the closest current page with a 301', () => {
@@ -16,30 +16,36 @@ describe('legacy redirects', () => {
 
   it('sends every old telepathy, traders, Vadodara and retreat URL to its new 1-on-1 page (program pages, Nov 2026)', () => {
     const expected: Record<string, string> = {
-      '/telepathy-workshop': '/telepathy',
-      '/telepathy-workshop/en': '/telepathy',
-      '/telepathy-workshop/hi': '/telepathy?lang=hi',
+      '/telepathy-workshop': '/antaryatra#telepathy',
+      '/telepathy-workshop/en': '/antaryatra#telepathy',
+      '/telepathy-workshop/hi': '/hi/antaryatra#telepathy',
       '/telepathy-workshop/online': '/14-day-retreat',
       '/telepathy-online-workshop': '/14-day-retreat',
-      '/telepathy-workshop/booked': '/telepathy',
+      '/telepathy-workshop/booked': '/antaryatra#telepathy',
       '/telepathy-workshop/traders': '/intuition-for-traders',
       '/vadodara': '/',
-      '/telepathycourse': '/telepathy',
-      '/telepathy-mind-reading-offline': '/telepathy',
-      '/about-us-telepathy': '/telepathy',
+      '/telepathycourse': '/antaryatra#telepathy',
+      '/telepathy-mind-reading-offline': '/antaryatra#telepathy',
+      '/about-us-telepathy': '/antaryatra#telepathy',
       '/retreats': '/14-day-retreat',
       '/21-day-retreat': '/14-day-retreat',
       '/online-retreat': '/14-day-retreat',
       '/calm-mind-batch': '/14-day-retreat',
       '/retreats/online-11-day': '/14-day-retreat',
-      '/retreats/residential': '/rishikesh-retreat',
+      '/retreats/residential': '/offline#rishikesh',
       '/workshops': '/personal-sessions',
     }
     for (const [source, destination] of Object.entries(expected)) {
       expect(find(source), source).toMatchObject({ destination, statusCode: 301 })
     }
-    // /telepathy is the new page itself — no redirect.
-    expect(find('/telepathy')).toBeUndefined()
+  })
+
+  it('keeps one practices page and one retreats page, in the visitor\'s language (Dec 2026)', () => {
+    expect(find('/telepathy')?.destination).toBe('/antaryatra#telepathy')
+    expect(find('/samadhi-meditation')?.destination).toBe('/antaryatra#samadhi')
+    expect(find('/retreats/lonavala')?.destination).toBe('/offline#lonavala')
+    expect(LEGACY_REDIRECTS.find((r) => r.source === '/cosmic-fusion')?.destination).toBe('/hi/antaryatra#cosmic')
+    for (const page of ['/antaryatra', '/hi/antaryatra', '/offline', '/hi/offline']) expect(find(page)).toBeUndefined()
   })
 
   it('sends the old 1-on-1 page to /personal-sessions', () => {
@@ -59,7 +65,7 @@ describe('legacy redirects', () => {
   })
 
   it('uses only unique sources and permanent 301s', () => {
-    const sources = LEGACY_REDIRECTS.map((r) => r.source)
+    const sources = LEGACY_REDIRECTS.map((r) => `${r.source} ${r.has?.[0]?.value ?? ''}`)
     expect(new Set(sources).size).toBe(sources.length)
     expect(LEGACY_REDIRECTS.every((r) => r.statusCode === 301)).toBe(true)
   })
@@ -83,7 +89,7 @@ describe('Starter closed to new buyers', () => {
   })
 
   it('sends the old Eye Foundation pages to their current replacements (Phase 2)', () => {
-    const to = (source: string): string | undefined => LEGACY_REDIRECTS.find((r) => r.source === source)?.destination
+    const to = (source: string): string | undefined => LEGACY_REDIRECTS.find((r) => r.source === source && r.has === undefined)?.destination
     expect(to('/labs/sharp-brain/eye-warm-up')).toBe('/labs/sharp-brain/calm-breathing')
     expect(to('/labs/sharp-brain/eye-stretch')).toBe('/labs/sharp-brain/brain-gym')
     expect(to('/labs/sharp-brain/eye-span')).toBe('/labs/sharp-brain/visual-span')

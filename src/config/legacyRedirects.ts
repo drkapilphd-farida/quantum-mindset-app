@@ -6,7 +6,7 @@
 // saved exercise IDs) keep working through these redirects. Specific paths
 // come before the catch-all prefixes.
 
-type Redirect = { source: string; destination: string; statusCode: 301 }
+type Redirect = { source: string; destination: string; statusCode: 301; has?: { type: 'query'; key: string; value: string }[] }
 
 const EXERCISE_SLUG_RENAMES: readonly [oldSlug: string, newSlug: string][] = [
   ['quantum-hidden-target-grid', 'hidden-target-grid'],
@@ -32,14 +32,46 @@ const WORDPRESS_REDIRECTS: Redirect[] = [
   ['/personalclass', '/personal-sessions'],
   ['/workshops', '/personal-sessions'],
   ['/anxiety', '/stress-anxiety-support'],
-  ['/telepathycourse', '/telepathy'],
-  ['/telepathy-mind-reading-offline', '/telepathy'],
-  ['/about-us-telepathy', '/telepathy'],
+  ['/telepathycourse', '/antaryatra#telepathy'],
+  ['/telepathy-mind-reading-offline', '/antaryatra#telepathy'],
+  ['/about-us-telepathy', '/antaryatra#telepathy'],
   ['/free', '/'],
   ['/elementor-landing-page-1483', '/'],
 ].map(([source, destination]) => ({ source: source as string, destination: destination as string, statusCode: 301 as const }))
 
+// Dec 2026 (owner): the separate practice pages became one page, /antaryatra, and the two
+// residential retreats live on one page, /offline. Old ?lang=hi links go to the Hindi page.
+const PRACTICE_PAGES: readonly [oldSlug: string, anchor: string][] = [
+  ['telepathy', 'telepathy'],
+  ['heart-brain-coherence', 'coherence'],
+  ['manifestation', 'cosmic'],
+  ['cosmic-fusion', 'cosmic'],
+  ['aura-reading', 'aura'],
+  ['chakra-activation', 'chakra'],
+  ['samadhi-meditation', 'samadhi'],
+  ['kundalini-meditation', 'kundalini'],
+  ['astral-projection', 'astral'],
+]
+
+const HINDI = [{ type: 'query' as const, key: 'lang', value: 'hi' }]
+
+/** The ?lang=hi rule must come first: the first match wins. */
+function onePage(source: string, en: string, hi: string): Redirect[] {
+  return [
+    { source, has: HINDI, destination: hi, statusCode: 301 },
+    { source, destination: en, statusCode: 301 },
+  ]
+}
+
+const ONE_PAGE_REDIRECTS: Redirect[] = [
+  ...PRACTICE_PAGES.flatMap(([slug, anchor]) => onePage(`/${slug}`, `/antaryatra#${anchor}`, `/hi/antaryatra#${anchor}`)),
+  ...onePage('/rishikesh-retreat', '/offline#rishikesh', '/hi/offline#rishikesh'),
+  ...onePage('/retreats/lonavala', '/offline#lonavala', '/hi/offline#lonavala'),
+  { source: '/hi/retreats/lonavala', destination: '/hi/offline#lonavala', statusCode: 301 },
+]
+
 export const LEGACY_REDIRECTS: Redirect[] = [
+  ...ONE_PAGE_REDIRECTS,
   // The 21-day retreat was replaced by the 14-Day Online Retreat (Dec 2026): old ads, WhatsApp links and shares land on the new page (?lang=hi is kept by Next).
   { source: '/21-day-retreat', destination: '/14-day-retreat', statusCode: 301 },
   { source: '/21-day-retreat/:path*', destination: '/14-day-retreat/:path*', statusCode: 301 },
@@ -110,12 +142,12 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   { source: '/mentoring/personal-class', destination: '/personal-sessions', statusCode: 301 },
   // Program pages (owner, Nov 2026): the workshop and retreat pages are
   // replaced by 1-on-1 program pages — permanent redirects to the matching page.
-  { source: '/telepathy-workshop', destination: '/telepathy', statusCode: 301 },
-  { source: '/telepathy-workshop/en', destination: '/telepathy', statusCode: 301 },
-  { source: '/telepathy-workshop/hi', destination: '/telepathy?lang=hi', statusCode: 301 },
+  ...onePage('/telepathy-workshop', '/antaryatra#telepathy', '/hi/antaryatra#telepathy'),
+  { source: '/telepathy-workshop/en', destination: '/antaryatra#telepathy', statusCode: 301 },
+  { source: '/telepathy-workshop/hi', destination: '/hi/antaryatra#telepathy', statusCode: 301 },
   // The ₹999 online Telepathy & Intuition workshop was retired (Dec 2026): the 21-Day Online Retreat is the one main program.
   { source: '/telepathy-workshop/online', destination: '/14-day-retreat', statusCode: 301 },
-  { source: '/telepathy-workshop/booked', destination: '/telepathy', statusCode: 301 },
+  { source: '/telepathy-workshop/booked', destination: '/antaryatra#telepathy', statusCode: 301 },
   { source: '/telepathy-workshop/traders', destination: '/intuition-for-traders', statusCode: 301 },
   { source: '/vadodara', destination: '/', statusCode: 301 },
   // Offer ladder (owner, 23 Nov 2026): one name per program. The 21-Day
@@ -127,7 +159,7 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   { source: '/calm-mind-batch/hi', destination: '/14-day-retreat?lang=hi', statusCode: 301 },
   { source: '/retreats', destination: '/14-day-retreat', statusCode: 301 },
   { source: '/retreats/online-11-day', destination: '/14-day-retreat', statusCode: 301 },
-  { source: '/retreats/residential', destination: '/rishikesh-retreat', statusCode: 301 },
+  { source: '/retreats/residential', destination: '/offline#rishikesh', statusCode: 301 },
   { source: '/mentoring/mind-reset-system', destination: '/14-day-retreat', statusCode: 301 },
   { source: '/calm-mind', destination: '/14-day-retreat', statusCode: 301 },
 ]

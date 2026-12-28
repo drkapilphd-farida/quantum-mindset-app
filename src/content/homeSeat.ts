@@ -9,6 +9,7 @@ type Bi<T = string> = { en: T; hi: T }
 export const homeSeat = {
   hero: {
     h1: { en: 'From Overthinking to Calm: 4 Live Nights', hi: 'Overthinking से शांति तक: 4 Live रातें' } satisfies Bi,
+    newYear: { en: 'New year, a new you: start with your mind.', hi: 'नए साल में ख़ुद को बदलिए, शुरुआत मन से।' } satisfies Bi,
     time: '8–10 PM',
     zoom: 'Zoom',
     fee: 'Pay As You Wish',

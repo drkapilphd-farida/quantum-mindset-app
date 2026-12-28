@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { MapPin } from 'lucide-react'
 import type { Lang } from '@/lib/i18n'
 import { LanguageOverride } from '@/context/LanguageContext'
@@ -13,16 +12,26 @@ import { H2, Reveal, Section } from '@/components/retreat21/ui'
 import { OfflineVisit, OfflineHeroButton } from './OfflineClient'
 import { RetreatFeeText } from '@/features/events/RetreatFeeText'
 import { OfflineForm } from './OfflineForm'
+import { RetreatExperience } from './RetreatExperience'
+import { experience } from '@/content/retreatExperience'
+import { LonavalaForm } from '@/components/lonavala/LonavalaClient'
+import { ReviewsSection } from '@/components/class4/sections'
+import { fourDay } from '@/content/fourDayClass'
+import { classEn } from '@/content/fourDayClassEn'
+import { whatsappHref } from '@/config/retreat21'
+import { buildLonavalaRetreatSchema } from '@/lib/seo/eventSchema'
 
 // /offline (English) and /hi/offline (Hindi): in-person retreats and workshops, and one form
 // (name, WhatsApp number, city, consent). No payment.
 export default function OfflinePage({ lang }: { lang: Lang }): React.JSX.Element {
   const o = offline
+  const c = lang === 'hi' ? fourDay : classEn
   return (
     <LanguageOverride lang={lang}>
       <div className="warm-light min-h-screen font-sans antialiased" lang={lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: buildOrganizationSchema() }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: buildRishikeshRetreatSchema(lang) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: buildLonavalaRetreatSchema(lang) }} />
         <SiteNav />
         <OfflineVisit lang={lang} />
         <div className={`r21 ${r21FontClasses}`} lang={lang}>
@@ -52,22 +61,35 @@ export default function OfflinePage({ lang }: { lang: Lang }): React.JSX.Element
               </Reveal>
               <ul className="mt-8 grid gap-5 sm:grid-cols-2" data-offline-retreats>
                 {o.retreats.items.map((r) => (
-                  <li key={r.id} className="flex flex-col rounded-3xl border border-r21-night/10 bg-white p-6 shadow-[0_10px_40px_-18px_rgba(27,31,74,0.25)]" data-retreat={r.id}>
+                  <li key={r.id} id={r.id} className="scroll-mt-24 flex flex-col rounded-3xl border border-r21-night/10 bg-white p-6 shadow-[0_10px_40px_-18px_rgba(27,31,74,0.25)]" data-retreat={r.id}>
                     <h3 className="r21-h flex items-center gap-2 text-[24px]">
                       <MapPin className="h-5 w-5 text-r21-gold" aria-hidden="true" />
                       {r.name[lang]}
                     </h3>
                     <p className="r21-body mt-3 text-[19px] font-semibold">{r.dates[lang]}</p>
                     {r.retreatId !== null && <p className="r21-body mt-1 text-r21-muted"><RetreatFeeText id={r.retreatId} lang={lang} variant="line" serverNowMs={Date.now()} /></p>}
-                    {r.retreatId !== null && <p className="r21-body mt-1 font-semibold text-r21-teal"><RetreatFeeText id={r.retreatId} lang={lang} variant="early" serverNowMs={Date.now()} /></p>}
-                    {r.href !== null && r.more !== null && (
-                      <Link href={lang === 'hi' ? (r.hiHref ?? `${r.href}?lang=hi`) : r.href} className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-r21-night underline underline-offset-4">
-                        {r.more[lang]} →
-                      </Link>
-                    )}
+                    <a
+                      href={r.id === 'lonavala' ? '#book-lonavala' : whatsappHref(experience.book.message[lang])}
+                      className="mt-5 inline-flex min-h-[52px] items-center justify-center rounded-full bg-r21-gold px-6 text-center text-[17px] font-semibold text-r21-deep hover:bg-r21-gold-hover"
+                    >
+                      {experience.book[r.id === 'lonavala' ? 'lonavala' : 'rishikesh'][lang]}
+                    </a>
                   </li>
                 ))}
               </ul>
+            </Section>
+
+            <RetreatExperience lang={lang} />
+
+            <ReviewsSection c={c} id="rx-videos" title={experience.videosTitle[lang]} videos={c.reviews.first} />
+
+            <Section id="book-lonavala" tone="ivory" labelledBy="off-book">
+              <Reveal className="mx-auto max-w-xl">
+                <H2 id="off-book" className="text-center">{experience.book.lonavala[lang]}</H2>
+                <div className="mt-6">
+                  <LonavalaForm lang={lang} />
+                </div>
+              </Reveal>
             </Section>
 
             <Section tone="sand" labelledBy="off-workshop">

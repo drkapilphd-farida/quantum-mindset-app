@@ -47,7 +47,7 @@ export function programGroups(lang: Lang): NavGroup[] {
     {
       heading: hi ? 'मेडिटेशन' : 'Meditation',
       links: [
-        { label: hi ? 'ऋषिकेश रिट्रीट' : 'Rishikesh Retreat', href: programs.residentialRetreat.url },
+        { label: hi ? 'ऋषिकेश और लोनावला रिट्रीट' : 'Rishikesh & Lonavala Retreats', href: offlineHref(lang) },
       ],
     },
   ]
@@ -111,11 +111,6 @@ export const LONAVALA_HREF = '/retreats/lonavala'
 export const lonavalaHref = (lang: Lang): string => (lang === 'hi' ? '/hi/retreats/lonavala' : LONAVALA_HREF)
 export const offlineHref = (lang: Lang): string => (lang === 'hi' ? '/hi/offline' : OFFLINE_HREF)
 
-/** A page of the personal-sessions family, in the visitor's language (Hindi is ?lang=hi). */
-function programUrl(lang: Lang, path: string): string {
-  return lang === 'hi' ? `${path}?lang=hi` : path
-}
-
 /**
  * Main menu (owner, Dec 2026): Online Retreat · Quantum Speed Reading · Offline · More Programs ▾ ·
  * Reviews · Contact · Personal Sessions. (Language link and "Book your seat" are added by SiteNav.)
@@ -126,17 +121,14 @@ export function siteNavLinks(lang: Lang): NavLink[] {
   return [
     { label: hi ? 'ऑनलाइन रिट्रीट' : 'Online Retreat', href: retreat21Href(lang) },
     { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) },
-    { label: hi ? 'ऑफ़लाइन' : 'Offline', href: offlineHref(lang) },
+    { label: 'Retreats', href: offlineHref(lang) },
+    { label: hi ? 'अंतर्यात्रा' : 'Inner Journey', href: hi ? '/hi/antaryatra' : '/antaryatra' },
     {
       label: hi ? 'और प्रोग्राम' : 'More Programs',
       href: '#',
       children: [
         { label: mindKundali.nav, href: MIND_KUNDALI_PATH[lang] },
         { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
-        { label: hi ? 'लोनावला रिट्रीट' : 'Lonavala Retreat', href: lonavalaHref(lang) },
-        { label: 'Telepathy', href: programUrl(lang, '/telepathy') },
-        { label: 'Cosmic Fusion', href: programUrl(lang, '/cosmic-fusion') },
-        { label: hi ? 'Samadhi मेडिटेशन' : 'Samadhi Meditation', href: programUrl(lang, '/samadhi-meditation') },
       ],
     },
     { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
@@ -166,8 +158,7 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
         { label: hi ? 'ऑफ़लाइन वर्कशॉप और रिट्रीट' : 'Offline workshops & retreats', href: offlineHref(lang) },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },
-        { label: hi ? 'लोनावला रिट्रीट' : 'Lonavala Retreat', href: lonavalaHref(lang) },
-        { label: hi ? 'ऋषिकेश रिट्रीट' : 'Rishikesh Retreat', href: programs.residentialRetreat.url },
+        { label: hi ? 'अंतर्यात्रा · साधनाएँ' : 'The Inner Journey', href: hi ? '/hi/antaryatra' : '/antaryatra' },
       ],
     },
     {

@@ -27,6 +27,7 @@ export function HomeHero({ lang, batchInitial }: { lang: Lang; batchInitial: str
         </div>
 
         <div className="text-center lg:order-1 lg:text-left">
+          <p className="r21-body mb-2 text-[16px] font-semibold text-r21-gold sm:text-[19px]" data-new-year>{homeSeat.hero.newYear[lang]}</p>
           <h1 className="r21-h text-[28px] text-r21-cream sm:text-[44px] lg:text-[50px]">{h.h1[lang]}</h1>
           <p className="mx-auto mt-3 inline-flex items-center gap-2 rounded-full border border-r21-gold/50 bg-white/[0.07] px-4 py-1.5 text-[15px] font-semibold leading-snug sm:text-[16.5px] lg:mx-0" data-hero-line>
             <Calendar className="h-[17px] w-[17px] flex-none text-r21-gold" aria-hidden="true" />
