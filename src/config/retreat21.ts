@@ -38,10 +38,10 @@ export const RETREAT_BOOK_FALLBACK_MESSAGE: Record<RetreatOption, { en: string; 
   },
 }
 
-/** Refer-a-friend (unchanged offer: both get ₹1,000 off). Opens WhatsApp with this prefilled message. */
+/** Refer-a-friend: both parts (₹8,999) only, both friends get ₹1,000 off. Opens WhatsApp with this prefilled message. */
 export const REFER_FRIEND_MESSAGE = {
-  en: 'Hi Dr. Kapil, I want to join the 14-Day Online Retreat with a friend. Please send the ₹1,000-off link for both of us.',
-  hi: 'नमस्ते Dr. Kapil, मैं अपने दोस्त के साथ 14-Day Online Retreat join करना चाहता/चाहती हूँ। कृपया हम दोनों के लिए ₹1,000 off वाला link भेजिए।',
+  en: 'Hi Dr. Kapil, I want to take both parts of the 14-Day Online Retreat (₹8,999) with a friend. Please send the ₹1,000-off link for both of us.',
+  hi: 'नमस्ते Dr. Kapil, मैं अपने दोस्त के साथ 14-Day Online Retreat के दोनों part (₹8,999) लेना चाहता/चाहती हूँ। कृपया हम दोनों के लिए ₹1,000 off वाला link भेजिए।',
 } as const
 
 export const WHATSAPP_GENERAL_MESSAGE = {

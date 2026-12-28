@@ -65,8 +65,9 @@ export default function RefundPolicyPage(): React.JSX.Element {
       <section>
         <h2 className={legalStyles.h2}>{programs.onlineRetreat.name}</h2>
         <p className={legalStyles.p}>
-          Full refund if you cancel before the first class begins. After the first class, refunds aren&rsquo;t
-          available — but you can move once to the next batch.
+          Money-back Guarantee: attend the first 2 classes of the part you start with. If you are not satisfied, message
+          us on WhatsApp before the 3rd class and we refund your full fee. It applies to the part you start with, not
+          separately to the other part.
         </p>
       </section>
 

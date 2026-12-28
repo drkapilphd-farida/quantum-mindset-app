@@ -171,7 +171,7 @@ const en: HomeCopy = {
       },
       {
         question: 'What about refunds?',
-        answer: '14-Day Retreat: attend the first 2 days. If you are not satisfied, tell us on WhatsApp before the third class and get your full fee back.',
+        answer: '14-Day Retreat (Money-back Guarantee): attend the first 2 classes of the part you start with. If you are not satisfied, tell us on WhatsApp before the third class and get your full refund.',
       },
       {
         question: 'How do I contact you?',
@@ -310,7 +310,7 @@ const hi: HomeCopy = {
       },
       {
         question: 'रिफंड के बारे में?',
-        answer: '14-Day Retreat: पहले 2 दिन की classes कीजिए। अगर संतुष्ट नहीं हैं, तो तीसरी class से पहले WhatsApp पर बताइए, पूरी fee वापस।',
+        answer: '14-Day Retreat (Money-back Guarantee): जिस part से शुरू करें, उसकी पहली 2 classes कीजिए। संतुष्ट नहीं हैं, तो तीसरी class से पहले WhatsApp पर बताइए, पूरा refund।',
       },
       {
         question: 'आपसे संपर्क कैसे करें?',

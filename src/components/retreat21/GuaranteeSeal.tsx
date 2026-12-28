@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-// "100% Result Guarantee" seal — pure SVG, no images.
+// "Money-back Guarantee" seal — pure SVG, no images.
 export function GuaranteeSeal({ label }: { label: string }): React.JSX.Element {
   const pathId = useId()
   const ring = `${label.toUpperCase()} • ${label.toUpperCase()} • `
@@ -28,8 +28,8 @@ export function GuaranteeSeal({ label }: { label: string }): React.JSX.Element {
           {ring}
         </textPath>
       </text>
-      <text x="120" y="130" textAnchor="middle" fontSize="40" fontWeight="600" fill="#f5c46b" fontFamily="var(--font-r21-fraunces), Georgia, serif">
-        100%
+      <text x="120" y="130" textAnchor="middle" fontSize="24" fontWeight="600" fill="#f5c46b" fontFamily="var(--font-r21-fraunces), Georgia, serif">
+        MONEY-BACK
       </text>
       <text x="120" y="154" textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="2.5" fill="#f5f1e8" fontFamily="var(--font-homepage-sans), system-ui, sans-serif">
         GUARANTEE

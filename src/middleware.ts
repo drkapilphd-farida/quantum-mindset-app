@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { PAGE_LANG_HEADER, pageLangForPath } from '@/lib/pageLang'
 import { retiredPageRedirect } from '@/config/retiredPages'
 import { prebuiltCopyRedirect, prebuiltRewritePath } from '@/config/prebuiltLangPages'
 import { updateSession } from '@/lib/supabase/middleware'
@@ -248,6 +249,7 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
   // explicitly so a session refresh here is never silently dropped.
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set(APP_DOMAIN_HEADER, appDomain)
+  requestHeaders.set(PAGE_LANG_HEADER, pageLangForPath(pathname))
   const finalResponse = NextResponse.next({ request: { headers: requestHeaders } })
   sessionResponse.cookies.getAll().forEach((cookie) => finalResponse.cookies.set(cookie))
 

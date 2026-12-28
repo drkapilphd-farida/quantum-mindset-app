@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
+import { PAGE_LANG_HEADER } from '@/lib/pageLang'
 import {
   Geist,
   Geist_Mono,
@@ -181,12 +183,14 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>): React.JSX.Element {
+}: Readonly<{ children: React.ReactNode }>): Promise<React.JSX.Element> {
+  // <html lang>: "hi" on the Hindi pages (set by the middleware), "en" everywhere else.
+  const pageLang = (await headers()).get(PAGE_LANG_HEADER) === 'hi' ? 'hi' : 'en'
   return (
     <html
-      lang="en"
+      lang={pageLang}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${homepageSans.variable} ${homepageDevanagari.variable} ${homepageDisplay.variable} ${homepageMono.variable} ${notoKannada.variable} ${notoTamil.variable} ${notoTelugu.variable} ${notoGujarati.variable} ${notoBengali.variable} ${noto.variable} ${baloo.variable} ${balooBhai.variable} ${balooTamma.variable} ${balooThambi.variable} ${balooTammudu.variable} ${balooDa.variable} scroll-smooth`}
     >
