@@ -9,7 +9,7 @@ import type { Lang } from "../batch";
 
 // "Prefer learning in a group?" card: hub (above the plans), the stress page
 // (after "What you get") and the overthinking course page. It promotes the
-// 21-Day Online Retreat with the same wording as /21-day-retreat
+// 14-Day Online Retreat with the same wording as /14-day-retreat
 // (src/content/retreat21.ts).
 
 /** lang: the page's language; omitted on pages that follow the site language (e.g. the overthinking course). */
@@ -18,7 +18,7 @@ export function CalmBatchCard({ lang: pageLang, className = "" }: { lang?: Lang;
   const lang = pageLang ?? siteLang;
   const c = CALM_COPY.card;
   const r = retreat21[lang];
-  const detail = `${r.hero.from} · ${r.plan.time} · ${r.fee.amount}`;
+  const detail = `${r.hero.from} · ${r.hero.time} · ${r.ui.stickyLabel}`;
   return (
     <div className={`flex flex-col gap-4 rounded-[14px] border-2 border-[#F2A93B] bg-[#FFF8EC] p-5 text-[#0E1B2C] sm:flex-row sm:items-center sm:justify-between sm:p-6 ${className}`} data-calm-card>
       <div className="min-w-0">

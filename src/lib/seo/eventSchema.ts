@@ -35,7 +35,7 @@ export function buildClassEventSchema(batch: FourDayBatch, lang: 'en' | 'hi'): s
   return JSON.stringify(schema).replace(/</g, '\\u003c')
 }
 
-/** The Rishikesh residential retreat (14–19 March 2027): the one offline event with real dates and a fee on this site. */
+/** The Rishikesh residential retreat (arrive 14 March, training 15–18 March 2027). Offer price is the regular ₹30,000; the early bird (₹27,000 until 27 Feb) is in the description. */
 export function buildRishikeshRetreatSchema(lang: 'en' | 'hi'): string {
   const hi = lang === 'hi'
   const schema = {
@@ -43,10 +43,10 @@ export function buildRishikeshRetreatSchema(lang: 'en' | 'hi'): string {
     '@type': 'Event',
     name: hi ? 'ऋषिकेश मेडिटेशन रिट्रीट' : 'Rishikesh Meditation Retreat',
     description: hi
-      ? 'ऋषिकेश में गंगा किनारे 5 दिन का residential meditation retreat, Dr. Kapil Dev Sharma के साथ। रहना और खाना शामिल।'
-      : 'A 5-day residential meditation retreat by the Ganga in Rishikesh, guided in person by Dr. Kapil Dev Sharma. Stay and food included.',
+      ? 'ऋषिकेश में गंगा किनारे 4 दिन का residential meditation retreat, Dr. Kapil Dev Sharma के साथ। रहना, सात्विक भोजन और training शामिल। Early bird ₹27,000, 27 फ़रवरी तक।'
+      : 'A 4-day residential meditation retreat by the Ganga in Rishikesh, guided in person by Dr. Kapil Dev Sharma. Stay, sattvic food and training included. Early bird ₹27,000 until 27 February.',
     startDate: '2027-03-14',
-    endDate: '2027-03-19',
+    endDate: '2027-03-18',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: 'Rishikesh', address: { '@type': 'PostalAddress', addressLocality: 'Rishikesh', addressRegion: 'Uttarakhand', addressCountry: 'IN' } },
@@ -55,7 +55,33 @@ export function buildRishikeshRetreatSchema(lang: 'en' | 'hi'): string {
     url: `${SITE_URL}/rishikesh-retreat`,
     organizer: { '@type': 'Organization', name: 'Mind Ur Mind', url: SITE_URL },
     performer: { '@type': 'Person', name: 'Dr. Kapil Dev Sharma' },
-    offers: { '@type': 'Offer', url: `${SITE_URL}/rishikesh-retreat`, price: '31000', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
+    offers: { '@type': 'Offer', url: `${SITE_URL}/rishikesh-retreat`, price: '30000', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
+  }
+  return JSON.stringify(schema).replace(/</g, '\\u003c')
+}
+
+/** The Lonavala residential retreat (arrive 19 January, training 20–23 January 2027). No venue name is given, so the place is the town only. */
+export function buildLonavalaRetreatSchema(lang: 'en' | 'hi'): string {
+  const hi = lang === 'hi'
+  const path = hi ? '/hi/retreats/lonavala' : '/retreats/lonavala'
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: hi ? 'लोनावला मेडिटेशन रिट्रीट' : 'Lonavala Meditation Retreat',
+    description: hi
+      ? 'लोनावला में 4 दिन का residential meditation retreat, Dr. Kapil Dev Sharma के साथ। 19 जनवरी को पहुँचना, training 20–23 जनवरी 2027। रहना, सात्विक भोजन और training शामिल।'
+      : 'A 4-day residential meditation retreat in Lonavala with Dr. Kapil Dev Sharma. Arrive 19 January, training 20–23 January 2027. Stay, sattvic food and training included.',
+    startDate: '2027-01-19',
+    endDate: '2027-01-23',
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: 'Lonavala', address: { '@type': 'PostalAddress', addressLocality: 'Lonavala', addressRegion: 'Maharashtra', addressCountry: 'IN' } },
+    image: [`${SITE_URL}/dr-kapil-real.jpg`],
+    inLanguage: hi ? 'hi' : 'en',
+    url: `${SITE_URL}${path}`,
+    organizer: { '@type': 'Organization', name: 'Mind Ur Mind', url: SITE_URL },
+    performer: { '@type': 'Person', name: 'Dr. Kapil Dev Sharma' },
+    offers: { '@type': 'Offer', url: `${SITE_URL}${path}`, price: '30000', priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
   }
   return JSON.stringify(schema).replace(/</g, '\\u003c')
 }

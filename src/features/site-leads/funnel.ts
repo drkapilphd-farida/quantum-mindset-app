@@ -24,7 +24,9 @@ function since(period: Period, now: Date): number {
 
 const HOME = ['/', '/hi']
 const OFFLINE = ['/offline', '/hi/offline']
-export const GROUPS = { home: HOME, offline: OFFLINE } as const
+const CLASS = ['/4-day-class']
+const LONAVALA = ['/retreats/lonavala', '/hi/retreats/lonavala']
+export const GROUPS = { home: HOME, class: CLASS, offline: OFFLINE, lonavala: LONAVALA } as const
 export type Group = keyof typeof GROUPS
 
 function distinct(rows: EventRow[], event: string): number {
@@ -37,10 +39,10 @@ export function funnelFor(rows: EventRow[], group: Group, period: Period, now: D
   return { visitors: distinct(inScope, 'visit'), tapped: distinct(inScope, 'cta_click'), opened: distinct(inScope, 'form_open'), submitted: distinct(inScope, 'form_submit') }
 }
 
-/** Which "Book your seat" button people tapped (home, distinct people per button). */
+/** Which "Book your seat" button people tapped (home and /4-day-class, distinct people per button). */
 export function tapsBySource(rows: EventRow[], period: Period, now: Date): Array<{ source: string; people: number }> {
   const from = since(period, now)
-  const taps = rows.filter((r) => r.event === 'cta_click' && HOME.includes(r.page) && Date.parse(r.created_at) >= from)
+  const taps = rows.filter((r) => r.event === 'cta_click' && [...HOME, ...CLASS].includes(r.page) && Date.parse(r.created_at) >= from)
   const by = new Map<string, Set<string>>()
   for (const r of taps) {
     const key = r.source ?? 'other'

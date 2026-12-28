@@ -11,6 +11,7 @@ import SiteNav from '@/components/site/SiteNav'
 import Footer from '@/components/Footer'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
 import { OfflineVisit, OfflineHeroButton } from './OfflineClient'
+import { RetreatFeeText } from '@/features/events/RetreatFeeText'
 import { OfflineForm } from './OfflineForm'
 
 // /offline (English) and /hi/offline (Hindi): in-person retreats and workshops, and one form
@@ -57,9 +58,10 @@ export default function OfflinePage({ lang }: { lang: Lang }): React.JSX.Element
                       {r.name[lang]}
                     </h3>
                     <p className="r21-body mt-3 text-[19px] font-semibold">{r.dates[lang]}</p>
-                    {r.fee !== null && <p className="r21-body mt-1 text-r21-muted">{r.fee[lang]}</p>}
+                    {r.retreatId !== null && <p className="r21-body mt-1 text-r21-muted"><RetreatFeeText id={r.retreatId} lang={lang} variant="line" serverNowMs={Date.now()} /></p>}
+                    {r.retreatId !== null && <p className="r21-body mt-1 font-semibold text-r21-teal"><RetreatFeeText id={r.retreatId} lang={lang} variant="early" serverNowMs={Date.now()} /></p>}
                     {r.href !== null && r.more !== null && (
-                      <Link href={lang === 'hi' ? `${r.href}?lang=hi` : r.href} className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-r21-night underline underline-offset-4">
+                      <Link href={lang === 'hi' ? (r.hiHref ?? `${r.href}?lang=hi`) : r.href} className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-r21-night underline underline-offset-4">
                         {r.more[lang]} →
                       </Link>
                     )}

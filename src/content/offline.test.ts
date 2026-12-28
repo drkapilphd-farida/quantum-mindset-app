@@ -14,15 +14,20 @@ describe('/offline copy', () => {
     expect([...CITIES]).toEqual(['Mumbai', 'Ahmedabad', 'Delhi NCR', 'Pune', 'Bangalore', 'Hyderabad'])
     expect(text).not.toMatch(/Vadodara|वडोदरा/i)
   })
-  it('Lonavala has no invented date or fee', () => {
+  it('both retreats carry the owner\'s dates, and Lonavala links to its own page', () => {
     const lonavala = offline.retreats.items.find((i) => i.id === 'lonavala')
-    expect(lonavala?.dates.en).toBe('Dates soon')
-    expect(lonavala?.dates.hi).toBe('तारीख़ जल्द')
-    expect(lonavala?.fee).toBeNull()
+    const rishikesh = offline.retreats.items.find((i) => i.id === 'rishikesh')
+    expect(lonavala?.dates.en).toContain('19 January')
+    expect(lonavala?.dates.en).toContain('20–23 January')
+    expect(rishikesh?.dates.en).toContain('14 March')
+    expect(rishikesh?.dates.en).toContain('15–18 March')
+    expect(lonavala?.href).toBe('/retreats/lonavala')
+    expect(lonavala?.hiHref).toBe('/hi/retreats/lonavala')
   })
-  it('shows only the site\'s own prices: 31,000 (Rishikesh), 8,999 and 8,099', () => {
+  it('written prices are only the workshop ones (8,999 and 8,099); retreat fees come from the clock helper', () => {
     const prices = text.match(/₹\s?[\d,]+/g) ?? []
-    expect(new Set(prices)).toEqual(new Set(['₹31,000', '₹8,999', '₹8,099']))
+    expect(new Set(prices)).toEqual(new Set(['₹8,999', '₹8,099']))
+    expect(text).not.toMatch(/31,000|35,000|45,000|24,999|(?<!\d)5 days|(?<!\d)5 दिन/)
   })
   it('never says free, and takes no payment', () => {
     expect(text).not.toMatch(/\bfree\b|मुफ़्त|निःशुल्क/i)

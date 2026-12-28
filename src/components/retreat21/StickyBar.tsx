@@ -5,7 +5,7 @@ import { GoldButton } from './ui'
 
 // Mobile-only bottom CTA. Appears once the hero has scrolled out of view and
 // hides while the Fee section, the final CTA or the footer is on screen.
-export function StickyBar({ label, button, href }: { label: string; button: string; href: string }): React.JSX.Element {
+export function StickyBar({ label, button, href, onTap }: { label: string; button: string; href: string; onTap?: () => void }): React.JSX.Element {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export function StickyBar({ label, button, href }: { label: string; button: stri
       ['footer', 'r21-footer'],
     ]
     const observers = targets.flatMap(([key, id]) => {
-      const el = document.getElementById(id)
+      const el = document.getElementById(id) ?? (key === 'footer' ? document.getElementById('site-footer') : null)
       if (el === null) return []
       const io = new IntersectionObserver(
         ([entry]) => {
@@ -41,7 +41,7 @@ export function StickyBar({ label, button, href }: { label: string; button: stri
     >
       <div className="mx-auto flex max-w-[480px] items-center gap-3">
         <span className="r21-h flex-none text-[22px] text-r21-cream">{label}</span>
-        <GoldButton href={href} trackCheckout className="min-h-[48px] flex-1 !px-4 !py-2.5 !text-[16px]">
+        <GoldButton href={href} newTab={false} {...(onTap !== undefined ? { onClick: onTap } : {})} className="min-h-[48px] flex-1 !px-4 !py-2.5 !text-[16px]">
           {button}
         </GoldButton>
       </div>

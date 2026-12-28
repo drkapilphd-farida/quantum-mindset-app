@@ -43,7 +43,7 @@ export const homeSeat = {
       href: '/programs/quantum-speed-reading',
     },
     links: [
-      { id: 'retreat', href: '/21-day-retreat', title: { en: 'Online Retreat', hi: 'ऑनलाइन रिट्रीट' } satisfies Bi, line: { en: '21 days of live meditation, from home', hi: 'घर बैठे 21 दिन का Live ध्यान' } satisfies Bi },
+      { id: 'retreat', href: '/14-day-retreat', title: { en: 'Online Retreat', hi: 'ऑनलाइन रिट्रीट' } satisfies Bi, line: { en: '14 days live, in two parts, from home', hi: 'घर बैठे 14 दिन Live, दो part में' } satisfies Bi },
       { id: 'offline', href: '/offline', hiHref: '/hi/offline', title: { en: 'Offline', hi: 'ऑफ़लाइन' } satisfies Bi, line: { en: 'Workshops in your city, and retreats', hi: 'आपके शहर में workshop, और retreats' } satisfies Bi },
     ],
   },

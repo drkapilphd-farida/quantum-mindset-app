@@ -5,7 +5,7 @@ import { normalizeIndianMobile } from '@/lib/phone/indianMobile'
 // validated again on the server. Outside the 'use server' file, which may only
 // export async functions.
 
-export const SEAT_SOURCES = ['hero', 'nights', 'reviews', 'faq', 'nav', 'sticky', 'other'] as const
+export const SEAT_SOURCES = ['hero', 'nights', 'reviews', 'faq', 'nav', 'sticky', 'class', 'lonavala', 'other'] as const
 export type SeatSource = (typeof SEAT_SOURCES)[number]
 
 export const SITE_EVENTS = ['visit', 'cta_click', 'form_open', 'form_submit'] as const
@@ -43,6 +43,10 @@ export const SeatLeadSchema = z.object({
   batch: z.string().trim().max(40).optional(),
 })
 export type SeatLead = z.output<typeof SeatLeadSchema>
+
+/** /retreats/lonavala: name + WhatsApp number only. No payment. */
+export const LonavalaLeadSchema = z.object({ ...common })
+export type LonavalaLead = z.output<typeof LonavalaLeadSchema>
 
 export const OfflineLeadSchema = z.object({
   ...common,
@@ -90,6 +94,19 @@ export function offlineLeadRow(lead: OfflineLead): LeadRow {
     city: lead.city,
     consent: true,
     source: 'offline',
+    page: lead.page ?? null,
+    lang: lead.lang,
+    ...utmColumns(lead.utm),
+  }
+}
+
+export function lonavalaLeadRow(lead: LonavalaLead): LeadRow {
+  return {
+    kind: 'lonavala',
+    name: lead.name,
+    phone: lead.phone,
+    consent: false,
+    source: 'lonavala',
     page: lead.page ?? null,
     lang: lead.lang,
     ...utmColumns(lead.utm),

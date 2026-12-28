@@ -13,7 +13,7 @@ export function siteLeadsCsv(rows: SiteLeadRecord[]): string {
   const lines = rows.map((r) =>
     [
       new Date(r.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }),
-      r.kind === 'offline' ? 'Offline interest' : 'Seat',
+      r.kind === 'offline' ? 'Offline interest' : r.kind === 'lonavala' ? 'Lonavala' : 'Seat',
       r.name,
       r.phone,
       r.city,

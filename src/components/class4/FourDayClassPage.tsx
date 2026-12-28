@@ -10,8 +10,11 @@ import { BrainGraph } from './BrainGraph'
 import { ClassStickyBar } from './ClassStickyBar'
 import { AboutSection, ClassHero, FaqSection, NightsSection, PainSection, ReviewsSection } from './sections'
 import { CtaBlock } from './CtaBlock'
+import { LanguageOverride } from '@/context/LanguageContext'
+import SeatSheet from '@/features/site-leads/client/SeatSheet'
+import { ClassVisit } from './ClassVisit'
 
-// /4-day-class: the 4-night live class, Hindi, one purpose (a WhatsApp message).
+// /4-day-class: the 4-night live class, Hindi, one purpose (a seat: every button opens the name + WhatsApp form).
 // Order: hero (with photo) → 3 reviews → pain → brain graph → 4 nights → "not a demo" box → about →
 // 3 more reviews → Pay As You Wish → FAQ → closing.
 // Same look as /21-day-retreat. No site menu and no program links: the header is
@@ -20,10 +23,10 @@ export default function FourDayClassPage(): React.JSX.Element {
   const c = fourDay
   const wa = whatsappHref(FOUR_DAY_WA_MESSAGE)
   const batch = batchLabelHi(nextBatch(new Date()))
-  const note = c.ui.waNote
   const eventSchema = buildClassEventSchema(nextBatch(new Date()), 'hi')
 
   return (
+    <LanguageOverride lang="hi">
     <div lang="hi" className="r21 min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventSchema }} />
       <a href="#c4-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-md focus:bg-r21-gold focus:px-4 focus:py-2 focus:font-semibold focus:text-r21-deep">
@@ -45,7 +48,7 @@ export default function FourDayClassPage(): React.JSX.Element {
       </header>
 
       <main id="c4-main">
-        <ClassHero c={c} lang="hi" h1={c.hero.h1} batchInitial={batch} ctaHref={wa} ctaNote={note} />
+        <ClassHero c={c} lang="hi" h1={c.hero.h1} batchInitial={batch} ctaHref={wa} seat />
 
         <ReviewsSection c={c} id="c4-reviews" title={c.reviews.title} videos={c.reviews.first} />
 
@@ -61,13 +64,13 @@ export default function FourDayClassPage(): React.JSX.Element {
             <BrainGraph />
           </Reveal>
           <Reveal className="mt-10">
-            <CtaBlock href={wa} label={c.hero.cta} note={note} />
+            <CtaBlock href={wa} label={c.hero.cta} seat />
           </Reveal>
         </Section>
 
         <NightsSection c={c}>
           <Reveal className="mt-10">
-            <CtaBlock href={wa} label={c.hero.cta} note={note} />
+            <CtaBlock href={wa} label={c.hero.cta} seat />
           </Reveal>
         </NightsSection>
 
@@ -95,7 +98,7 @@ export default function FourDayClassPage(): React.JSX.Element {
 
         <ReviewsSection c={c} id="c4-reviews-more" title={c.reviews.titleMore} videos={c.reviews.second}>
           <Reveal className="mt-10">
-            <CtaBlock href={wa} label={c.hero.cta} note={note} tone="dark" />
+            <CtaBlock href={wa} label={c.hero.cta} tone="dark" seat />
           </Reveal>
         </ReviewsSection>
 
@@ -105,7 +108,7 @@ export default function FourDayClassPage(): React.JSX.Element {
             <H2 id="c4-fee">{c.fee.title}</H2>
             <p className="r21-body mt-4 text-[19px] font-medium">{c.fee.text}</p>
             <p className="r21-body mt-2 text-r21-muted">{c.fee.note}</p>
-            <CtaBlock href={wa} label={c.hero.cta} note={note} className="mt-7" />
+            <CtaBlock href={wa} label={c.hero.cta} seat className="mt-7" />
           </Reveal>
         </Section>
 
@@ -116,7 +119,7 @@ export default function FourDayClassPage(): React.JSX.Element {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(232,163,61,0.2),transparent_60%),radial-gradient(ellipse_at_80%_100%,rgba(200,87,122,0.14),transparent_55%)]" />
           <Reveal className="relative mx-auto max-w-[760px]">
             <h2 id="c4-final" className="r21-h text-[28px] sm:text-[40px]">{c.final.title}</h2>
-            <CtaBlock href={wa} label={c.final.cta} note={note} tone="dark" className="mt-8" />
+            <CtaBlock href={wa} label={c.final.cta} tone="dark" seat className="mt-8" />
           </Reveal>
         </Section>
       </main>
@@ -140,7 +143,10 @@ export default function FourDayClassPage(): React.JSX.Element {
         <p className="mt-6 text-center text-[13.5px] md:text-left">{c.legal.copyright}</p>
       </footer>
 
-      <ClassStickyBar label={c.ui.stickyLabel} button={c.ui.stickyButton} href={wa} />
+      <ClassStickyBar label={c.ui.stickyLabel} button={c.ui.stickyButton} href={wa} seat />
+      <SeatSheet />
+      <ClassVisit />
     </div>
+    </LanguageOverride>
   )
 }

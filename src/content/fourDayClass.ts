@@ -20,7 +20,7 @@ export const fourDay = {
     whatsappLabel: 'WhatsApp पर बात कीजिए',
     play: 'वीडियो चलाइए',
     stickyLabel: '4 रातें',
-    stickyButton: 'मेरी जगह रखें',
+    stickyButton: 'Book your seat',
     waNote: 'WhatsApp खुलेगा, बस message भेज दीजिए',
   },
   hero: {
@@ -31,7 +31,7 @@ export const fourDay = {
     workshop: 'पूरी 4 रातों की Live workshop',
     sub: 'Overthinking को शांत कीजिए। रिश्तों में फिर से जुड़िए। Telepathy और Cosmic Fusion को ख़ुद अनुभव कीजिए।',
     trust: '2014 से 10,000+ लोग · 300+ video reviews',
-    cta: 'मेरी जगह रखें',
+    cta: 'Book your seat',
     small: 'Pay As You Wish: क्लास के बाद, जितना मन कहे।',
   },
   whole: {
@@ -123,7 +123,7 @@ export const fourDay = {
   },
   final: {
     title: 'एक साल बाद भी मन यहीं हो सकता है। या 4 रातों में नई शुरुआत।',
-    cta: 'WhatsApp पर मेरी जगह रखें',
+    cta: 'Book your seat',
   },
   legal: { privacy: 'Privacy', refund: 'Refund policy', terms: 'Terms', copyright: '© Mind Ur Mind · Dr. Kapil Dev Sharma' },
 } as const

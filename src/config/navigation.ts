@@ -16,8 +16,8 @@ export const FREE_TEST_LINKS = {
   overthinkingTest: '/mind-assessment',
 } as const
 
-/** The 21-Day Online Retreat landing page (Dec 2026): the main program, linked from the menu, footer and home page. */
-export const RETREAT_21_HREF = '/21-day-retreat'
+/** The 14-Day Online Retreat landing page (Dec 2026): the main program, linked from the menu, footer and home page. */
+export const RETREAT_21_HREF = '/14-day-retreat'
 export const retreat21Href = (lang: Lang): string => (lang === 'hi' ? `${RETREAT_21_HREF}?lang=hi` : RETREAT_21_HREF)
 
 export const ORGANISATIONS_HREF = '/corporate'
@@ -39,7 +39,7 @@ export function programGroups(lang: Lang): NavGroup[] {
     {
       heading: hi ? 'शांत मन' : 'Calm Mind',
       links: [
-        { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: retreat21Href(lang) },
+        { label: hi ? '14 दिन का ऑनलाइन रिट्रीट' : '14-Day Online Retreat', href: retreat21Href(lang) },
         { label: hi ? 'पर्सनल सेशन (1-on-1)' : 'Personal Sessions (1-on-1)', href: programs.oneOnOneCoaching.url },
       ],
     },
@@ -105,6 +105,9 @@ function schoolsUrl(lang: Lang): string {
 /** The 4-night live class: what every "Book your seat" button is for. */
 const FOUR_DAY_HREF = '/4-day-class'
 export const OFFLINE_HREF = '/offline'
+/** The Lonavala residential retreat (19–23 January 2027): its own ads page, in English and Hindi. */
+export const LONAVALA_HREF = '/retreats/lonavala'
+export const lonavalaHref = (lang: Lang): string => (lang === 'hi' ? '/hi/retreats/lonavala' : LONAVALA_HREF)
 export const offlineHref = (lang: Lang): string => (lang === 'hi' ? '/hi/offline' : OFFLINE_HREF)
 
 /** A page of the personal-sessions family, in the visitor's language (Hindi is ?lang=hi). */
@@ -128,7 +131,7 @@ export function siteNavLinks(lang: Lang): NavLink[] {
       href: '#',
       children: [
         { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
-        { label: 'Overthinking Course', href: programs.overthinkingReset.url },
+        { label: hi ? 'लोनावला रिट्रीट' : 'Lonavala Retreat', href: lonavalaHref(lang) },
         { label: 'Telepathy', href: programUrl(lang, '/telepathy') },
         { label: 'Cosmic Fusion', href: programUrl(lang, '/cosmic-fusion') },
         { label: hi ? 'Samadhi मेडिटेशन' : 'Samadhi Meditation', href: programUrl(lang, '/samadhi-meditation') },
@@ -156,11 +159,12 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
       heading: hi ? 'प्रोग्राम' : null,
       links: [
         { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) },
-        { label: hi ? '21 दिन का ऑनलाइन रिट्रीट' : '21-Day Online Retreat', href: programs.onlineRetreat.url },
+        { label: hi ? '14 दिन का ऑनलाइन रिट्रीट' : '14-Day Online Retreat', href: programs.onlineRetreat.url },
         { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
         { label: hi ? 'ऑफ़लाइन वर्कशॉप और रिट्रीट' : 'Offline workshops & retreats', href: offlineHref(lang) },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },
+        { label: hi ? 'लोनावला रिट्रीट' : 'Lonavala Retreat', href: lonavalaHref(lang) },
         { label: hi ? 'ऋषिकेश रिट्रीट' : 'Rishikesh Retreat', href: programs.residentialRetreat.url },
       ],
     },

@@ -1,6 +1,6 @@
 import { Resend } from 'resend'
 import { logger } from '@/lib/logger'
-import type { OfflineLead, SeatLead } from './schema'
+import type { LonavalaLead, OfflineLead, SeatLead } from './schema'
 
 // New seat / offline request → an email to Dr. Kapil with a one-tap WhatsApp reply.
 // Same Resend setup and "unconfigured = skip, never throw" rule as the school form.
@@ -43,6 +43,24 @@ export function offlineLeadEmail(lead: OfflineLead): { subject: string; text: st
       wa(lead.phone, `Namaste ${lead.name}, thank you for your interest in the offline workshop in ${lead.city}. — Dr. Kapil Dev Sharma, Mind Ur Mind`),
       '',
       'All requests: /admin/seat-leads',
+    ].join('\n'),
+  }
+}
+
+export function lonavalaLeadEmail(lead: LonavalaLead): { subject: string; text: string } {
+  return {
+    subject: `New Lonavala retreat request: ${lead.name}`,
+    text: [
+      'New Lonavala retreat request (/retreats/lonavala)',
+      '',
+      `Name: ${lead.name}`,
+      `WhatsApp: ${lead.phone}`,
+      `Page language: ${lead.lang === 'hi' ? 'Hindi' : 'English'}`,
+      '',
+      'Reply on WhatsApp (one tap):',
+      wa(lead.phone, `Namaste ${lead.name}, thank you for your interest in the Lonavala retreat. — Dr. Kapil Dev Sharma, Mind Ur Mind`),
+      '',
+      'All requests and counts: /admin/seat-leads',
     ].join('\n'),
   }
 }

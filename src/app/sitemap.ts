@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Program pages (owner, Nov 2026): the hub, the 15 1-on-1 program pages
   // and the 21-Day Calm Mind batch, each with its Hindi version (?lang=hi) as
   // an alternate.
-  const programUrls: MetadataRoute.Sitemap = ['/personal-sessions', ...PROGRAM_SLUGS.map((slug) => `/${slug}`), '/21-day-retreat', '/4-day-class'].map((path) => ({
+  const programUrls: MetadataRoute.Sitemap = ['/personal-sessions', ...PROGRAM_SLUGS.map((slug) => `/${slug}`), '/14-day-retreat', '/4-day-class'].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified,
     changeFrequency: 'weekly',
@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hindiPairs: MetadataRoute.Sitemap = [
     { en: '/', hi: '/hi', priority: 1 },
     { en: '/offline', hi: '/hi/offline', priority: 0.8 },
+    { en: '/retreats/lonavala', hi: '/hi/retreats/lonavala', priority: 0.8 },
   ].flatMap(({ en, hi, priority }) =>
     [en, hi].map((path) => ({
       url: `${SITE_URL}${path}`,

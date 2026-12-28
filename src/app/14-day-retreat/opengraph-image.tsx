@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = '21-Day Online Retreat with Dr. Kapil Dev Sharma · From 1 January 2027'
+export const alt = '14-Day Online Retreat with Dr. Kapil Dev Sharma · Part 1: 11–17 Jan · Part 2: 28 Jan–3 Feb 2027'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -23,9 +23,9 @@ export default function Image(): ImageResponse {
         }}
       >
         <div style={{ display: 'flex', fontSize: 28, letterSpacing: 6, color: '#E8A33D', fontFamily: 'sans-serif', fontWeight: 700 }}>MIND UR MIND</div>
-        <div style={{ display: 'flex', fontSize: 70, lineHeight: 1.12, marginTop: 28, fontWeight: 700 }}>Your most important resolution for 2027: a calm mind</div>
-        <div style={{ display: 'flex', fontSize: 38, marginTop: 34, color: '#E8A33D' }}>21-Day Online Retreat with Dr. Kapil Dev Sharma</div>
-        <div style={{ display: 'flex', fontSize: 30, marginTop: 18, fontFamily: 'sans-serif', color: '#C9C7DC' }}>1–29 January 2027 · Class days, 7:30 to 10 PM</div>
+        <div style={{ display: 'flex', fontSize: 64, lineHeight: 1.12, marginTop: 28, fontWeight: 700 }}>From overthinking to peace, and then to deeper experiences</div>
+        <div style={{ display: 'flex', fontSize: 38, marginTop: 34, color: '#E8A33D' }}>14-Day Online Retreat with Dr. Kapil Dev Sharma</div>
+        <div style={{ display: 'flex', fontSize: 30, marginTop: 18, fontFamily: 'sans-serif', color: '#C9C7DC' }}>11–17 Jan · 28 Jan–3 Feb 2027 · Live, 7:30 to 10 PM · from ₹4,999</div>
       </div>
     ),
     size,

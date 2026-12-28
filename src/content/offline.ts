@@ -1,5 +1,5 @@
 // /offline (English) and /hi/offline (Hindi): in-person retreats and workshops. Owner's rules (Dec 2026):
-// only dates and fees that exist elsewhere on the site, otherwise "dates soon"; the offline workshop is
+// retreat dates and fees come from src/config/residentialRetreats.ts; the offline workshop is
 // ₹8,999 with an early-bird 10% off = ₹8,099 up to 15 days before the workshop, and NO lower discount;
 // Vadodara is not shown; the form takes no payment. Nothing is invented.
 
@@ -39,18 +39,23 @@ export const offline = {
       {
         id: 'rishikesh',
         name: { en: 'Rishikesh', hi: 'ऋषिकेश' } satisfies Bi,
-        dates: { en: '14–19 March 2027 · 5 days', hi: '14–19 मार्च 2027 · 5 दिन' } satisfies Bi,
-        fee: { en: `${inr(31000)} · stay and food included`, hi: `${inr(31000)} · रहना और खाना शामिल` } satisfies Bi,
-        href: programs.residentialRetreat.url,
-        more: { en: 'See Rishikesh details', hi: 'ऋषिकेश की जानकारी देखिए' } satisfies Bi,
+        dates: { en: 'Arrive 14 March · training 15–18 March 2027 · 4 days', hi: '14 मार्च को पहुँचना · training 15–18 मार्च 2027 · 4 दिन' } satisfies Bi,
+        /** The fee is worked out from the clock (early bird, then regular): see RetreatFeeText. */
+        fee: null as Bi | null,
+        retreatId: 'rishikesh' as 'rishikesh' | 'lonavala' | null,
+        href: programs.residentialRetreat.url as string | null,
+        hiHref: null as string | null,
+        more: { en: 'See Rishikesh details', hi: 'ऋषिकेश की जानकारी देखिए' } satisfies Bi as Bi | null,
       },
       {
         id: 'lonavala',
         name: { en: 'Lonavala', hi: 'लोनावला' } satisfies Bi,
-        dates: { en: 'Dates soon', hi: 'तारीख़ जल्द' } satisfies Bi,
-        fee: null,
-        href: null,
-        more: null,
+        dates: { en: 'Arrive 19 January · training 20–23 January 2027 · 4 days', hi: '19 जनवरी को पहुँचना · training 20–23 जनवरी 2027 · 4 दिन' } satisfies Bi,
+        fee: null as Bi | null,
+        retreatId: 'lonavala' as 'rishikesh' | 'lonavala' | null,
+        href: '/retreats/lonavala' as string | null,
+        hiHref: '/hi/retreats/lonavala' as string | null,
+        more: { en: 'See Lonavala details', hi: 'लोनावला की जानकारी देखिए' } satisfies Bi as Bi | null,
       },
     ],
   },

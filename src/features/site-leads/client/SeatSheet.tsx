@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { X, Check, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { readUtmParams } from '@/lib/analytics/utm'
@@ -112,10 +113,11 @@ export default function SeatSheet(): React.JSX.Element | null {
     setError({ field: key, text: c.errors[key] })
   }
 
-  return (
+  // A portal on <body>: inside the header (backdrop-blur) "fixed" would be measured from the header, not the screen.
+  return createPortal(
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center" data-seat-sheet>
       <button type="button" aria-label={c.close} tabIndex={-1} onClick={close} className="absolute inset-0 bg-r21-deep/70 backdrop-blur-[2px]" />
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="seat-title" lang={lang} className="relative w-full max-w-[460px] rounded-t-3xl bg-r21-ivory px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-5 text-r21-ink shadow-2xl sm:rounded-3xl sm:px-7 sm:pb-7 sm:pt-6">
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="seat-title" lang={lang} className="relative max-h-[100dvh] w-full max-w-[460px] overflow-y-auto rounded-t-3xl bg-r21-ivory px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-5 text-r21-ink shadow-2xl sm:rounded-3xl sm:px-7 sm:pb-7 sm:pt-6">
         <button type="button" onClick={close} aria-label={c.close} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-r21-ink/70 hover:bg-r21-night/10" data-seat-close>
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -164,6 +166,7 @@ export default function SeatSheet(): React.JSX.Element | null {
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

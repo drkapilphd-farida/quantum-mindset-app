@@ -14,7 +14,7 @@ import { CtaBlock } from './CtaBlock'
 type Props = { c: ClassCopy; lang: 'hi' | 'en' }
 
 /** Hero: one clean line (batch · time · Zoom Live), the photo, the headline and the button, all on the first phone screen. */
-export function ClassHero({ c, lang, h1, batchInitial, ctaHref, ctaNote, ctaNewTab = true }: Props & { h1: string; batchInitial: string; ctaHref: string; ctaNote?: string | undefined; ctaNewTab?: boolean }): React.JSX.Element {
+export function ClassHero({ c, lang, h1, batchInitial, ctaHref, ctaNote, ctaNewTab = true, seat = false }: Props & { h1: string; batchInitial: string; ctaHref: string; ctaNote?: string | undefined; ctaNewTab?: boolean; seat?: boolean }): React.JSX.Element {
   return (
     <section id="r21-hero" className="relative overflow-hidden bg-r21-night px-5 pb-10 pt-5 text-r21-cream sm:px-8 sm:pb-20 sm:pt-14">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -48,7 +48,7 @@ export function ClassHero({ c, lang, h1, batchInitial, ctaHref, ctaNote, ctaNewT
           <p className="r21-h mt-2 text-[18px] text-r21-gold sm:mt-4 sm:text-[24px]">{c.hero.workshop}</p>
           <p className="r21-body mt-2 text-[15.5px] leading-[1.65] text-r21-cream-dim sm:mt-4 sm:text-[18px]">{c.hero.sub}</p>
           <div className="mt-4 sm:mt-6">
-            <CtaBlock href={ctaHref} label={c.hero.cta} note={ctaNote} tone="dark" newTab={ctaNewTab} className="lg:items-start" />
+            <CtaBlock href={ctaHref} label={c.hero.cta} note={ctaNote} tone="dark" newTab={ctaNewTab} seat={seat} className="lg:items-start" />
             <p className="mt-2 text-[15px] text-r21-cream-dim">{c.hero.small}</p>
           </div>
           <p className="mx-auto mt-4 flex max-w-xl items-start justify-center gap-2 text-left text-[15.5px] font-semibold text-r21-gold lg:mx-0 lg:justify-start">

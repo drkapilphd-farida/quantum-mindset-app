@@ -30,6 +30,8 @@ export type SiteNavCta = {
 const LANGUAGE_LINKS_EXTRA: Record<string, NavLink> = {
   "/offline": { label: "हिंदी", href: "/hi/offline" },
   "/hi/offline": { label: "English", href: "/offline" },
+  "/retreats/lonavala": { label: "हिंदी", href: "/hi/retreats/lonavala" },
+  "/hi/retreats/lonavala": { label: "English", href: "/retreats/lonavala" },
 };
 
 // Phase 4.3: the site opens in English. `/` links to "हिंदी" (/hi), /hi to "English" (/).

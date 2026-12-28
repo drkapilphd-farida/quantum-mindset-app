@@ -1,8 +1,8 @@
-import { CLARITY_SESSION, EXPERIENCE_LINE, calmMindBatch, programs } from '@/config/site.config'
+import { CLARITY_SESSION, EXPERIENCE_LINE, programs } from '@/config/site.config'
 
 // Homepage wording for `/` (English) and `/hi` (Hindi).
 // Owner's offer ladder (23 Nov 2026): two doors in the hero — Quantum Speed Reading
-// (students & professionals) and the 21-Day Online Retreat (stress &
+// (students & professionals) and the 14-Day Online Retreat (stress &
 // overthinking) — then the 3 main programs (Quantum Speed Reading, Online Retreat,
 // Personal Sessions), then a "more ways" strip (Telepathy workshop,
 // Rishikesh retreat, organisations). Prices come from site.config.ts.
@@ -13,19 +13,19 @@ const inr = (n: number): string => `₹${n.toLocaleString('en-IN')}`
 const sbPrice = (i: number): string => inr(programs.sharpBrain.prices[i]?.amountInr ?? 0)
 const fromPrice = sbPrice(0)
 const clarityPrice = inr(CLARITY_SESSION.priceInr)
-const retreatEarly = inr(calmMindBatch.earlyBirdPrice)
-const retreatRegular = inr(calmMindBatch.regularPrice)
+const retreatFrom = inr(4999)
+const retreatBoth = inr(8999)
 const rishikeshPrice = inr(programs.residentialRetreat.prices[0]?.amountInr ?? 0)
 
 export const homeV2 = {
   meta: {
     title: {
-      hi: 'Quantum Speed Reading, 21 दिन का ऑनलाइन रिट्रीट और पर्सनल सेशन — डॉ. कपिल देव शर्मा | मन उर मन',
-      en: 'Quantum Speed Reading, 21-Day Online Retreat & Personal Sessions — Dr. Kapil Dev Sharma | Mind Ur Mind',
+      hi: 'Quantum Speed Reading, 14 दिन का ऑनलाइन रिट्रीट और पर्सनल सेशन — डॉ. कपिल देव शर्मा | मन उर मन',
+      en: 'Quantum Speed Reading, 14-Day Online Retreat & Personal Sessions — Dr. Kapil Dev Sharma | Mind Ur Mind',
     },
     description: {
-      hi: `Quantum Speed Reading — फ़ोकस, याददाश्त और स्मार्ट रीडिंग (${fromPrice} से)। 21 दिन का ऑनलाइन रिट्रीट — शांत मन, बेहतर नींद। डॉ. कपिल देव शर्मा के साथ 1-on-1 पर्सनल सेशन (क्लैरिटी सेशन ${clarityPrice})।`,
-      en: `Quantum Speed Reading — focus, memory and smart reading (from ${fromPrice}). 21-Day Online Retreat — a calmer mind and better sleep. 1-on-1 Personal Sessions with Dr. Kapil Dev Sharma (Clarity Session ${clarityPrice}).`,
+      hi: `Quantum Speed Reading — फ़ोकस, याददाश्त और स्मार्ट रीडिंग (${fromPrice} से)। 14 दिन का ऑनलाइन रिट्रीट — शांत मन, बेहतर नींद। डॉ. कपिल देव शर्मा के साथ 1-on-1 पर्सनल सेशन (क्लैरिटी सेशन ${clarityPrice})।`,
+      en: `Quantum Speed Reading — focus, memory and smart reading (from ${fromPrice}). 14-Day Online Retreat — a calmer mind and better sleep. 1-on-1 Personal Sessions with Dr. Kapil Dev Sharma (Clarity Session ${clarityPrice}).`,
     },
   },
   hero: {
@@ -48,16 +48,16 @@ export const homeV2 = {
       {
         id: 'online-retreat',
         who: { hi: 'तनाव और ओवरथिंकिंग', en: 'Stress & overthinking' },
-        title: { hi: '21 दिन का ऑनलाइन रिट्रीट', en: '21-Day Online Retreat' },
-        line: { hi: 'हर सुबह लाइव मेडिटेशन + 7 लाइव क्लास। 1 जनवरी से।', en: 'A live meditation every morning + 7 live classes. Starts 1 January.' },
-        price: { hi: `${retreatEarly} अर्ली-बर्ड`, en: `${retreatEarly} early-bird` },
-        hrefEn: '/21-day-retreat',
-        hrefHi: '/21-day-retreat?lang=hi',
+        title: { hi: '14 दिन का ऑनलाइन रिट्रीट', en: '14-Day Online Retreat' },
+        line: { hi: 'दो part, 7-7 दिन। रोज़ शाम 7:30–10 बजे Live। एक या दोनों में join करें।', en: 'Two parts of 7 days each. Live, 7:30 to 10 PM. Join one or both.' },
+        price: { hi: `${retreatFrom} से`, en: `from ${retreatFrom}` },
+        hrefEn: '/14-day-retreat',
+        hrefHi: '/14-day-retreat?lang=hi',
       },
     ],
     smallLine: {
-      hi: `Quantum Speed Reading ${fromPrice} से · ऑनलाइन रिट्रीट ${retreatEarly} अर्ली-बर्ड · क्लैरिटी सेशन ${clarityPrice}`,
-      en: `Quantum Speed Reading from ${fromPrice} · Online Retreat ${retreatEarly} early-bird · Clarity Session ${clarityPrice}`,
+      hi: `Quantum Speed Reading ${fromPrice} से · ऑनलाइन रिट्रीट ${retreatFrom} से · क्लैरिटी सेशन ${clarityPrice}`,
+      en: `Quantum Speed Reading from ${fromPrice} · Online Retreat from ${retreatFrom} · Clarity Session ${clarityPrice}`,
     },
   },
   paths: {
@@ -76,16 +76,16 @@ export const homeV2 = {
     },
     retreat: {
       eyebrow: { hi: 'तनाव, नींद और ओवरथिंकिंग के लिए', en: 'For stress, sleep and overthinking' },
-      title: { hi: '21 दिन का ऑनलाइन रिट्रीट', en: '21-Day Online Retreat' },
+      title: { hi: '14 दिन का ऑनलाइन रिट्रीट', en: '14-Day Online Retreat' },
       points: [
-        { hi: 'हर सुबह 6:30 बजे लाइव मेडिटेशन', en: 'Live meditation every morning at 6:30' },
-        { hi: 'डॉ. कपिल के साथ 7 लाइव शाम की क्लास', en: '7 live evening classes with Dr. Kapil' },
-        { hi: 'प्राइवेट WhatsApp ग्रुप + 3 महीने रिकॉर्डिंग', en: 'Private WhatsApp group + 3 months of recordings' },
-        { hi: 'Calm · Clear · Connect — हर हफ़्ता एक चरण', en: 'Calm · Clear · Connect — one week each' },
+        { hi: 'रोज़ शाम 7:30 से 10 बजे तक Live, डॉ. कपिल के साथ', en: 'Live every evening, 7:30 to 10 PM, with Dr. Kapil' },
+        { hi: 'Part 1 मन की शांति: 11–17 जनवरी', en: 'Part 1, Peace of Mind: 11–17 January' },
+        { hi: 'Part 2 गहरे अनुभव: 28 जनवरी–3 फ़रवरी', en: 'Part 2, Deeper Experiences: 28 January–3 February' },
+        { hi: 'हर class की recording WhatsApp group में', en: 'Recording of every class in the WhatsApp group' },
       ],
-      price: retreatEarly,
-      regular: retreatRegular,
-      priceNote: { hi: 'अर्ली-बर्ड 20 दिसंबर तक · 1 जनवरी से · 50 सीटें', en: 'Early-bird till 20 Dec · starts 1 Jan · 50 seats' },
+      price: retreatFrom,
+      regular: retreatBoth,
+      priceNote: { hi: 'एक part ₹4,999 · दोनों ₹8,999', en: 'One part ₹4,999 · both parts ₹8,999' },
       button: { hi: 'रिट्रीट देखिए', en: 'See the retreat' },
     },
     sessions: {
@@ -105,7 +105,7 @@ export const homeV2 = {
   more: {
     heading: { hi: 'और भी', en: 'More ways to join' },
     items: [
-      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: '14–19 मार्च 2027 · रहना और खाना शामिल', en: '14–19 March 2027 · stay and food included' }, price: rishikeshPrice, href: '/rishikesh-retreat' },
+      { id: 'rishikesh', title: { hi: 'ऋषिकेश रिट्रीट', en: 'Rishikesh Retreat' }, line: { hi: '14 मार्च को पहुँचना · training 15–18 मार्च 2027 · रहना और सात्विक भोजन शामिल', en: 'Arrive 14 March · training 15–18 March 2027 · stay and sattvic food included' }, price: rishikeshPrice, href: '/rishikesh-retreat' },
       { id: 'organisations', title: { hi: 'संस्थाओं के लिए', en: 'For Organisations' }, line: { hi: 'कंपनियों और स्कूलों के लिए वर्कशॉप', en: 'Workshops for companies and schools' }, price: null, href: '/corporate' },
     ] as { id: string; title: Bi; line: Bi; price: string | null; href: string }[],
   },

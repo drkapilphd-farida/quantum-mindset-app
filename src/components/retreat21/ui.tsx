@@ -109,7 +109,7 @@ export function GoldButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => {
-        if (trackCheckout && href.includes('wa.me')) track('InitiateCheckout', { content_name: '21-Day Online Retreat', currency: 'INR', value: 9999 })
+        if (trackCheckout && href.includes('wa.me')) track('InitiateCheckout', { content_name: '14-Day Online Retreat', currency: 'INR', value: 4999 })
         onClick?.()
       }}
       className={cls}

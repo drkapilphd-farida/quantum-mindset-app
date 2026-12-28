@@ -154,12 +154,12 @@ const en: HomeCopy = {
       },
       {
         question: 'Which program is right for me?',
-        answer: 'Stress, overthinking, energy, spiritual growth → the 21-Day Online Retreat. Reading, focus, memory → Quantum Speed Reading. Personal one-to-one help → Personal Sessions.',
+        answer: 'Stress, overthinking, energy, spiritual growth → the 14-Day Online Retreat. Reading, focus, memory → Quantum Speed Reading. Personal one-to-one help → Personal Sessions.',
       },
       {
         question: 'Is this science-based or spiritual?',
         answer:
-          "Both. Quantum Speed Reading works on reading, focus and memory. The 21-Day Retreat covers calm mind, energy and deep spiritual practice in a live group. Personal Sessions are for one-to-one guidance. This is not therapy or medical care.",
+          "Both. Quantum Speed Reading works on reading, focus and memory. The 14-Day Retreat covers calm mind, energy and deep spiritual practice in a live group. Personal Sessions are for one-to-one guidance. This is not therapy or medical care.",
       },
       {
         question: 'Online or offline?',
@@ -171,7 +171,7 @@ const en: HomeCopy = {
       },
       {
         question: 'What about refunds?',
-        answer: '21-Day Retreat: attend the first 2 days. If you are not satisfied, tell us on WhatsApp before the third class and get your full fee back.',
+        answer: '14-Day Retreat: attend the first 2 days. If you are not satisfied, tell us on WhatsApp before the third class and get your full fee back.',
       },
       {
         question: 'How do I contact you?',
@@ -293,12 +293,12 @@ const hi: HomeCopy = {
       },
       {
         question: 'मेरे लिए कौन सा प्रोग्राम सही है?',
-        answer: 'तनाव, ओवरथिंकिंग, energy, spiritual growth → 21-Day Online Retreat। पढ़ना, focus, memory → Quantum Speed Reading। निजी 1-on-1 मदद → Personal Sessions।',
+        answer: 'तनाव, ओवरथिंकिंग, energy, spiritual growth → 14-Day Online Retreat। पढ़ना, focus, memory → Quantum Speed Reading। निजी 1-on-1 मदद → Personal Sessions।',
       },
       {
         question: 'यह विज्ञान-आधारित है या आध्यात्मिक?',
         answer:
-          'दोनों। Quantum Speed Reading पढ़ने, focus और memory पर काम करता है। 21-Day Retreat में शांत मन, energy और गहरा spiritual अभ्यास live group में होता है। Personal Sessions 1-on-1 guidance के लिए हैं। यह therapy या medical इलाज नहीं है।',
+          'दोनों। Quantum Speed Reading पढ़ने, focus और memory पर काम करता है। 14-Day Retreat में शांत मन, energy और गहरा spiritual अभ्यास live group में होता है। Personal Sessions 1-on-1 guidance के लिए हैं। यह therapy या medical इलाज नहीं है।',
       },
       {
         question: 'ऑनलाइन या ऑफलाइन?',
@@ -310,7 +310,7 @@ const hi: HomeCopy = {
       },
       {
         question: 'रिफंड के बारे में?',
-        answer: '21-Day Retreat: पहले 2 दिन की classes कीजिए। अगर संतुष्ट नहीं हैं, तो तीसरी class से पहले WhatsApp पर बताइए, पूरी fee वापस।',
+        answer: '14-Day Retreat: पहले 2 दिन की classes कीजिए। अगर संतुष्ट नहीं हैं, तो तीसरी class से पहले WhatsApp पर बताइए, पूरी fee वापस।',
       },
       {
         question: 'आपसे संपर्क कैसे करें?',

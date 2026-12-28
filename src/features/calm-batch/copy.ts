@@ -179,15 +179,15 @@ export const CALM_COPY = {
   /** Batch card on other pages (hub, stress page, overthinking course). */
   card: {
     lead: { en: 'Prefer learning in a group?', hi: 'ग्रुप में सीखना पसंद है?' },
-    name: { en: '21-Day Online Retreat', hi: '21-Day Online Retreat' },
+    name: { en: '14-Day Online Retreat', hi: '14-Day Online Retreat' },
     button: { en: 'See the full program', hi: 'पूरा program देखिए' },
   },
   /** Homepage line under "How Personal Sessions work". */
-  homeLine: { en: 'Or join the group: 21-Day Online Retreat — ₹9,999 →', hi: 'या ग्रुप में जुड़िए: 21-Day Online Retreat — ₹9,999 →' },
+  homeLine: { en: 'Or join the group: 14-Day Online Retreat, from ₹4,999 →', hi: 'या ग्रुप में जुड़िए: 14-Day Online Retreat, ₹4,999 से →' },
   /** Overthinking Test result screen. */
   testOptions: {
-    batch: { en: 'Join the 21-Day Online Retreat — ₹9,999', hi: '21-Day Online Retreat से जुड़ें — ₹9,999' },
+    batch: { en: 'Join the 14-Day Online Retreat, from ₹4,999', hi: '14-Day Online Retreat से जुड़ें, ₹4,999 से' },
     clarity: { en: 'Prefer 1-on-1? Book Clarity Session — ₹1,100', hi: '1-on-1 चाहिए? क्लैरिटी सेशन बुक करें — ₹1,100' },
   },
-  footer: { en: '21-Day Online Retreat', hi: '21 दिन का ऑनलाइन रिट्रीट' },
+  footer: { en: '14-Day Online Retreat', hi: '14 दिन का ऑनलाइन रिट्रीट' },
 } as const

@@ -15,6 +15,7 @@ async function load(opts: { insertError?: boolean; allowed?: boolean } = {}) {
   vi.doMock('./email', () => ({
     seatLeadEmail: (l: unknown) => l,
     offlineLeadEmail: (l: unknown) => l,
+    lonavalaLeadEmail: (l: unknown) => l,
     sendSiteLeadNotification: (m: unknown) => (emailed.push(m), Promise.resolve(true)),
   }))
   const table = (name: string) => ({
@@ -96,5 +97,31 @@ describe('logSiteEvent', () => {
     await t.logSiteEvent({ ...ev, event: 'hack' })
     await t.logSiteEvent({ ...ev, page: 'https://evil' })
     expect(t.inserted).toHaveLength(0)
+  })
+})
+
+describe('submitLonavalaLead', () => {
+  const lon = { name: 'Meera', phone: '98765 43210', source: 'lonavala', lang: 'en', page: '/retreats/lonavala', website: '' }
+  it('saves a name and WhatsApp number as kind "lonavala" (no city, no consent) and emails after the response', async () => {
+    const t = await load()
+    expect(await t.submitLonavalaLead(lon)).toEqual({ success: true })
+    expect(t.inserted).toHaveLength(1)
+    expect(t.inserted[0]?.table).toBe('site_leads')
+    expect(t.inserted[0]?.row).toMatchObject({ kind: 'lonavala', name: 'Meera', phone: '+919876543210', source: 'lonavala', page: '/retreats/lonavala' })
+    await Promise.all(t.afterTasks.map((f) => f()))
+    expect(t.emailed).toHaveLength(1)
+  })
+  it('rejects a bad number or a missing name, saving nothing', async () => {
+    const t = await load()
+    expect(await t.submitLonavalaLead({ ...lon, phone: '123' })).toEqual({ success: false, field: 'phone' })
+    expect(await t.submitLonavalaLead({ ...lon, name: ' ' })).toEqual({ success: false, field: 'name' })
+    expect(t.inserted).toHaveLength(0)
+  })
+  it('a filled honeypot saves nothing, and a database error is reported', async () => {
+    const a = await load()
+    expect(await a.submitLonavalaLead({ ...lon, website: 'x' })).toEqual({ success: true })
+    expect(a.inserted).toHaveLength(0)
+    const b = await load({ insertError: true })
+    expect(await b.submitLonavalaLead(lon)).toEqual({ success: false, field: 'generic' })
   })
 })

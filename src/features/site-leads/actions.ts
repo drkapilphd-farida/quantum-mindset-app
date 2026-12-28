@@ -5,8 +5,8 @@ import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { logger } from '@/lib/logger'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
-import { OfflineLeadSchema, SeatLeadSchema, SiteEventSchema, offlineLeadRow, seatLeadRow, utmColumns } from './schema'
-import { offlineLeadEmail, seatLeadEmail, sendSiteLeadNotification } from './email'
+import { LonavalaLeadSchema, OfflineLeadSchema, SeatLeadSchema, SiteEventSchema, lonavalaLeadRow, offlineLeadRow, seatLeadRow, utmColumns } from './schema'
+import { lonavalaLeadEmail, offlineLeadEmail, seatLeadEmail, sendSiteLeadNotification } from './email'
 
 export type SubmitLeadResult = { success: true } | { success: false; field: 'name' | 'phone' | 'city' | 'consent' | 'generic' }
 
@@ -54,6 +54,25 @@ export async function submitOfflineLead(input: unknown): Promise<SubmitLeadResul
   }
   after(async () => {
     await sendSiteLeadNotification(offlineLeadEmail(lead))
+  })
+  return { success: true }
+}
+
+// /retreats/lonavala: a name and a WhatsApp number. No payment. Saved as kind "lonavala" so the admin shows them apart.
+export async function submitLonavalaLead(input: unknown): Promise<SubmitLeadResult> {
+  const parsed = LonavalaLeadSchema.safeParse(input)
+  if (!parsed.success) return { success: false, field: firstField(parsed.error.issues) }
+  const lead = parsed.data
+  if (lead.website !== undefined && lead.website !== '') return { success: true }
+  if (!checkRateLimit(`lonavala-lead:${await getClientIp()}`, { max: 6, windowMs: 600_000 }).allowed) return { success: false, field: 'generic' }
+
+  const { error } = await (await createClient()).from('site_leads').insert(lonavalaLeadRow(lead))
+  if (error) {
+    logger.warn('[site-leads] failed to save lonavala lead', { code: error.code })
+    return { success: false, field: 'generic' }
+  }
+  after(async () => {
+    await sendSiteLeadNotification(lonavalaLeadEmail(lead))
   })
   return { success: true }
 }

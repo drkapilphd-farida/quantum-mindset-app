@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  Aperture, BookOpen, Brain, Calendar, Check, Clock, Compass, Eye, Flame, Flower2, Gift, Leaf, MessageCircle, Moon, PlayCircle, Radio, Sparkles, Sun, Users, Video, Wind, Zap,
+  Aperture, BookOpen, Brain, Calendar, Check, Clock, Compass, Eye, Flame, Flower2, Leaf, MessageCircle, Moon, PlayCircle, Radio, Sparkles, Sun, Users, Video, Wind, Zap,
 } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import LanguageToggle from '@/components/LanguageToggle'
@@ -12,14 +12,15 @@ import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { translations } from '@/lib/i18n'
 import { retreat21, type Retreat21Copy, type SkillCopy } from '@/content/retreat21'
 import {
-  PARTICIPANT_VIDEOS, REFER_FRIEND_MESSAGE, RETREAT_YOUTUBE_CHANNEL, WHATSAPP_GENERAL_MESSAGE, OVERTHINKING_499_LINK, paymentHref, whatsappHref, type ReviewVideoKey,
+  PARTICIPANT_VIDEOS, RETREAT_YOUTUBE_CHANNEL, WHATSAPP_GENERAL_MESSAGE, OVERTHINKING_499_LINK, whatsappHref, type ReviewVideoKey,
 } from '@/config/retreat21'
-import { ACCENT, CheckList, PointBlocks, GoldButton, H2, OutlineButton, Pill, Reveal, Section, type Accent } from './ui'
+import { ACCENT, PointBlocks, GoldButton, H2, OutlineButton, Pill, Reveal, Section, type Accent } from './ui'
 import { ReviewVideo } from './ReviewVideo'
 import { VideoRail } from './VideoRail'
 import { GuaranteeSeal } from './GuaranteeSeal'
 import { StickyBar } from './StickyBar'
 import { Faq } from './Faq'
+import { RetreatFee } from './RetreatFee'
 
 type IconType = typeof Brain
 
@@ -90,11 +91,11 @@ function Disclaimer({ tone, text }: { tone: 'light' | 'dark'; text: string }): R
 export default function Retreat21Page(): React.JSX.Element {
   const { lang, setLang } = useLanguage()
   const c = retreat21[lang]
-  const book = paymentHref(lang)
-  const friendHref = whatsappHref(REFER_FRIEND_MESSAGE[lang])
+  // Every "Book your seat" button goes to the fee card, where the seat is chosen.
+  const book = '#r21-fee'
   const disclaimer = translations[lang].wellnessDisclaimer.line
 
-  // Ad links can pick the language: /21-day-retreat?lang=hi
+  // Ad links can pick the language: /14-day-retreat?lang=hi
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('lang')
     if (requested === 'hi' || requested === 'en') setLang(requested)
@@ -159,7 +160,7 @@ export default function Retreat21Page(): React.JSX.Element {
                   </li>
                 ))}
               </ul>
-              <GoldButton href={book} trackCheckout className="mt-4 w-full sm:mt-6">
+              <GoldButton href={book} newTab={false} className="mt-4 w-full sm:mt-6">
                 {c.hero.cta}
               </GoldButton>
             </div>
@@ -194,7 +195,7 @@ export default function Retreat21Page(): React.JSX.Element {
           <Reveal className="text-center">
             <H2 id="r21-overview">{c.overview.title}</H2>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-[860px] gap-5 md:grid-cols-2">
             {c.overview.rows.map((row, i) => {
               const accent = OVERVIEW_ACCENT[i] ?? 'teal'
               const Icon = OVERVIEW_ICON[i] ?? Leaf
@@ -235,6 +236,13 @@ export default function Retreat21Page(): React.JSX.Element {
               </div>
             </article>
           </Reveal>
+          {c.part1.skills.length > 0 && (
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              {c.part1.skills.map((skill, i) => (
+                <SkillCard key={skill.id} skill={skill} accent="teal" ui={c.ui} wide={i === c.part1.skills.length - 1 && c.part1.skills.length % 2 === 1} />
+              ))}
+            </div>
+          )}
         </Section>
 
         {/* 5 · Part 2 */}
@@ -247,16 +255,6 @@ export default function Retreat21Page(): React.JSX.Element {
           </div>
         </Section>
 
-        {/* 6 · Part 3 */}
-        <Section tone="ivory" labelledBy="r21-part3">
-          <PartIntro id="r21-part3" accent="rose" eyebrow={c.part3.eyebrow} title={c.part3.title} whyLabel={c.part3.whyLabel} why={c.part3.why} />
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {c.part3.skills.map((skill) => (
-              <SkillCard key={skill.id} skill={skill} accent="rose" ui={c.ui} />
-            ))}
-          </div>
-        </Section>
-
         {/* 6b · What participants say */}
         <Section tone="night" labelledBy="r21-participants">
           <Reveal className="text-center">
@@ -265,7 +263,7 @@ export default function Retreat21Page(): React.JSX.Element {
           <VideoRail videos={PARTICIPANT_VIDEOS.map((v, i) => ({ ...v, title: c.participants.items[i] ?? '' }))} playLabel={c.ui.reviewVideoPlay} />
         </Section>
 
-        {/* 7 · How the 21 days work */}
+        {/* 7 · How the 14 days work */}
         <Section tone="sand" labelledBy="r21-plan">
           <Reveal>
             <H2 id="r21-plan">{c.plan.title}</H2>
@@ -396,43 +394,12 @@ export default function Retreat21Page(): React.JSX.Element {
           </Reveal>
         </Section>
 
-        {/* 11 · Fee (+ the quieter ₹499 card below it) */}
+        {/* 11 · Fee: Part 1, Part 2 or both (+ the quieter ₹499 card below it) */}
         <Section id="r21-fee" tone="ivory" labelledBy="r21-fee-title">
           <Reveal>
-            <div className="mx-auto max-w-[680px] overflow-hidden rounded-[2rem] border border-r21-gold/40 bg-white shadow-[0_30px_80px_-30px_rgba(27,31,74,0.45)]">
-              <div className="bg-r21-night px-6 py-8 text-center text-r21-cream sm:px-10">
-                <h2 id="r21-fee-title" className="sr-only">
-                  {c.fee.amount} {c.fee.line}
-                </h2>
-                <p aria-hidden="true" className="r21-h text-[58px] leading-none text-r21-gold sm:text-[72px]">
-                  {c.fee.amount}
-                </p>
-                <p aria-hidden="true" className="r21-h mt-3 text-[20px] sm:text-[24px]">
-                  {c.fee.line}
-                </p>
-              </div>
-              <div className="space-y-7 p-6 sm:p-10">
-                <div>
-                  <p className="mb-4 text-[14px] font-semibold uppercase tracking-wider text-r21-muted">{c.fee.includedLabel}</p>
-                  <CheckList items={c.get.items} />
-                </div>
-                <div className="rounded-2xl border border-r21-gold/60 bg-r21-gold/15 p-5">
-                  <div className="flex items-start gap-3.5">
-                    <Gift className="mt-1 h-6 w-6 flex-none text-r21-night" aria-hidden="true" />
-                    <div>
-                      <h3 className="r21-h text-[19px] sm:text-[21px]">{c.fee.friendTitle}</h3>
-                      <p className="mt-1.5 text-r21-muted">{c.fee.friendText}</p>
-                    </div>
-                  </div>
-                  <OutlineButton href={friendHref} icon={<MessageCircle className="h-5 w-5" aria-hidden="true" />} className="mt-4 w-full sm:w-auto">
-                    {c.fee.friendButton}
-                  </OutlineButton>
-                </div>
-                <GoldButton href={book} trackCheckout className="w-full !text-[18px]">
-                  {c.fee.cta}
-                </GoldButton>
-                <Disclaimer tone="light" text={disclaimer} />
-              </div>
+            <RetreatFee copy={c.fee} items={c.get.items} lang={lang} />
+            <div className="mx-auto mt-6 max-w-[760px]">
+              <Disclaimer tone="light" text={disclaimer} />
             </div>
           </Reveal>
 
@@ -469,7 +436,7 @@ export default function Retreat21Page(): React.JSX.Element {
             </h2>
             <p className="mt-5 text-[19px] text-r21-cream-dim">{c.final.line}</p>
             <p className="mt-1 text-[19px] font-semibold text-r21-gold">{c.final.guarantee}</p>
-            <GoldButton href={book} trackCheckout className="mt-8 w-full sm:w-auto sm:min-w-[340px] !text-[18px]">
+            <GoldButton href={book} newTab={false} className="mt-8 w-full sm:w-auto sm:min-w-[340px] !text-[18px]">
               {c.final.cta}
             </GoldButton>
             <div className="mt-8">

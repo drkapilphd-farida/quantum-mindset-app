@@ -7,7 +7,7 @@ import type { EventRow } from '../funnel'
 export type SiteLeadRecord = {
   id: string
   createdAt: string
-  kind: 'seat' | 'offline'
+  kind: 'seat' | 'offline' | 'lonavala'
   name: string
   phone: string
   city: string | null
@@ -50,7 +50,7 @@ export async function listSiteLeads(): Promise<SiteLeadRecord[]> {
   return ((data ?? []) as LeadRow[]).map((r) => ({
     id: r.id,
     createdAt: r.created_at,
-    kind: r.kind === 'offline' ? 'offline' : 'seat',
+    kind: r.kind === 'offline' ? 'offline' : r.kind === 'lonavala' ? 'lonavala' : 'seat',
     name: r.name,
     phone: r.phone,
     city: r.city,

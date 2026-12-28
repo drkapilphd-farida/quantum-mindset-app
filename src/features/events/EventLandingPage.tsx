@@ -9,6 +9,7 @@ import { HomeMeetKapil, HomeTrustStrip } from "@/components/home/HomeTrustMeet";
 import { NeuralOrb } from "@/components/fx/NeuralOrb";
 import { WhatsAppGlyph } from "@/features/programs/components/WhatsAppGlyph";
 import type { EventCopy, EventLang } from "./types";
+import { RetreatFeeText } from "./RetreatFeeText";
 
 // One clean landing page for the smaller offers (Telepathy & Intuition
 // online workshop, Rishikesh residential retreat) — same look as the
@@ -73,7 +74,7 @@ export function EventLandingPage({ copy, lang, path }: { copy: EventCopy; lang: 
               </ul>
               <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                 <BookButton copy={copy} lang={lang} />
-                <span className="text-[15px] font-semibold text-white/90">{say(copy.priceLine, lang)}</span>
+                <span className="text-[15px] font-semibold text-white/90">{copy.retreatId !== undefined ? <RetreatFeeText id={copy.retreatId} lang={lang} variant="line" serverNowMs={Date.now()} /> : say(copy.priceLine, lang)}</span>
               </div>
               <div className="mt-3">
                 <AskLink copy={copy} lang={lang} dark />
@@ -130,7 +131,8 @@ export function EventLandingPage({ copy, lang, path }: { copy: EventCopy; lang: 
           <section id="price" className={`scroll-mt-20 ${SECTION} band-blue`} data-event-price>
             <div className="mx-auto max-w-lg rounded-sm border-[3px] border-gold bg-panel p-6 text-center shadow-[0_18px_40px_-18px_rgba(19,32,59,0.35)] sm:p-8">
               <h2 className="text-[22px] font-extrabold leading-snug sm:text-[26px]">{say(copy.price.title, lang)}</h2>
-              <p className="mt-4 text-[52px] font-extrabold leading-none tracking-tight">{copy.price.amount}</p>
+              <p className="mt-4 text-[52px] font-extrabold leading-none tracking-tight">{copy.retreatId !== undefined ? <RetreatFeeText id={copy.retreatId} lang={lang} variant="amount" serverNowMs={Date.now()} /> : copy.price.amount}</p>
+              {copy.retreatId !== undefined && <p className="mt-1.5 text-[15px] font-semibold text-teal"><RetreatFeeText id={copy.retreatId} lang={lang} variant="early" serverNowMs={Date.now()} /></p>}
               <p className="mt-1.5 text-[14px] text-ink-dim">{say(copy.price.sub, lang)}</p>
               <ul className="mx-auto mt-5 flex max-w-sm flex-wrap justify-center gap-2 text-[14px]">
                 {copy.price.included.map((item) => (

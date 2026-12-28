@@ -47,9 +47,9 @@ export const WHATSAPP_RETREAT_INQUIRY_LINK =
   waLink(`Hi Dr. Kapil, I want to secure my spot in the ${programs.onlineRetreat.name}`)
 
 // Same number, Residential Retreat-specific message — for the dedicated
-// /retreats/residential landing page. Like the online retreat, there's no
+// (retired) residential landing page. Like the online retreat, there's no
 // Razorpay payment link for the residential retreats (real pricing exists
-// — ₹35,000/₹45,000 per person — but seat confirmation is handled
+// — ₹30,000 per person, early bird ₹27,000 — but seat confirmation is handled
 // personally by Dr. Kapil's team given the small-cohort, multi-venue
 // logistics), so WhatsApp is the real primary booking path, not a
 // placeholder standing in for a missing checkout.

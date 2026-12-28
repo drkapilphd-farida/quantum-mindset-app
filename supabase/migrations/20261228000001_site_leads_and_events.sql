@@ -5,8 +5,9 @@
 -- of how many people came, tapped the button and filled the form.
 --
 -- 1. site_leads: one row per form. kind 'seat' = the 4-night class (name +
---    WhatsApp number only); kind 'offline' = /offline (name, WhatsApp number,
---    city, consent). Same insert-only shape as school_leads: a visitor fills it
+--    WhatsApp number only); kind 'lonavala' = the /retreats/lonavala page (name +
+--    WhatsApp number only, no payment); kind 'offline' = /offline (name, WhatsApp
+--    number, city, consent). Same insert-only shape as school_leads: a visitor fills it
 --    in before any sign-in, so anon/authenticated may INSERT a new row (status
 --    'new', no notes) and nobody may read, update or delete through the public
 --    API. The admin page /admin/seat-leads reads and updates with the service role.
@@ -22,7 +23,7 @@
 
 CREATE TABLE public.site_leads (
   id            uuid        PRIMARY KEY DEFAULT gen_random_uuid(),
-  kind          text        NOT NULL CHECK (kind IN ('seat', 'offline')),
+  kind          text        NOT NULL CHECK (kind IN ('seat', 'offline', 'lonavala')),
   name          text        NOT NULL CHECK (char_length(name) BETWEEN 2 AND 100),
   phone         text        NOT NULL CHECK (phone ~ '^\+91[6-9][0-9]{9}$'),
   city          text        CHECK (city IS NULL OR char_length(city) BETWEEN 2 AND 100),

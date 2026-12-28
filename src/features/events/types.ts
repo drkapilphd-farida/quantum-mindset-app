@@ -8,6 +8,8 @@ export type EventCopy = {
   sub: Bi
   facts: Bi[]
   priceLine: Bi
+  /** Residential retreat: the fee is worked out from the clock (early bird, then regular), not read from priceLine/price.amount. */
+  retreatId?: 'lonavala' | 'rishikesh'
   book: Bi
   bookMessage: string
   /** Razorpay link: when set, the main button pays directly and WhatsApp becomes the 'ask' link. */

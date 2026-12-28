@@ -75,6 +75,7 @@ export default async function AdminSeatLeadsPage(): Promise<React.JSX.Element> {
   const taps = tapsBySource(events.rows, 'all', now)
   const seat = leads.filter((l) => l.kind === 'seat')
   const off = leads.filter((l) => l.kind === 'offline')
+  const lon = leads.filter((l) => l.kind === 'lonavala')
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -94,11 +95,17 @@ export default async function AdminSeatLeadsPage(): Promise<React.JSX.Element> {
           Which button (people, all time): {taps.map((t) => `${t.source} ${t.people}`).join(' · ')}
         </p>
       )}
+      <FunnelTable group="class" rows={events.rows} title="/4-day-class: visitors → button → form" />
+      <FunnelTable group="lonavala" rows={events.rows} title="Lonavala page: visitors → button → form" />
       <FunnelTable group="offline" rows={events.rows} title="/offline: visitors → button → form" />
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Seat requests ({seat.length})</h2>
         <LeadList rows={seat} empty="No seat requests yet." />
+      </section>
+      <section className="space-y-2" data-lonavala-leads>
+        <h2 className="text-lg font-semibold">Lonavala ({lon.length})</h2>
+        <LeadList rows={lon} empty="No Lonavala requests yet." />
       </section>
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Offline interest ({off.length})</h2>
