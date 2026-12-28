@@ -4,6 +4,7 @@ import MindResetNav from '@/components/mind-reset/MindResetNav'
 import Footer from '@/components/Footer'
 import MindResetWhatsAppWidget from '@/components/mind-reset/MindResetWhatsAppWidget'
 import OverthinkingTestExperience from '@/components/mind-reset/OverthinkingTestExperience'
+import { MindKundaliBandInPageLang } from '@/components/mind-kundali/MindKundaliBandInPageLang'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 
 export const metadata: Metadata = buildPageMetadata({
@@ -33,6 +34,7 @@ export default function MindAssessmentPage(): React.JSX.Element {
       <MindResetNav />
       <main>
         <OverthinkingTestExperience />
+        <MindKundaliBandInPageLang />
       </main>
       <Footer />
       <MindResetWhatsAppWidget />

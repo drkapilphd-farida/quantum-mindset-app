@@ -1,6 +1,6 @@
 import { Resend } from 'resend'
 import { logger } from '@/lib/logger'
-import type { LonavalaLead, OfflineLead, SeatLead } from './schema'
+import { KUNDALI_CONCERNS, type KundaliLead, type LonavalaLead, type OfflineLead, type SeatLead } from './schema'
 
 // New seat / offline request → an email to Dr. Kapil with a one-tap WhatsApp reply.
 // Same Resend setup and "unconfigured = skip, never throw" rule as the school form.
@@ -59,6 +59,28 @@ export function lonavalaLeadEmail(lead: LonavalaLead): { subject: string; text: 
       '',
       'Reply on WhatsApp (one tap):',
       wa(lead.phone, `Namaste ${lead.name}, thank you for your interest in the Lonavala retreat. — Dr. Kapil Dev Sharma, Mind Ur Mind`),
+      '',
+      'All requests and counts: /admin/seat-leads',
+    ].join('\n'),
+  }
+}
+
+export function kundaliLeadEmail(lead: KundaliLead): { subject: string; text: string } {
+  const hi = lead.lang === 'hi'
+  return {
+    subject: `New Mind Kundali: ${lead.name} (${KUNDALI_CONCERNS[lead.concern]})`,
+    text: [
+      'Someone opened their Mind Kundali (/mind-kundali)',
+      '',
+      `Name: ${lead.name}`,
+      `WhatsApp: ${lead.phone}`,
+      `What hurts most: ${KUNDALI_CONCERNS[lead.concern]}`,
+      `Agreed to WhatsApp messages: ${lead.consent ? 'Yes' : 'No'}`,
+      `Page language: ${hi ? 'Hindi' : 'English'}`,
+      '',
+      ...(lead.consent
+        ? ['Message them on WhatsApp (one tap):', wa(lead.phone, hi ? `नमस्ते ${lead.name} जी, आपने अपनी Mind Kundali देखी। उसमें सबसे सही बात क्या लगी? — डॉ. कपिल` : `Namaste ${lead.name}, you saw your Mind Kundali. What felt most right in it? — Dr. Kapil`)]
+        : ['They did not agree to messages, so please do not message them first.']),
       '',
       'All requests and counts: /admin/seat-leads',
     ].join('\n'),

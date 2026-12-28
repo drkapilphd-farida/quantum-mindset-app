@@ -3,11 +3,13 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { logger } from '@/lib/logger'
 import { utmToLine } from '@/lib/analytics/utmLine'
 import type { EventRow } from '../funnel'
+import { KUNDALI_SOURCE } from '../schema'
 
 export type SiteLeadRecord = {
   id: string
   createdAt: string
-  kind: 'seat' | 'offline' | 'lonavala'
+  kind: 'seat' | 'offline' | 'lonavala' | 'kundali'
+  consent: boolean
   name: string
   phone: string
   city: string | null
@@ -22,6 +24,7 @@ type LeadRow = {
   id: string
   created_at: string
   kind: string
+  consent: boolean
   name: string
   phone: string
   city: string | null
@@ -40,7 +43,7 @@ type LeadRow = {
 export async function listSiteLeads(): Promise<SiteLeadRecord[]> {
   const { data, error } = await createServiceClient()
     .from('site_leads')
-    .select('id, created_at, kind, name, phone, city, source, page, batch, lang, utm_source, utm_medium, utm_campaign, utm_term, utm_content')
+    .select('id, created_at, kind, consent, name, phone, city, source, page, batch, lang, utm_source, utm_medium, utm_campaign, utm_term, utm_content')
     .order('created_at', { ascending: false })
     .limit(2000)
   if (error) {
@@ -50,7 +53,8 @@ export async function listSiteLeads(): Promise<SiteLeadRecord[]> {
   return ((data ?? []) as LeadRow[]).map((r) => ({
     id: r.id,
     createdAt: r.created_at,
-    kind: r.kind === 'offline' ? 'offline' : r.kind === 'lonavala' ? 'lonavala' : 'seat',
+    kind: r.source === KUNDALI_SOURCE ? 'kundali' : r.kind === 'offline' ? 'offline' : r.kind === 'lonavala' ? 'lonavala' : 'seat',
+    consent: r.consent,
     name: r.name,
     phone: r.phone,
     city: r.city,

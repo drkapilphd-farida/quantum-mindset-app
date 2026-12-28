@@ -13,6 +13,7 @@ import SiteNav from '@/components/site/SiteNav'
 import { FaqSection, NightsSection, PainSection, ReviewsSection } from '@/components/class4/sections'
 import { Reveal } from '@/components/retreat21/ui'
 import { SeatButton } from '@/features/site-leads/client/SeatButton'
+import { MindKundaliBand } from '@/components/mind-kundali/MindKundaliBand'
 import { HomeAbout, HomeHero, HomeMore } from './HomeSeat'
 import { HomeStickyBar, HomeVisit } from './HomeClient'
 import WhatsAppWidget from '@/components/WhatsAppWidget'
@@ -20,7 +21,7 @@ import Footer from '@/components/Footer'
 
 // The homepage, shared by `/` (English) and `/hi` (Hindi). ONE purpose: a seat in the 4-night live
 // class. Order: hero (photo, headline, one line, ONE button) → "does this sound like you?" (the 2 AM
-// night) → what 4 nights give you → 3 video reviews → Dr. Kapil → FAQ → (button after each of
+// night) → what 4 nights give you → 3 video reviews → the Mind Kundali band → Dr. Kapil → FAQ → (button after each of
 // nights / reviews / FAQ) → below, plainly: the Quantum Speed Reading card, Online Retreat and
 // Offline links. Every button opens the seat form (name + WhatsApp number). LanguageOverride fixes
 // the page's language whatever language is stored.
@@ -56,6 +57,7 @@ export default function HomePageContent({ lang }: { lang: Lang }): React.JSX.Ele
                 <SeatButton source="reviews" className="w-full sm:w-auto sm:min-w-[300px]" />
               </Reveal>
             </ReviewsSection>
+            <MindKundaliBand lang={lang} placement="home" />
             <HomeAbout lang={lang} />
             <FaqSection c={c}>
               <Reveal className="mt-10 flex justify-center">

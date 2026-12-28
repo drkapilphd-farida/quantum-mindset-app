@@ -235,6 +235,11 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      // Mind Kundali's birth place list and fonts: large and rarely changed, so a phone keeps them for a week.
+      {
+        source: '/mind-kundali/:folder(p|fonts)/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
+      },
     ]
   },
 

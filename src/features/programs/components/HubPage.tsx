@@ -10,6 +10,7 @@ import { HUB } from "../hubCopy";
 import { clarityHref } from "../programs";
 import type { ProgramLang } from "../types";
 import { Faq } from "./Faq";
+import { MindKundaliBand } from "@/components/mind-kundali/MindKundaliBand";
 import { HubBookingForm, HubBookingProvider, HubChoosePlan, HubPrograms, HubQuiz } from "./HubInteractive";
 import { PLAN_COPY, PLAN_IDS } from "../plans";
 import { PlanCards, chooseButtonClass } from "./Plans";
@@ -93,6 +94,9 @@ export function HubPage({ lang }: { lang: ProgramLang }): React.JSX.Element {
           <HubQuiz lang={lang} />
         </div>
       </section>
+
+      {/* Not sure where to begin? → Mind Kundali */}
+      <MindKundaliBand lang={lang} placement="sessions" />
 
       {/* HOW IT WORKS */}
       <section className={sectionPad}>

@@ -22,6 +22,7 @@ function LeadList({ rows, empty }: { rows: SiteLeadRecord[]; empty: string }): R
             {when(r.createdAt)}
             {r.source !== null && r.kind === 'seat' ? ` · button: ${r.source}` : ''}
             {r.batch !== null ? ` · ${r.batch}` : ''}
+            {r.kind === 'kundali' ? (r.consent ? ' · agreed to messages' : ' · did not agree to messages') : ''}
             {r.lang === 'hi' ? ' · Hindi page' : ''}
             {r.utm !== null ? ` · ${r.utm}` : ''}
           </span>
@@ -76,6 +77,7 @@ export default async function AdminSeatLeadsPage(): Promise<React.JSX.Element> {
   const seat = leads.filter((l) => l.kind === 'seat')
   const off = leads.filter((l) => l.kind === 'offline')
   const lon = leads.filter((l) => l.kind === 'lonavala')
+  const kundali = leads.filter((l) => l.kind === 'kundali')
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -99,6 +101,12 @@ export default async function AdminSeatLeadsPage(): Promise<React.JSX.Element> {
       <FunnelTable group="lonavala" rows={events.rows} title="Lonavala page: visitors → button → form" />
       <FunnelTable group="offline" rows={events.rows} title="/offline: visitors → button → form" />
 
+      <FunnelTable group="kundali" rows={events.rows} title="Mind Kundali: visitors → started → number form → number sent" />
+
+      <section className="space-y-2" data-kundali-leads>
+        <h2 className="text-lg font-semibold">Mind Kundali ({kundali.length})</h2>
+        <LeadList rows={kundali} empty="No Mind Kundali numbers yet." />
+      </section>
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Seat requests ({seat.length})</h2>
         <LeadList rows={seat} empty="No seat requests yet." />

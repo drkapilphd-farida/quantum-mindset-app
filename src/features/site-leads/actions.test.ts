@@ -16,6 +16,7 @@ async function load(opts: { insertError?: boolean; allowed?: boolean } = {}) {
     seatLeadEmail: (l: unknown) => l,
     offlineLeadEmail: (l: unknown) => l,
     lonavalaLeadEmail: (l: unknown) => l,
+    kundaliLeadEmail: (l: unknown) => l,
     sendSiteLeadNotification: (m: unknown) => (emailed.push(m), Promise.resolve(true)),
   }))
   const table = (name: string) => ({
@@ -35,6 +36,29 @@ afterEach(() => vi.resetModules())
 
 const seat = { name: 'Asha Rao', phone: '98765 43210', source: 'hero', lang: 'hi', page: '/hi', batch: '7–10 जनवरी', utm: { utm_source: 'meta' }, website: '' }
 const offline = { name: 'Ravi', phone: '+91 98765 43210', city: 'Pune', consent: true, lang: 'en', page: '/offline', website: '' }
+
+const kundali = { name: 'Asha Rao', phone: '9876543210', concern: 'paisa', consent: true, lang: 'hi', page: '/hi/mind-kundali', website: '' }
+
+describe('submitKundaliLead', () => {
+  it('saves the number, concern and consent, told apart by its source', async () => {
+    const t = await load()
+    expect(await t.submitKundaliLead(kundali)).toEqual({ success: true })
+    expect(t.inserted[0]?.row).toMatchObject({ kind: 'seat', source: 'mind-kundali', phone: '+919876543210', batch: 'Money', consent: true, lang: 'hi' })
+    await Promise.all(t.afterTasks.map((f) => f()))
+    expect(t.emailed).toHaveLength(1)
+  })
+  it('never keeps birth details, even if they are sent', async () => {
+    const t = await load()
+    await t.submitKundaliLead({ ...kundali, d: '14', m: '8', y: '1990', place: 'Farida Banger' })
+    expect(JSON.stringify(t.inserted[0]?.row)).not.toMatch(/1990|Farida/)
+  })
+  it('rejects a bad number and an unknown concern', async () => {
+    const t = await load()
+    expect(await t.submitKundaliLead({ ...kundali, phone: '123' })).toEqual({ success: false, field: 'phone' })
+    expect(await t.submitKundaliLead({ ...kundali, concern: 'x' })).toEqual({ success: false, field: 'generic' })
+    expect(t.inserted).toHaveLength(0)
+  })
+})
 
 describe('submitSeatLead', () => {
   it('saves name and WhatsApp number (normalised) and emails Dr. Kapil after the response', async () => {

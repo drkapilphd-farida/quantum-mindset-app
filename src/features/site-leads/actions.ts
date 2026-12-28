@@ -5,8 +5,8 @@ import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { logger } from '@/lib/logger'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
-import { LonavalaLeadSchema, OfflineLeadSchema, SeatLeadSchema, SiteEventSchema, lonavalaLeadRow, offlineLeadRow, seatLeadRow, utmColumns } from './schema'
-import { lonavalaLeadEmail, offlineLeadEmail, seatLeadEmail, sendSiteLeadNotification } from './email'
+import { KundaliLeadSchema, LonavalaLeadSchema, OfflineLeadSchema, SeatLeadSchema, SiteEventSchema, kundaliLeadRow, lonavalaLeadRow, offlineLeadRow, seatLeadRow, utmColumns } from './schema'
+import { kundaliLeadEmail, lonavalaLeadEmail, offlineLeadEmail, seatLeadEmail, sendSiteLeadNotification } from './email'
 
 export type SubmitLeadResult = { success: true } | { success: false; field: 'name' | 'phone' | 'city' | 'consent' | 'generic' }
 
@@ -73,6 +73,25 @@ export async function submitLonavalaLead(input: unknown): Promise<SubmitLeadResu
   }
   after(async () => {
     await sendSiteLeadNotification(lonavalaLeadEmail(lead))
+  })
+  return { success: true }
+}
+
+// /mind-kundali: name, WhatsApp number, the chosen concern and the (optional) consent to be messaged. No birth details.
+export async function submitKundaliLead(input: unknown): Promise<SubmitLeadResult> {
+  const parsed = KundaliLeadSchema.safeParse(input)
+  if (!parsed.success) return { success: false, field: firstField(parsed.error.issues) }
+  const lead = parsed.data
+  if (lead.website !== undefined && lead.website !== '') return { success: true }
+  if (!checkRateLimit(`kundali-lead:${await getClientIp()}`, { max: 10, windowMs: 600_000 }).allowed) return { success: false, field: 'generic' }
+
+  const { error } = await (await createClient()).from('site_leads').insert(kundaliLeadRow(lead))
+  if (error) {
+    logger.warn('[site-leads] failed to save kundali lead', { code: error.code })
+    return { success: false, field: 'generic' }
+  }
+  after(async () => {
+    await sendSiteLeadNotification(kundaliLeadEmail(lead))
   })
   return { success: true }
 }

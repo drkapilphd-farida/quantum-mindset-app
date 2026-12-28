@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hindiPairs: MetadataRoute.Sitemap = [
     { en: '/', hi: '/hi', priority: 1 },
     { en: '/offline', hi: '/hi/offline', priority: 0.8 },
+    { en: '/mind-kundali', hi: '/hi/mind-kundali', priority: 0.9 },
     { en: '/retreats/lonavala', hi: '/hi/retreats/lonavala', priority: 0.8 },
   ].flatMap(({ en, hi, priority }) =>
     [en, hi].map((path) => ({

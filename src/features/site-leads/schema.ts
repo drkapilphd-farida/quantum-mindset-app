@@ -5,7 +5,7 @@ import { normalizeIndianMobile } from '@/lib/phone/indianMobile'
 // validated again on the server. Outside the 'use server' file, which may only
 // export async functions.
 
-export const SEAT_SOURCES = ['hero', 'nights', 'reviews', 'faq', 'nav', 'sticky', 'class', 'lonavala', 'other'] as const
+export const SEAT_SOURCES = ['hero', 'nights', 'reviews', 'faq', 'nav', 'sticky', 'class', 'lonavala', 'kundali', 'other'] as const
 export type SeatSource = (typeof SEAT_SOURCES)[number]
 
 export const SITE_EVENTS = ['visit', 'cta_click', 'form_open', 'form_submit'] as const
@@ -54,6 +54,21 @@ export const OfflineLeadSchema = z.object({
   consent: z.literal(true, { message: 'consent' }),
 })
 export type OfflineLead = z.output<typeof OfflineLeadSchema>
+
+/** What hurts the most, chosen in Mind Kundali. The name is what the admin list shows. */
+export const KUNDALI_CONCERNS = { paisa: 'Money', kaam: 'Work', rishta: 'Relationships', neend: 'Thoughts do not stop', raah: 'No clear direction' } as const
+type KundaliConcern = keyof typeof KUNDALI_CONCERNS
+
+/** Mind Kundali: name + WhatsApp number, the concern, and whether they agreed to be messaged. Birth details are never sent. */
+export const KundaliLeadSchema = z.object({
+  ...common,
+  concern: z.enum(Object.keys(KUNDALI_CONCERNS) as [KundaliConcern, ...KundaliConcern[]]),
+  consent: z.boolean().default(false),
+})
+export type KundaliLead = z.output<typeof KundaliLeadSchema>
+
+/** Mind Kundali rows are told apart by this source (kind stays 'seat', so the table needs no change). */
+export const KUNDALI_SOURCE = 'mind-kundali'
 
 export const SiteEventSchema = z.object({
   sessionId: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
@@ -108,6 +123,20 @@ export function lonavalaLeadRow(lead: LonavalaLead): LeadRow {
     consent: false,
     source: 'lonavala',
     page: lead.page ?? null,
+    lang: lead.lang,
+    ...utmColumns(lead.utm),
+  }
+}
+
+export function kundaliLeadRow(lead: KundaliLead): LeadRow {
+  return {
+    kind: 'seat',
+    name: lead.name,
+    phone: lead.phone,
+    consent: lead.consent,
+    source: KUNDALI_SOURCE,
+    page: lead.page ?? null,
+    batch: KUNDALI_CONCERNS[lead.concern],
     lang: lead.lang,
     ...utmColumns(lead.utm),
   }

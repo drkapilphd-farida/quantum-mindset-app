@@ -1,4 +1,5 @@
 import { programs, contact } from './site.config'
+import { MIND_KUNDALI_PATH, mindKundali } from '@/content/mindKundali'
 import { WHATSAPP_GENERAL_INQUIRY_LINK } from './whatsappSupportLink'
 
 // Site-wide navigation (header + footer), built from the programs registry
@@ -130,6 +131,7 @@ export function siteNavLinks(lang: Lang): NavLink[] {
       label: hi ? 'और प्रोग्राम' : 'More Programs',
       href: '#',
       children: [
+        { label: mindKundali.nav, href: MIND_KUNDALI_PATH[lang] },
         { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
         { label: hi ? 'लोनावला रिट्रीट' : 'Lonavala Retreat', href: lonavalaHref(lang) },
         { label: 'Telepathy', href: programUrl(lang, '/telepathy') },
@@ -171,6 +173,7 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
     {
       heading: hi ? 'और' : null,
       links: [
+        { label: mindKundali.nav, href: MIND_KUNDALI_PATH[lang] },
         { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
         { label: hi ? 'गैलरी' : 'Gallery', href: '/gallery' },
         { label: hi ? 'मेरी कहानी' : 'My story', href: '/about' },

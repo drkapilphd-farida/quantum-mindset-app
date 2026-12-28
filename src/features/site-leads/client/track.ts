@@ -46,6 +46,15 @@ export function trackSite(event: SiteEvent, ctx: { lang: 'en' | 'hi'; source?: S
   if (event === 'form_submit') trackLead('4-Night Live Class', 'seat_form')
 }
 
+/** Mind Kundali: started → number form opened → number sent. Counted apart from the class form. */
+export function trackKundali(event: Exclude<SiteEvent, 'visit'>, lang: 'en' | 'hi'): void {
+  if (typeof window === 'undefined' || navigator.webdriver) return
+  const utm = readUtmParams()
+  logSiteEvent({ sessionId: siteSessionId(), event, page: currentPagePath(), source: 'kundali', lang, utm }).catch(() => undefined)
+  trackGaEvent(`mind_kundali_${event}`, { lang, ...utm })
+  if (event === 'form_submit') trackLead('Mind Kundali', 'mind_kundali')
+}
+
 const VISIT_FLAG = 'site_visit_logged'
 
 /** Once per browser tab per page. */

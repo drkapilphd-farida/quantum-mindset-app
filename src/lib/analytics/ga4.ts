@@ -28,6 +28,11 @@ declare global {
 // string literals, so every call site stays typo-proof and greppable.
 export type GaEventName =
   | 'whatsapp_click'
+  // Mind Kundali: a tap on its band, then started → number form opened → number sent.
+  | 'mind_kundali_click'
+  | 'mind_kundali_cta_click'
+  | 'mind_kundali_form_open'
+  | 'mind_kundali_form_submit'
   | 'razorpay_checkout_click'
   // Quantum Speed Reading "Enrol" buttons that lead to the batch picker (#enrol).
   | 'sharp_brain_enrol_click'

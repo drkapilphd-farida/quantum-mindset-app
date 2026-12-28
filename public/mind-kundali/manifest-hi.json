@@ -1,0 +1,16 @@
+{
+  "id": "/mind-kundali",
+  "name": "Mind Kundali",
+  "short_name": "Mind Kundali",
+  "description": "Your birth sky, your mind and your next 5 years. By Mind Ur Mind.",
+  "start_url": "/hi/mind-kundali?utm_source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1b2673",
+  "theme_color": "#1b2673",
+  "icons": [
+    { "src": "/mind-kundali/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/mind-kundali/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/mind-kundali/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

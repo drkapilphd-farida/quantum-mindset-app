@@ -26,7 +26,8 @@ const HOME = ['/', '/hi']
 const OFFLINE = ['/offline', '/hi/offline']
 const CLASS = ['/4-day-class']
 const LONAVALA = ['/retreats/lonavala', '/hi/retreats/lonavala']
-export const GROUPS = { home: HOME, class: CLASS, offline: OFFLINE, lonavala: LONAVALA } as const
+const KUNDALI = ['/mind-kundali', '/hi/mind-kundali']
+export const GROUPS = { home: HOME, class: CLASS, offline: OFFLINE, lonavala: LONAVALA, kundali: KUNDALI } as const
 export type Group = keyof typeof GROUPS
 
 function distinct(rows: EventRow[], event: string): number {

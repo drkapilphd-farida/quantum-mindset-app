@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: `How Mind Ur Mind collects, uses, and protects your personal data across our courses, retreats, mentoring, and the ${brand.appName}.`,
 })
 
-const LAST_UPDATED = '30 September 2026'
+const LAST_UPDATED = '28 December 2026'
 
 export default function PrivacyPolicyPage(): React.JSX.Element {
   return (
@@ -98,6 +98,16 @@ export default function PrivacyPolicyPage(): React.JSX.Element {
             and ask us to delete your number; we&rsquo;ll delete your number and test results.
           </li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className={legalStyles.h2}>Mind Kundali</h2>
+        <p className={legalStyles.p}>
+          Your date, time and place of birth are used only inside your own browser to work out your chart. They are not
+          sent to us. If you give your WhatsApp number, we save your name, that number, the concern you chose and whether
+          you agreed to receive messages. Your chart is kept on your own phone so you can open it again, and you can remove
+          it there at any time with &ldquo;Remove from this phone&rdquo;.
+        </p>
       </section>
 
       <section>

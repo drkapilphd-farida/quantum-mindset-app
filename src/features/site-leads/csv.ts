@@ -9,11 +9,11 @@ const cell = (value: string | null): string => {
 }
 
 export function siteLeadsCsv(rows: SiteLeadRecord[]): string {
-  const header = ['Date (IST)', 'Type', 'Name', 'WhatsApp', 'City', 'Button', 'Page', 'Batch shown', 'Language', 'UTM']
+  const header = ['Date (IST)', 'Type', 'Name', 'WhatsApp', 'City', 'Button', 'Page', 'Batch shown', 'Language', 'UTM', 'Agreed to messages']
   const lines = rows.map((r) =>
     [
       new Date(r.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }),
-      r.kind === 'offline' ? 'Offline interest' : r.kind === 'lonavala' ? 'Lonavala' : 'Seat',
+      r.kind === 'kundali' ? 'Mind Kundali' : r.kind === 'offline' ? 'Offline interest' : r.kind === 'lonavala' ? 'Lonavala' : 'Seat',
       r.name,
       r.phone,
       r.city,
@@ -22,6 +22,7 @@ export function siteLeadsCsv(rows: SiteLeadRecord[]): string {
       r.batch,
       r.lang === 'hi' ? 'Hindi' : 'English',
       r.utm,
+      r.kind === 'kundali' || r.kind === 'offline' ? (r.consent ? 'Yes' : 'No') : null,
     ]
       .map(cell)
       .join(','),
