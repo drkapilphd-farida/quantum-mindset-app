@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: `Refund and cancellation terms for the ${programs.sharpBrain.name}, retreats, and other Mind Ur Mind programs.`,
 })
 
-const LAST_UPDATED = '29 September 2026'
+const LAST_UPDATED = '28 December 2026'
 
 export default function RefundPolicyPage(): React.JSX.Element {
   return (
