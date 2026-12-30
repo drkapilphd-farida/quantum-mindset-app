@@ -11,6 +11,7 @@
 // Day completion is stored per DAY, never per exercise, so changing a day's
 // exercises never changes anyone's completed days, unlocks, streak,
 // checkpoints or certificate.
+import { FLIP_DAYS, flipBookTitle } from '@/features/flip-reading/flipDays'
 import { getCurriculumExerciseById, TOTAL_CURRICULUM_CATALOG_EXERCISES, type CurriculumCatalogExercise } from './curriculumExerciseCatalog'
 
 export const TOTAL_CURRICULUM_DAYS = 30
@@ -27,25 +28,25 @@ export type CurriculumPhase = {
 export const CURRICULUM_PHASES: readonly CurriculumPhase[] = [
   {
     id: 1,
-    title: 'Foundation: focus & reading basics',
+    title: 'Eyes: the first flips',
     dayRange: [1, 7],
-    description: 'A fair reading test on Day 1, then focus warm-ups, the Story method and your first reading drills.',
+    description: 'A fair reading test on Day 1, then your first books to flip, with the Story and Peg methods.',
   },
   {
     id: 2,
-    title: 'Memory techniques',
+    title: 'Memory: names and numbers',
     dayRange: [8, 14],
-    description: 'Story, Peg, Names & faces and Number pictures — one method at a time, used on real lists.',
+    description: 'Names & faces and Number pictures, and from Day 11 the whole book in one flip.',
   },
   {
     id: 3,
-    title: 'Memory Palace, Keyword & Chapter',
+    title: 'Palace: Memory Palace & Keyword',
     dayRange: [15, 21],
-    description: 'Build your own memory palaces, learn the Keyword method and remember a whole chapter.',
+    description: 'Build your own memory palaces, learn the Keyword method and flip harder books.',
   },
   {
     id: 4,
-    title: 'Your own book + Day 30 test',
+    title: 'My book + Day 30 test',
     dayRange: [22, 30],
     description: 'Use the methods on your own book, then take the Day 30 test to see how far you have come.',
   },
@@ -83,48 +84,25 @@ export type CurriculumDayTheme = {
   focus: string
 }
 
-// Hand-authored narrative only — see buildCurriculumDayPlan for the real,
-// mechanically-derived exercise selection.
-export const CURRICULUM_DAY_THEMES: readonly CurriculumDayTheme[] = [
-  { day: 1, title: 'Baseline & Focus Warm-Up', focus: 'Establish your true baseline WPM and comprehension score, then begin waking up your visual system.' },
-  { day: 2, title: 'Focus Foundation', focus: 'Warm up your attention with a number hunt, learn the Story method for remembering lists, then practise chunk reading.' },
-  { day: 3, title: 'First Visual Focus Session', focus: 'Introduce visual, non-verbal recall alongside your reading warm-ups.' },
-  { day: 4, title: 'Rhythm & Chunk Awareness', focus: 'Start noticing word groups instead of single words.' },
-  { day: 5, title: 'Visualization Opens', focus: 'Begin practising clear pictures in your mind.' },
-  { day: 6, title: 'Foundation Consolidation', focus: "Reinforce the week's gains with a full balanced circuit." },
-  { day: 7, title: 'Checkpoint — Foundation Review', focus: 'Re-measure WPM and comprehension to confirm real week-one growth.' },
-  { day: 8, title: 'Visual Focus Expansion Begins', focus: 'Deepen visual recall training.' },
-  { day: 9, title: 'Inner Voice Awareness', focus: 'Start noticing and interrupting your inner voice while reading.' },
-  { day: 10, title: 'Flash Reading Warm-Up', focus: 'Sharpen instant recognition speed with flash-based drills.' },
-  { day: 11, title: 'Deeper Visual Focus Practice', focus: 'Remember new names and faces, and keep your reading focus deep.' },
-  { day: 12, title: 'Inner Voice Control', focus: 'Push further into silent, voice-free reading.' },
-  { day: 13, title: 'Integration Circuit', focus: 'Combine visual-focus and reading gains in one balanced session.' },
-  { day: 14, title: 'Checkpoint — Visual Focus Review', focus: 'Re-measure WPM and comprehension to confirm real week-two growth.' },
-  {
-    day: 15,
-    title: 'Keyword Method Begins',
-    focus: 'Enter the Sensory Imagery Builder to train vivid, multi-sensory mental imagery.',
-  },
-  { day: 16, title: 'Calm & Steady Focus', focus: 'Settle your mind with guided slow breathing, then train focus and memory.' },
-  { day: 17, title: 'Build Your Own Memory Palace', focus: 'Layer visualization work on top of your reading gains.' },
-  { day: 18, title: 'Full Sensory Immersion', focus: 'Picture scenes vividly and recall their details.' },
-  { day: 19, title: 'Steady Under Pressure', focus: 'Keep your attention steady as the drills get quicker.' },
-  { day: 20, title: 'Integrated Focus Circuit', focus: 'Combine calm breathing, memory and reading in one advanced session.' },
-  { day: 21, title: 'Checkpoint — Week Three Review', focus: 'Re-measure WPM and comprehension to confirm real week-three growth.' },
-  { day: 22, title: 'Your Own Book — Phrase Reading', focus: 'Read in idea-sized phrases, not single words.' },
-  { day: 23, title: 'Names Review — Multi-Line Reading', focus: 'Extend fluency across multiple lines at once.' },
-  { day: 24, title: 'Numbers Review — Sentence Reading', focus: 'Recognize whole sentences as single ideas.' },
-  { day: 25, title: 'Keyword Review — Paragraph Reading', focus: 'Recognize whole paragraphs as single meaning blocks.' },
-  { day: 26, title: 'Palace Review — Word Flash Reading', focus: 'Recognise words at a glance while keeping accuracy high.' },
-  { day: 27, title: 'Your Own Book — Number Flash', focus: 'Take in numbers at a glance and keep accuracy high.' },
-  { day: 28, title: 'Your Own Book — Calm & Symbol Flash', focus: 'Breathe slowly, then recognise symbols quickly and accurately.' },
-  { day: 29, title: 'Final Practice — Mixed Flash', focus: 'Words, numbers and symbols at a glance — your sharpest round yet.' },
-  {
-    day: 30,
-    title: 'Final Certification',
-    focus: 'Complete your final WPM and comprehension assessment and claim your Quantum Speed Reading certification.',
-  },
-]
+// English narrative only; the words learners see come from the translated
+// catalog (lib/app-i18n/curriculumText.ts), built from the same facts.
+const BOOK_THEME = (day: number): Omit<CurriculumDayTheme, 'day'> => {
+  const flip = FLIP_DAYS[day]
+  if (flip === undefined) return { title: 'Speed Day', focus: 'Read a short passage quickly, answer from memory, then read with a guide.' }
+  if (flip.book === 'own') return { title: 'Your Own Book', focus: 'Flip your own pages, find the answers and keep the main ideas.' }
+  return { title: `Flip a Book: ${flipBookTitle(flip.book, 'en')}`, focus: 'Flip the whole book, catch the words that return, then find the answers.' }
+}
+const TEST_THEMES: Readonly<Record<number, Omit<CurriculumDayTheme, 'day'>>> = {
+  1: { title: 'Baseline: Where You Start', focus: 'A fair reading test and a memory check show where you begin.' },
+  7: { title: 'Week 1 Test', focus: 'Read, answer, and see how far the first week has taken you.' },
+  14: { title: 'Week 2 Test', focus: 'Read, answer, and see how far two weeks have taken you.' },
+  21: { title: 'Week 3 Test', focus: 'Read, answer, and see how far three weeks have taken you.' },
+  30: { title: 'Final Certification', focus: 'The same test as Day 1, so you can see before and now side by side.' },
+}
+export const CURRICULUM_DAY_THEMES: readonly CurriculumDayTheme[] = Array.from({ length: TOTAL_CURRICULUM_DAYS }, (_, index) => {
+  const day = index + 1
+  return { day, ...(TEST_THEMES[day] ?? BOOK_THEME(day)) }
+})
 
 export function getCurriculumDayTheme(day: number): CurriculumDayTheme {
   const theme = CURRICULUM_DAY_THEMES.find((candidate) => candidate.day === day)
@@ -161,13 +139,51 @@ export type CurriculumDayPlan = {
 
 type DaySlots = readonly [brainGym: string, rightBrainIntuition: string, visualization: string, readingIntelligence: readonly string[]]
 
-// One row per day: focus warm-up · visual memory · visualisation/calm · reading.
-// Days 2–6 and 7–10: the memory step is the Story and the Peg method (Release 2,
-// 12 Oct 2026); Days 11–30: the Group A methods (13 Oct 2026). Each replaces that
-// day's visual-memory drill, so every day keeps its 4 steps.
-// Every day's reading starts with the Daily Speed Read (founder, 23 Nov 2026):
-// RSVP + 3 recall questions, so each day's speed and retention are tracked.
+// One row per day: focus (or '') · memory (or '') · calm (or '') · main practice.
+// The plan of 30 Dec 2026 (founder): 2–4 short steps a day instead of the same
+// five every day. Twenty days are Flip Reading (a book of ours, or the
+// learner's own: see flipDays.ts), ten are the Daily Speed Read. Focus and
+// eye practice come two or three times a week. The five test days (1, 7, 14,
+// 21, 30) stay as they were. On own-chapter days Chapter & Book comes after
+// the flip, so the ideas made from the learner's PDF are ready for it.
 export const DAY_EXERCISE_IDS: Readonly<Record<number, DaySlots>> = {
+  1: ['schulte-grid-speed-drill', 'story-method', '', ['daily-rsvp']],
+  2: ['', 'story-method', '', ['flip-reading']],
+  3: ['eye-focus', 'story-method', '', ['flip-reading']],
+  4: ['', 'peg-method', '', ['daily-rsvp', 'smart-reader']],
+  5: ['quick-glance', 'peg-method', '', ['flip-reading']],
+  6: ['', 'peg-method', '', ['flip-reading']],
+  7: ['', 'acronyms', 'calm-breathing', ['daily-rsvp']],
+  8: ['eye-focus', 'names-and-faces', '', ['flip-reading']],
+  9: ['', 'names-and-faces', '', ['flip-reading']],
+  10: ['', 'names-and-faces', '', ['daily-rsvp', 'smart-reader']],
+  11: ['schulte-grid-speed-drill', 'number-pictures', '', ['flip-reading']],
+  12: ['', 'number-pictures', '', ['flip-reading']],
+  13: ['quick-glance', 'number-pictures', '', ['flip-reading']],
+  14: ['', 'memory-palace', 'calm-breathing', ['daily-rsvp']],
+  15: ['eye-focus', 'memory-palace', '', ['flip-reading']],
+  16: ['', 'my-palaces', '', ['flip-reading']],
+  17: ['', 'my-palaces', '', ['daily-rsvp', 'smart-reader']],
+  18: ['schulte-grid-speed-drill', 'keyword-method', '', ['flip-reading']],
+  19: ['', 'keyword-method', '', ['flip-reading']],
+  20: ['quick-glance', 'keyword-method', '', ['flip-reading']],
+  21: ['', 'number-pictures', 'calm-breathing', ['daily-rsvp']],
+  22: ['eye-focus', '', '', ['flip-reading', 'chapter-book']],
+  23: ['', 'names-and-faces', '', ['flip-reading']],
+  24: ['', 'my-palaces', '', ['daily-rsvp', 'smart-reader']],
+  25: ['quick-glance', '', '', ['flip-reading', 'chapter-book']],
+  26: ['', 'keyword-method', '', ['flip-reading']],
+  27: ['', 'number-pictures', '', ['daily-rsvp', 'smart-reader']],
+  28: ['schulte-grid-speed-drill', '', '', ['flip-reading', 'chapter-book']],
+  29: ['', 'story-method', '', ['flip-reading']],
+  30: ['', 'acronyms', 'calm-breathing', ['daily-rsvp']],
+}
+
+/**
+ * The plan before 30 Dec 2026. Kept only so that a learner who was part-way
+ * through a day when the plan changed keeps the steps already finished.
+ */
+export const LEGACY_DAY_EXERCISE_IDS: Readonly<Record<number, DaySlots>> = {
   1: ['calm-breathing', 'photographic-memory', 'quantum-mental-rotation', ['daily-rsvp', 'dynamic-chunk-sliding']],
   2: ['schulte-grid-speed-drill', 'story-method', 'color-scene-transformation', ['daily-rsvp', 'vertical-chunk-sliding']],
   3: ['cross-lateral-tap', 'story-method', 'memory-palace', ['daily-rsvp', 'flash-recall-sprint']],
@@ -228,11 +244,20 @@ export const PREVIOUS_MEMORY_STEP: Readonly<Record<number, string>> = {
   30: 'dot-memory-grid',
 }
 
-/** The day's finished steps, with a finished previous memory step counted as the current one. */
+/** The day's finished steps, with a step finished under an earlier plan counted as the matching step of today's. */
 export function doneStepIds(day: number, done: readonly string[]): Set<string> {
   const finished = new Set(done)
-  const previous = PREVIOUS_MEMORY_STEP[day]
-  if (previous !== undefined && finished.has(previous)) finished.add(DAY_EXERCISE_IDS[day]![1])
+  const now = DAY_EXERCISE_IDS[day]
+  const before = LEGACY_DAY_EXERCISE_IDS[day]
+  if (now === undefined || before === undefined) return finished
+  const previousMemory = PREVIOUS_MEMORY_STEP[day]
+  const carry = (wasDone: boolean, id: string | undefined): void => {
+    if (wasDone && id !== undefined && id !== '') finished.add(id)
+  }
+  carry(finished.has(before[0]), now[0])
+  carry(finished.has(before[1]) || (previousMemory !== undefined && finished.has(previousMemory)), now[1])
+  carry(finished.has(before[2]), now[2])
+  before[3].forEach((id, index) => carry(finished.has(id), now[3][index]))
   return finished
 }
 
@@ -241,6 +266,9 @@ function exercise(id: string): CurriculumCatalogExercise {
   if (found === undefined) throw new Error(`Curriculum plan references unknown exercise: ${id}`)
   return found
 }
+
+/** An empty slot means the day has no step of that kind. */
+const slot = (id: string): CurriculumCatalogExercise[] => (id === '' ? [] : [exercise(id)])
 
 export function buildCurriculumDayPlan(day: number): CurriculumDayPlan {
   if (!Number.isInteger(day) || day < 1 || day > TOTAL_CURRICULUM_DAYS) {
@@ -252,9 +280,9 @@ export function buildCurriculumDayPlan(day: number): CurriculumDayPlan {
     phase: getPhaseForDay(day),
     theme: getCurriculumDayTheme(day),
     exercises: {
-      brainGym: [exercise(brainGym)],
-      rightBrainIntuition: [exercise(rightBrainIntuition)],
-      visualization: [exercise(visualization)],
+      brainGym: slot(brainGym),
+      rightBrainIntuition: slot(rightBrainIntuition),
+      visualization: slot(visualization),
       readingIntelligence: reading.map(exercise),
     },
     isCheckpoint: isCheckpointDay(day),

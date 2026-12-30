@@ -2,14 +2,16 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ChevronDown, Clock, Lock, Star } from 'lucide-react'
+import { ArrowRight, Clock, Lock, Star } from 'lucide-react'
 import { programs } from '@/config/site.config'
-import { dayTitle, phaseDescription, phaseTitle } from '@/lib/app-i18n/curriculumText'
+import { dayFocus, dayTitle, phaseDescription, phaseTitle } from '@/lib/app-i18n/curriculumText'
 import { useAppI18n } from '@/lib/app-i18n/client'
 import { LANGUAGES } from '@/lib/app-i18n/languages'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { CHECKPOINT_DAYS, CURRICULUM_PHASES, TOTAL_CURRICULUM_DAYS } from '../curriculumDatabase'
+import { CURRICULUM_PHASES, TOTAL_CURRICULUM_DAYS } from '../curriculumDatabase'
 import { isCurriculumDayUnlocked } from '../curriculumProgress'
+import { DAY_KIND_ICON, KindIcon, WEEK_COLOUR } from './dayKindIcon'
+import { dayKind } from '@/features/flip-reading/flipDays'
 import { dayMinutes, dayStepCount, type SkillBar, type SkillId } from '../skillProgress'
 
 type ThirtyDayCurriculumOverviewProps = {
@@ -67,7 +69,13 @@ export function ThirtyDayCurriculumOverview({ onSelectDay, onLockedDayClick, onS
               <h1 className="text-[1.75rem] leading-tight text-foreground">{t('curriculum.overview.dayN', { day: firstUnfinished })}</h1>
               <p className="text-base text-muted-foreground tabular-nums">{t('curriculum.overview.dayMeta', { steps: dayStepCount(firstUnfinished), minutes: dayMinutes(firstUnfinished) })}</p>
             </div>
-            <p className="text-base text-muted-foreground">{dayTitle(t, firstUnfinished)}</p>
+            <div className="flex items-start gap-3">
+              <KindIcon day={firstUnfinished} />
+              <div>
+                <p className="text-lg font-bold text-foreground">{dayTitle(t, firstUnfinished)}</p>
+                <p className="text-base text-muted-foreground">{dayFocus(t, firstUnfinished)}</p>
+              </div>
+            </div>
             {!isPro ? (
               <button type="button" onClick={onStartProgram} className="btn-finish inline-flex min-h-12 items-center justify-center rounded-2xl px-6 text-base font-bold" data-enroll-button="true">
                 {t('curriculum.startProgram', { program: programs.sharpBrain.name })}
@@ -88,19 +96,59 @@ export function ThirtyDayCurriculumOverview({ onSelectDay, onLockedDayClick, onS
         )}
       </section>
 
-      {/* (b) The 30 days */}
+      {/* (b) The 30 days, week by week */}
       <section className="play-card p-4" aria-labelledby="plan-days">
         <h2 id="plan-days" className="text-xl text-foreground">{t('curriculum.allDays')}</h2>
-        <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6 md:grid-cols-10">
-          {Array.from({ length: TOTAL_CURRICULUM_DAYS }, (_, index) => index + 1).map((day) => (
-            <DayCell key={day} day={day} isToday={day === firstUnfinished} serverCompletedDays={serverCompletedDays} nextDayOpensAt={nextDayOpensAt} isPro={isPro} unlockAllDays={unlockAllDays} onSelectDay={onSelectDay} onLockedDayClick={onLockedDayClick} />
-          ))}
-        </div>
+        <ol className="mt-3 flex flex-col">
+          {CURRICULUM_PHASES.map((phase) => {
+            const [start, end] = phase.dayRange
+            const days = Array.from({ length: end - start + 1 }, (_, i) => start + i)
+            const done = days.filter((day) => serverCompletedDays.includes(day)).length
+            const colour = WEEK_COLOUR[phase.id]
+            return (
+              <li key={phase.id} className="relative pb-6 pl-8 last:pb-1" data-phase={phase.id}>
+                {/* The path: one coloured stretch per week. */}
+                <span className="absolute top-3 bottom-0 left-[0.6875rem] w-1 rounded-full opacity-30" style={{ background: colour }} aria-hidden="true" />
+                <span className="absolute top-1 left-0 flex size-6 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: colour }} aria-hidden="true">
+                  {done === days.length ? '✓' : phase.id}
+                </span>
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="text-lg font-bold text-foreground">{phaseTitle(t, phase.id)}</h3>
+                  <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+                    {done}/{days.length}
+                  </span>
+                </div>
+                <p className="mb-3 text-sm text-muted-foreground">{phaseDescription(t, phase.id)}</p>
+                <div className="grid grid-cols-5 gap-2 sm:grid-cols-7">
+                  {days.map((day) => (
+                    <DayCell key={day} day={day} isToday={day === firstUnfinished} serverCompletedDays={serverCompletedDays} nextDayOpensAt={nextDayOpensAt} isPro={isPro} unlockAllDays={unlockAllDays} onSelectDay={onSelectDay} onLockedDayClick={onLockedDayClick} />
+                  ))}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <li className="flex items-center gap-1">
             <Star className="size-3.5 fill-amber-400 text-amber-500" aria-hidden="true" />
             {t('curriculum.overview.legendDone')}
           </li>
+          {(
+            [
+              ['flip', 'curriculumPlan.exercises.flip-reading'],
+              ['own', 'curriculumPlan.kinds.own.title'],
+              ['speed', 'curriculumPlan.kinds.speed.title'],
+              ['test', 'curriculum.detail.checkpointDay'],
+            ] as const
+          ).map(([kind, label]) => {
+            const Icon = DAY_KIND_ICON[kind]
+            return (
+              <li key={kind} className="flex items-center gap-1">
+                <Icon className="size-3.5" aria-hidden="true" />
+                {t(label)}
+              </li>
+            )
+          })}
           <li className="flex items-center gap-1">
             <span className="size-3 rounded-sm ring-2 ring-primary" aria-hidden="true" />
             {t('curriculum.overview.legendToday')}
@@ -129,30 +177,8 @@ export function ThirtyDayCurriculumOverview({ onSelectDay, onLockedDayClick, onS
         ))}
       </section>
 
-      {/* (d) Phases, folded */}
-      <section className="play-card p-4" aria-labelledby="plan-phases">
-        <h2 id="plan-phases" className="text-xl text-foreground">{t('curriculum.overview.phasesTitle')}</h2>
-        <div className="mt-2 flex flex-col divide-y divide-border">
-          {CURRICULUM_PHASES.map((phase) => {
-            const [start, end] = phase.dayRange
-            const done = serverCompletedDays.filter((day) => day >= start && day <= end).length
-            return (
-              <details key={phase.id} className="group py-2" data-phase={phase.id}>
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-                  <span className="min-w-0">
-                    <span className="block text-xs font-bold tracking-wider text-muted-foreground uppercase">{t('curriculum.overview.phaseDays', { start, end })}</span>
-                    <span className="block text-base font-semibold text-foreground">{phaseTitle(t, phase.id)}</span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground tabular-nums">
-                    {done}/{end - start + 1}
-                    <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
-                  </span>
-                </summary>
-                <p className="pt-1 pb-2 text-base text-muted-foreground">{phaseDescription(t, phase.id)}</p>
-              </details>
-            )
-          })}
-        </div>
+      {/* (d) About */}
+      <section className="px-1">
         <button type="button" onClick={() => setAboutOpen(true)} className="mt-2 min-h-11 text-base font-semibold text-primary underline underline-offset-4" data-about-program="true">
           {t('curriculum.overview.about')}
         </button>
@@ -223,7 +249,7 @@ function DayCell({
   const { t } = useAppI18n()
   const unlocked = unlockAllDays || isCurriculumDayUnlocked(day, serverCompletedDays, isPro, nextDayOpensAt)
   const completed = serverCompletedDays.includes(day)
-  const isCheckpoint = CHECKPOINT_DAYS.includes(day)
+  const Icon = DAY_KIND_ICON[dayKind(day)]
 
   // A locked tile is still a button: it explains why (enrol / finish the day before / opens at midnight).
   return (
@@ -248,7 +274,6 @@ function DayCell({
               : 'border-border/40 bg-muted/40 text-muted-foreground/60'
       }`}
     >
-      {isCheckpoint && !completed && <span className="absolute top-1 right-1.5 size-1.5 rounded-full bg-amber-500" aria-hidden="true" />}
       <span className="leading-none">{day}</span>
       {completed ? (
         <span className="flex" aria-hidden="true">
@@ -256,9 +281,10 @@ function DayCell({
             <Star key={i} className="size-2.5 fill-amber-400 text-amber-500" />
           ))}
         </span>
-      ) : !unlocked ? (
-        <Lock className="size-3" aria-hidden="true" />
-      ) : null}
+      ) : (
+        <Icon className="size-3.5" aria-hidden="true" />
+      )}
+      {!unlocked && <Lock className="absolute top-1 right-1 size-2.5" aria-hidden="true" />}
     </button>
   )
 }

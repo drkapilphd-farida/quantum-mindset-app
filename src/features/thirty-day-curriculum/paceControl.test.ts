@@ -32,7 +32,7 @@ describe('practice time', () => {
 describe('day steps', () => {
   const steps = [...dayStepIds(5)]
   it('every day has its steps; missing steps keep play order', () => {
-    for (let d = 1; d <= 30; d++) expect(dayStepIds(d).length).toBeGreaterThanOrEqual(4)
+    for (let d = 1; d <= 30; d++) expect(dayStepIds(d).length).toBeGreaterThanOrEqual(2)
     expect(missingSteps(5, [steps[1]!])).toEqual(steps.filter((s) => s !== steps[1]))
   })
 })

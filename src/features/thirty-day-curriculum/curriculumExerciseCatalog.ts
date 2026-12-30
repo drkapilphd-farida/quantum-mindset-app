@@ -56,6 +56,10 @@ const BRAIN_GYM_EXERCISES: readonly CurriculumCatalogExercise[] = [
     category: 'brain-gym',
   },
   { id: 'blink-trigger-micro-recall', title: 'Blink Recall', href: '/labs/sharp-brain/blink-recall', category: 'brain-gym' },
+  // 30 Dec 2026: one "quick glance" step that takes turns through the four flash warm-ups above.
+  { id: 'quick-glance', title: 'Quick Glance', href: '/labs/sharp-brain/multi-word-flash', category: 'brain-gym' },
+  // A one-minute settling practice on the page's nine points: attention and rest only, no claim about eyesight.
+  { id: 'eye-focus', title: 'Eye & Focus', href: '/labs/sharp-brain/eye-focus', category: 'brain-gym' },
 ]
 
 // ---- Right-Brain / Intuition (Right Brain Hub + Intuition Hub) ----
@@ -81,6 +85,7 @@ const RIGHT_BRAIN_INTUITION_EXERCISES: readonly CurriculumCatalogExercise[] = [
   { id: 'story-method', title: 'Story method', href: '/labs/sharp-brain/story-method', category: 'right-brain-intuition' },
   { id: 'peg-method', title: 'Peg method', href: '/labs/sharp-brain/peg-method', category: 'right-brain-intuition' },
   // Memory Studio Group A (13 Oct 2026) — the memory step of Days 11–30.
+  { id: 'memory-palace', title: 'Memory Palace', href: '/labs/sharp-brain/memory-palace', category: 'right-brain-intuition' },
   { id: 'names-and-faces', title: 'Names and faces', href: '/labs/sharp-brain/names-and-faces', category: 'right-brain-intuition' },
   { id: 'number-pictures', title: 'Number pictures', href: '/labs/sharp-brain/number-pictures', category: 'right-brain-intuition' },
   { id: 'keyword-method', title: 'Keyword method', href: '/labs/sharp-brain/keyword-method', category: 'right-brain-intuition' },
@@ -103,8 +108,6 @@ const VISUALIZATION_EXERCISES: readonly CurriculumCatalogExercise[] = [
     href: '/labs/sharp-brain/color-scene-transformation',
     category: 'visualization',
   },
-  // Memory Palace replaced the Sensory Imagery Builder (Phase 2, Oct 2026).
-  { id: 'memory-palace', title: 'Memory Palace', href: '/labs/sharp-brain/memory-palace', category: 'visualization' },
   // Real guided breathing; replaced the "Calm Breath Balance" game (fluid-energy-balancer).
   { id: 'calm-breathing', title: 'Calm Breathing', href: '/labs/sharp-brain/calm-breathing', category: 'visualization' },
 ]
@@ -113,6 +116,10 @@ const VISUALIZATION_EXERCISES: readonly CurriculumCatalogExercise[] = [
 const READING_HUB_EXERCISES: readonly CurriculumCatalogExercise[] = [
   // Daily Speed Read (founder, 23 Nov 2026): RSVP + 3 recall questions, a step of every day 1–30.
   { id: 'daily-rsvp', title: 'Daily Speed Read', href: '/labs/sharp-brain/daily-rsvp', category: 'reading-intelligence' },
+  // The whole-book flip: our books, or the learner's own (30 Dec 2026).
+  { id: 'flip-reading', title: 'Flip Reading', href: '/labs/flip-reading', category: 'reading-intelligence' },
+  // One guided reading exercise with four levels, in place of eight separate phrase / sentence / paragraph drills.
+  { id: 'smart-reader', title: 'Smart Reading', href: '/labs/sharp-brain/smart-reader', category: 'reading-intelligence' },
   {
     id: 'dynamic-chunk-sliding',
     title: 'Dynamic Chunk Sliding',

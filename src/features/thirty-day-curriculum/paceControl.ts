@@ -18,7 +18,7 @@ export const BEAT_MAX_GAP_S = 120
 export const IDLE_PAUSE_MS = 2 * 60_000
 export const AUDIO_IDLE_PAUSE_MS = 12 * 60_000
 /** Steps a learner mostly listens to (guided audio or breathing), so few taps. */
-export const AUDIO_GUIDED_STEPS: ReadonlySet<string> = new Set(['memory-palace', 'calm-breathing', 'color-scene-transformation'])
+export const AUDIO_GUIDED_STEPS: ReadonlySet<string> = new Set(['memory-palace', 'calm-breathing', 'color-scene-transformation', 'flip-reading', 'smart-reader'])
 
 const IST_OFFSET_MS = (5 * 60 + 30) * 60_000
 

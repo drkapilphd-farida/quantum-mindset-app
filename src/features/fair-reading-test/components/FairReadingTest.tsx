@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { CERTIFICATE_ROUTE } from '@/features/certificate/components/CertificateReadyCard'
+import { memoryCheckPair } from '@/features/certificate/certificate'
+import { getMemoryCheckResults } from '@/features/memory-check/actions'
 import { useAppT, useUiLang } from '@/lib/app-i18n/client'
 import { LANGUAGES } from '@/lib/app-i18n/languages'
 import { hasReachedEnd } from '@/features/reading-speed-test/scoring'
@@ -244,6 +246,17 @@ function ReadingStage({ title, text, busy, onDone }: { title: string; text: stri
 function ResultView({ result, results, firstName, onContinue }: { result: FairResult; results: FairResult[]; firstName: string; onContinue: () => void }): React.JSX.Element {
   const t = useAppT()
   const pair = result.kind === 'final' ? beforeAfter(results) : null
+  // Day 30 also shows the memory check, Day 1 beside Day 30.
+  const [memory, setMemory] = useState<{ before: number; after: number } | null>(null)
+  useEffect(() => {
+    if (result.kind !== 'final') return
+    void getMemoryCheckResults()
+      .then((checks) => {
+        const found = memoryCheckPair(checks)
+        if (found?.before) setMemory({ before: found.before.score, after: found.after })
+      })
+      .catch(() => undefined)
+  }, [result.kind])
   const tiles = [
     { label: t('training.fairTest.wpm'), value: `${result.wpm}`, note: t('training.fairTest.wpmUnit') },
     { label: t('training.fairTest.comprehension'), value: `${result.comprehensionPercent}%`, note: '' },
@@ -267,6 +280,7 @@ function ResultView({ result, results, firstName, onContinue }: { result: FairRe
         { label: t('training.fairTest.wpm'), before: `${before.wpm}`, after: `${after.wpm}`, change: change(before.wpm, after.wpm) },
         { label: t('training.fairTest.comprehension'), before: `${before.comprehensionPercent}%`, after: `${after.comprehensionPercent}%`, change: change(before.comprehensionPercent, after.comprehensionPercent) },
         { label: t('training.fairTest.effective'), before: `${before.effectiveWpm}`, after: `${after.effectiveWpm}`, change: change(before.effectiveWpm, after.effectiveWpm) },
+        ...(memory === null ? [] : [{ label: t('curriculumPlan.memoryRow'), before: `${memory.before}%`, after: `${memory.after}%`, change: change(memory.before, memory.after) }]),
       ],
       footnote: LANGUAGES[after.lang].nativeName,
     })
@@ -306,6 +320,7 @@ function ResultView({ result, results, firstName, onContinue }: { result: FairRe
                   [t('training.fairTest.wpm'), pair.before.wpm, pair.after.wpm, ''],
                   [t('training.fairTest.comprehension'), pair.before.comprehensionPercent, pair.after.comprehensionPercent, '%'],
                   [t('training.fairTest.effective'), pair.before.effectiveWpm, pair.after.effectiveWpm, ''],
+                  ...(memory === null ? [] : [[t('curriculumPlan.memoryRow'), memory.before, memory.after, '%'] as const]),
                 ] as const
               ).map(([label, b, a, unit]) => (
                 <tr key={label}>

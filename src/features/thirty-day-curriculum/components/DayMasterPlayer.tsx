@@ -34,6 +34,8 @@ import { getMemoryCheckStatus } from '@/features/memory-check/actions'
 import { MemoryCheck } from '@/features/memory-check/components/MemoryCheck'
 import { BASELINE_LAST_DAY } from '@/features/memory-check/memoryCheck'
 import { laterToday, saveLater } from '@/features/memory-check/memoryOffer'
+import { getReviewSession, type ReviewCard } from '@/features/memory-studio/actions'
+import { ReviewSession } from '@/features/memory-studio/components/ReviewSession'
 
 // Play design: the theme's own card (cream/white in light, night blue in dark).
 const CARD_CLASS_NAME = 'play-card relative overflow-hidden'
@@ -78,6 +80,9 @@ type DayMasterPlayerProps = {
 // directly — a skip and a real completion advance the wizard identically
 // (including correctly triggering finishDay() if skipping happens to be
 // the final step), the only difference is which UI element triggered it.
+/** A quick look back, not a session: the full review stays in Memory Studio. */
+const REVIEW_CARDS_PER_DAY = 3
+
 // Flash drills: their flash area is its own centred paper card (UniversalExercisePlayer paperStage).
 const FLASH_PACK: ReadonlySet<string> = new Set(['word-flash', 'number-flash', 'symbol-flash', 'mixed-flash', 'peripheral-flash'])
 
@@ -110,6 +115,8 @@ export function DayMasterPlayer({ day, onExitToRoadmap, onDayComplete, onReadyFo
   const [fairBaseline, setFairBaseline] = useState<BaselinePrompt>('hidden')
   // The optional starting memory check, for learners on Days 2–7 without one.
   const [memoryOffer, setMemoryOffer] = useState(false)
+  // "From yesterday": up to three due review cards before the day's first step. Always skippable.
+  const [reviewCards, setReviewCards] = useState<readonly ReviewCard[]>([])
 
   // True Full-Screen Viewport Lock™ — only while 'playing' (the fixed
   // inset-0 mode below); 'celebrating'/'ready-for-checkpoint' render as
@@ -134,6 +141,9 @@ export function DayMasterPlayer({ day, onExitToRoadmap, onDayComplete, onReadyFo
         .catch(() => null)
         .then((p) => !cancelled && setPendingPalace(p))
       if (!isReplay && day > 1) {
+        void getReviewSession()
+          .then((cards) => !cancelled && setReviewCards(cards.slice(0, REVIEW_CARDS_PER_DAY)))
+          .catch(() => undefined)
         void getFairResults()
           .then((results) => (!cancelled && needsOneTimeBaseline([1], results) ? setFairBaseline(baselinePrompt(loadPostponedOn())) : undefined))
           .catch(() => undefined)
@@ -341,6 +351,19 @@ export function DayMasterPlayer({ day, onExitToRoadmap, onDayComplete, onReadyFo
     )
   }
 
+  if (reviewCards.length > 0) {
+    return (
+      <div className="fixed inset-0 z-50 overflow-y-auto bg-background" data-day-master-player={day} data-day-review={reviewCards.length}>
+        <div className="flex justify-end px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+          <button type="button" onClick={() => setReviewCards([])} className="min-h-11 px-2 text-sm font-semibold text-muted-foreground" data-day-review-skip="true">
+            {t('training.eyeBreak.skip')}
+          </button>
+        </div>
+        <ReviewSession cards={reviewCards} onDone={() => setReviewCards([])} />
+      </div>
+    )
+  }
+
   if (mode === 'celebrating') {
     const SKILL: Record<string, string> = { 'brain-gym': '#4f46e5', 'right-brain-intuition': '#7c3aed', visualization: '#0d9488', 'reading-intelligence': '#ea580c' }
     return (
@@ -442,7 +465,7 @@ export function DayMasterPlayer({ day, onExitToRoadmap, onDayComplete, onReadyFo
     return <div className={`${CARD_CLASS_NAME} flex min-h-[40vh] items-center justify-center p-6 text-sm text-muted-foreground`}>{t('curriculum.player.loading')}</div>
   }
 
-  const offerEyeBreak = mode !== 'extra-practice' && exercise.category === 'reading-intelligence' && stepIndex !== null && stepIndex > 0 && eyeBreakDoneFor !== stepIndex
+  const offerEyeBreak = mode !== 'extra-practice' && exercise.category === 'reading-intelligence' && exercise.id !== 'chapter-book' && stepIndex !== null && stepIndex > 0 && !queueIds.includes('eye-focus') && eyeBreakDoneFor !== stepIndex
   const isGated = isCurriculumExerciseGated(currentExerciseId)
   const EmbeddedComponent = isGated ? undefined : getEmbeddableComponent(currentExerciseId)
 
@@ -515,7 +538,7 @@ export function DayMasterPlayer({ day, onExitToRoadmap, onDayComplete, onReadyFo
           ) : EmbeddedComponent !== undefined ? (
             // Reading steps sit on a light "paper" surface in both themes (play design);
             // the flash drills keep the theme and show only the flash on a paper card.
-            <div className={exercise.category === 'reading-intelligence' && !FLASH_PACK.has(exercise.id) ? 'play-paper min-h-full' : 'contents'}>
+            <div className={exercise.category === 'reading-intelligence' && !FLASH_PACK.has(exercise.id) && exercise.id !== 'flip-reading' ? 'play-paper min-h-full' : 'contents'}>
               <EmbeddedComponent key={`${currentExerciseId}-${playIndex}-${mode}`} onComplete={handleStepComplete} onExit={handleExitWizard} />
             </div>
           ) : (

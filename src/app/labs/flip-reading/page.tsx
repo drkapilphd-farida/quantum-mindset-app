@@ -1,31 +1,29 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 import { programs } from '@/config/site.config'
-import { flipBooksFor } from '@/features/flip-reading/books'
+import { loadFlipReadingContent } from '@/features/flip-reading/content'
 import { FlipReadingPlayer } from '@/features/flip-reading/FlipReadingPlayer'
-import { getFlipReadingBest } from '@/features/flip-reading/getFlipReadingBest'
 import { siteLangFor } from '@/lib/app-i18n/languages'
-import { getAppLang } from '@/lib/app-i18n/server'
-import { hasQuantumSpeedReadingProAccess } from '@/lib/subscription/hasQuantumSpeedReadingProAccess'
+import { getAppT } from '@/lib/app-i18n/server'
 
 export const metadata: Metadata = { title: 'Flip Reading — Quantum Speed Reading', robots: { index: false, follow: false } }
 
-const TEXT = {
-  hi: { back: 'डैशबोर्ड', notSaved: 'यह नतीजा आपके account में save नहीं हो पाया।' },
-  en: { back: 'Dashboard', notSaved: 'This result could not be saved to your account.' },
-} as const
+// Questions about the learner's own book are made by a server action on this
+// route: room for one AI call plus one retry (see generateChapterMap).
+export const maxDuration = 60
 
 export default async function FlipReadingPage(): Promise<React.JSX.Element> {
-  const [hasAccess, best, appLang] = await Promise.all([hasQuantumSpeedReadingProAccess(), getFlipReadingBest(), getAppLang()])
-  const lang = siteLangFor(appLang)
+  const [content, { t, lang }] = await Promise.all([loadFlipReadingContent(), getAppT()])
   return (
-    <FlipReadingPlayer
-      {...flipBooksFor(hasAccess)}
-      hasAccess={hasAccess}
-      best={best}
-      lang={lang}
-      backLabel={TEXT[lang].back}
-      notSavedText={TEXT[lang].notSaved}
-      plansHref={programs.sharpBrain.url}
-    />
+    <div className="fixed inset-0 z-40 flex flex-col bg-background">
+      <div className="flex min-h-12 shrink-0 items-center border-b px-2">
+        <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {t('nav.dashboard')}
+        </Link>
+      </div>
+      <FlipReadingPlayer {...content} lang={siteLangFor(lang)} uiLang={lang} plansHref={programs.sharpBrain.url} notSavedText={t('curriculumPlan.flip.notSaved')} />
+    </div>
   )
 }

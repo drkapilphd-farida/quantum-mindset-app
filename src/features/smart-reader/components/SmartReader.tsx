@@ -9,7 +9,8 @@ import { FeedbackSheet, type Feedback } from '@/components/play/FeedbackSheet'
 import { Stars, starsFor } from '@/components/play/Stars'
 import { useCalmCues, useWakeLock } from '@/features/calm-cues/useCalmCues'
 import { getReaderStart, saveReaderPosition } from '../actions'
-import { backOneSentence, BREAK_REMINDER_MS, clampWpm, clusters, effectiveWpm, focusIndex, nextWpm, SMART_READER_EXERCISE_ID, WPM_STEP, wordDurationMs, words, type ReaderMode, type ReaderSection } from '../reader'
+import { backOneSentence, BREAK_REMINDER_MS, clampWpm, clusters, effectiveWpm, focusIndex, GUIDE_LEVELS, guideSpan, nextWpm, SMART_READER_EXERCISE_ID, WPM_STEP, wordDurationMs, words, type GuideLevel, type ReaderMode, type ReaderSection } from '../reader'
+import { useCurriculumDayInfo } from '@/features/thirty-day-curriculum/embeddedExerciseContext'
 import { LoadingSkeleton } from '@/components/play/LoadingSkeleton'
 
 type Stage =
@@ -29,9 +30,10 @@ const CHUNK = 3
 // section → the speed adapts → effective speed and a one-line summary. The
 // reading place is saved, so it resumes on any phone. Text sits on a light
 // "paper" card in both themes.
-export function SmartReader({ title, sections, source, sourceRef, onFinished, onExit }: { title: string; sections: readonly ReaderSection[]; source: 'library' | 'chapter'; sourceRef: string; onFinished?: (r: ReaderResult) => void; onExit: () => void }): React.JSX.Element {
+export function SmartReader({ title, sections, source, sourceRef, level = null, finishLabel, onFinished, onExit }: { title: string; sections: readonly ReaderSection[]; source: 'library' | 'chapter'; sourceRef: string; /** Smart Reading in the 30-day plan: the guide's level. */ level?: GuideLevel | null; finishLabel?: string; onFinished?: (r: ReaderResult) => void; onExit: () => void }): React.JSX.Element {
   const t = useAppT()
   const uiLang = useUiLang()
+  const dayInfo = useCurriculumDayInfo()
   const [stage, setStage] = useState<Stage>({ name: 'loading' })
   const [mode, setMode] = useState<ReaderMode>('pacer')
   const [wpm, setWpm] = useState(180)
@@ -74,14 +76,14 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
   useEffect(() => {
     void getReaderStart({ source, ref: sourceRef }).then((s) => {
       setWpm(s.wpm)
-      setMode(s.mode)
+      setMode(level === null ? s.mode : 'pacer')
       if (!s.finished && s.section < sections.length) {
         setSection(s.section)
         setAt(s.wordIndex)
       }
       setStage({ name: 'intro' })
     })
-  }, [source, sourceRef, sections.length])
+  }, [source, sourceRef, sections.length, level])
 
   const savePlace = useCallback(
     (over: Partial<{ section: number; wordIndex: number; finished: boolean }> = {}) => {
@@ -106,7 +108,7 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
       endSection()
       return
     }
-    const step = mode === 'pacer' ? CHUNK : 1
+    const step = mode !== 'pacer' ? 1 : level === null ? CHUNK : guideSpan(ws, at, level, paraEnds)
     let ms = 0
     for (let k = 0; k < step && at + k < ws.length; k++) ms += mode === 'flash' ? wordDurationMs(ws[at + k]!, wpm, paraEnds.has(at + k)) : (60_000 / wpm) * (/[.!?।]["”’)]?$/.test(ws[at + k]!) ? 1.4 : 1)
     const id = window.setTimeout(() => {
@@ -116,7 +118,7 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
       setAt((a) => a + step)
     }, ms)
     return () => window.clearTimeout(id)
-  }, [stage.name, paused, mode, at, ws, wpm, paraEnds, endSection, showBreakTip])
+  }, [stage.name, paused, mode, at, ws, wpm, paraEnds, endSection, showBreakTip, level])
 
   // Space toggles pause.
   useEffect(() => {
@@ -164,14 +166,14 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
       exerciseId: SMART_READER_EXERCISE_ID,
       score: eff,
       accuracyPercent: score.total > 0 ? comprehension : null,
-      levelStart: null,
-      levelEnd: null,
+      levelStart: level,
+      levelEnd: level,
       goodRun: 0,
       poorRun: 0,
       rounds: sections.length,
       durationMs: Math.min(86_400_000, Math.round(performance.now() - started.current)),
-      curriculumDay: null,
-      isReplay: false,
+      curriculumDay: dayInfo?.day ?? null,
+      isReplay: dayInfo?.isReplay ?? false,
       contentLang: uiLang === 'bn' ? null : uiLang,
       extra: { source, ref: sourceRef.slice(0, 80), wpm: avgWpm, mode },
     }).catch(() => undefined)
@@ -276,7 +278,7 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
           {summarySaved ? t('training.reader.summarySaved') : t('training.reader.saveSummary')}
         </Button>
         <Button size="lg" className="btn-finish min-h-12 w-full rounded-2xl" onClick={() => (onFinished ? onFinished({ wpm: avgWpm, comprehension, effective: eff }) : onExit())} data-reader-finish="true">
-          {onFinished ? t('training.reader.toKeyIdeas') : t('training.reader.finish')}
+          {finishLabel ?? (onFinished ? t('training.reader.toKeyIdeas') : t('training.reader.finish'))}
         </Button>
       </div>
     )
@@ -292,6 +294,7 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
       <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-6" data-reader-intro={section}>
         {header}
         <div>
+          {level !== null && <p className="text-xs font-bold tracking-wider text-primary uppercase" data-guide-level={level}>{t('training.shell.levelOfMax', { level, max: GUIDE_LEVELS })}</p>}
           <h1 className="text-[1.75rem] break-words text-foreground">{title}</h1>
           <p className="text-sm font-semibold text-muted-foreground">{t('training.reader.sectionOf', { n: section + 1, total: sections.length })}{sections[section]?.heading ? ` · ${sections[section]!.heading}` : ''}</p>
         </div>
@@ -318,6 +321,7 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
 
   // Reading
   const pause = (): void => setPaused((p) => !p)
+  const litWords = level === null ? CHUNK : guideSpan(ws, at, level, paraEnds)
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-xl flex-col gap-3 px-4 py-4" data-reader-reading={section} data-reader-at={at}>
       {header}
@@ -343,9 +347,9 @@ export function SmartReader({ title, sections, source, sourceRef, onFinished, on
                 <p key={pi} className="mb-4">
                   {words(para).map((w, wi) => {
                     const i = offset + wi
-                    const lit = mode === 'pacer' && i >= at && i < at + CHUNK
+                    const lit = mode === 'pacer' && i >= at && i < at + litWords
                     return (
-                      <span key={i} ref={lit && wi === 0 ? (el) => el?.scrollIntoView({ block: 'center', behavior: 'smooth' }) : undefined} className={lit ? 'rounded bg-[#fde68a] px-0.5' : mode === 'pacer' && i < at ? 'text-[#1b1b2f]/55' : ''}>
+                      <span key={i} ref={lit && (wi === 0 || (level !== null && i === at)) ? (el) => el?.scrollIntoView({ block: 'center', behavior: 'smooth' }) : undefined} className={lit ? 'rounded bg-[#fde68a] px-0.5' : mode === 'pacer' && i < at ? 'text-[#1b1b2f]/55' : ''}>
                         {w}{' '}
                       </span>
                     )

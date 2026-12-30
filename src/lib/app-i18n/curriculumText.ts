@@ -1,15 +1,24 @@
+import { dayKind, FLIP_DAYS, flipBookTitle } from '@/features/flip-reading/flipDays'
 import type { MessageKey, Translator } from './translate'
 
 // Translated names for the 30-day curriculum's days and phases (the
 // curriculum logic itself still lives in curriculumDatabase.ts; only the
 // visible words come from here).
 
+/** The words for a day come from what the day is (a book to flip, the learner's own book, a speed day, a test), so they always match the plan. */
+function dayWordsKey(day: number): string {
+  const kind = dayKind(day)
+  if (kind !== 'test') return kind
+  return day === 1 ? 'first' : day === 30 ? 'final' : 'week'
+}
+
 export function dayTitle(t: Translator, day: number): string {
-  return t(`curriculumPlan.days.d${day}.title` as MessageKey)
+  const book = flipBookTitle(FLIP_DAYS[day]?.book ?? '', t('curriculumPlan.flip.bookLang') === 'hi' ? 'hi' : 'en')
+  return t(`curriculumPlan.kinds.${dayWordsKey(day)}.title` as MessageKey, { book, week: Math.round(day / 7) })
 }
 
 export function dayFocus(t: Translator, day: number): string {
-  return t(`curriculumPlan.days.d${day}.focus` as MessageKey)
+  return t(`curriculumPlan.kinds.${dayWordsKey(day)}.focus` as MessageKey)
 }
 
 export function phaseTitle(t: Translator, phaseId: number): string {

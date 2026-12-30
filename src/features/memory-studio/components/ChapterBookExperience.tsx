@@ -1,7 +1,9 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { BookOpen, ListVideo } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { FlipReadingStep } from '@/features/flip-reading/FlipReadingStep'
 import { useAppT, useUiLang } from '@/lib/app-i18n/client'
 import type { MessageKey } from '@/lib/app-i18n/translate'
 import { memoryStudio } from '@/config/site.config'
@@ -32,7 +34,7 @@ const CHAPTER_ERROR_MESSAGE: Partial<Record<string, MessageKey>> = {
   unusable: 'training.studio.chapterUnusable',
 }
 
-type Mode = { name: 'home' } | { name: 'lesson' } | { name: 'new' } | { name: 'read'; map: ChapterMap; sections: ReaderSection[] | null; text: string } | { name: 'list' } | { name: 'edit'; map: ChapterMap } | { name: 'view'; map: ChapterMap } | { name: 'walk'; map: ChapterMap; journey: boolean }
+type Mode = { name: 'home' } | { name: 'lesson' } | { name: 'new' } | { name: 'how'; map: ChapterMap; text: string } | { name: 'flip'; map: ChapterMap; text: string } | { name: 'read'; map: ChapterMap; sections: ReaderSection[] | null; text: string } | { name: 'list' } | { name: 'edit'; map: ChapterMap } | { name: 'view'; map: ChapterMap } | { name: 'walk'; map: ChapterMap; journey: boolean }
 
 // Chapter & Book: remember the key ideas and structure of a chapter or a book.
 // Inside the 30-day plan (onComplete given): no chapters yet → the lesson, then a
@@ -68,7 +70,39 @@ export function ChapterBookExperience({ onComplete, onExit }: { onComplete?: () 
 
   if (mode === null) return <LoadingSkeleton />
   if (mode.name === 'lesson') return <MethodLesson narrationId={CHAPTER_LESSON_ID} title={t('training.studio.chapterTitle')} lines={lesson} onDone={() => setMode({ name: 'new' })} />
-  if (mode.name === 'new') return wrap(t('training.studio.chapterNew'), <NewChapter sample={inPlan} onCreated={(map, text) => (reload(), setMode(text === SAMPLE_CHAPTER.en.text || text === SAMPLE_CHAPTER.hi.text ? { name: 'edit', map } : { name: 'read', map, sections: null, text }))} onBack={home} />)
+  if (mode.name === 'new') return wrap(t('training.studio.chapterNew'), <NewChapter sample={inPlan} onCreated={(map, text) => (reload(), setMode(text === SAMPLE_CHAPTER.en.text || text === SAMPLE_CHAPTER.hi.text ? { name: 'edit', map } : { name: 'how', map, text }))} onBack={home} />)
+  if (mode.name === 'how')
+    return wrap(
+      mode.map.title,
+      <>
+        <p className="text-base font-semibold text-foreground">{t('curriculumPlan.chapter.how')}</p>
+        {(
+          [
+            ['flip', BookOpen, 'flip', 'flipSub'],
+            ['read', ListVideo, 'read', 'readSub'],
+          ] as const
+        ).map(([key, Icon, label, sub]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setMode(key === 'flip' ? { name: 'flip', map: mode.map, text: mode.text } : { name: 'read', map: mode.map, sections: null, text: mode.text })}
+            className="play-card flex items-center gap-4 p-4 text-left"
+            data-chapter-how={key}
+          >
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <Icon className="size-6" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-lg font-bold text-foreground">{t(`curriculumPlan.chapter.${label}`)}</span>
+              <span className="block text-sm text-muted-foreground">{t(`curriculumPlan.chapter.${sub}`)}</span>
+            </span>
+          </button>
+        ))}
+      </>,
+    )
+  // The same chapter as a book in Flip Reading, with the questions already made for it; then on to its key ideas.
+  if (mode.name === 'flip')
+    return <FlipReadingStep given={{ title: mode.map.title, text: mode.text, ideas: mode.map.ideas, questions: mode.map.questions }} onComplete={() => setMode({ name: 'edit', map: mode.map })} />
   if (mode.name === 'read') {
     // Own-book practice: read the chapter in the Smart Reader (questions after each section), then on to its key ideas.
     if (mode.sections === null) return <PrepareRead text={mode.text} onReady={(sections) => setMode({ ...mode, sections })} />

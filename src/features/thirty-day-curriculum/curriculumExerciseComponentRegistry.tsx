@@ -90,6 +90,11 @@ export const CURRICULUM_EMBEDDABLE_COMPONENTS: Readonly<Record<string, Component
   'acronyms': lazyNamed(() => import('@/features/memory-studio/components/AcronymExperience'), 'AcronymExperience'),
   'calm-breathing': lazyNamed(() => import('@/features/calm-breathing/components/CalmBreathingExperience'), 'CalmBreathingExperience'),
 
+  'eye-focus': lazyNamed(() => import('@/features/eye-focus/EyeFocusExperience'), 'EyeFocusExperience'),
+  'quick-glance': lazyNamed(() => import('@/features/exercise-core/components/QuickGlance'), 'QuickGlance'),
+  'flip-reading': lazyNamed(() => import('@/features/flip-reading/FlipReadingStep'), 'FlipReadingStep'),
+  'smart-reader': lazyNamed(() => import('@/features/smart-reader/components/SmartReadingStep'), 'SmartReadingStep'),
+
   // Reading Hub
   'daily-rsvp': lazyNamed(() => import('@/features/daily-rsvp/components/DailyRsvpExperience'), 'DailyRsvpExperience'),
   'dynamic-chunk-sliding': lazyNamed(() => import('@/features/dynamic-chunk-sliding/components/DynamicChunkSlidingExperience'), 'DynamicChunkSlidingExperience'),

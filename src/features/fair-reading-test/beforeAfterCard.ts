@@ -56,7 +56,7 @@ export async function drawBeforeAfterCard(input: BeforeAfterCardInput): Promise<
   ctx.fillText(input.afterLabel, 660, 410)
 
   input.rows.forEach((row, i) => {
-    const y = 520 + i * 230
+    const y = 520 + i * (input.rows.length > 3 ? 180 : 230)
     ctx.textAlign = 'left'
     ctx.fillStyle = '#F5F1E6'
     ctx.font = `600 38px ${family}`

@@ -82,6 +82,23 @@ export function splitIntoSections(text: string, target = 380): { heading: string
   return out
 }
 
+/** Smart Reading levels: how much the guide takes in at one glance. */
+export type GuideLevel = 1 | 2 | 3 | 4
+export const GUIDE_LEVELS = 4
+
+/** Words the guide lights up from `at`: 3 words · 5 words · a sentence · a short paragraph (never past a paragraph's end, nor, below level 4, a sentence's). */
+export function guideSpan(ws: readonly string[], at: number, level: GuideLevel, paragraphEnds: ReadonlySet<number>): number {
+  const max = { 1: 3, 2: 5, 3: 16, 4: 40 }[level]
+  let n = 0
+  while (n < max && at + n < ws.length) {
+    const i = at + n
+    n++
+    if (paragraphEnds.has(i)) break
+    if (level <= 3 && /[.!?।]["”’)]?$/.test(ws[i]!)) break
+  }
+  return Math.max(1, n)
+}
+
 /** Grapheme clusters, so a conjunct (क्ष, स्त्र) is never cut. */
 export function clusters(word: string): string[] {
   if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {

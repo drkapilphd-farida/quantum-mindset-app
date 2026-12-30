@@ -29,7 +29,8 @@ function methodTitle(t: ReturnType<typeof useAppT>, method: ListMethod): string 
 // Today's review (about 5 minutes): recall the card in your head, show the
 // answer, and say honestly whether you remembered it. Remembered cards come
 // back later (3 → 7 → 14 → 30 days); forgotten ones come back tomorrow.
-export function ReviewSession({ cards }: { cards: readonly ReviewCard[] }): React.JSX.Element {
+// `onDone` given: a short first step of a plan day (no links away).
+export function ReviewSession({ cards, onDone }: { cards: readonly ReviewCard[]; onDone?: () => void }): React.JSX.Element {
   const t = useAppT()
   const uiLang = useUiLang()
   const lang = uiLang === 'hi' ? 'hi' : 'en'
@@ -42,7 +43,7 @@ export function ReviewSession({ cards }: { cards: readonly ReviewCard[] }): Reac
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-6" data-review-session={index}>
       <div>
         <p className="text-xs font-semibold tracking-widest text-primary uppercase">{t('training.skills.retention')}</p>
-        <h1 className="mt-1 font-heading text-2xl font-bold text-foreground">{t('training.studio.reviewTitle')}</h1>
+        <h1 className="mt-1 font-heading text-2xl font-bold text-foreground">{onDone !== undefined ? t('curriculumPlan.review.title') : t('training.studio.reviewTitle')}</h1>
       </div>
       {children}
     </div>
@@ -63,9 +64,15 @@ export function ReviewSession({ cards }: { cards: readonly ReviewCard[] }): Reac
       <div className="flex flex-col gap-4" data-review-done={tally.remembered}>
         <h2 className="font-heading text-2xl font-bold text-foreground">{t('training.studio.reviewDoneTitle')}</h2>
         <p className="text-sm text-muted-foreground">{t('training.studio.reviewDoneBody', { remembered: tally.remembered, forgot: tally.forgot })}</p>
-        <Button asChild size="lg" className="min-h-12 rounded-full">
-          <Link href={MEMORY_STUDIO_ROUTE}>{t('training.studio.backToStudio')}</Link>
-        </Button>
+        {onDone !== undefined ? (
+          <Button size="lg" className="min-h-12 rounded-full" onClick={onDone} data-review-continue="true">
+            {t('training.shell.next')}
+          </Button>
+        ) : (
+          <Button asChild size="lg" className="min-h-12 rounded-full">
+            <Link href={MEMORY_STUDIO_ROUTE}>{t('training.studio.backToStudio')}</Link>
+          </Button>
+        )}
       </div>,
     )
 

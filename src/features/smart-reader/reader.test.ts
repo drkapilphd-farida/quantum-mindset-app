@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { backOneSentence, clusters, effectiveWpm, focusIndex, nextWpm, splitIntoSections, startWpm, wordDurationMs, words } from './reader'
+import { backOneSentence, clusters, effectiveWpm, focusIndex, nextWpm, splitIntoSections, startWpm, wordDurationMs, words, guideSpan } from './reader'
 
 describe('Smart Reader logic', () => {
   it('starts at the measured speed + 10%, else 180', () => {
@@ -39,5 +39,17 @@ describe('Smart Reader logic', () => {
     expect(s[0]!.heading).toBe('The Cell')
     for (const sec of s) expect(words(sec.text).length).toBeLessThanOrEqual(650)
     expect(words(s.map((x) => x.text).join(' ')).length).toBe(910)
+  })
+})
+
+describe('guideSpan (Smart Reading levels)', () => {
+  const ws = 'One two three four. Five six seven eight nine ten eleven.'.split(' ')
+  it('takes in more at each level and stops at sentence and paragraph ends', () => {
+    expect(guideSpan(ws, 0, 1, new Set())).toBe(3)
+    expect(guideSpan(ws, 3, 1, new Set())).toBe(1)
+    expect(guideSpan(ws, 4, 2, new Set())).toBe(5)
+    expect(guideSpan(ws, 0, 3, new Set())).toBe(4)
+    expect(guideSpan(ws, 0, 4, new Set([5]))).toBe(6)
+    expect(guideSpan(ws, ws.length, 1, new Set())).toBe(1)
   })
 })
