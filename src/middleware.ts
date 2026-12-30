@@ -31,6 +31,7 @@ const DOMAIN_ROUTES: { prefix: string; domain: AppDomain }[] = [
   { prefix: '/masterclasses', domain: 'app' },
   { prefix: '/document-studio', domain: 'app' },
   { prefix: '/labs/visual-intelligence', domain: 'app' },
+  { prefix: '/labs/flip-reading', domain: 'app' },
   { prefix: '/labs/sharp-brain', domain: 'app' }, // catch-all, checked last
 ]
 
@@ -258,6 +259,6 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|mind-kundali/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|mind-kundali/|flip-reading/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

@@ -1,0 +1,3093 @@
+[
+ {
+  "id": "hare",
+  "lv": 0,
+  "ic": "lion",
+  "hi": {
+   "t": "शेर और चतुर खरगोश",
+   "x": "एक घने जंगल में एक शेर रहता था। उसका नाम भासुरक था। वह बहुत ताकतवर था और उसे अपनी ताकत पर बहुत घमंड था।\n\nशेर हर दिन कई जानवर मार देता था। उसे एक की भूख होती, पर वह दस को मारता। जंगल के सब जानवर डर में जीते थे।\n\nएक दिन सब जानवर मिलकर शेर के पास गए। उन्होंने कहा, महाराज, आप शिकार मत कीजिए। हम हर दिन एक जानवर आपके पास भेज देंगे। शेर मान गया।\n\nउस दिन से हर रोज़ एक जानवर शेर के पास जाने लगा। फिर एक दिन एक छोटे खरगोश की बारी आई। खरगोश छोटा था, पर उसकी बुद्धि बहुत तेज़ थी।\n\nखरगोश धीरे-धीरे चला। रास्ते में उसे एक गहरा कुआँ मिला। उसने कुएँ में झाँका तो पानी में उसे अपनी ही परछाई दिखी। उसी समय उसे एक उपाय सूझा।\n\nवह शेर के पास बहुत देर से पहुँचा। भूखा शेर गुस्से से दहाड़ा, इतनी देर क्यों की? खरगोश ने हाथ जोड़कर कहा, महाराज, रास्ते में एक दूसरे शेर ने मुझे रोक लिया। वह कहता है कि जंगल का राजा वही है।\n\nयह सुनकर शेर आग बबूला हो गया। वह बोला, मुझे अभी उसके पास ले चलो। खरगोश उसे कुएँ के पास ले आया और बोला, वह इसी किले के अंदर छिपा है।\n\nशेर ने कुएँ में झाँका। पानी में उसे अपनी परछाई दिखी। उसने सोचा कि यही दूसरा शेर है। वह ज़ोर से दहाड़ा तो कुएँ से उसी की गूँज लौट आई।\n\nगुस्से में शेर ने कुएँ में छलाँग लगा दी और डूब गया। खरगोश ने लौटकर सबको खबर दी। सारे जंगल में खुशी फैल गई।\n\nयह कहानी पंचतंत्र की है। इसकी सीख यह है कि बुद्धि बल से बड़ी होती है। गुस्सा आदमी की सोच छीन लेता है, और शांत मन रास्ता खोज लेता है।",
+   "g": [
+    "बुद्धि से ताकतवर को हराने की कहानी",
+    "जंगल में रास्ता खोजने का तरीका",
+    "कुआँ खोदने की विधि"
+   ],
+   "o": [
+    "जानवरों ने शेर से समझौता किया",
+    "खरगोश की बारी आई",
+    "खरगोश को कुआँ दिखा",
+    "शेर ने दूसरे शेर की बात सुनी",
+    "शेर कुएँ में कूद गया"
+   ],
+   "q": [
+    [
+     "जानवरों ने शेर से क्या समझौता किया?",
+     "हर दिन एक जानवर भेजेंगे",
+     [
+      "जंगल छोड़कर चले जाएँगे",
+      "हर दिन फल लाकर देंगे",
+      "नया राजा चुन लेंगे"
+     ],
+     "हर दिन एक जानवर आपके"
+    ],
+    [
+     "खरगोश को उपाय कब सूझा?",
+     "कुएँ में परछाई देखकर",
+     [
+      "शेर की दहाड़ सुनकर",
+      "पेड़ पर चढ़कर",
+      "दोस्त से पूछकर"
+     ],
+     "परछाई दिखी|उपाय सूझा"
+    ],
+    [
+     "कहानी की सीख क्या है?",
+     "बुद्धि बल से बड़ी होती है",
+     [
+      "ताकत सबसे बड़ी होती है",
+      "अकेले कभी मत चलो",
+      "कुएँ से दूर रहो"
+     ],
+     "बुद्धि बल से"
+    ],
+    [
+     "शेर का नाम क्या था?",
+     "भासुरक",
+     [
+      "पिंगलक",
+      "दमनक",
+      "चित्रग्रीव"
+     ],
+     "भासुरक"
+    ],
+    [
+     "खरगोश ने देर होने का क्या कारण बताया?",
+     "दूसरे शेर ने रोक लिया",
+     [
+      "रास्ता भूल गया",
+      "नदी में बाढ़ थी",
+      "पैर में चोट लगी"
+     ],
+     "दूसरे शेर ने मुझे"
+    ],
+    [
+     "शेर ने कुएँ में असल में क्या देखा?",
+     "अपनी परछाई",
+     [
+      "दूसरा शेर",
+      "एक खरगोश",
+      "चमकता सोना"
+     ],
+     "शेर ने कुएँ में झाँका|अपनी परछाई दिखी"
+    ],
+    [
+     "जानवर डर में क्यों जीते थे?",
+     "शेर भूख से ज़्यादा मारता था",
+     [
+      "जंगल में आग लगती थी",
+      "पानी सूख गया था",
+      "शिकारी रोज़ आते थे"
+     ],
+     "दस को मारता|डर में जीते"
+    ],
+    [
+     "कुएँ से शेर को क्या सुनाई दिया?",
+     "अपनी ही गूँज",
+     [
+      "खरगोश की हँसी",
+      "पानी की धार",
+      "दूसरे शेर का जवाब"
+     ],
+     "गूँज लौट"
+    ],
+    [
+     "खरगोश की सबसे बड़ी ताकत क्या थी?",
+     "तेज़ बुद्धि",
+     [
+      "तेज़ दौड़",
+      "ऊँची छलाँग",
+      "बहुत सारे दोस्त"
+     ],
+     "बुद्धि बहुत तेज़"
+    ],
+    [
+     "खरगोश ने कुएँ को क्या बताया?",
+     "दूसरे शेर का किला",
+     [
+      "पानी पीने की जगह",
+      "अपना घर",
+      "खज़ाने की जगह"
+     ],
+     "किले के अंदर"
+    ],
+    [
+     "अंत में शेर का क्या हुआ?",
+     "वह कुएँ में डूब गया",
+     [
+      "वह जंगल छोड़ गया",
+      "उसने माफ़ी माँगी",
+      "वह दोस्त बन गया"
+     ],
+     "छलाँग लगा दी"
+    ],
+    [
+     "कहानी गुस्से के बारे में क्या कहती है?",
+     "गुस्सा सोच छीन लेता है",
+     [
+      "गुस्सा ताकत देता है",
+      "गुस्सा डर भगाता है",
+      "गुस्सा जल्दी जिताता है"
+     ],
+     "सोच छीन लेता"
+    ]
+   ]
+  },
+  "en": {
+   "t": "The Lion and the Clever Hare",
+   "x": "A lion lived in a thick forest. His name was Bhasuraka. He was very strong, and he was very proud of his strength.\n\nEvery day the lion killed many animals. He was hungry for one, but he killed ten. All the animals of the forest lived in fear.\n\nOne day the animals went to the lion together. They said, great king, please stop hunting. We will send you one animal every day. The lion agreed.\n\nFrom that day one animal went to the lion each morning. Then came the turn of a small hare. The hare was little, but his mind was very sharp.\n\nThe hare walked slowly. On the way he found a deep well. He looked into the well and saw his own reflection in the water. At that moment he had an idea.\n\nHe reached the lion very late. The hungry lion roared, why are you so late? The hare bowed and said, great king, another lion stopped me on the way. He says that he is the real king of the forest.\n\nThe lion was wild with anger. Take me to him now, he said. The hare led him to the well and said, he is hiding inside this fort.\n\nThe lion looked into the well. He saw his own reflection in the water. He thought it was the other lion. He roared loudly, and his own echo came back from the well.\n\nIn his anger the lion jumped into the well and drowned. The hare went back and told everyone the news. The whole forest was full of joy.\n\nThis story comes from the Panchatantra. It teaches that wisdom is greater than strength. Anger takes away clear thinking, and a calm mind finds the way.",
+   "g": [
+    "How a sharp mind beat great strength",
+    "How to find a path in the forest",
+    "How to dig a well"
+   ],
+   "o": [
+    "The animals made a deal with the lion",
+    "The turn of the hare came",
+    "The hare found a well",
+    "The lion heard about another lion",
+    "The lion jumped into the well"
+   ],
+   "q": [
+    [
+     "What deal did the animals make with the lion?",
+     "They would send one animal a day",
+     [
+      "They would leave the forest",
+      "They would bring fruit each day",
+      "They would choose a new king"
+     ],
+     "one animal every day"
+    ],
+    [
+     "When did the hare get his idea?",
+     "On seeing his reflection in the well",
+     [
+      "On hearing the lion roar",
+      "On climbing a tall tree",
+      "On asking an old friend"
+     ],
+     "reflection in the water. *$|had an idea"
+    ],
+    [
+     "What does the story teach?",
+     "Wisdom is greater than strength",
+     [
+      "Strength is above everything",
+      "Never walk alone in a forest",
+      "Always stay away from wells"
+     ],
+     "greater than strength"
+    ],
+    [
+     "What was the name of the lion?",
+     "Bhasuraka",
+     [
+      "Pingalaka",
+      "Damanaka",
+      "Chitragriva"
+     ],
+     "Bhasuraka"
+    ],
+    [
+     "What reason did the hare give for being late?",
+     "Another lion had stopped him",
+     [
+      "He had lost his way",
+      "The river was in flood",
+      "He had hurt his foot"
+     ],
+     "another lion stopped"
+    ],
+    [
+     "What did the lion really see in the well?",
+     "His own reflection",
+     [
+      "Another lion",
+      "A small hare",
+      "Shining gold"
+     ],
+     "saw his own reflection"
+    ],
+    [
+     "Why did the animals live in fear?",
+     "The lion killed more than he needed",
+     [
+      "The forest often caught fire",
+      "The water had dried up",
+      "Hunters came every day"
+     ],
+     "killed ten|lived in fear"
+    ],
+    [
+     "What did the lion hear from the well?",
+     "His own echo",
+     [
+      "The hare laughing",
+      "Running water",
+      "A reply from a lion"
+     ],
+     "echo came back"
+    ],
+    [
+     "What was the greatest power of the hare?",
+     "A sharp mind",
+     [
+      "Fast legs",
+      "A high jump",
+      "Many friends"
+     ],
+     "mind was very sharp"
+    ],
+    [
+     "What did the hare call the well?",
+     "The fort of the other lion",
+     [
+      "A place to drink water",
+      "His own home",
+      "A place of treasure"
+     ],
+     "inside this fort"
+    ],
+    [
+     "What happened to the lion in the end?",
+     "He drowned in the well",
+     [
+      "He left the forest",
+      "He said sorry",
+      "He became a friend"
+     ],
+     "and drowned"
+    ],
+    [
+     "What does the story say about anger?",
+     "It takes away clear thinking",
+     [
+      "It gives us strength",
+      "It drives fear away",
+      "It helps us win fast"
+     ],
+     "takes away clear"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "body",
+  "lv": 0,
+  "ic": "heart",
+  "hi": {
+   "t": "हमारा शरीर",
+   "x": "हमारा शरीर एक अद्भुत मशीन है। यह दिन-रात काम करता है। जब हम सोते हैं, तब भी इसके कई हिस्से जागते रहते हैं।\n\nशरीर का ढाँचा हड्डियों से बना है। एक बड़े आदमी के शरीर में 206 हड्डियाँ होती हैं। हड्डियाँ हमें खड़ा रखती हैं और अंदर के नाज़ुक अंगों को बचाती हैं।\n\nहड्डियों को हिलाने का काम मांसपेशियाँ करती हैं। चलना, लिखना और मुस्कुराना, सब मांसपेशियों से होता है। रोज़ के व्यायाम से मांसपेशियाँ मज़बूत बनती हैं।\n\nदिल एक पंप की तरह है। यह खून को पूरे शरीर में पहुँचाता है। दिल एक दिन में करीब एक लाख बार धड़कता है। इसका आकार हमारी बंद मुट्ठी जितना होता है।\n\nसाँस फेफड़ों का काम है। फेफड़े हवा से ऑक्सीजन लेते हैं और उसे खून में मिला देते हैं। फिर वे कार्बन डाइऑक्साइड को बाहर निकालते हैं।\n\nहम जो खाना खाते हैं, वह पेट में जाकर टूटता है। फिर वह छोटी आँत में पहुँचता है। खाने की ज़्यादातर ताकत छोटी आँत में ही खून में मिलती है।\n\nगुर्दे खून को छानते हैं। वे गंदगी और ज़्यादा पानी को अलग करते हैं। इसी से पेशाब बनता है। इसलिए दिन भर पानी पीना ज़रूरी है।\n\nत्वचा शरीर का सबसे बड़ा अंग है। यह हमें कीटाणुओं से बचाती है। गर्मी में त्वचा से पसीना निकलता है और शरीर ठंडा हो जाता है।\n\nइन सब अंगों को दिमाग चलाता है। दिमाग नसों से संदेश भेजता है और संदेश पाता है। गर्म चीज़ छूते ही हाथ पीछे हट जाता है, क्योंकि नसों का संदेश बहुत तेज़ चलता है।\n\nशरीर को चार चीज़ें चाहिए। अच्छा खाना, साफ़ पानी, रोज़ व्यायाम और पूरी नींद। नींद में शरीर अपनी मरम्मत करता है।",
+   "g": [
+    "शरीर के अंग और उनके काम",
+    "अस्पताल बनाने का तरीका",
+    "पुराने समय की मशीनें"
+   ],
+   "o": [
+    "हड्डियाँ शरीर का ढाँचा बनाती हैं",
+    "दिल खून पहुँचाता है",
+    "खाना आँत में पहुँचता है",
+    "गुर्दे खून छानते हैं",
+    "दिमाग सब अंगों को चलाता है"
+   ],
+   "q": [
+    [
+     "बड़े आदमी के शरीर में कितनी हड्डियाँ होती हैं?",
+     "206",
+     [
+      "106",
+      "306",
+      "406"
+     ],
+     "206 हड्डियाँ"
+    ],
+    [
+     "खाने की ज़्यादातर ताकत खून में कहाँ मिलती है?",
+     "छोटी आँत में",
+     [
+      "पेट में",
+      "फेफड़ों में",
+      "गुर्दों में"
+     ],
+     "छोटी आँत में ही"
+    ],
+    [
+     "शरीर का सबसे बड़ा अंग कौन सा है?",
+     "त्वचा",
+     [
+      "दिल",
+      "दिमाग",
+      "पेट"
+     ],
+     "सबसे बड़ा अंग"
+    ],
+    [
+     "दिल एक दिन में करीब कितनी बार धड़कता है?",
+     "एक लाख बार",
+     [
+      "एक हज़ार बार",
+      "दस हज़ार बार",
+      "दस लाख बार"
+     ],
+     "एक लाख बार"
+    ],
+    [
+     "गुर्दों का काम क्या है?",
+     "खून को छानना",
+     [
+      "खून को पंप करना",
+      "हवा को खींचना",
+      "खाने को तोड़ना"
+     ],
+     "गुर्दे खून"
+    ],
+    [
+     "दिमाग अंगों तक संदेश किससे भेजता है?",
+     "नसों से",
+     [
+      "हड्डियों से",
+      "पसीने से",
+      "आँतों से"
+     ],
+     "दिमाग नसों"
+    ],
+    [
+     "फेफड़े हवा से क्या लेते हैं?",
+     "ऑक्सीजन",
+     [
+      "कार्बन डाइऑक्साइड",
+      "धूल",
+      "भाप"
+     ],
+     "हवा से ऑक्सीजन"
+    ],
+    [
+     "हड्डियों को कौन हिलाता है?",
+     "मांसपेशियाँ",
+     [
+      "त्वचा",
+      "गुर्दे",
+      "फेफड़े"
+     ],
+     "हड्डियों को हिलाने"
+    ],
+    [
+     "पसीने से शरीर को क्या फ़ायदा होता है?",
+     "शरीर ठंडा होता है",
+     [
+      "हड्डी मज़बूत होती है",
+      "भूख बढ़ जाती है",
+      "नींद आ जाती है"
+     ],
+     "पसीना निकलता"
+    ],
+    [
+     "शरीर अपनी मरम्मत कब करता है?",
+     "नींद में",
+     [
+      "खाना खाते समय",
+      "दौड़ते समय",
+      "पढ़ते समय"
+     ],
+     "अपनी मरम्मत"
+    ],
+    [
+     "दिल का आकार कितना होता है?",
+     "बंद मुट्ठी जितना",
+     [
+      "पूरी हथेली जितना",
+      "एक सिक्के जितना",
+      "सिर जितना"
+     ],
+     "बंद मुट्ठी"
+    ],
+    [
+     "हड्डियाँ किसे बचाती हैं?",
+     "अंदर के नाज़ुक अंगों को",
+     [
+      "बालों को",
+      "पसीने को",
+      "खाने को"
+     ],
+     "नाज़ुक अंगों"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Our Body",
+   "x": "Our body is a wonderful machine. It works day and night. Even when we sleep, many of its parts stay awake.\n\nThe frame of the body is made of bones. An adult has 206 bones. Bones hold us up and protect the soft organs inside.\n\nMuscles do the work of moving the bones. Walking, writing and smiling all need muscles. Daily exercise makes muscles strong.\n\nThe heart is like a pump. It sends blood to the whole body. The heart beats about one lakh times in a day, which is one hundred thousand. It is about as big as our closed fist.\n\nBreathing is the work of the lungs. The lungs take oxygen from the air and pass it into the blood. Then they push carbon dioxide out.\n\nThe food we eat is broken down in the stomach. Then it reaches the small intestine. Most of the goodness of food enters the blood in the small intestine.\n\nThe kidneys filter the blood. They take out waste and extra water. This is how urine is made. So it is important to drink water through the day.\n\nThe skin is the largest organ of the body. It protects us from germs. In hot weather sweat comes out of the skin and the body cools down.\n\nThe brain runs all these organs. It sends and receives messages through the nerves. When we touch something hot the hand jumps back, because the message in the nerves travels very fast.\n\nThe body needs four things. Good food, clean water, daily exercise and full sleep. The body repairs itself during sleep.",
+   "g": [
+    "The organs of the body and their work",
+    "How to build a hospital",
+    "Machines of the old days"
+   ],
+   "o": [
+    "Bones make the frame of the body",
+    "The heart sends out blood",
+    "Food reaches the intestine",
+    "The kidneys filter blood",
+    "The brain runs all the organs"
+   ],
+   "q": [
+    [
+     "How many bones does an adult have?",
+     "206",
+     [
+      "106",
+      "306",
+      "406"
+     ],
+     "206 bones"
+    ],
+    [
+     "Where does most of the goodness of food enter the blood?",
+     "In the small intestine",
+     [
+      "In the stomach",
+      "In the lungs",
+      "In the kidneys"
+     ],
+     "Most of the goodness"
+    ],
+    [
+     "Which is the largest organ of the body?",
+     "The skin",
+     [
+      "The heart",
+      "The brain",
+      "The stomach"
+     ],
+     "largest organ"
+    ],
+    [
+     "About how many times does the heart beat in a day?",
+     "One hundred thousand",
+     [
+      "One thousand",
+      "Ten thousand",
+      "Ten million"
+     ],
+     "heart beats about"
+    ],
+    [
+     "What is the work of the kidneys?",
+     "To filter the blood",
+     [
+      "To pump the blood",
+      "To pull in air",
+      "To break down food"
+     ],
+     "kidneys filter"
+    ],
+    [
+     "How does the brain send its messages?",
+     "Through the nerves",
+     [
+      "Through the bones",
+      "Through sweat",
+      "Through the intestine"
+     ],
+     "through the nerves"
+    ],
+    [
+     "What do the lungs take from the air?",
+     "Oxygen",
+     [
+      "Carbon dioxide",
+      "Dust",
+      "Steam"
+     ],
+     "take oxygen"
+    ],
+    [
+     "What moves the bones?",
+     "Muscles",
+     [
+      "Skin",
+      "Kidneys",
+      "Lungs"
+     ],
+     "moving the bones"
+    ],
+    [
+     "How does sweat help the body?",
+     "It cools the body down",
+     [
+      "It makes bones strong",
+      "It makes us hungry",
+      "It makes us sleepy"
+     ],
+     "sweat comes out"
+    ],
+    [
+     "When does the body repair itself?",
+     "During sleep",
+     [
+      "While eating",
+      "While running",
+      "While reading"
+     ],
+     "repairs itself"
+    ],
+    [
+     "How big is the heart?",
+     "About as big as a closed fist",
+     [
+      "About as big as a coin",
+      "About as big as the head",
+      "About as big as a foot"
+     ],
+     "closed fist"
+    ],
+    [
+     "What do the bones protect?",
+     "The soft organs inside",
+     [
+      "The hair",
+      "The sweat",
+      "The food we eat"
+     ],
+     "soft organs"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "water",
+  "lv": 1,
+  "ic": "drop",
+  "hi": {
+   "t": "पानी का सफ़र",
+   "x": "धरती की सतह का करीब 71 प्रतिशत हिस्सा पानी से ढका है। दूर से देखने पर धरती इसी कारण नीली दिखती है। लेकिन इस पानी का बहुत बड़ा भाग समुद्र में है, और समुद्र का पानी खारा होता है। पीने लायक मीठा पानी बहुत कम है। मीठे पानी का सबसे बड़ा भाग बर्फ़ के रूप में जमा है। उसके बाद भूजल का नंबर आता है। नदी और झील का पानी तो कुल मीठे पानी का बहुत छोटा सा भाग है।\n\nपानी एक जगह रुकता नहीं है। वह समुद्र से हवा में, हवा से बादल में, बादल से धरती पर और धरती से फिर समुद्र में जाता है। इस लगातार चलने वाले सफ़र को जल चक्र कहते हैं। जल चक्र को चलाने वाली ताकत सूरज है। सूरज की गर्मी न हो तो यह सफ़र रुक जाएगा।\n\nसफ़र की शुरुआत वाष्पीकरण से होती है। सूरज समुद्र, नदी और झील के पानी को गरम करता है। गरम पानी भाप बनकर हवा में मिल जाता है। भाप बनते समय नमक पीछे समुद्र में ही रह जाता है। इसी कारण बारिश का पानी खारा नहीं होता, चाहे वह समुद्र से ही उठा हो।\n\nपेड़ भी हवा में भाप छोड़ते हैं। जड़ें मिट्टी से पानी खींचती हैं और पत्तों के छोटे छेदों से वह भाप बनकर निकलता है। इसे वाष्पोत्सर्जन कहते हैं। घने जंगल के ऊपर हवा में नमी इसी कारण ज़्यादा रहती है। जंगल कटते हैं तो हवा की नमी भी घटती है।\n\nभाप ऊपर उठती है तो ठंडी होने लगती है। ऊपर की हवा ठंडी होती है। ठंडी होकर भाप फिर से पानी की बहुत छोटी बूँदें बन जाती है। इसे संघनन कहते हैं। ये बूँदें हवा में तैरते धूल के कणों पर जमती हैं। ऐसी करोड़ों बूँदें मिलकर बादल बनाती हैं।\n\nबादल में बूँदें आपस में टकराती और जुड़ती रहती हैं। जब बूँदें भारी हो जाती हैं, तो हवा उन्हें सँभाल नहीं पाती। तब बारिश होती है। बहुत ठंडी जगह पर यही पानी बर्फ़ बनकर गिरता है। बारिश और बर्फ़ दोनों को वर्षण कहते हैं।\n\nभारत में ज़्यादातर बारिश मानसून से होती है। गर्मी में ज़मीन समुद्र से जल्दी गरम होती है। गरम ज़मीन के ऊपर की हवा उठती है और समुद्र की नमी वाली हवा उसकी जगह लेने आती है। यही हवा जून से सितंबर तक बारिश लाती है। साल भर की करीब तीन चौथाई बारिश इन्हीं चार महीनों में होती है।\n\nबारिश का पानी धरती पर आकर दो रास्ते पकड़ता है। एक भाग ढलान पर बहकर नदी में मिलता है। दूसरा भाग मिट्टी के भीतर रिसता है और भूजल बन जाता है। पक्की सड़क और सीमेंट पर पानी रिस नहीं पाता। इसलिए शहर में तेज़ बारिश के बाद सड़कों पर पानी भरता है और भूजल फिर भी नहीं बढ़ता।\n\nभूजल चट्टानों और रेत की परतों में जमा रहता है। ऐसी परत को जलभृत कहते हैं। कुएँ और हैंडपंप इसी जलभृत से पानी निकालते हैं। कई जगह हम भूजल जितनी तेज़ी से निकालते हैं, उतनी तेज़ी से बारिश उसे भर नहीं पाती। तब भूजल का स्तर हर साल नीचे जाता है और कुएँ सूखने लगते हैं।\n\nइस समस्या का सबसे आसान उपाय वर्षा जल संचयन है। छत पर गिरने वाली बारिश को पाइप से टंकी या गड्ढे तक पहुँचाया जाता है। टंकी का पानी काम आता है और गड्ढे का पानी रिसकर भूजल को भरता है। गुजरात और राजस्थान की पुरानी बावड़ियाँ भी पानी बचाने का ही तरीका थीं।\n\nनदी आख़िर में समुद्र से मिलती है और पानी का सफ़र फिर शुरू हो जाता है। जल चक्र नया पानी नहीं बनाता, वह उसी पानी को बार-बार घुमाता है। इसलिए पानी को गंदा करना अपने ही गिलास को गंदा करने जैसा है। जो पानी आज नदी में है, वह कल बादल में और परसों हमारे घर में हो सकता है।",
+   "g": [
+    "पानी धरती, हवा और समुद्र के बीच कैसे घूमता है",
+    "नदी में मछली पकड़ने के तरीके",
+    "समुद्री जहाज़ों का इतिहास"
+   ],
+   "o": [
+    "सूरज समुद्र के पानी को गरम करता है",
+    "भाप ऊपर उठकर ठंडी होती है",
+    "बूँदें जुड़कर बादल बनाती हैं",
+    "बारिश धरती पर गिरती है",
+    "पानी रिसकर भूजल बनता है"
+   ],
+   "q": [
+    [
+     "जल चक्र को कौन सी ताकत चलाती है?",
+     "सूरज",
+     [
+      "चाँद",
+      "हवा की धूल",
+      "पहाड़"
+     ],
+     "ताकत सूरज"
+    ],
+    [
+     "बारिश का पानी खारा क्यों नहीं होता?",
+     "नमक समुद्र में ही रह जाता है",
+     [
+      "बादल नमक सोख लेते हैं",
+      "हवा उसे मीठा करती है",
+      "नदी उसे साफ़ करती है"
+     ],
+     "नमक पीछे"
+    ],
+    [
+     "भाप से बूँदें बनने को क्या कहते हैं?",
+     "संघनन",
+     [
+      "वाष्पीकरण",
+      "वाष्पोत्सर्जन",
+      "वर्षण"
+     ],
+     "इसे संघनन"
+    ],
+    [
+     "पानी जमा रखने वाली चट्टान की परत को क्या कहते हैं?",
+     "जलभृत",
+     [
+      "बावड़ी",
+      "झील",
+      "मानसून"
+     ],
+     "परत को जलभृत"
+    ],
+    [
+     "भूजल बढ़ाने का सबसे आसान उपाय क्या है?",
+     "वर्षा जल संचयन",
+     [
+      "ज़्यादा कुएँ खोदना",
+      "पक्की सड़क बनाना",
+      "नदी को रोकना"
+     ],
+     "जल संचयन"
+    ],
+    [
+     "भारत में ज़्यादातर बारिश किससे होती है?",
+     "मानसून से",
+     [
+      "भूजल से",
+      "बर्फ़ से",
+      "झीलों से"
+     ],
+     "मानसून से"
+    ],
+    [
+     "धरती की सतह का कितना भाग पानी से ढका है?",
+     "करीब 71 प्रतिशत",
+     [
+      "करीब 30 प्रतिशत",
+      "करीब 50 प्रतिशत",
+      "करीब 97 प्रतिशत"
+     ],
+     "71 प्रतिशत"
+    ],
+    [
+     "मीठे पानी का सबसे बड़ा भाग किस रूप में है?",
+     "बर्फ़",
+     [
+      "नदी",
+      "झील",
+      "बादल"
+     ],
+     "बर्फ़ के रूप"
+    ],
+    [
+     "पत्तों से पानी के भाप बनकर निकलने को क्या कहते हैं?",
+     "वाष्पोत्सर्जन",
+     [
+      "संघनन",
+      "वर्षण",
+      "जल संचयन"
+     ],
+     "इसे वाष्पोत्सर्जन"
+    ],
+    [
+     "पानी की बूँदें किस पर जमकर बादल बनाती हैं?",
+     "धूल के कणों पर",
+     [
+      "पेड़ के पत्तों पर",
+      "पहाड़ की चोटी पर",
+      "बर्फ़ के टुकड़ों पर"
+     ],
+     "धूल के कणों"
+    ],
+    [
+     "शहर में तेज़ बारिश से भी भूजल क्यों नहीं बढ़ता?",
+     "पक्की ज़मीन से पानी रिस नहीं पाता",
+     [
+      "बारिश का पानी खारा होता है",
+      "शहर में बादल कम होते हैं",
+      "नदी सारा पानी खींच लेती है"
+     ],
+     "पानी रिस नहीं पाता|भूजल फिर भी नहीं"
+    ],
+    [
+     "क्या जल चक्र नया पानी बनाता है?",
+     "नहीं, वही पानी घूमता है",
+     [
+      "हाँ, हर बारिश में",
+      "हाँ, बादल में बनता है",
+      "हाँ, समुद्र में बनता है"
+     ],
+     "नया पानी नहीं"
+    ]
+   ]
+  },
+  "en": {
+   "t": "The journey of water",
+   "x": "About 71 percent of the surface of the Earth is covered with water. That is why the Earth looks blue from far away. But most of this water is in the sea, and sea water is salty. Fresh water that we can drink is very little. The largest share of fresh water is locked up as ice. After that comes groundwater. Rivers and lakes hold only a very small share of all fresh water.\n\nWater does not stay in one place. It goes from the sea into the air, from the air into clouds, from clouds to the land, and from the land back to the sea. This endless journey is called the water cycle. The power behind the water cycle is the sun. Without the heat of the sun this journey would stop.\n\nThe journey begins with evaporation. The sun warms the water of seas, rivers and lakes. The warm water turns into vapour and mixes with the air. When vapour forms, the salt is left behind in the sea. That is why rain water is not salty, even when it has come from the sea.\n\nTrees also give out vapour. Roots pull water from the soil, and it leaves through tiny holes in the leaves as vapour. This is called transpiration. That is why the air above a thick forest holds more moisture. When forests are cut, the moisture in the air also falls.\n\nAs vapour rises, it begins to cool. The air high up is cold. When it cools, the vapour turns back into very small drops of water. This is called condensation. The drops settle on specks of dust floating in the air. Millions of such drops together make a cloud.\n\nInside a cloud the drops keep bumping and joining. When the drops become heavy, the air cannot hold them up. Then rain falls. In very cold places the same water falls as snow. Rain and snow together are called precipitation.\n\nMost of the rain in India comes from the monsoon. In summer the land warms faster than the sea. The air over the warm land rises, and moist air from the sea moves in to take its place. This air brings rain from June to September. About three quarters of the rain of the whole year falls in these four months.\n\nWhen rain water reaches the land it takes two paths. One part runs down the slopes and joins a river. The other part soaks into the soil and becomes groundwater. Water cannot soak through paved roads and cement. So in cities the roads fill with water after heavy rain, and the groundwater still does not rise.\n\nGroundwater is stored in layers of rock and sand. Such a layer is called an aquifer. Wells and hand pumps draw water from this aquifer. In many places we take out groundwater faster than the rain can fill it. Then the level of groundwater falls every year and the wells begin to dry.\n\nThe easiest answer to this problem is rainwater harvesting. Rain that falls on the roof is taken by pipe to a tank or a pit. The water in the tank is used, and the water in the pit soaks down and fills the groundwater. The old stepwells of Gujarat and Rajasthan were also a way of saving water.\n\nIn the end the river meets the sea, and the journey of water begins again. The water cycle does not make new water. It moves the same water round and round. So making water dirty is like making our own glass dirty. The water that is in a river today may be in a cloud tomorrow and in our home the day after.",
+   "g": [
+    "How water moves between land, air and sea",
+    "Ways of catching fish in a river",
+    "The history of ships"
+   ],
+   "o": [
+    "The sun warms the water of the sea",
+    "Vapour rises and cools",
+    "Drops join and make a cloud",
+    "Rain falls on the land",
+    "Water soaks in and becomes groundwater"
+   ],
+   "q": [
+    [
+     "What power drives the water cycle?",
+     "The sun",
+     [
+      "The Moon",
+      "Dust in the air",
+      "Mountains"
+     ],
+     "water cycle is the sun"
+    ],
+    [
+     "Why is rain water not salty?",
+     "The salt stays in the sea",
+     [
+      "Clouds soak up the salt",
+      "The air sweetens it",
+      "Rivers clean it"
+     ],
+     "salt is left"
+    ],
+    [
+     "What is it called when vapour turns into drops?",
+     "Condensation",
+     [
+      "Evaporation",
+      "Transpiration",
+      "Precipitation"
+     ],
+     "called condensation"
+    ],
+    [
+     "What is a rock layer that stores water called?",
+     "Aquifer",
+     [
+      "Stepwell",
+      "Lake",
+      "Monsoon"
+     ],
+     "called an aquifer"
+    ],
+    [
+     "What is the easiest way to fill the groundwater?",
+     "Rainwater harvesting",
+     [
+      "Digging more wells",
+      "Paving the roads",
+      "Stopping rivers"
+     ],
+     "rainwater harvesting"
+    ],
+    [
+     "Where does most of India's rain come from?",
+     "The monsoon",
+     [
+      "Groundwater",
+      "Snow",
+      "Lakes"
+     ],
+     "from the monsoon"
+    ],
+    [
+     "How much of the Earth's surface is covered with water?",
+     "About 71 percent",
+     [
+      "About 30 percent",
+      "About 50 percent",
+      "About 97 percent"
+     ],
+     "71 percent"
+    ],
+    [
+     "In what form is most fresh water held?",
+     "Ice",
+     [
+      "Rivers",
+      "Lakes",
+      "Clouds"
+     ],
+     "locked up as ice"
+    ],
+    [
+     "What is it called when leaves give out vapour?",
+     "Transpiration",
+     [
+      "Condensation",
+      "Precipitation",
+      "Harvesting"
+     ],
+     "called transpiration"
+    ],
+    [
+     "What do water drops settle on to make a cloud?",
+     "Specks of dust",
+     [
+      "Leaves of trees",
+      "Mountain tops",
+      "Pieces of ice"
+     ],
+     "specks of dust"
+    ],
+    [
+     "Why does groundwater not rise in cities after heavy rain?",
+     "Water cannot soak through paved ground",
+     [
+      "Rain water is salty",
+      "Cities have fewer clouds",
+      "Rivers pull all the water"
+     ],
+     "cannot soak|still does not rise"
+    ],
+    [
+     "Does the water cycle make new water?",
+     "No, the same water moves round",
+     [
+      "Yes, with every rain",
+      "Yes, inside clouds",
+      "Yes, in the sea"
+     ],
+     "not make new water|same water round"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "moon",
+  "lv": 1,
+  "ic": "moon",
+  "hi": {
+   "t": "चाँद तक का सफ़र",
+   "x": "चाँद की उम्र करीब साढ़े चार अरब साल मानी जाती है। वैज्ञानिकों का सबसे माना हुआ विचार यह है कि एक बहुत बड़ा पिंड धरती से टकराया था। उस टक्कर से निकला मलबा धीरे-धीरे जुड़ा और चाँद बन गया।\n\nपुराने समय में लोग चाँद को देखकर महीने गिनते थे। एक पूर्णिमा से अगली पूर्णिमा तक करीब साढ़े उनतीस दिन लगते हैं। खेती, यात्रा और त्योहार, सब इसी गिनती से तय होते थे।\n\nसन 1609 में गैलीलियो ने दूरबीन से चाँद को देखा। उससे पहले कई लोग मानते थे कि चाँद एकदम चिकना गोला है। गैलीलियो को वहाँ पहाड़ और गहरे गड्ढे दिखाई दिए।\n\nफिर अंतरिक्ष यान बनने लगे। सन 1959 में सोवियत संघ का लूना 2 चाँद की सतह तक पहुँचने वाला पहला यान बना। उसी साल लूना 3 ने चाँद के उस हिस्से की तस्वीर भेजी, जो धरती से कभी दिखाई नहीं देता।\n\n20 जुलाई 1969 को अपोलो 11 चाँद पर उतरा। नील आर्मस्ट्रॉन्ग चाँद पर कदम रखने वाले पहले इंसान बने। चाँद का खिंचाव धरती का करीब छठा हिस्सा है, इसलिए वहाँ चलना उछलने जैसा लगता है।\n\nसन 1972 तक कुल बारह लोग चाँद पर चल चुके थे। वे अपने साथ करीब 382 किलो पत्थर और मिट्टी लाए। उनके जूतों के निशान आज भी वहाँ हो सकते हैं, क्योंकि चाँद पर हवा और बारिश नहीं है।\n\nभारत ने सन 2008 में चंद्रयान-1 भेजा। उससे मिली जानकारी ने चाँद पर पानी के अणु होने की पुष्टि में मदद की। यह खोज आगे की यात्राओं के लिए बहुत काम की है, क्योंकि पानी से पीने का इंतज़ाम और ईंधन दोनों बन सकते हैं।\n\n23 अगस्त 2023 को चंद्रयान-3 चाँद के दक्षिणी ध्रुव के पास उतरा। भारत चाँद पर आराम से उतरने वाला चौथा देश बना। प्रज्ञान नाम की छोटी गाड़ी ने वहाँ की मिट्टी की जाँच की।",
+   "g": [
+    "इंसान ने चाँद को कैसे जाना और वहाँ कैसे पहुँचा",
+    "चाँद पर लिखी गई कविताएँ",
+    "समुद्र में नाव चलाने का तरीका"
+   ],
+   "o": [
+    "गैलीलियो ने दूरबीन से देखा",
+    "लूना 2 सतह तक पहुँचा",
+    "पहला इंसान चाँद पर चला",
+    "चंद्रयान-1 से पानी की जानकारी",
+    "चंद्रयान-3 दक्षिणी ध्रुव के पास उतरा"
+   ],
+   "q": [
+    [
+     "गैलीलियो को दूरबीन से चाँद पर क्या दिखा?",
+     "पहाड़ और गड्ढे",
+     [
+      "समुद्र और नदियाँ",
+      "चिकना गोला",
+      "पेड़ और घास"
+     ],
+     "पहाड़ और गहरे"
+    ],
+    [
+     "जूतों के निशान वहाँ आज भी क्यों हो सकते हैं?",
+     "हवा और बारिश नहीं है",
+     [
+      "मिट्टी गीली है",
+      "वहाँ बहुत ठंड है",
+      "निशान रंगे गए थे"
+     ],
+     "जूतों के निशान"
+    ],
+    [
+     "चाँद पर पानी खोजने में किस यान ने मदद की?",
+     "चंद्रयान-1",
+     [
+      "लूना 2",
+      "अपोलो 11",
+      "लूना 3"
+     ],
+     "पानी के अणु"
+    ],
+    [
+     "चंद्रयान-3 कहाँ उतरा?",
+     "दक्षिणी ध्रुव के पास",
+     [
+      "उत्तरी ध्रुव पर",
+      "ठीक बीच में",
+      "पीछे वाले हिस्से में"
+     ],
+     "ध्रुव के पास"
+    ],
+    [
+     "चाँद पर कुल कितने लोग चले हैं?",
+     "12",
+     [
+      "2",
+      "5",
+      "24"
+     ],
+     "बारह लोग"
+    ],
+    [
+     "चाँद की सतह तक पहुँचने वाला पहला यान कौन सा था?",
+     "लूना 2",
+     [
+      "अपोलो 11",
+      "चंद्रयान-1",
+      "लूना 3"
+     ],
+     "पहला यान"
+    ],
+    [
+     "वैज्ञानिकों के माने हुए विचार से चाँद कैसे बना?",
+     "एक टक्कर के मलबे से",
+     [
+      "सूरज के टूटने से",
+      "धरती की बर्फ़ से",
+      "समुद्र की भाप से"
+     ],
+     "टकराया था|मलबा"
+    ],
+    [
+     "एक पूर्णिमा से अगली पूर्णिमा तक कितने दिन लगते हैं?",
+     "करीब 29.5 दिन",
+     [
+      "करीब 15 दिन",
+      "करीब 21 दिन",
+      "करीब 45 दिन"
+     ],
+     "उनतीस दिन"
+    ],
+    [
+     "चाँद पर कदम रखने वाले पहले इंसान कौन थे?",
+     "नील आर्मस्ट्रॉन्ग",
+     [
+      "गैलीलियो",
+      "यूरी गागरिन",
+      "राकेश शर्मा"
+     ],
+     "नील आर्मस्ट्रॉन्ग"
+    ],
+    [
+     "चाँद पर चलना उछलने जैसा क्यों लगता है?",
+     "वहाँ खिंचाव कम है",
+     [
+      "ज़मीन बहुत नरम है",
+      "वहाँ तेज़ हवा है",
+      "वहाँ बहुत ठंड है"
+     ],
+     "छठा हिस्सा"
+    ],
+    [
+     "चाँद के न दिखने वाले हिस्से की तस्वीर किसने भेजी?",
+     "लूना 3",
+     [
+      "लूना 2",
+      "अपोलो 11",
+      "चंद्रयान-3"
+     ],
+     "तस्वीर भेजी"
+    ],
+    [
+     "चाँद पर पानी मिलना इतना काम का क्यों है?",
+     "पीने और ईंधन दोनों के लिए",
+     [
+      "खेतों की सिंचाई के लिए",
+      "बर्फ़ बेचने के लिए",
+      "समुद्र बनाने के लिए"
+     ],
+     "ईंधन"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Journey to the Moon",
+   "x": "The Moon is thought to be about four and a half billion years old. The most accepted idea is that a very large body once crashed into the Earth. The broken pieces slowly came together and became the Moon.\n\nLong ago, people counted months by watching the Moon. From one full moon to the next takes about twenty-nine and a half days. Farming, travel and festivals were all planned with this count.\n\nIn 1609 Galileo looked at the Moon through a telescope. Before that, many people believed the Moon was a perfectly smooth ball. Galileo saw mountains and deep craters there.\n\nThen spacecraft began to be built. In 1959 the Soviet craft Luna 2 became the first to reach the surface of the Moon. In the same year Luna 3 sent back pictures of the side that can never be seen from Earth.\n\nOn 20 July 1969 Apollo 11 landed on the Moon. Neil Armstrong became the first person to step onto it. The Moon pulls about one sixth as hard as the Earth, so walking there feels like bouncing.\n\nBy 1972 twelve people had walked on the Moon. They brought back about 382 kilograms of rock and soil. Their boot prints may still be there today, because the Moon has no wind or rain.\n\nIndia sent Chandrayaan-1 in 2008. Its data helped to confirm water molecules on the Moon. This discovery matters for future journeys, because water can be used both for drinking and for making fuel.\n\nOn 23 August 2023 Chandrayaan-3 landed near the south pole of the Moon. India became the fourth country to make a soft landing there. A small rover named Pragyan studied the soil.",
+   "g": [
+    "How people came to know and reach the Moon",
+    "Poems written about the Moon",
+    "How to steer a boat at sea"
+   ],
+   "o": [
+    "Galileo looked through a telescope",
+    "Luna 2 reached the surface",
+    "The first person walked on the Moon",
+    "Chandrayaan-1 helped find water",
+    "Chandrayaan-3 landed near the south pole"
+   ],
+   "q": [
+    [
+     "What did Galileo see on the Moon?",
+     "Mountains and craters",
+     [
+      "Seas and rivers",
+      "A smooth ball",
+      "Trees and grass"
+     ],
+     "mountains and deep"
+    ],
+    [
+     "Why may the boot prints still be there?",
+     "No wind or rain",
+     [
+      "The soil is wet",
+      "It is very cold",
+      "They were painted"
+     ],
+     "boot prints"
+    ],
+    [
+     "Which craft helped find water on the Moon?",
+     "Chandrayaan-1",
+     [
+      "Luna 2",
+      "Apollo 11",
+      "Luna 3"
+     ],
+     "water molecules"
+    ],
+    [
+     "Where did Chandrayaan-3 land?",
+     "Near the south pole",
+     [
+      "At the north pole",
+      "In the exact middle",
+      "On the far side"
+     ],
+     "south pole"
+    ],
+    [
+     "How many people have walked on the Moon?",
+     "12",
+     [
+      "2",
+      "5",
+      "24"
+     ],
+     "twelve people"
+    ],
+    [
+     "Which craft first reached the surface?",
+     "Luna 2",
+     [
+      "Apollo 11",
+      "Chandrayaan-1",
+      "Luna 3"
+     ],
+     "first to reach"
+    ],
+    [
+     "By the most accepted idea, how was the Moon formed?",
+     "From pieces after a crash",
+     [
+      "From a broken Sun",
+      "From ice on Earth",
+      "From sea vapour"
+     ],
+     "crashed into|broken pieces"
+    ],
+    [
+     "How long is it from one full moon to the next?",
+     "About 29.5 days",
+     [
+      "About 15 days",
+      "About 21 days",
+      "About 45 days"
+     ],
+     "twenty-nine and a half"
+    ],
+    [
+     "Who was the first person to step onto the Moon?",
+     "Neil Armstrong",
+     [
+      "Galileo",
+      "Yuri Gagarin",
+      "Rakesh Sharma"
+     ],
+     "Neil Armstrong"
+    ],
+    [
+     "Why does walking on the Moon feel like bouncing?",
+     "The Moon pulls less",
+     [
+      "The ground is soft",
+      "There is strong wind",
+      "It is very cold"
+     ],
+     "one sixth"
+    ],
+    [
+     "Which craft sent pictures of the hidden side?",
+     "Luna 3",
+     [
+      "Luna 2",
+      "Apollo 11",
+      "Chandrayaan-3"
+     ],
+     "sent back pictures"
+    ],
+    [
+     "Why does finding water on the Moon matter?",
+     "For drinking and for fuel",
+     [
+      "For watering fields",
+      "For selling ice",
+      "For making seas"
+     ],
+     "making fuel"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "river",
+  "lv": 1,
+  "ic": "wave",
+  "hi": {
+   "t": "भारत की नदियाँ",
+   "x": "भारत को नदियों का देश कहा जाता है। पुराने शहर, खेत और व्यापार, सब नदियों के किनारे बढ़े। आज भी करोड़ों लोगों का जीवन नदियों से चलता है।\n\nभारत की नदियों को मोटे तौर पर दो समूहों में बाँटा जाता है। पहला समूह हिमालय की नदियों का है। दूसरा समूह प्रायद्वीप यानी दक्षिण के पठार की नदियों का है।\n\nहिमालय की नदियाँ साल भर बहती हैं। उन्हें बारिश के साथ-साथ पिघलती बर्फ़ से भी पानी मिलता है। दक्षिण की ज़्यादातर नदियाँ बारिश पर निर्भर हैं, इसलिए गर्मी में उनका पानी घट जाता है।\n\nगंगा भारत में बहने वाली सबसे लंबी नदी है। इसकी लंबाई करीब 2,500 किलोमीटर है। यह उत्तराखंड के गंगोत्री हिमनद से निकलती है। प्रयागराज में यमुना इससे मिलती है।\n\nगंगा और ब्रह्मपुत्र मिलकर समुद्र के पास एक विशाल डेल्टा बनाती हैं। डेल्टा नदी की लाई हुई मिट्टी से बनी ज़मीन होती है। सुंदरबन का जंगल इसी डेल्टा में है।\n\nब्रह्मपुत्र तिब्बत में सांगपो के नाम से बहती है। असम में यह बहुत चौड़ी हो जाती है। माजुली नाम का बड़ा नदी द्वीप इसी नदी में है। बारिश में इसकी बाढ़ हर साल बहुत नुकसान करती है।\n\nगोदावरी दक्षिण भारत की सबसे लंबी नदी है। इसे दक्षिण गंगा भी कहते हैं। यह महाराष्ट्र में नासिक के पास त्र्यंबकेश्वर से निकलती है और बंगाल की खाड़ी में गिरती है।\n\nदक्षिण की ज़्यादातर बड़ी नदियाँ पूरब की ओर बहती हैं। नर्मदा और तापी पश्चिम की ओर बहती हैं और अरब सागर में मिलती हैं। नर्मदा अमरकंटक से निकलती है और विंध्य तथा सतपुड़ा पहाड़ों के बीच से गुज़रती है।\n\nनदियाँ अपने साथ उपजाऊ मिट्टी लाती हैं। इस मिट्टी को जलोढ़ मिट्टी कहते हैं। उत्तर भारत का मैदान इसी मिट्टी से बना है, इसलिए वहाँ गेहूँ और धान खूब होते हैं।\n\nआज कई नदियाँ संकट में हैं। शहरों का गंदा पानी और कारखानों का कचरा उनमें मिलता है। नदी को बचाने का पहला कदम है गंदे पानी को साफ़ करके ही नदी में छोड़ना।",
+   "g": [
+    "भारत की नदियाँ, उनका रास्ता और महत्व",
+    "नाव बनाने की कला",
+    "समुद्र के जीव"
+   ],
+   "o": [
+    "नदियों के दो समूह",
+    "गंगा गंगोत्री से निकलती है",
+    "ब्रह्मपुत्र असम में चौड़ी होती है",
+    "नर्मदा पश्चिम की ओर बहती है",
+    "नदियों का संकट और बचाव"
+   ],
+   "q": [
+    [
+     "हिमालय की नदियाँ साल भर क्यों बहती हैं?",
+     "बर्फ़ पिघलने से भी पानी मिलता है",
+     [
+      "वे समुद्र से पानी लेती हैं",
+      "वहाँ रोज़ बारिश होती है",
+      "वे बहुत गहरी होती हैं"
+     ],
+     "पिघलती बर्फ़"
+    ],
+    [
+     "दक्षिण भारत की सबसे लंबी नदी कौन सी है?",
+     "गोदावरी",
+     [
+      "कावेरी",
+      "कृष्णा",
+      "नर्मदा"
+     ],
+     "दक्षिण भारत की सबसे"
+    ],
+    [
+     "नदी को बचाने का पहला कदम क्या है?",
+     "गंदे पानी को साफ़ करके छोड़ना",
+     [
+      "नदी पर नए पुल बनाना",
+      "नदी का रास्ता बदलना",
+      "नदी में नाव बंद करना"
+     ],
+     "पहला कदम"
+    ],
+    [
+     "गंगा कहाँ से निकलती है?",
+     "गंगोत्री हिमनद से",
+     [
+      "अमरकंटक से",
+      "त्र्यंबकेश्वर से",
+      "मानसरोवर से"
+     ],
+     "गंगोत्री हिमनद"
+    ],
+    [
+     "डेल्टा किससे बनता है?",
+     "नदी की लाई हुई मिट्टी से",
+     [
+      "समुद्र की लहरों से",
+      "टूटे हुए पहाड़ से",
+      "जमी हुई बर्फ़ से"
+     ],
+     "डेल्टा नदी की लाई"
+    ],
+    [
+     "नर्मदा किस समुद्र में मिलती है?",
+     "अरब सागर में",
+     [
+      "बंगाल की खाड़ी में",
+      "हिंद महासागर में",
+      "लाल सागर में"
+     ],
+     "अरब सागर"
+    ],
+    [
+     "माजुली द्वीप किस नदी में है?",
+     "ब्रह्मपुत्र",
+     [
+      "गंगा",
+      "गोदावरी",
+      "नर्मदा"
+     ],
+     "माजुली"
+    ],
+    [
+     "ब्रह्मपुत्र को तिब्बत में क्या कहते हैं?",
+     "सांगपो",
+     [
+      "दक्षिण गंगा",
+      "तापी",
+      "सिंधु"
+     ],
+     "सांगपो"
+    ],
+    [
+     "नदियों की लाई उपजाऊ मिट्टी क्या कहलाती है?",
+     "जलोढ़ मिट्टी",
+     [
+      "काली मिट्टी",
+      "लाल मिट्टी",
+      "रेतीली मिट्टी"
+     ],
+     "जलोढ़ मिट्टी"
+    ],
+    [
+     "दक्षिण की नदियों का पानी गर्मी में क्यों घटता है?",
+     "वे बारिश पर निर्भर हैं",
+     [
+      "वे बहुत छोटी हैं",
+      "उनमें बर्फ़ जमती है",
+      "वे ज़मीन के नीचे बहती हैं"
+     ],
+     "बारिश पर निर्भर"
+    ],
+    [
+     "यमुना गंगा से कहाँ मिलती है?",
+     "प्रयागराज में",
+     [
+      "नासिक में",
+      "गंगोत्री में",
+      "माजुली में"
+     ],
+     "प्रयागराज"
+    ],
+    [
+     "सुंदरबन का जंगल कहाँ है?",
+     "गंगा-ब्रह्मपुत्र के डेल्टा में",
+     [
+      "नर्मदा की घाटी में",
+      "हिमालय की चोटी पर",
+      "गोदावरी के उद्गम पर"
+     ],
+     "सुंदरबन"
+    ]
+   ]
+  },
+  "en": {
+   "t": "The Rivers of India",
+   "x": "India is called a land of rivers. Old cities, farms and trade all grew along the banks of rivers. Even today the lives of crores of people depend on them.\n\nThe rivers of India are broadly placed in two groups. The first group is the rivers of the Himalaya. The second group is the rivers of the peninsula, which is the southern plateau.\n\nThe Himalayan rivers flow all through the year. Along with rain, they also get water from melting snow. Most southern rivers depend on rain, so their water falls in summer.\n\nThe Ganga is the longest river flowing in India. It is about 2,500 kilometres long. It begins at the Gangotri glacier in Uttarakhand. The Yamuna joins it at Prayagraj.\n\nThe Ganga and the Brahmaputra together build a huge delta near the sea. A delta is land made of soil carried by a river. The Sundarbans forest lies in this delta.\n\nThe Brahmaputra flows through Tibet with the name Tsangpo. In Assam it becomes very wide. The large river island of Majuli is in this river. Its floods cause great damage every year in the rains.\n\nThe Godavari is the longest river of South India. It is also called the Dakshin Ganga, the Ganga of the south. It begins at Trimbakeshwar near Nashik in Maharashtra and falls into the Bay of Bengal.\n\nMost big rivers of the south flow towards the east. The Narmada and the Tapi flow west and meet the Arabian Sea. The Narmada begins at Amarkantak and passes between the Vindhya and Satpura hills.\n\nRivers bring rich soil with them. This soil is called alluvial soil. The plains of north India are made of it, so wheat and rice grow very well there.\n\nToday many rivers are in trouble. Dirty water from cities and waste from factories flow into them. The first step to save a river is to clean dirty water before it enters the river.",
+   "g": [
+    "The rivers of India, their paths and value",
+    "The art of making boats",
+    "Animals of the sea"
+   ],
+   "o": [
+    "Two groups of rivers",
+    "The Ganga begins at Gangotri",
+    "The Brahmaputra grows wide in Assam",
+    "The Narmada flows west",
+    "Rivers in trouble and how to save them"
+   ],
+   "q": [
+    [
+     "Why do Himalayan rivers flow all year?",
+     "They also get water from melting snow",
+     [
+      "They take water from the sea",
+      "It rains there every single day",
+      "They are extremely deep rivers"
+     ],
+     "melting snow"
+    ],
+    [
+     "Which is the longest river of South India?",
+     "The Godavari",
+     [
+      "The Kaveri",
+      "The Krishna",
+      "The Narmada"
+     ],
+     "longest river of South"
+    ],
+    [
+     "What is the first step to save a river?",
+     "Clean dirty water before it enters",
+     [
+      "Build new bridges over the river",
+      "Change the path of the river",
+      "Stop all the boats on the river"
+     ],
+     "first step to save"
+    ],
+    [
+     "Where does the Ganga begin?",
+     "The Gangotri glacier",
+     [
+      "Amarkantak",
+      "Trimbakeshwar",
+      "Majuli"
+     ],
+     "Gangotri glacier"
+    ],
+    [
+     "What is a delta made of?",
+     "Soil carried by a river",
+     [
+      "Waves of the sea",
+      "Broken mountains",
+      "Frozen snow"
+     ],
+     "delta is land"
+    ],
+    [
+     "Which sea does the Narmada meet?",
+     "The Arabian Sea",
+     [
+      "The Bay of Bengal",
+      "The Red Sea",
+      "The Black Sea"
+     ],
+     "Arabian Sea"
+    ],
+    [
+     "Majuli island is in which river?",
+     "The Brahmaputra",
+     [
+      "The Ganga",
+      "The Godavari",
+      "The Narmada"
+     ],
+     "Majuli"
+    ],
+    [
+     "What is the Brahmaputra called in Tibet?",
+     "Tsangpo",
+     [
+      "Dakshin Ganga",
+      "Tapi",
+      "Sindhu"
+     ],
+     "Tsangpo"
+    ],
+    [
+     "What is the rich soil brought by rivers called?",
+     "Alluvial soil",
+     [
+      "Black soil",
+      "Red soil",
+      "Sandy soil"
+     ],
+     "alluvial soil"
+    ],
+    [
+     "Why do southern rivers have less water in summer?",
+     "They depend on rain",
+     [
+      "They are very small",
+      "They freeze over",
+      "They flow underground"
+     ],
+     "depend on rain"
+    ],
+    [
+     "Where does the Yamuna join the Ganga?",
+     "At Prayagraj",
+     [
+      "At Nashik",
+      "At Gangotri",
+      "At Majuli"
+     ],
+     "Prayagraj"
+    ],
+    [
+     "Where is the Sundarbans forest?",
+     "In the Ganga and Brahmaputra delta",
+     [
+      "In the valley of the Narmada",
+      "On the top of the Himalaya",
+      "At the start of the Godavari"
+     ],
+     "Sundarbans"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "ashoka",
+  "lv": 1,
+  "ic": "pillar",
+  "hi": {
+   "t": "सम्राट अशोक",
+   "x": "आज से करीब 2,300 साल पहले भारत के बड़े हिस्से पर मौर्य वंश का राज था। इसकी राजधानी पाटलिपुत्र थी, जो आज का पटना है। अशोक इस वंश के तीसरे सम्राट थे।\n\nअशोक चंद्रगुप्त मौर्य के पोते और बिंदुसार के बेटे थे। उन्होंने करीब 268 से 232 ईसा पूर्व तक राज किया। उनका राज्य आज के अफ़ग़ानिस्तान से लेकर बंगाल तक फैला था।\n\nपूरब के समुद्र तट पर कलिंग नाम का राज्य था। यह आज के ओडिशा के आसपास था। कलिंग व्यापार और समुद्री रास्तों के कारण बहुत महत्वपूर्ण था।\n\nराज के आठवें साल के बाद अशोक ने कलिंग पर हमला किया। युद्ध बहुत भयानक था। अशोक के अपने शिलालेख के अनुसार एक लाख लोग मारे गए और डेढ़ लाख लोग बंदी बनाकर ले जाए गए।\n\nअशोक जीत गए, पर इस जीत ने उन्हें दुखी कर दिया। उन्होंने अपने शिलालेख में इस दुख और पछतावे को खुलकर लिखवाया। किसी विजेता राजा का ऐसा करना बहुत अनोखी बात थी।\n\nइसके बाद अशोक ने युद्ध से जीतने की नीति छोड़ दी। उन्होंने धम्म से जीतने की बात कही। धम्म का अर्थ था दया, सच, माता-पिता का आदर और सब धर्मों का सम्मान।\n\nअशोक ने अपने संदेश चट्टानों और पत्थर के खंभों पर खुदवाए। ये ज़्यादातर प्राकृत भाषा और ब्राह्मी लिपि में थे, ताकि आम लोग उन्हें समझ सकें। संदेश पहुँचाने के लिए धम्म महामात्र नाम के अधिकारी रखे गए।\n\nउन्होंने सड़कों के किनारे पेड़ लगवाए और कुएँ खुदवाए। मनुष्यों और पशुओं, दोनों के इलाज का प्रबंध करवाया। बौद्ध परंपरा के अनुसार उनके बेटे महेंद्र और बेटी संघमित्रा बौद्ध धर्म का संदेश लेकर श्रीलंका गए।\n\nसमय के साथ लोग ब्राह्मी लिपि पढ़ना भूल गए। सन 1837 में जेम्स प्रिंसेप ने इस लिपि को पढ़ने में सफलता पाई। तब दुनिया को अशोक के बारे में फिर से पता चला।\n\nआज भी अशोक हमारे साथ हैं। सारनाथ के स्तंभ के चार शेर भारत का राष्ट्रीय चिह्न हैं। तिरंगे के बीच का चक्र भी अशोक के स्तंभ से लिया गया है।",
+   "g": [
+    "युद्ध से शांति की ओर मुड़े एक सम्राट की कहानी",
+    "पत्थर काटने की कला का इतिहास",
+    "ओडिशा की यात्रा का वर्णन"
+   ],
+   "o": [
+    "अशोक मौर्य सम्राट बने",
+    "कलिंग का भयानक युद्ध",
+    "धम्म की नीति अपनाई",
+    "संदेश पत्थरों पर खुदवाए",
+    "प्रिंसेप ने लिपि पढ़ी"
+   ],
+   "q": [
+    [
+     "किस युद्ध ने अशोक को बदल दिया?",
+     "कलिंग का युद्ध",
+     [
+      "पाटलिपुत्र का युद्ध",
+      "तक्षशिला का युद्ध",
+      "श्रीलंका का युद्ध"
+     ],
+     "कलिंग पर हमला|दुखी कर दिया"
+    ],
+    [
+     "धम्म का अर्थ क्या था?",
+     "दया, सच और सब धर्मों का सम्मान",
+     [
+      "ज़्यादा कर और बड़ी सेना",
+      "नए देशों पर हमला",
+      "केवल राजा की पूजा"
+     ],
+     "धम्म का अर्थ"
+    ],
+    [
+     "ब्राह्मी लिपि को पढ़ने में किसे सफलता मिली?",
+     "जेम्स प्रिंसेप",
+     [
+      "चंद्रगुप्त मौर्य",
+      "महेंद्र",
+      "बिंदुसार"
+     ],
+     "जेम्स प्रिंसेप"
+    ],
+    [
+     "मौर्य वंश की राजधानी क्या थी?",
+     "पाटलिपुत्र",
+     [
+      "सारनाथ",
+      "कलिंग",
+      "उज्जैन"
+     ],
+     "राजधानी पाटलिपुत्र"
+    ],
+    [
+     "अशोक ने अपने संदेश कहाँ लिखवाए?",
+     "चट्टानों और खंभों पर",
+     [
+      "ताड़ के पत्तों पर",
+      "सोने के सिक्कों पर",
+      "कपड़े के झंडों पर"
+     ],
+     "चट्टानों और पत्थर"
+    ],
+    [
+     "भारत का राष्ट्रीय चिह्न कहाँ से लिया गया है?",
+     "सारनाथ के स्तंभ से",
+     [
+      "कलिंग के किले से",
+      "पाटलिपुत्र के महल से",
+      "साँची के द्वार से"
+     ],
+     "राष्ट्रीय चिह्न"
+    ],
+    [
+     "कलिंग आज के किस राज्य के आसपास था?",
+     "ओडिशा",
+     [
+      "बिहार",
+      "गुजरात",
+      "पंजाब"
+     ],
+     "आज के ओडिशा"
+    ],
+    [
+     "अशोक चंद्रगुप्त मौर्य के क्या लगते थे?",
+     "पोते",
+     [
+      "बेटे",
+      "भाई",
+      "सेनापति"
+     ],
+     "चंद्रगुप्त मौर्य के पोते"
+    ],
+    [
+     "अशोक के शिलालेख में अनोखी बात क्या थी?",
+     "जीत के बाद भी पछतावा लिखा",
+     [
+      "शत्रु का नाम छिपाया",
+      "सोने का हिसाब लिखा",
+      "युद्ध का नक्शा बनाया"
+     ],
+     "पछतावे"
+    ],
+    [
+     "धम्म का संदेश पहुँचाने वाले अधिकारी कौन थे?",
+     "धम्म महामात्र",
+     [
+      "सेनापति",
+      "राजगुरु",
+      "नगर सेठ"
+     ],
+     "धम्म महामात्र"
+    ],
+    [
+     "परंपरा के अनुसार श्रीलंका कौन गए?",
+     "महेंद्र और संघमित्रा",
+     [
+      "चंद्रगुप्त और बिंदुसार",
+      "प्रिंसेप और उनके साथी",
+      "कलिंग के व्यापारी"
+     ],
+     "संघमित्रा"
+    ],
+    [
+     "अशोक ने जनता के लिए क्या करवाया?",
+     "पेड़, कुएँ और इलाज",
+     [
+      "ऊँचे किले और महल",
+      "नए युद्ध के जहाज़",
+      "सोने के मंदिर"
+     ],
+     "पेड़ लगवाए|इलाज का"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Emperor Ashoka",
+   "x": "About 2,300 years ago the Maurya family ruled a large part of India. Its capital was Pataliputra, which is Patna today. Ashoka was the third emperor of this family.\n\nAshoka was the grandson of Chandragupta Maurya and the son of Bindusara. He ruled from about 268 to 232 BCE. His empire spread from present Afghanistan to Bengal.\n\nOn the eastern coast there was a kingdom called Kalinga. It lay around present Odisha. Kalinga was very important because of trade and sea routes.\n\nAfter the eighth year of his rule Ashoka attacked Kalinga. The war was terrible. By his own rock edict, one hundred thousand people were killed and one hundred and fifty thousand were carried away as captives.\n\nAshoka won, but this victory made him sad. In his edict he openly wrote of his sorrow and regret. For a king who had won, this was a very rare thing to do.\n\nAfter this Ashoka gave up the policy of winning by war. He spoke of winning by dhamma. Dhamma meant kindness, truth, respect for parents and respect for all faiths.\n\nAshoka had his messages cut on rocks and stone pillars. Most were in the Prakrit language and the Brahmi script, so that common people could understand them. Officers called dhamma mahamatras were chosen to spread the message.\n\nHe had trees planted along the roads and wells dug. He arranged medical care for both people and animals. By Buddhist tradition his son Mahendra and daughter Sanghamitra carried the message of Buddhism to Sri Lanka.\n\nWith time people forgot how to read the Brahmi script. In 1837 James Prinsep succeeded in reading it. Then the world came to know about Ashoka again.\n\nAshoka is still with us today. The four lions of the Sarnath pillar are the national emblem of India. The wheel in the middle of our flag is also taken from the pillar of Ashoka.",
+   "g": [
+    "An emperor who turned from war to peace",
+    "The history of cutting stone",
+    "A travel story about Odisha"
+   ],
+   "o": [
+    "Ashoka became the Maurya emperor",
+    "The terrible war of Kalinga",
+    "He took up the policy of dhamma",
+    "His messages were cut on stone",
+    "Prinsep read the script"
+   ],
+   "q": [
+    [
+     "Which war changed Ashoka?",
+     "The war of Kalinga",
+     [
+      "The war of Pataliputra",
+      "The war of Taxila",
+      "The war of Sri Lanka"
+     ],
+     "attacked Kalinga|made him sad"
+    ],
+    [
+     "What did dhamma mean?",
+     "Kindness, truth and respect for all faiths",
+     [
+      "Higher taxes and a much bigger army",
+      "New attacks on far away countries",
+      "Only the worship of the king"
+     ],
+     "Dhamma meant"
+    ],
+    [
+     "Who succeeded in reading the Brahmi script?",
+     "James Prinsep",
+     [
+      "Chandragupta Maurya",
+      "Mahendra",
+      "Bindusara"
+     ],
+     "James Prinsep"
+    ],
+    [
+     "What was the capital of the Mauryas?",
+     "Pataliputra",
+     [
+      "Sarnath",
+      "Kalinga",
+      "Ujjain"
+     ],
+     "capital was"
+    ],
+    [
+     "Where did Ashoka write his messages?",
+     "On rocks and pillars",
+     [
+      "On palm leaves",
+      "On gold coins",
+      "On cloth flags"
+     ],
+     "cut on rocks"
+    ],
+    [
+     "Where does the national emblem come from?",
+     "The Sarnath pillar",
+     [
+      "The fort of Kalinga",
+      "The palace at Patna",
+      "The gate of Sanchi"
+     ],
+     "national emblem"
+    ],
+    [
+     "Kalinga was around which state of today?",
+     "Odisha",
+     [
+      "Bihar",
+      "Gujarat",
+      "Punjab"
+     ],
+     "present Odisha"
+    ],
+    [
+     "How was Ashoka related to Chandragupta Maurya?",
+     "He was his grandson",
+     [
+      "He was his son",
+      "He was his brother",
+      "He was his general"
+     ],
+     "grandson of"
+    ],
+    [
+     "What was rare about his edict?",
+     "He wrote of regret after winning",
+     [
+      "He hid the name of his enemy",
+      "He listed all of his gold",
+      "He drew a map of the war"
+     ],
+     "sorrow and regret|rare thing"
+    ],
+    [
+     "Which officers spread the message of dhamma?",
+     "Dhamma mahamatras",
+     [
+      "Army generals",
+      "Royal teachers",
+      "City merchants"
+     ],
+     "mahamatras"
+    ],
+    [
+     "By tradition, who went to Sri Lanka?",
+     "Mahendra and Sanghamitra",
+     [
+      "Chandragupta and Bindusara",
+      "Prinsep and his friends",
+      "Traders of Kalinga"
+     ],
+     "Sanghamitra"
+    ],
+    [
+     "What did Ashoka arrange for the people?",
+     "Trees, wells and medical care",
+     [
+      "High forts and palaces",
+      "New ships for war",
+      "Temples made of gold"
+     ],
+     "trees planted|medical care"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "brain",
+  "lv": 2,
+  "ic": "brain",
+  "hi": {
+   "t": "दिमाग और याददाश्त",
+   "x": "मनुष्य का दिमाग करीब 1.3 से 1.4 किलो का होता है। यह शरीर के वज़न का करीब दो प्रतिशत है, पर शरीर की करीब बीस प्रतिशत ऊर्जा खर्च करता है। इसी से पता चलता है कि सोचना कितना मेहनत का काम है।\n\nदिमाग में करीब 86 अरब तंत्रिका कोशिकाएँ होती हैं। इन्हें न्यूरॉन कहते हैं। न्यूरॉन आपस में जहाँ संदेश देते हैं, उस जोड़ को सिनैप्स कहते हैं।\n\nजब हम कुछ नया सीखते हैं, तब न्यूरॉनों के बीच के जोड़ बदलते हैं। जिस रास्ते का बार-बार उपयोग होता है, वह मज़बूत हो जाता है। दिमाग के इस तरह बदलने की क्षमता को न्यूरोप्लास्टिसिटी कहते हैं। यह क्षमता बड़ी उम्र में भी बनी रहती है।\n\nयाद बनने के तीन चरण होते हैं। पहला चरण है जानकारी को ग्रहण करना। दूसरा चरण है उसे सँभालकर रखना। तीसरा चरण है ज़रूरत पड़ने पर उसे वापस निकालना।\n\nग्रहण करने के लिए ध्यान सबसे ज़रूरी है। जिस बात पर ध्यान ही नहीं गया, वह याद में जाती ही नहीं। इसलिए पढ़ते समय फोन पास रखना याद को कमज़ोर करता है।\n\nहिप्पोकैंपस दिमाग का एक छोटा हिस्सा है। यह नई घटनाओं और तथ्यों की याद बनाने में मदद करता है। इसे नुकसान पहुँचे तो आदमी पुरानी बातें बता सकता है, पर नई बातें याद नहीं रख पाता।\n\nनींद याद को पक्का करती है। दिन में सीखी हुई बातें नींद के दौरान दिमाग में फिर से दोहराई जाती हैं। परीक्षा से पहले पूरी रात जागना इसी कारण नुकसान करता है।\n\nसन 1885 में हरमन एबिंगहॉस ने भूलने पर अपने प्रयोग छापे। उन्होंने पाया कि सीखने के बाद शुरू के घंटों में हम सबसे तेज़ी से भूलते हैं। बाद में भूलने की रफ़्तार धीमी हो जाती है। इसे भूलने का वक्र कहते हैं।\n\nइस वक्र को हराने का उपाय है अंतराल देकर दोहराना। एक ही दिन में दस बार पढ़ने से अच्छा है कि उसे कई दिनों में बाँटकर दोहराया जाए।\n\nदूसरा उपाय है किताब बंद करके खुद से पूछना। जब हम याद से जवाब निकालते हैं, तब वह याद और मज़बूत हो जाती है। केवल दोबारा पढ़ने से हमें लगता है कि सब आ गया, पर अक्सर यह भ्रम होता है।\n\nयाद उस चीज़ से जल्दी जुड़ती है, जिसका हमारे लिए अर्थ हो। इसलिए नई बात को पुरानी बात, चित्र या कहानी से जोड़िए। समझी हुई बात रटी हुई बात से ज़्यादा दिन टिकती है।",
+   "g": [
+    "याद कैसे बनती है और कैसे पक्की होती है",
+    "दिमाग के ऑपरेशन का इतिहास",
+    "कंप्यूटर की मेमोरी कैसे बनती है"
+   ],
+   "o": [
+    "सीखने से न्यूरॉनों के जोड़ बदलते हैं",
+    "याद बनने के तीन चरण",
+    "नींद याद को पक्का करती है",
+    "भूलने का वक्र",
+    "अंतराल और खुद से पूछना"
+   ],
+   "q": [
+    [
+     "याद बनने के लिए सबसे पहले क्या चाहिए?",
+     "ध्यान",
+     [
+      "डर",
+      "तेज़ आवाज़",
+      "लंबी रात"
+     ],
+     "ध्यान सबसे ज़रूरी"
+    ],
+    [
+     "भूलने को हराने का एक पक्का उपाय क्या है?",
+     "अंतराल देकर दोहराना",
+     [
+      "एक ही दिन दस बार पढ़ना",
+      "पूरी रात जागना",
+      "केवल रेखा खींचना"
+     ],
+     "अंतराल देकर"
+    ],
+    [
+     "खुद से पूछना क्यों काम करता है?",
+     "याद से निकालने पर याद मज़बूत होती है",
+     [
+      "इससे किताब जल्दी खत्म हो जाती है",
+      "इससे नींद की ज़रूरत नहीं रहती",
+      "इससे नए न्यूरॉन गिने जाते हैं"
+     ],
+     "याद से जवाब"
+    ],
+    [
+     "न्यूरॉनों के बीच के जोड़ को क्या कहते हैं?",
+     "सिनैप्स",
+     [
+      "हिप्पोकैंपस",
+      "वक्र",
+      "ऑक्सीजन"
+     ],
+     "सिनैप्स"
+    ],
+    [
+     "नई याद बनाने में कौन सा हिस्सा मदद करता है?",
+     "हिप्पोकैंपस",
+     [
+      "सिनैप्स",
+      "गुर्दा",
+      "रीढ़"
+     ],
+     "नई घटनाओं|हिप्पोकैंपस दिमाग"
+    ],
+    [
+     "नींद याद के लिए क्या करती है?",
+     "उसे पक्का करती है",
+     [
+      "उसे मिटा देती है",
+      "उसे छोटा करती है",
+      "उस पर असर नहीं करती"
+     ],
+     "नींद याद को"
+    ],
+    [
+     "हम सबसे तेज़ी से कब भूलते हैं?",
+     "सीखने के बाद शुरू के घंटों में",
+     [
+      "ठीक एक महीने के बाद",
+      "पूरे एक साल के बाद",
+      "दस बार दोहराने के बाद"
+     ],
+     "शुरू के घंटों"
+    ],
+    [
+     "दिमाग के बदलने की क्षमता को क्या कहते हैं?",
+     "न्यूरोप्लास्टिसिटी",
+     [
+      "हिप्पोकैंपस",
+      "भूलने का वक्र",
+      "तंत्रिका कोशिका"
+     ],
+     "न्यूरोप्लास्टिसिटी"
+    ],
+    [
+     "याद बनने के कितने चरण बताए गए हैं?",
+     "तीन",
+     [
+      "दो",
+      "पाँच",
+      "सात"
+     ],
+     "तीन चरण"
+    ],
+    [
+     "दिमाग शरीर की कितनी ऊर्जा खर्च करता है?",
+     "करीब बीस प्रतिशत",
+     [
+      "करीब दो प्रतिशत",
+      "करीब पचास प्रतिशत",
+      "करीब अस्सी प्रतिशत"
+     ],
+     "बीस प्रतिशत"
+    ],
+    [
+     "भूलने पर प्रयोग किसने छापे?",
+     "हरमन एबिंगहॉस",
+     [
+      "इवान पावलोव",
+      "गैलीलियो",
+      "जेम्स प्रिंसेप"
+     ],
+     "एबिंगहॉस"
+    ],
+    [
+     "कौन सी बात ज़्यादा दिन टिकती है?",
+     "समझी हुई बात",
+     [
+      "रटी हुई बात",
+      "जल्दी पढ़ी बात",
+      "ज़ोर से बोली बात"
+     ],
+     "समझी हुई बात"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Brain and Memory",
+   "x": "The human brain weighs about 1.3 to 1.4 kilograms. It is about two percent of the weight of the body, but it uses about twenty percent of the body's energy. This shows how much work thinking is.\n\nThe brain has about 86 billion nerve cells. They are called neurons. The junction where neurons pass messages to each other is called a synapse.\n\nWhen we learn something new, the links between neurons change. A path that is used again and again becomes stronger. This power of the brain to change is called neuroplasticity. It stays with us even in old age.\n\nA memory is made in three stages. The first stage is taking the information in. The second stage is storing it. The third stage is bringing it back when it is needed.\n\nAttention is the most important thing for taking information in. What we did not attend to never enters memory at all. So keeping a phone nearby while studying makes memory weak.\n\nThe hippocampus is a small part of the brain. It helps to form memories of new events and facts. If it is damaged, a person may tell old stories but cannot hold on to new ones.\n\nSleep makes memory firm. Things learnt in the day are replayed in the brain during sleep. This is why staying awake all night before an exam does harm.\n\nIn 1885 Hermann Ebbinghaus published his experiments on forgetting. He found that we forget fastest in the first hours after learning. Later the speed of forgetting slows down. This is called the forgetting curve.\n\nThe way to beat this curve is spaced revision. Instead of reading something ten times in one day, it is better to spread the revision over many days.\n\nThe second way is to close the book and ask yourself. When we pull an answer out of memory, that memory grows stronger. Only reading again makes us feel that we know it all, but this is often an illusion.\n\nMemory joins quickly with things that have meaning for us. So link a new idea with an old idea, a picture or a story. What is understood lasts longer than what is crammed.",
+   "g": [
+    "How memory is made and made firm",
+    "The history of brain surgery",
+    "How computer memory is built"
+   ],
+   "o": [
+    "Learning changes the links of neurons",
+    "Three stages of a memory",
+    "Sleep makes memory firm",
+    "The forgetting curve",
+    "Spacing and asking yourself"
+   ],
+   "q": [
+    [
+     "What is needed first to form a memory?",
+     "Attention",
+     [
+      "Fear",
+      "A loud voice",
+      "A long night"
+     ],
+     "Attention is the most"
+    ],
+    [
+     "What is one sure way to beat forgetting?",
+     "Spaced revision",
+     [
+      "Reading ten times in one day",
+      "Staying awake all night",
+      "Only drawing lines under text"
+     ],
+     "spaced revision"
+    ],
+    [
+     "Why does asking yourself work?",
+     "Pulling out an answer makes memory stronger",
+     [
+      "It helps you to finish the book quickly",
+      "It removes the need for any sleep",
+      "It counts the neurons in the brain"
+     ],
+     "pull an answer"
+    ],
+    [
+     "What is the junction between neurons called?",
+     "A synapse",
+     [
+      "The hippocampus",
+      "A curve",
+      "Oxygen"
+     ],
+     "synapse"
+    ],
+    [
+     "Which part helps to form new memories?",
+     "The hippocampus",
+     [
+      "The synapse",
+      "The kidney",
+      "The spine"
+     ],
+     "hippocampus is|new events"
+    ],
+    [
+     "What does sleep do for memory?",
+     "It makes it firm",
+     [
+      "It wipes it out",
+      "It makes it short",
+      "It has no effect"
+     ],
+     "Sleep makes"
+    ],
+    [
+     "When do we forget fastest?",
+     "In the first hours after learning",
+     [
+      "Exactly one month after learning",
+      "One full year after learning",
+      "After ten rounds of revision"
+     ],
+     "first hours"
+    ],
+    [
+     "What is the power of the brain to change called?",
+     "Neuroplasticity",
+     [
+      "Hippocampus",
+      "Forgetting curve",
+      "Nerve cell"
+     ],
+     "neuroplasticity"
+    ],
+    [
+     "How many stages of memory are described?",
+     "Three",
+     [
+      "Two",
+      "Five",
+      "Seven"
+     ],
+     "three stages"
+    ],
+    [
+     "How much of our energy does the brain use?",
+     "About twenty percent",
+     [
+      "About two percent",
+      "About fifty percent",
+      "About eighty percent"
+     ],
+     "twenty percent"
+    ],
+    [
+     "Who published experiments on forgetting?",
+     "Hermann Ebbinghaus",
+     [
+      "Ivan Pavlov",
+      "Galileo",
+      "James Prinsep"
+     ],
+     "Ebbinghaus"
+    ],
+    [
+     "What lasts longer in memory?",
+     "What is understood",
+     [
+      "What is crammed",
+      "What is read fast",
+      "What is said loudly"
+     ],
+     "understood lasts"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "money",
+  "lv": 2,
+  "ic": "coin",
+  "hi": {
+   "t": "पैसे की समझ",
+   "x": "पैसा कमाना एक कौशल है और पैसा सँभालना दूसरा। बहुत लोग पहला सीख लेते हैं, पर दूसरा कोई नहीं सिखाता। अच्छी बात यह है कि इसके नियम सरल हैं।\n\nपहला नियम है बजट। बजट का अर्थ है पहले से तय करना कि पैसा कहाँ जाएगा। एक महीने तक हर खर्च लिखिए, तो पता चल जाता है कि पैसा कहाँ बह रहा है।\n\nज़रूरत और इच्छा में फ़र्क समझिए। खाना, किराया, पढ़ाई और दवा ज़रूरतें हैं। नया फोन अक्सर इच्छा होती है। इच्छा बुरी नहीं है, पर उसकी बारी ज़रूरत के बाद आती है।\n\nबचत खर्च के बाद बचा हुआ पैसा नहीं है। अच्छा तरीका यह है कि कमाई आते ही पहले बचत अलग कर दी जाए और बाकी में खर्च चलाया जाए।\n\nहर घर में एक आपातकालीन कोष होना चाहिए। सलाह आम तौर पर यह दी जाती है कि इसमें तीन से छह महीने का खर्च रहे। नौकरी छूटने या बीमारी में यही पैसा कर्ज़ लेने से बचाता है।\n\nसाधारण ब्याज केवल मूल रकम पर मिलता है। चक्रवृद्धि ब्याज मूल रकम और पहले मिल चुके ब्याज, दोनों पर मिलता है। इसलिए चक्रवृद्धि में पैसा समय के साथ तेज़ी से बढ़ता है।\n\nएक उदाहरण देखिए। दस हज़ार रुपये आठ प्रतिशत सालाना पर बीस साल रखे गए। साधारण ब्याज में वे छब्बीस हज़ार बनेंगे। चक्रवृद्धि में वे करीब साढ़े छियालीस हज़ार बनेंगे। अंतर केवल समय और ब्याज पर ब्याज का है।\n\nबहत्तर का नियम एक आसान अंदाज़ा देता है। बहत्तर को ब्याज दर से भाग दीजिए। जो संख्या आए, करीब उतने साल में पैसा दोगुना होता है। आठ प्रतिशत पर यह करीब नौ साल है।\n\nयही चक्रवृद्धि कर्ज़ में हमारे खिलाफ़ काम करती है। क्रेडिट कार्ड का बकाया बहुत ऊँचे ब्याज पर बढ़ता है। इसलिए महँगा कर्ज़ सबसे पहले चुकाना समझदारी है।\n\nमहँगाई का अर्थ है चीज़ों के दाम का समय के साथ बढ़ना। अगर महँगाई छह प्रतिशत है और आपका पैसा चार प्रतिशत से बढ़ रहा है, तो असल में उसकी खरीदने की ताकत घट रही है।\n\nजोखिम और लाभ साथ चलते हैं। जहाँ लाभ ज़्यादा दिखता है, वहाँ नुकसान का डर भी ज़्यादा होता है। सारा पैसा एक जगह न लगाकर अलग-अलग जगह बाँटने को विविधीकरण कहते हैं।\n\nजो योजना बिना जोखिम के बहुत बड़ा लाभ देने का वादा करे, उससे सावधान रहिए। अपना पिन, पासवर्ड या ओटीपी किसी को मत बताइए। बैंक कभी यह नहीं पूछता।",
+   "g": [
+    "कमाई को सँभालने और बढ़ाने के नियम",
+    "सिक्के बनाने का इतिहास",
+    "दुकान सजाने का तरीका"
+   ],
+   "o": [
+    "बजट और ज़रूरत की पहचान",
+    "पहले बचत, फिर खर्च",
+    "चक्रवृद्धि ब्याज का असर",
+    "महँगाई पैसे की ताकत घटाती है",
+    "जोखिम बाँटना और धोखे से बचना"
+   ],
+   "q": [
+    [
+     "चक्रवृद्धि ब्याज किस पर मिलता है?",
+     "मूल रकम और ब्याज दोनों पर",
+     [
+      "केवल मूल रकम पर",
+      "केवल पहले साल पर",
+      "केवल उधार की रकम पर"
+     ],
+     "चक्रवृद्धि ब्याज मूल"
+    ],
+    [
+     "बचत का अच्छा तरीका क्या है?",
+     "कमाई आते ही बचत अलग करना",
+     [
+      "महीने के अंत में जो बचे रखना",
+      "केवल त्योहार पर बचाना",
+      "उधार लेकर बचत करना"
+     ],
+     "कमाई आते ही"
+    ],
+    [
+     "महँगाई का अर्थ क्या है?",
+     "दाम का समय के साथ बढ़ना",
+     [
+      "बैंक का बंद हो जाना",
+      "ब्याज का शून्य हो जाना",
+      "नोटों का बदल जाना"
+     ],
+     "महँगाई का अर्थ"
+    ],
+    [
+     "आपातकालीन कोष में कितना खर्च रखने की सलाह है?",
+     "तीन से छह महीने का",
+     [
+      "एक से दो दिन का",
+      "दो से तीन हफ़्ते का",
+      "दस से बीस साल का"
+     ],
+     "तीन से छह"
+    ],
+    [
+     "बहत्तर का नियम क्या बताता है?",
+     "पैसा कितने साल में दोगुना होगा",
+     [
+      "घर का किराया कितना होगा",
+      "कितना कर देना होगा",
+      "महीने में कितना खर्च होगा"
+     ],
+     "साल में पैसा दोगुना|बहत्तर का नियम"
+    ],
+    [
+     "सबसे पहले कौन सा कर्ज़ चुकाना चाहिए?",
+     "महँगे ब्याज वाला",
+     [
+      "सबसे पुराना",
+      "सबसे छोटा",
+      "दोस्त वाला"
+     ],
+     "महँगा कर्ज़"
+    ],
+    [
+     "पैसा अलग-अलग जगह बाँटने को क्या कहते हैं?",
+     "विविधीकरण",
+     [
+      "महँगाई",
+      "बजट",
+      "चक्रवृद्धि"
+     ],
+     "विविधीकरण"
+    ],
+    [
+     "बजट का अर्थ क्या है?",
+     "पहले से तय करना कि पैसा कहाँ जाएगा",
+     [
+      "महीने के अंत में सारे बिल फेंक देना",
+      "हर साल नया बैंक खाता खोलना",
+      "सारा पैसा एक ही जगह लगा देना"
+     ],
+     "बजट का अर्थ"
+    ],
+    [
+     "ओटीपी किसे बताना चाहिए?",
+     "किसी को नहीं",
+     [
+      "बैंक के फोन पर",
+      "ग्राहक सेवा को",
+      "पड़ोसी को"
+     ],
+     "ओटीपी"
+    ],
+    [
+     "ज़्यादा लाभ के साथ आम तौर पर क्या आता है?",
+     "ज़्यादा जोखिम",
+     [
+      "ज़्यादा सुरक्षा",
+      "कम महँगाई",
+      "पक्की कमाई"
+     ],
+     "जोखिम और लाभ|नुकसान का डर"
+    ],
+    [
+     "ज़रूरत का उदाहरण कौन सा है?",
+     "दवा और किराया",
+     [
+      "नया महँगा फोन",
+      "रोज़ बाहर खाना",
+      "ब्रांड वाले जूते"
+     ],
+     "किराया, पढ़ाई"
+    ],
+    [
+     "आठ प्रतिशत पर पैसा करीब कितने साल में दोगुना होता है?",
+     "नौ साल",
+     [
+      "दो साल",
+      "चार साल",
+      "तीस साल"
+     ],
+     "नौ साल"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Making Sense of Money",
+   "x": "Earning money is one skill and looking after money is another. Many people learn the first, but nobody teaches the second. The good news is that the rules are simple.\n\nThe first rule is a budget. A budget means deciding beforehand where the money will go. Write down every expense for one month and you will see where the money leaks away.\n\nLearn the difference between a need and a want. Food, rent, studies and medicine are needs. A new phone is often a want. A want is not bad, but its turn comes after a need.\n\nSaving is not the money left over after spending. A good way is to set savings aside as soon as income arrives, and then live on the rest.\n\nEvery home should have an emergency fund. The usual advice is to keep three to six months of expenses in it. In illness or loss of a job, this money saves us from taking a loan.\n\nSimple interest is paid only on the principal, which is the first amount. Compound interest is paid on both the principal and the interest already earned. So with compounding, money grows faster as time passes.\n\nLook at an example. Ten thousand rupees are kept for twenty years at eight percent a year. With simple interest they become twenty-six thousand. With compound interest they become about forty-six and a half thousand. The difference is only time, and interest on interest.\n\nThe rule of seventy-two gives an easy estimate. Divide seventy-two by the rate of interest. The answer is about the number of years in which money doubles. At eight percent it is about nine years.\n\nThe same compounding works against us in a loan. Unpaid credit card dues grow at a very high rate of interest. So it is wise to pay off costly debt first.\n\nInflation means that prices rise with time. If inflation is six percent and your money grows at four percent, its buying power is really falling.\n\nRisk and return walk together. Where the gain looks larger, the danger of loss is also larger. Spreading money over different places instead of one is called diversification.\n\nBe careful of any scheme that promises a very large gain with no risk. Never tell anyone your PIN, password or OTP. A bank never asks for them.",
+   "g": [
+    "Rules for looking after and growing money",
+    "The history of making coins",
+    "How to decorate a shop"
+   ],
+   "o": [
+    "A budget and knowing your needs",
+    "Save first, then spend",
+    "The effect of compound interest",
+    "Inflation cuts buying power",
+    "Spread risk and avoid fraud"
+   ],
+   "q": [
+    [
+     "On what is compound interest paid?",
+     "On both principal and interest",
+     [
+      "Only on the principal",
+      "Only on the first year",
+      "Only on borrowed money"
+     ],
+     "Compound interest is paid"
+    ],
+    [
+     "What is a good way to save?",
+     "Set savings aside when income arrives",
+     [
+      "Keep whatever is left at month end",
+      "Save only at the time of festivals",
+      "Take a loan and then save it"
+     ],
+     "as soon as income"
+    ],
+    [
+     "What does inflation mean?",
+     "Prices rise with time",
+     [
+      "Banks close down",
+      "Interest becomes zero",
+      "Notes are changed"
+     ],
+     "Inflation means"
+    ],
+    [
+     "How much should an emergency fund hold?",
+     "Three to six months of expenses",
+     [
+      "One to two days of expenses",
+      "Two to three weeks of expenses",
+      "Ten to twenty years of expenses"
+     ],
+     "three to six"
+    ],
+    [
+     "What does the rule of seventy-two tell us?",
+     "In how many years money doubles",
+     [
+      "How much the house rent will be",
+      "How much tax we must pay",
+      "How much we spend in a month"
+     ],
+     "money doubles|rule of seventy-two"
+    ],
+    [
+     "Which debt should be paid first?",
+     "The one with costly interest",
+     [
+      "The one that is oldest",
+      "The one that is smallest",
+      "The one from a friend"
+     ],
+     "costly debt"
+    ],
+    [
+     "What is spreading money over many places called?",
+     "Diversification",
+     [
+      "Inflation",
+      "Budgeting",
+      "Compounding"
+     ],
+     "diversification"
+    ],
+    [
+     "What does a budget mean?",
+     "Deciding beforehand where money will go",
+     [
+      "Throwing away the bills at month end",
+      "Opening a new bank account every year",
+      "Putting all of the money in one place"
+     ],
+     "budget means"
+    ],
+    [
+     "Whom should you tell your OTP?",
+     "No one",
+     [
+      "A bank caller",
+      "Customer care",
+      "A neighbour"
+     ],
+     "OTP"
+    ],
+    [
+     "What usually comes with a higher gain?",
+     "Higher risk",
+     [
+      "Higher safety",
+      "Lower inflation",
+      "Certain income"
+     ],
+     "Risk and return|danger of loss"
+    ],
+    [
+     "Which is an example of a need?",
+     "Medicine and rent",
+     [
+      "A costly new phone",
+      "Eating out each day",
+      "Branded shoes"
+     ],
+     "rent, studies"
+    ],
+    [
+     "At eight percent, money doubles in about how many years?",
+     "Nine years",
+     [
+      "Two years",
+      "Four years",
+      "Thirty years"
+     ],
+     "nine years"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "const",
+  "lv": 2,
+  "ic": "scale",
+  "hi": {
+   "t": "हमारा संविधान",
+   "x": "संविधान देश का सबसे बड़ा कानून है। यह बताता है कि सरकार कैसे बनेगी, उसकी शक्तियाँ कितनी होंगी और नागरिकों के अधिकार क्या होंगे। कोई भी कानून संविधान के खिलाफ़ नहीं बनाया जा सकता।\n\nभारत का संविधान बनाने के लिए एक संविधान सभा बनी। उसकी पहली बैठक 9 दिसंबर 1946 को हुई। डॉ. राजेंद्र प्रसाद सभा के स्थायी अध्यक्ष चुने गए।\n\nसंविधान का मसौदा तैयार करने के लिए 29 अगस्त 1947 को मसौदा समिति बनी। इसके अध्यक्ष डॉ. भीमराव अंबेडकर थे। सभा ने मसौदे के एक-एक हिस्से पर लंबी बहस की।\n\nकरीब तीन साल की मेहनत के बाद संविधान 26 नवंबर 1949 को अपनाया गया। इसे 26 जनवरी 1950 से पूरी तरह लागू किया गया। इसी कारण 26 जनवरी को गणतंत्र दिवस और 26 नवंबर को संविधान दिवस मनाया जाता है।\n\nलागू होते समय संविधान में 395 अनुच्छेद, 22 भाग और 8 अनुसूचियाँ थीं। यह दुनिया के सबसे लंबे लिखित संविधानों में गिना जाता है।\n\nसंविधान की शुरुआत प्रस्तावना से होती है। प्रस्तावना हम भारत के लोग शब्दों से शुरू होती है। इसका अर्थ है कि सत्ता की असली ताकत जनता के पास है। इसमें न्याय, स्वतंत्रता, समानता और बंधुता के लक्ष्य लिखे हैं।\n\nसंविधान नागरिकों को छह मौलिक अधिकार देता है। इनमें समानता, स्वतंत्रता, शोषण के विरुद्ध अधिकार, धर्म की स्वतंत्रता, संस्कृति और शिक्षा के अधिकार तथा संवैधानिक उपचार का अधिकार आते हैं।\n\nसंवैधानिक उपचार का अधिकार बाकी अधिकारों की रक्षा करता है। अगर किसी का मौलिक अधिकार छीना जाए, तो वह सीधे सर्वोच्च न्यायालय जा सकता है। डॉ. अंबेडकर ने इसे संविधान का हृदय और आत्मा कहा था।\n\nसरकार के तीन अंग हैं। विधायिका कानून बनाती है। कार्यपालिका उन्हें लागू करती है। न्यायपालिका विवाद सुलझाती है और देखती है कि कानून संविधान के अनुसार हों।\n\nशक्ति एक ही जगह जमा न हो, इसलिए उसे इन तीनों में बाँटा गया है। केंद्र और राज्यों के बीच भी काम बाँटे गए हैं। इसे संघीय ढाँचा कहते हैं।\n\nअधिकारों के साथ कर्तव्य भी हैं। मौलिक कर्तव्य मूल संविधान में नहीं थे। इन्हें 1976 में 42वें संशोधन से जोड़ा गया। संविधान का सम्मान करना और पर्यावरण की रक्षा करना इन्हीं कर्तव्यों में है।\n\nसमय के साथ ज़रूरतें बदलती हैं, इसलिए संविधान में बदलाव का रास्ता रखा गया है। इसे संशोधन कहते हैं। संशोधन संसद में विशेष बहुमत से होता है।",
+   "g": [
+    "संविधान कैसे बना और क्या देता है",
+    "संसद भवन की इमारत कैसे बनी",
+    "चुनाव में मशीन कैसे चलती है"
+   ],
+   "o": [
+    "संविधान सभा की पहली बैठक",
+    "मसौदा समिति बनी",
+    "संविधान अपनाया गया",
+    "संविधान लागू हुआ",
+    "मौलिक कर्तव्य जोड़े गए"
+   ],
+   "q": [
+    [
+     "मसौदा समिति के अध्यक्ष कौन थे?",
+     "डॉ. भीमराव अंबेडकर",
+     [
+      "डॉ. राजेंद्र प्रसाद",
+      "जवाहरलाल नेहरू",
+      "सरदार पटेल"
+     ],
+     "इसके अध्यक्ष|भीमराव"
+    ],
+    [
+     "संविधान कब लागू हुआ?",
+     "26 जनवरी 1950",
+     [
+      "15 अगस्त 1947",
+      "26 नवंबर 1949",
+      "9 दिसंबर 1946"
+     ],
+     "26 जनवरी 1950"
+    ],
+    [
+     "सरकार के तीन अंग कौन से हैं?",
+     "विधायिका, कार्यपालिका, न्यायपालिका",
+     [
+      "सेना, पुलिस और नगरपालिका",
+      "संसद, स्कूल और अस्पताल",
+      "केंद्र, ज़िला और गाँव"
+     ],
+     "विधायिका कानून|कार्यपालिका उन्हें"
+    ],
+    [
+     "संविधान कितने मौलिक अधिकार देता है?",
+     "छह",
+     [
+      "तीन",
+      "आठ",
+      "बारह"
+     ],
+     "छह मौलिक"
+    ],
+    [
+     "संविधान कब अपनाया गया?",
+     "26 नवंबर 1949",
+     [
+      "26 जनवरी 1950",
+      "29 अगस्त 1947",
+      "15 अगस्त 1947"
+     ],
+     "26 नवंबर 1949"
+    ],
+    [
+     "मौलिक कर्तव्य कब जोड़े गए?",
+     "1976 में",
+     [
+      "1950 में",
+      "1947 में",
+      "1991 में"
+     ],
+     "1976"
+    ],
+    [
+     "किस अधिकार को संविधान का हृदय और आत्मा कहा गया?",
+     "संवैधानिक उपचार का अधिकार",
+     [
+      "धर्म की स्वतंत्रता का अधिकार",
+      "संस्कृति और शिक्षा का अधिकार",
+      "शोषण के विरुद्ध अधिकार"
+     ],
+     "हृदय और आत्मा|संवैधानिक उपचार का अधिकार बाकी"
+    ],
+    [
+     "प्रस्तावना किन शब्दों से शुरू होती है?",
+     "हम भारत के लोग",
+     [
+      "भारत माता की जय",
+      "सत्यमेव जयते",
+      "सारे जहाँ से अच्छा"
+     ],
+     "हम भारत के लोग"
+    ],
+    [
+     "कानून लागू करने का काम किसका है?",
+     "कार्यपालिका",
+     [
+      "विधायिका",
+      "न्यायपालिका",
+      "संविधान सभा"
+     ],
+     "कार्यपालिका उन्हें"
+    ],
+    [
+     "संविधान में बदलाव को क्या कहते हैं?",
+     "संशोधन",
+     [
+      "प्रस्तावना",
+      "अनुसूची",
+      "मसौदा"
+     ],
+     "इसे संशोधन|संशोधन संसद"
+    ],
+    [
+     "केंद्र और राज्यों में काम बाँटने को क्या कहते हैं?",
+     "संघीय ढाँचा",
+     [
+      "मौलिक अधिकार",
+      "विशेष बहुमत",
+      "संविधान सभा"
+     ],
+     "संघीय ढाँचा|केंद्र और राज्यों"
+    ],
+    [
+     "संविधान सभा की पहली बैठक कब हुई?",
+     "9 दिसंबर 1946",
+     [
+      "15 अगस्त 1947",
+      "26 जनवरी 1950",
+      "2 अक्टूबर 1948"
+     ],
+     "9 दिसंबर"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Our Constitution",
+   "x": "The Constitution is the highest law of the country. It tells us how a government is formed, how much power it has and what the rights of citizens are. No law can be made against the Constitution.\n\nA Constituent Assembly was formed to make the Constitution of India. Its first meeting was held on 9 December 1946. Dr Rajendra Prasad was chosen as its permanent chairman.\n\nOn 29 August 1947 a Drafting Committee was set up to prepare the draft. Its chairman was Dr Bhimrao Ambedkar. The Assembly debated each part of the draft at length.\n\nAfter nearly three years of work the Constitution was adopted on 26 November 1949. It came fully into force on 26 January 1950. This is why 26 January is Republic Day and 26 November is Constitution Day.\n\nWhen it came into force the Constitution had 395 articles, 22 parts and 8 schedules. It is counted among the longest written constitutions in the world.\n\nThe Constitution opens with the Preamble. The Preamble begins with the words We the People of India. This means that the real power lies with the people. It sets out the goals of justice, liberty, equality and fraternity.\n\nThe Constitution gives citizens six fundamental rights. These are the right to equality, to freedom, against exploitation, to freedom of religion, to culture and education, and to constitutional remedies.\n\nThe right to constitutional remedies protects all the other rights. If a fundamental right is taken away, a person can go straight to the Supreme Court. Dr Ambedkar called it the heart and soul of the Constitution.\n\nThe government has three organs. The legislature makes laws. The executive puts them into action. The judiciary settles disputes and sees that laws follow the Constitution.\n\nPower is shared among these three so that it does not collect in one place. Work is also divided between the centre and the states. This is called a federal structure.\n\nDuties come along with rights. The fundamental duties were not in the original Constitution. They were added in 1976 by the 42nd amendment. Respecting the Constitution and protecting the environment are among these duties.\n\nNeeds change with time, so the Constitution has a way to be changed. A change is called an amendment. An amendment is passed in Parliament by a special majority.",
+   "g": [
+    "How the Constitution was made and what it gives",
+    "How the Parliament building was constructed",
+    "How a voting machine works in an election"
+   ],
+   "o": [
+    "First meeting of the Assembly",
+    "The Drafting Committee was set up",
+    "The Constitution was adopted",
+    "The Constitution came into force",
+    "Fundamental duties were added"
+   ],
+   "q": [
+    [
+     "Who was chairman of the Drafting Committee?",
+     "Dr Bhimrao Ambedkar",
+     [
+      "Dr Rajendra Prasad",
+      "Jawaharlal Nehru",
+      "Sardar Patel"
+     ],
+     "Its chairman was"
+    ],
+    [
+     "When did the Constitution come into force?",
+     "26 January 1950",
+     [
+      "15 August 1947",
+      "26 November 1949",
+      "9 December 1946"
+     ],
+     "26 January 1950"
+    ],
+    [
+     "What are the three organs of government?",
+     "Legislature, executive, judiciary",
+     [
+      "Army, police and municipality",
+      "Parliament, schools and hospitals",
+      "Centre, district and village"
+     ],
+     "legislature makes|three organs"
+    ],
+    [
+     "How many fundamental rights are there?",
+     "Six",
+     [
+      "Three",
+      "Eight",
+      "Twelve"
+     ],
+     "six fundamental"
+    ],
+    [
+     "When was the Constitution adopted?",
+     "26 November 1949",
+     [
+      "26 January 1950",
+      "29 August 1947",
+      "15 August 1947"
+     ],
+     "26 November 1949"
+    ],
+    [
+     "When were the fundamental duties added?",
+     "In 1976",
+     [
+      "In 1950",
+      "In 1947",
+      "In 1991"
+     ],
+     "1976"
+    ],
+    [
+     "Which right was called the heart and soul?",
+     "The right to constitutional remedies",
+     [
+      "The right to freedom of religion",
+      "The right to culture and education",
+      "The right against exploitation"
+     ],
+     "heart and soul|remedies protects"
+    ],
+    [
+     "With which words does the Preamble begin?",
+     "We the People of India",
+     [
+      "Truth alone triumphs",
+      "Long live the republic",
+      "In the name of the king"
+     ],
+     "We the People"
+    ],
+    [
+     "Who puts the laws into action?",
+     "The executive",
+     [
+      "The legislature",
+      "The judiciary",
+      "The Assembly"
+     ],
+     "executive puts"
+    ],
+    [
+     "What is a change in the Constitution called?",
+     "An amendment",
+     [
+      "A preamble",
+      "A schedule",
+      "A draft"
+     ],
+     "called an amendment"
+    ],
+    [
+     "What is dividing work between centre and states called?",
+     "A federal structure",
+     [
+      "A fundamental right",
+      "A special majority",
+      "A drafting committee"
+     ],
+     "federal structure|centre and the states"
+    ],
+    [
+     "When did the Assembly first meet?",
+     "9 December 1946",
+     [
+      "15 August 1947",
+      "26 January 1950",
+      "2 October 1948"
+     ],
+     "9 December"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "econ",
+  "lv": 3,
+  "ic": "graph",
+  "hi": {
+   "t": "अर्थशास्त्र: माँग और पूर्ति",
+   "x": "अर्थशास्त्र सीमित साधनों और असीमित इच्छाओं का अध्ययन है। साधन कम हैं, इसलिए हर व्यक्ति, कंपनी और सरकार को चुनाव करना पड़ता है। इस कमी को दुर्लभता कहते हैं।\n\nहर चुनाव की एक कीमत होती है। एक चीज़ चुनने पर जो सबसे अच्छा दूसरा विकल्प छूट जाता है, उसे अवसर लागत कहते हैं। शाम को पढ़ने की अवसर लागत वह खेल हो सकता है जो आपने छोड़ा।\n\nमाँग का अर्थ केवल इच्छा नहीं है। माँग तब बनती है जब इच्छा के साथ खरीदने की क्षमता और तैयारी भी हो। माँग हमेशा किसी कीमत और किसी समय से जुड़ी होती है।\n\nमाँग का नियम कहता है कि बाकी बातें समान रहें, तो कीमत बढ़ने पर माँगी गई मात्रा घटती है और कीमत घटने पर बढ़ती है। इसी कारण माँग वक्र बाएँ से दाएँ नीचे की ओर झुकता है।\n\nपूर्ति वह मात्रा है जिसे विक्रेता अलग-अलग कीमतों पर बेचने को तैयार होते हैं। पूर्ति का नियम कहता है कि कीमत बढ़ने पर पूर्ति की गई मात्रा भी बढ़ती है। इसलिए पूर्ति वक्र ऊपर की ओर चढ़ता है।\n\nजिस कीमत पर माँगी गई मात्रा और पूर्ति की मात्रा बराबर हो जाए, उसे संतुलन कीमत कहते हैं। इस बिंदु पर बाज़ार में न कमी रहती है और न बचत।\n\nकीमत संतुलन से ऊपर हो तो माल बच जाता है। इसे अधिशेष कहते हैं और विक्रेता दाम घटाते हैं। कीमत संतुलन से नीचे हो तो माल कम पड़ जाता है। इसे कमी कहते हैं और दाम बढ़ने लगते हैं।\n\nएक बारीक अंतर समझिए। केवल कीमत बदलने पर हम उसी वक्र पर ऊपर या नीचे चलते हैं। आय, पसंद या दूसरी वस्तुओं के दाम बदलने पर पूरा माँग वक्र ही खिसक जाता है।\n\nचाय और कॉफ़ी स्थानापन्न वस्तुएँ हैं, क्योंकि एक की जगह दूसरी ली जा सकती है। कॉफ़ी महँगी हो तो चाय की माँग बढ़ सकती है। कार और पेट्रोल पूरक वस्तुएँ हैं, क्योंकि उनका उपयोग साथ होता है।\n\nकीमत बदलने पर माँग कितनी बदलती है, इसे माँग की लोच मापती है। अगर माँग कीमत से ज़्यादा अनुपात में बदले, तो वह लोचदार है। अगर कम बदले, तो बेलोचदार है।\n\nनमक और ज़रूरी दवा की माँग बेलोचदार होती है। दाम बढ़ने पर भी लोग लगभग उतना ही खरीदते हैं। जिन चीज़ों के कई विकल्प हों, उनकी माँग अक्सर लोचदार होती है।\n\nयह समझ व्यापार में बहुत काम आती है। बेलोचदार माँग में दाम बढ़ाने पर विक्रेता की कुल आय बढ़ती है। लोचदार माँग में दाम बढ़ाने पर कुल आय घट जाती है।",
+   "g": [
+    "कीमत और मात्रा बाज़ार में कैसे तय होती है",
+    "बैंक में खाता खोलने की विधि",
+    "पुराने बाज़ारों की इमारतें"
+   ],
+   "o": [
+    "दुर्लभता और अवसर लागत",
+    "माँग का नियम",
+    "पूर्ति का नियम",
+    "संतुलन कीमत",
+    "माँग की लोच"
+   ],
+   "q": [
+    [
+     "माँग का नियम क्या कहता है?",
+     "कीमत बढ़ने पर माँगी गई मात्रा घटती है",
+     [
+      "कीमत बढ़ने पर माँगी गई मात्रा बढ़ती है",
+      "कीमत का मात्रा पर कोई असर नहीं",
+      "आय बढ़ने पर कीमत हमेशा घटती है"
+     ],
+     "माँग का नियम"
+    ],
+    [
+     "संतुलन कीमत पर क्या होता है?",
+     "माँग और पूर्ति की मात्रा बराबर होती है",
+     [
+      "माँग की मात्रा शून्य हो जाती है",
+      "पूर्ति माँग से दोगुनी हो जाती है",
+      "सरकार बाज़ार को बंद कर देती है"
+     ],
+     "संतुलन कीमत कहते|न कमी रहती"
+    ],
+    [
+     "माँग की लोच क्या मापती है?",
+     "कीमत बदलने पर माँग कितनी बदलती है",
+     [
+      "सामान बनाने में कितना समय लगता है",
+      "दुकान में कितने ग्राहक आते हैं",
+      "विक्रेता के पास कितना माल है"
+     ],
+     "लोच मापती"
+    ],
+    [
+     "अवसर लागत क्या है?",
+     "छूटा हुआ सबसे अच्छा दूसरा विकल्प",
+     [
+      "दुकान का महीने भर का किराया",
+      "सामान पर लगने वाला सरकारी कर",
+      "पिछले साल का कुल नुकसान"
+     ],
+     "अवसर लागत कहते"
+    ],
+    [
+     "पूर्ति वक्र किस ओर जाता है?",
+     "ऊपर की ओर",
+     [
+      "नीचे की ओर",
+      "एकदम सीधा लेटा",
+      "गोल घूमकर"
+     ],
+     "पूर्ति वक्र"
+    ],
+    [
+     "कीमत संतुलन से ऊपर हो तो क्या बनता है?",
+     "अधिशेष",
+     [
+      "कमी",
+      "लोच",
+      "अवसर लागत"
+     ],
+     "अधिशेष|माल बच"
+    ],
+    [
+     "चाय और कॉफ़ी कैसी वस्तुएँ हैं?",
+     "स्थानापन्न",
+     [
+      "पूरक",
+      "बेलोचदार",
+      "दुर्लभ"
+     ],
+     "स्थानापन्न"
+    ],
+    [
+     "पूरे माँग वक्र को क्या खिसकाता है?",
+     "आय या पसंद का बदलना",
+     [
+      "केवल उसी वस्तु की कीमत",
+      "केवल दुकान का नाम",
+      "केवल माल का वज़न"
+     ],
+     "वक्र ही खिसक"
+    ],
+    [
+     "किसकी माँग बेलोचदार होती है?",
+     "नमक और ज़रूरी दवा",
+     [
+      "महँगी घड़ी और इत्र",
+      "फ़िल्म के टिकट",
+      "सजावट का सामान"
+     ],
+     "नमक और"
+    ],
+    [
+     "इच्छा माँग कब बनती है?",
+     "जब खरीदने की क्षमता और तैयारी हो",
+     [
+      "जब दुकान पर बहुत भीड़ हो",
+      "जब सामान का विज्ञापन आए",
+      "जब सरकार आदेश दे"
+     ],
+     "माँग तब बनती"
+    ],
+    [
+     "साधनों की कमी को क्या कहते हैं?",
+     "दुर्लभता",
+     [
+      "अधिशेष",
+      "संतुलन",
+      "लोच"
+     ],
+     "दुर्लभता"
+    ],
+    [
+     "लोचदार माँग में दाम बढ़ाने पर कुल आय का क्या होता है?",
+     "घट जाती है",
+     [
+      "बढ़ जाती है",
+      "वैसी ही रहती है",
+      "दोगुनी हो जाती है"
+     ],
+     "लोचदार माँग में दाम बढ़ाने पर कुल"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Economics: Demand and Supply",
+   "x": "Economics is the study of limited means and unlimited wants. Means are few, so every person, company and government has to choose. This shortage of means is called scarcity.\n\nEvery choice has a cost. The best other option that we give up when we choose something is called the opportunity cost. The opportunity cost of studying in the evening may be the game you left.\n\nDemand does not mean only a wish. Demand is formed when a wish is joined by the ability and the willingness to buy. Demand is always tied to some price and some period of time.\n\nThe law of demand says that, other things being equal, the quantity demanded falls when the price rises and rises when the price falls. This is why the demand curve slopes downward from left to right.\n\nSupply is the quantity that sellers are ready to sell at different prices. The law of supply says that the quantity supplied rises when the price rises. So the supply curve slopes upward.\n\nThe price at which the quantity demanded equals the quantity supplied is called the equilibrium price. At this point the market has neither a shortage nor a surplus.\n\nIf the price is above equilibrium, goods are left unsold. This is called a surplus, and sellers cut their prices. If the price is below equilibrium, goods run short. This is called a shortage, and prices begin to rise.\n\nNotice one fine difference. When only the price changes, we move up or down along the same curve. When income, taste or the price of other goods changes, the whole demand curve shifts.\n\nTea and coffee are substitute goods, because one can take the place of the other. If coffee becomes costly, the demand for tea may rise. Cars and petrol are complementary goods, because they are used together.\n\nHow much demand changes when price changes is measured by the elasticity of demand. If demand changes by a larger proportion than price, it is elastic. If it changes by a smaller proportion, it is inelastic.\n\nThe demand for salt and essential medicine is inelastic. People buy almost the same amount even when the price goes up. Goods with many alternatives often have elastic demand.\n\nThis understanding is very useful in business. When demand is inelastic, raising the price increases the total revenue of the seller. When demand is elastic, raising the price reduces total revenue.",
+   "g": [
+    "How price and quantity are settled in a market",
+    "How to open an account in a bank",
+    "The buildings of old markets"
+   ],
+   "o": [
+    "Scarcity and opportunity cost",
+    "The law of demand",
+    "The law of supply",
+    "The equilibrium price",
+    "Elasticity of demand"
+   ],
+   "q": [
+    [
+     "What does the law of demand say?",
+     "Quantity demanded falls when price rises",
+     [
+      "Quantity demanded rises when price rises",
+      "Price has no effect on the quantity",
+      "Price always falls when income rises"
+     ],
+     "law of demand"
+    ],
+    [
+     "What happens at the equilibrium price?",
+     "Quantity demanded equals quantity supplied",
+     [
+      "Quantity demanded becomes exactly zero",
+      "Supply becomes double the demand",
+      "The government closes the market"
+     ],
+     "equilibrium price|neither a shortage"
+    ],
+    [
+     "What does elasticity of demand measure?",
+     "How much demand changes with price",
+     [
+      "How long goods take to be made",
+      "How many people visit a shop",
+      "How much stock a seller holds"
+     ],
+     "measured by the elasticity"
+    ],
+    [
+     "What is opportunity cost?",
+     "The best other option given up",
+     [
+      "The monthly rent of the shop",
+      "The tax paid on the goods",
+      "The total loss of last year"
+     ],
+     "called the opportunity cost"
+    ],
+    [
+     "Which way does the supply curve slope?",
+     "Upward",
+     [
+      "Downward",
+      "Flat",
+      "In a circle"
+     ],
+     "supply curve"
+    ],
+    [
+     "What forms when price is above equilibrium?",
+     "A surplus",
+     [
+      "A shortage",
+      "Elasticity",
+      "Opportunity cost"
+     ],
+     "called a surplus|left unsold"
+    ],
+    [
+     "What kind of goods are tea and coffee?",
+     "Substitutes",
+     [
+      "Complements",
+      "Inelastic goods",
+      "Scarce goods"
+     ],
+     "substitute goods"
+    ],
+    [
+     "What shifts the whole demand curve?",
+     "A change in income or taste",
+     [
+      "Only the price of that good",
+      "Only the name of the shop",
+      "Only the weight of goods"
+     ],
+     "curve shifts"
+    ],
+    [
+     "Which goods have inelastic demand?",
+     "Salt and essential medicine",
+     [
+      "Costly watches and perfume",
+      "Tickets for a film",
+      "Things for decoration"
+     ],
+     "demand for salt"
+    ],
+    [
+     "When does a wish become demand?",
+     "With ability and willingness to buy",
+     [
+      "With a big crowd at the shop",
+      "With an advertisement on TV",
+      "With an order of the government"
+     ],
+     "Demand is formed"
+    ],
+    [
+     "What is the shortage of means called?",
+     "Scarcity",
+     [
+      "Surplus",
+      "Equilibrium",
+      "Elasticity"
+     ],
+     "scarcity"
+    ],
+    [
+     "If demand is elastic, what does a price rise do to revenue?",
+     "It reduces it",
+     [
+      "It increases it",
+      "It keeps it the same",
+      "It doubles it"
+     ],
+     "reduces total revenue"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "psych",
+  "lv": 3,
+  "ic": "mind",
+  "hi": {
+   "t": "मनोविज्ञान: हम कैसे सीखते हैं",
+   "x": "मनोविज्ञान मन और व्यवहार का वैज्ञानिक अध्ययन है। इसमें अधिगम यानी सीखना एक केंद्रीय विषय है। अनुभव के कारण व्यवहार या ज्ञान में आया अपेक्षाकृत स्थायी परिवर्तन अधिगम कहलाता है।\n\nरूसी वैज्ञानिक इवान पावलोव कुत्तों के पाचन पर काम कर रहे थे। उन्होंने देखा कि कुत्ते भोजन आने से पहले ही लार टपकाने लगते हैं। भोजन के संकेत को बार-बार भोजन के साथ जोड़ा गया, तो अकेले संकेत से भी लार आने लगी। इसे शास्त्रीय अनुबंधन कहते हैं।\n\nएडवर्ड थॉर्नडाइक ने बिल्लियों को पहेली वाले पिंजरे में रखा। बिल्लियाँ कोशिश और भूल से बाहर निकलना सीख गईं। उनके प्रभाव के नियम के अनुसार, जिस व्यवहार का परिणाम सुखद हो, वह दोहराया जाता है।\n\nबी. एफ. स्किनर ने इस विचार को आगे बढ़ाया। उनके क्रियाप्रसूत अनुबंधन में व्यवहार अपने परिणाम से बनता है। जो परिणाम व्यवहार को बढ़ाए, उसे पुनर्बलन कहते हैं।\n\nपुनर्बलन दो तरह का होता है। सकारात्मक पुनर्बलन में कुछ अच्छा दिया जाता है, जैसे प्रशंसा। नकारात्मक पुनर्बलन में कुछ अप्रिय हटाया जाता है। नकारात्मक पुनर्बलन दंड नहीं है, क्योंकि दंड व्यवहार को घटाता है और पुनर्बलन उसे बढ़ाता है।\n\nअल्बर्ट बंडूरा ने दिखाया कि हम दूसरों को देखकर भी सीखते हैं। सन 1961 के उनके प्रयोग में बच्चों ने एक बड़े को गुड़िया पर गुस्सा निकालते देखा और फिर वैसा ही किया। इसे प्रेक्षणात्मक अधिगम कहते हैं।\n\nसंज्ञानात्मक मनोविज्ञान ने मन के अंदर झाँका। इसके अनुसार सीखने वाला खाली बर्तन नहीं है। वह नई जानकारी को अपने पुराने ज्ञान के ढाँचे से जोड़ता है। इस ढाँचे को स्कीमा कहते हैं।\n\nकार्यशील स्मृति एक समय में बहुत कम चीज़ें सँभाल सकती है। सन 1956 में जॉर्ज मिलर ने यह सीमा करीब सात इकाइयाँ बताई। बाद के शोध इसे करीब चार मानते हैं। इसलिए बड़ी जानकारी को छोटे अर्थपूर्ण समूहों में बाँटना उपयोगी है। इसे खंडन या चंकिंग कहते हैं।\n\nसीखने की विधियों पर हुए शोध में दो तरीके सबसे असरदार पाए गए। पहला है स्वयं की परीक्षा लेना। दूसरा है अभ्यास को समय में फैलाना। केवल रेखांकन और दोबारा पढ़ना कम असरदार निकले।\n\nअभिप्रेरणा सीखने का ईंधन है। आंतरिक अभिप्रेरणा रुचि और जिज्ञासा से आती है। बाहरी अभिप्रेरणा अंक, पुरस्कार या डर से आती है। लंबे समय तक सीखने में आंतरिक अभिप्रेरणा ज़्यादा साथ देती है।\n\nअपने सीखने पर नज़र रखने को अधिसंज्ञान कहते हैं। इसमें हम पूछते हैं कि मुझे क्या आता है, क्या नहीं आता और अब कौन सा तरीका अपनाऊँ। अच्छे विद्यार्थी यह सवाल बार-बार पूछते हैं।",
+   "g": [
+    "सीखने के मुख्य सिद्धांत और असरदार तरीके",
+    "जानवरों के अस्पताल का इतिहास",
+    "स्कूल की इमारत का नक्शा"
+   ],
+   "o": [
+    "पावलोव का शास्त्रीय अनुबंधन",
+    "थॉर्नडाइक का प्रभाव का नियम",
+    "स्किनर का पुनर्बलन",
+    "बंडूरा का देखकर सीखना",
+    "असरदार पढ़ाई और अधिसंज्ञान"
+   ],
+   "q": [
+    [
+     "शोध में सीखने के कौन से दो तरीके सबसे असरदार निकले?",
+     "खुद की परीक्षा और फैला हुआ अभ्यास",
+     [
+      "रेखांकन और दोबारा पढ़ना",
+      "रात भर जागना और रटना",
+      "ज़ोर से पढ़ना और नकल करना"
+     ],
+     "स्वयं की परीक्षा|समय में फैलाना"
+    ],
+    [
+     "पुनर्बलन व्यवहार के साथ क्या करता है?",
+     "उसे बढ़ाता है",
+     [
+      "उसे घटाता है",
+      "उसे मिटा देता है",
+      "उसे छिपा देता है"
+     ],
+     "व्यवहार को बढ़ाए|पुनर्बलन उसे बढ़ाता"
+    ],
+    [
+     "दूसरों को देखकर सीखने पर प्रयोग किसने किया?",
+     "अल्बर्ट बंडूरा",
+     [
+      "इवान पावलोव",
+      "जॉर्ज मिलर",
+      "बी. एफ. स्किनर"
+     ],
+     "बंडूरा"
+    ],
+    [
+     "पावलोव के प्रयोग का सिद्धांत क्या कहलाता है?",
+     "शास्त्रीय अनुबंधन",
+     [
+      "क्रियाप्रसूत अनुबंधन",
+      "प्रेक्षणात्मक अधिगम",
+      "अधिसंज्ञान"
+     ],
+     "शास्त्रीय अनुबंधन"
+    ],
+    [
+     "बड़ी जानकारी को छोटे समूहों में बाँटना क्या कहलाता है?",
+     "चंकिंग",
+     [
+      "स्कीमा",
+      "दंड",
+      "पुनर्बलन"
+     ],
+     "चंकिंग"
+    ],
+    [
+     "अपने सीखने पर नज़र रखने को क्या कहते हैं?",
+     "अधिसंज्ञान",
+     [
+      "अभिप्रेरणा",
+      "अनुबंधन",
+      "स्कीमा"
+     ],
+     "अधिसंज्ञान"
+    ],
+    [
+     "पुराने ज्ञान के ढाँचे को क्या कहते हैं?",
+     "स्कीमा",
+     [
+      "लार",
+      "चंकिंग",
+      "पुरस्कार"
+     ],
+     "स्कीमा"
+    ],
+    [
+     "आंतरिक अभिप्रेरणा कहाँ से आती है?",
+     "रुचि और जिज्ञासा से",
+     [
+      "अंक और पुरस्कार से",
+      "डर और दंड से",
+      "दूसरों की तुलना से"
+     ],
+     "आंतरिक अभिप्रेरणा रुचि"
+    ],
+    [
+     "प्रभाव का नियम किसने दिया?",
+     "एडवर्ड थॉर्नडाइक",
+     [
+      "अल्बर्ट बंडूरा",
+      "इवान पावलोव",
+      "जॉर्ज मिलर"
+     ],
+     "प्रभाव के नियम|थॉर्नडाइक"
+    ],
+    [
+     "नकारात्मक पुनर्बलन में क्या होता है?",
+     "कुछ अप्रिय हटाया जाता है",
+     [
+      "कड़ा दंड दिया जाता है",
+      "पुरस्कार छीना जाता है",
+      "काम रोक दिया जाता है"
+     ],
+     "अप्रिय हटाया"
+    ],
+    [
+     "अधिगम की सही परिभाषा क्या है?",
+     "अनुभव से आया स्थायी परिवर्तन",
+     [
+      "जन्म से मिली हुई आदत",
+      "थकान से आया बदलाव",
+      "केवल किताब पढ़ लेना"
+     ],
+     "स्थायी परिवर्तन"
+    ],
+    [
+     "जॉर्ज मिलर ने कार्यशील स्मृति की सीमा कितनी बताई?",
+     "करीब सात इकाइयाँ",
+     [
+      "करीब दो इकाइयाँ",
+      "करीब पचास इकाइयाँ",
+      "करीब सौ इकाइयाँ"
+     ],
+     "सात इकाइयाँ"
+    ]
+   ]
+  },
+  "en": {
+   "t": "Psychology: How We Learn",
+   "x": "Psychology is the scientific study of mind and behaviour. Learning is one of its central topics. A relatively lasting change in behaviour or knowledge that comes from experience is called learning.\n\nThe Russian scientist Ivan Pavlov was working on digestion in dogs. He noticed that the dogs began to drool even before the food came. When a signal was joined with food again and again, the signal alone brought saliva. This is called classical conditioning.\n\nEdward Thorndike placed cats in a puzzle box. By trial and error the cats learnt to get out. By his law of effect, behaviour that brings a pleasant result is repeated.\n\nB. F. Skinner carried this idea further. In his operant conditioning, behaviour is shaped by its results. A result that increases a behaviour is called reinforcement.\n\nReinforcement is of two kinds. In positive reinforcement something good is given, such as praise. In negative reinforcement something unpleasant is removed. Negative reinforcement is not punishment, because punishment reduces a behaviour and reinforcement increases it.\n\nAlbert Bandura showed that we also learn by watching others. In his experiment of 1961 children saw an adult being angry with a doll, and then they did the same. This is called observational learning.\n\nCognitive psychology looked inside the mind. It says that a learner is not an empty pot. The learner links new information to a framework of old knowledge. This framework is called a schema.\n\nWorking memory can hold only a few things at one time. In 1956 George Miller put this limit at about seven items. Later research puts it at about four. So it is useful to break large information into small meaningful groups. This is called chunking.\n\nResearch on study methods found two ways to be the most effective. The first is testing yourself. The second is spreading practice over time. Only underlining and reading again turned out to be less effective.\n\nMotivation is the fuel of learning. Inner motivation comes from interest and curiosity. Outer motivation comes from marks, rewards or fear. Over a long time, inner motivation supports learning better.\n\nKeeping a watch on your own learning is called metacognition. Here we ask what I know, what I do not know and which method I should use now. Good students ask these questions again and again.",
+   "g": [
+    "Main theories of learning and methods that work",
+    "The history of animal hospitals",
+    "The plan of a school building"
+   ],
+   "o": [
+    "Classical conditioning of Pavlov",
+    "Law of effect of Thorndike",
+    "Reinforcement of Skinner",
+    "Learning by watching, Bandura",
+    "Effective study and metacognition"
+   ],
+   "q": [
+    [
+     "Which two study methods were found most effective?",
+     "Self-testing and spread-out practice",
+     [
+      "Underlining and reading again",
+      "Staying up all night and cramming",
+      "Reading aloud and copying out"
+     ],
+     "testing yourself|spreading practice"
+    ],
+    [
+     "What does reinforcement do to a behaviour?",
+     "It increases it",
+     [
+      "It reduces it",
+      "It wipes it out",
+      "It hides it"
+     ],
+     "increases a behaviour|reinforcement increases"
+    ],
+    [
+     "Who studied learning by watching others?",
+     "Albert Bandura",
+     [
+      "Ivan Pavlov",
+      "George Miller",
+      "B. F. Skinner"
+     ],
+     "Bandura"
+    ],
+    [
+     "What is the principle in Pavlov's work called?",
+     "Classical conditioning",
+     [
+      "Operant conditioning",
+      "Observational learning",
+      "Metacognition"
+     ],
+     "classical conditioning"
+    ],
+    [
+     "What is breaking information into groups called?",
+     "Chunking",
+     [
+      "Schema",
+      "Punishment",
+      "Reinforcement"
+     ],
+     "chunking"
+    ],
+    [
+     "What is watching your own learning called?",
+     "Metacognition",
+     [
+      "Motivation",
+      "Conditioning",
+      "Schema"
+     ],
+     "metacognition"
+    ],
+    [
+     "What is a framework of old knowledge called?",
+     "A schema",
+     [
+      "A signal",
+      "A chunk",
+      "A reward"
+     ],
+     "schema"
+    ],
+    [
+     "Where does inner motivation come from?",
+     "Interest and curiosity",
+     [
+      "Marks and rewards",
+      "Fear and punishment",
+      "Comparing with others"
+     ],
+     "Inner motivation comes"
+    ],
+    [
+     "Who gave the law of effect?",
+     "Edward Thorndike",
+     [
+      "Albert Bandura",
+      "Ivan Pavlov",
+      "George Miller"
+     ],
+     "law of effect|Thorndike"
+    ],
+    [
+     "What happens in negative reinforcement?",
+     "Something unpleasant is removed",
+     [
+      "A hard punishment is given",
+      "A reward is taken away",
+      "The work is stopped"
+     ],
+     "unpleasant is removed"
+    ],
+    [
+     "What is the right meaning of learning?",
+     "A lasting change from experience",
+     [
+      "A habit present from birth",
+      "A change caused by tiredness",
+      "Only reading a book"
+     ],
+     "lasting change"
+    ],
+    [
+     "What limit did George Miller give for working memory?",
+     "About seven items",
+     [
+      "About two items",
+      "About fifty items",
+      "About a hundred items"
+     ],
+     "seven items"
+    ]
+   ]
+  }
+ }
+]

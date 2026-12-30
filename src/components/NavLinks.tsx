@@ -17,6 +17,7 @@ type NavLinksProps = {
 function skillColour(href: string): string {
   if (href.startsWith('/memory-studio')) return '#7c3aed'
   if (href.startsWith('/labs/sharp-brain/thirty-day-curriculum')) return '#4f46e5'
+  if (href.startsWith('/labs/flip-reading')) return '#be185d'
   if (href.startsWith('/masterclasses')) return '#0d9488'
   if (href.startsWith('/labs/sharp-brain/smart-reader')) return '#c2410c'
   if (href.startsWith('/labs/sharp-brain/journey')) return '#d97706'

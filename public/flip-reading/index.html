@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Speed Reading</title>
+<meta name="claude:search" content="A page-flipping reading trainer in Hindi and English. A starter mode turns pages slowly; an advanced mode riffles the whole book again and again while the eyes rest on one point, then the next, nine points in all, marked by a soft light. After that come a calm moment, a word net, a guess, questions with another flip, putting ideas in order and recall with the book closed. Works with two ready books or your own PDF, photos or pasted text. Soft lavender look with a night tint. Also: speed reading game, skimming practice, study app.">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(/flip-reading/fonts/baloo-2-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(/flip-reading/fonts/baloo-2-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(/flip-reading/fonts/baloo-2-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(/flip-reading/fonts/baloo-2-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Mukta";font-weight:400;font-display:swap;src:url(/flip-reading/fonts/mukta-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Mukta";font-weight:400;font-display:swap;src:url(/flip-reading/fonts/mukta-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Mukta";font-weight:600;font-display:swap;src:url(/flip-reading/fonts/mukta-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Mukta";font-weight:600;font-display:swap;src:url(/flip-reading/fonts/mukta-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Mukta";font-weight:700;font-display:swap;src:url(/flip-reading/fonts/mukta-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Mukta";font-weight:700;font-display:swap;src:url(/flip-reading/fonts/mukta-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* quiet colours: nothing saturated behind text; paper is off-white so it does not glare */
+body{--bg:#e9e6f0;--ink:#2b2740;--mut:#5d5873;--vio:#5b4d93;--onvio:#fff;--card:#f8f6fb;--soft:#d5cfe3;--mark:#b4566a;--ok:#2f7560;--paper:#f7f4ec;--pi:#2f2b3d;color-scheme:light}
+body.sand{--bg:#e6dfd3;--ink:#33302a;--mut:#625b4f;--vio:#4f6472;--card:#f5f0e6;--soft:#d1c7b6;--mark:#9a5a3c;--paper:#f6f0e2}
+body.night{--bg:#1d1b28;--ink:#dcd8e6;--mut:#a7a1b8;--vio:#a79bd6;--onvio:#1d1b28;--card:#2a2738;--soft:#403b55;--mark:#e0909f;--ok:#4c9c82;--paper:#2a2835;--pi:#d9d4df;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.btn,.ask{font-family:"Baloo 2",Mukta,"Noto Sans Devanagari",sans-serif}
+h1{font-size:clamp(36px,8vw,60px);line-height:1.05;font-weight:700;margin:0}
+h2,.ask{font-size:clamp(22px,5.4vw,30px);line-height:1.25;font-weight:700;margin:0}
+p{margin:0}.mut{color:var(--mut);font-size:16px}
+button,.btn{font-weight:600;font-size:18px;min-height:50px;padding:8px 20px;border:0;border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.25}
+.go{background:var(--vio);color:var(--onvio)}
+button:active{transform:scale(.98)}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:1000px;margin:auto;padding:4px 16px 40px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1000px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:8px}
+header b{font:700 clamp(15px,4.2vw,21px)/1.1 "Baloo 2",sans-serif;margin-right:auto}
+header button{min-height:44px;font-size:15px;padding:4px 12px;white-space:nowrap}
+.home{display:grid;gap:24px}
+.lead{font-size:19px;max-width:34ch;margin-top:8px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-bottom:12px solid var(--soft);padding:0 6px;align-items:end}
+.cover{position:relative;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;aspect-ratio:3/4.2;width:100%;padding:9% 8% 9% 15%;border-radius:4px 10px 0 4px;color:#fff;font-size:clamp(15px,4vw,26px);line-height:1.12;overflow-wrap:anywhere;transition:transform .2s;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:9%;background:#0002}
+.cover small{font:400 clamp(13px,2.6vw,16px) Mukta,sans-serif}
+.cover svg{width:74%;align-self:center}
+.cover[aria-pressed=true]{transform:translateY(-10px);outline:3px solid var(--ink);outline-offset:3px}
+.c0{background:#a9625a}.c1{background:#4d6592}.c2{background:#7a5a86}.c3{background:#47706a}.c4{background:#86653a}.c5{background:#5d5b8c}.cover.lock svg{opacity:.45}.books{display:grid;gap:28px}.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}.four button{min-height:52px;font-size:16px}.shelf{row-gap:24px}
+.pick{display:grid;gap:8px}.pick>b{font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{flex-direction:column;gap:0;padding:8px 4px;font-size:17px}
+.seg small{font:400 13px Mukta,sans-serif}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.own{background:var(--card);border-radius:18px;padding:18px;display:grid;gap:12px}
+.own label{font-weight:700}
+textarea,input{font:17px Mukta,"Noto Sans Devanagari",sans-serif;width:100%;padding:11px 12px;border:2px solid var(--soft);border-radius:12px;background:var(--card);color:var(--ink);min-height:50px}
+.own textarea,.own input{background:var(--bg)}
+input[type=file]::file-selector-button{font:600 16px "Baloo 2",sans-serif;border:0;border-radius:10px;padding:8px 14px;margin-right:10px;background:var(--vio);color:var(--onvio)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.due{background:var(--card);border:2px solid var(--vio);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.steps{padding:0 0 0 1.3em;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 30px;font-size:16px}
+@media(min-width:800px){.home{grid-template-columns:1fr 1.15fr;align-items:center;column-gap:44px}.home>.wide{grid-column:1/-1}.three{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}}
+.three{display:grid;gap:18px}
+</style>
+<header><b id="brand">Quantum Speed Reading</b><button id="quit" hidden></button><button id="snd"></button><button id="lang"></button></header>
+<main id="app" aria-live="polite"></main>
+<style>
+.play{max-width:640px;margin:auto;display:grid;gap:14px;justify-items:center;text-align:center}
+.path{display:flex;gap:6px;width:100%}.path i{flex:1;height:6px;border-radius:9px;background:var(--soft)}.path i.on{background:var(--vio)}
+.name{font-size:15px;color:var(--mut);margin-bottom:-8px}
+.hold{width:100%;display:grid;justify-items:center}
+.book{position:relative;width:min(100%,430px,calc((100dvh - 322px)*.76));min-width:250px;aspect-ratio:3/3.95;perspective:1700px;touch-action:pan-y;user-select:none;-webkit-user-select:none;container-type:inline-size;margin:4px 0 10px}
+.book::before{content:"";position:absolute;inset:5px -7px -8px 0;border-radius:3px 10px 10px 3px;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,var(--soft) 2px 3px);box-shadow:0 0 0 2px var(--soft)}
+.under,.leaf>.face{position:absolute;inset:0;background:var(--paper);color:var(--pi);border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:inset 14px 0 16px -14px #0005}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d}
+.leaf>.face,.leaf>.back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf>.back{position:absolute;inset:0;border-radius:3px 9px 9px 3px;background:var(--soft);transform:rotateY(180deg)}
+.pg{position:absolute;inset:0;text-align:left}
+.txt{padding:6.5cqw 6cqw 8cqw 7.5cqw;font-size:4.75cqw;line-height:1.56}
+.txt p{margin:0 0 2.2cqw}
+.no{position:absolute;right:4cqw;bottom:1.6cqw;font-size:3.7cqw;opacity:.7}
+.ill{display:grid;grid-template-rows:auto 1fr}
+.ill h3{font:700 5.6cqw/1.2 "Baloo 2",Mukta,sans-serif;margin:0;padding:3cqw 5cqw 1cqw 7cqw}
+.rows{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));padding:0 3cqw 6cqw 5cqw}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;column-gap:2.4cqw}
+.row p{font-size:max(13px,3.95cqw);line-height:1.38}.row p.big{grid-column:span 2}
+.it{display:grid;justify-items:center;align-content:center;height:92%;border-radius:4cqw;padding:1cqw;text-align:center;font:700 5cqw/1.08 "Baloo 2",Mukta,sans-serif;color:#fff}
+.it svg{height:13cqw;width:13cqw;margin-bottom:.6cqw}
+.pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+body.night .pg img{filter:brightness(.82)}
+.glow{--g:255,204,64;position:absolute;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);width:74%;height:34%;background:radial-gradient(closest-side,rgba(var(--g),.72),rgba(var(--g),.5) 38%,rgba(var(--g),.2) 70%,rgba(var(--g),0))}
+body.night .glow{--g:214,170,70}body.night .glow{opacity:.55}
+.over{opacity:.62}
+.rest{position:absolute;inset:0;z-index:5;border-radius:3px 9px 9px 3px;background:var(--card);display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center}.rest .breath{width:110px;height:110px;margin:14px}
+.dim{position:absolute;inset:0;opacity:.2}.sharp{position:absolute;inset:0}
+.flip .txt{text-align:justify}
+.thumbs .book{width:min(100%,430px,calc((100dvh - 408px)*.76))}
+.lg .txt{font-size:6cqw;line-height:1.55;text-align:justify}
+.ring.soft{border-width:2.5px;background:color-mix(in srgb,var(--mark) 7%,transparent)}
+.fly{pointer-events:none}.fly .back{background:var(--paper)!important}
+.strip{--x:50%;position:relative;width:min(100%,430px);height:72px;border-radius:18px;background:linear-gradient(90deg,var(--soft),var(--vio));display:flex;align-items:center;justify-content:space-between;padding:0 16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;font-size:15px;color:var(--onvio)}.strip span:first-child{color:var(--ink)}.strip b{font-size:16px;color:var(--ink);background:var(--card);border-radius:10px;padding:2px 10px}
+.strip.on::after{content:"";position:absolute;top:8px;bottom:8px;left:var(--x);width:46px;margin-left:-23px;border-radius:14px;background:var(--card);opacity:.85}.strip.on b{opacity:0}
+.choices [aria-pressed=true]{outline:3px solid var(--vio)}
+.how{text-align:left;padding-left:1.2em;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{flex-direction:column;gap:0;min-height:64px;font-size:19px}.two small{font:400 14px Mukta,sans-serif}.two [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.breath{width:150px;height:150px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 40px "Baloo 2",sans-serif;animation:br 8s ease-in-out infinite;margin:26px}
+@keyframes br{50%{transform:scale(1.35)}}
+
+.ring{position:absolute;border:3px solid var(--mark);border-radius:16px}
+.read .w{cursor:pointer}.w.hit{background:color-mix(in srgb,var(--ok) 28%,transparent)}.w.miss{background:color-mix(in srgb,var(--mark) 25%,transparent)}
+.dots{display:grid;grid-template-columns:repeat(3,15px);gap:6px}.dots i{height:15px;border-radius:50%;background:var(--soft)}.dots .was{background:var(--vio)}.dots .now{background:var(--mark)}.dots .off{opacity:.35}
+.bar{display:flex;align-items:center;gap:18px;justify-content:center}
+.net{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:480px}
+.net button{min-height:62px;font-size:20px;overflow-wrap:anywhere}.net [aria-pressed=true]{outline:3px solid var(--vio)}
+.yes{background:var(--ok)!important;color:#fff!important}.no2{background:var(--mark)!important;color:var(--onvio)!important}
+.cloud{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font:600 20px/1.5 "Baloo 2",Mukta,sans-serif}.cloud span:nth-child(3n){font-size:26px}.cloud span:nth-child(4n){color:var(--vio)}
+.choices{display:grid;gap:10px;width:100%;max-width:480px}.choices button{min-height:58px;font-size:19px;padding:10px 16px}
+.choices .num{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--vio);color:var(--onvio);font-size:17px;margin-right:auto}
+.choices button:has(.num) span:last-child{margin-right:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stars{display:flex;gap:8px}.stars svg{width:58px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px}.res div{background:var(--card);border-radius:16px;padding:12px 6px}.res b{display:block;font:700 clamp(28px,8vw,40px)/1.1 "Baloo 2",sans-serif}.res span{font-size:15px}
+.line{width:100%;max-width:480px;display:grid;gap:12px}
+.mine{background:var(--card);border-radius:14px;padding:12px 16px;width:100%;max-width:480px}
+.zoom{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto;padding:64px 0 0}.zoom img{width:max(100%,760px);max-width:none;display:block}.zoom button{position:fixed;top:10px;right:12px}
+.say{min-height:27px;font-weight:700}
+</style>
+<script>
+{
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('flip.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('flip.'+k,JSON.stringify(v))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang=load('lang','hi'),sound=load('snd',true),pts=9,pace=load('pace3',1500),fl=load('flA',10),spd=load('spd',1),adv=load('adv',false),tint=load('tint',null),pick='',lvl=load('lvl',0),run=0,S=null;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a};
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dark=()=>{const r=document.documentElement.dataset.theme;return r?r==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const paint=()=>{document.body.className=tint||(dark()?'night':'mist')};paint();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);const mo=new MutationObserver(paint);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// ---- when this runs inside the Mind Ur Mind app, the page around it sends the books and saves the result to the learner's account
+const APP=true,HOST={on:APP,pro:!APP,best:{},send:m=>{if(APP)parent.postMessage({source:'flip-reading',...m},location.origin)}};
+const bests=()=>{const o={...HOST.best};for(const[k,v]of Object.entries(load('best2',{}))){const id=k.replace(/\d+-\d+$/,'');o[id]=Math.max(o[id]||0,v)}return o};
+const T={hi:{lv:['आसान','मध्यम','कठिन','बहुत कठिन'],lvL:'किताब का स्तर',mem1:'Members के लिए',bestS:n=>'सबसे अच्छा '+n+'%',wait:'किताबें खुल रही हैं…',lead:'पलटो, पकड़ो, पढ़ो, याद रखो।',start:'शुरू करें',own:'मेरी किताब',ownS:'PDF, photo, text',k0:'चित्र वाली',k1:'सादा text',quit:'बंद करें',on:'आवाज़ चालू',off:'आवाज़ बंद',other:'English',next:'आगे',
+ pts:'नज़र के बिंदु',ptsS:['शुरुआत','अभ्यास','पूरा पन्ना'],n:n=>n+' बिंदु',fl:'हर बिंदु पर कितनी बार पलटे',fln:n=>n+' बार',flS:['जल्दी वाला','अच्छा','गहरा'],pace:'पन्ने की रफ़्तार',paceS:['धीमी','ठीक','तेज़'],sec:n=>n/1000+' सेकंड',tint:'पन्ने का रंग',tintS:['शांत','मिट्टी','रात'],
+ nm:{flip:'बिंदु Flip',calm:'शांत मन',net:'शब्द जाल',guess:'Summary का अंदाज़ा',read:'खोजकर पढ़ो',ask:'सवाल और Flip',ord:'क्रम जोड़ो',end:'किताब बंद'},mode:[['शुरुआत','पन्ने धीरे पलटते हैं'],['Advance','पूरी किताब फर्र से']],how:[['<b>बिंदु Flip:</b> नज़र एक जगह टिकी रहे, पन्ने खुद पलटेंगे। फिर अगला बिंदु।','<b>शब्द जाल:</b> जो शब्द दिखे, उन्हें पकड़िए।','<b>अंदाज़ा:</b> पाठ किस बारे में है?','<b>खोजकर पढ़ो:</b> जवाब वाली line पर tap कीजिए।','<b>क्रम जोड़ो:</b> क्या पहले, क्या बाद में?','<b>किताब बंद:</b> याद से बताइए। सवाल 1, 3 और 7 दिन बाद लौटेंगे।'],['<b>बिंदु Flip:</b> पूरी किताब 10 से 20 बार फर्र से निकलेगी, नज़र एक ही बिंदु पर।','<b>शांत मन:</b> आँखें बंद, फिर जो शब्द याद आएँ वे लिखिए।','<b>शब्द जाल:</b> जो शब्द दिखे, उन्हें पकड़िए।','<b>Summary:</b> इन शब्दों से किताब का सार पकड़िए।','<b>सवाल और Flip:</b> एक-एक करके 3 सवाल। जवाब न आए तो वही सवाल मन में रखकर flip कीजिए।','<b>किताब बंद:</b> याद से जवाब। सवाल 1, 3 और 7 दिन बाद लौटेंगे।']],
+ flA:'हर बिंदु पर पूरी किताब कितनी बार',flAn:n=>n+' बार',flAS:['कम समय','अच्छा','गहरा'],spdL:'Flip की रफ़्तार',spdS:['आराम से','ठीक','तेज़'],kw:'लंबा पाठ',pg:n=>n+' पन्ने',advHow:['फोन या laptop को आराम से रखिए और साँस धीमी कीजिए।','ध्यान हल्की रोशनी पर रखिए। नज़र आसपास जाए तो भी ठीक है। पढ़ने की कोशिश मत कीजिए, बस देखते रहिए।','जो शब्द बार-बार लौटें, वही किताब के मुख्य शब्द हैं।'],moreA:'और सवाल करना चाहेंगे?',keyN:(a,b)=>`किताब की ${b} मुख्य बातों में से ${a} हो गईं`,moreN:'बाकी सवाल भी किताब के सार पर हैं। सब कर लेंगे तो पूरी किताब की मुख्य बातें दोहरा ली जाएँगी।',yesM:n=>n>1?`हाँ, ${n} और सवाल`:'हाँ, 1 और सवाल',noM:'नहीं, आगे बढ़ें',keyO:(a,b)=>`पूरी किताब से चुने ${b} सवालों में से ${a} हो गए`,allO:'वाह! चुने हुए सारे सवाल पूरे हुए',allKey:'वाह! किताब की सारी मुख्य बातें पूरी हुईं',see:'जवाब देखिए',nextQ:'अगला सवाल',wrongF:'यह सही नहीं है। सवाल मन में रखकर किताब flip कीजिए और जवाब ढूँढिए।',goFlip:'Flip करके ढूँढिए',got:'जवाब मिल गया',showPg:'पन्ना दिखाइए',readPg:'इस पन्ने पर देखिए। न मिले तो फिर से flip।',rest:'आँखें बंद कीजिए और एक गहरी साँस लीजिए',mins:n=>`9 बिंदु, करीब ${n} मिनट`,thin:'किताब पतली है, इसलिए एक flip में पन्ने कई बार आएँगे',warn:'पन्ने तेज़ बदलते हैं। मिर्गी हो या तेज़ चमक से परेशानी होती हो तो Advance न करें। आँखें थकें या चक्कर आए तो तुरंत रुक जाएँ।',slowW:'धीमे',fastW:'तेज़',press:'दबाकर रखिए',thumbM:'अंगूठे से चलाऊँ',autoM:'अपने आप चले',nextP:'अगला बिंदु',inMind:'सिर्फ़ यही सवाल मन में रखिए। जवाब दिखे तो पन्ने पर tap करके रोकिए।',tapo2:'जवाब वाली line पर tap कीजिए, या फिर से flip',stop:'रोकिए',again2:'फिर से flip',show:'जवाब दिखाइए',ans:'जवाब: ',full:'पूरा पाठ पढ़िए',sum:'इन शब्दों को जोड़कर 2 line में सार लिखिए',
+ zone:['ऊपर बाएँ','ऊपर बीच','ऊपर दाएँ','बीच में बाएँ','ठीक बीच','बीच में दाएँ','नीचे बाएँ','नीचे बीच','नीचे दाएँ'],stay:'ध्यान रोशनी पर रखिए, पन्ने खुद पलटेंगे',go1:(i,n)=>`बिंदु ${i} / ${n}`,rep:(i,n)=>`flip ${i} / ${n}`,calm:'आँखें बंद कीजिए। धीमी साँस लीजिए। जो शब्द अपने आप आएँ, उन्हें आने दीजिए।',calmN:'आगे बढ़ें',words:'कौन से शब्द मन में रहे?',wordsP:'जैसे: फूल, रास्ता, शहद',wordsS:'क्रम की चिंता नहीं। एक-दो शब्द भी ठीक हैं।',wordsR:(n,m)=>`आपके ${m} में से ${n} शब्द किताब में हैं।`,halfA:'पूरा शब्द क्या है?',memq:'पहले याद से बताइए',dk:'याद नहीं, फिर से flip करता हूँ',auto:'अपने आप पलटे',man:'मैं पलटूँगा',none:'सब याद था! अब एक बार शांति से पूरा पढ़ लीजिए।',pause:'रोकिए',play:'चलाइए',
+ net:'कौन से 4 शब्द किताब में दिखे थे?',netb:'जाँचिए',netr:n=>`8 में से ${n} सही। ${S.adv?'किताब में ये शब्द सबसे ज़्यादा लौटे':'ये शब्द आपकी नज़र से गुज़रे'}:`,guess:'इन शब्दों से क्या लगता है, पाठ किस बारे में है?',guessI:'जो आपने देखा, उससे क्या लगता है: पन्ने किस बारे में हैं?',guessP:'एक line में अंदाज़ा लिखिए',guessN:'गलत होना भी ठीक है। अब पढ़कर देखते हैं।',
+ hunt:(i,n)=>`सवाल ${i} / ${n}`,huntown:'यह line पन्नों में ढूँढिए',tap:'जवाब मिले तो उस line पर tap कीजिए',tapo:'line मिले तो उस पर tap कीजिए',found:['मिल गया!','सही पकड़ा!','वाह, यही है!'],nope:'यह नहीं, और देखिए',hint:p=>`इशारा: पन्ना ${p} देखिए`,all:'सब मिल गए। बाकी पन्ने आराम से पढ़ लीजिए।',read:'आराम से, समझकर पढ़िए',back:'पिछला',fwd:'पलटिए',done:'पढ़ लिया',orig:'असली पन्ना',zoom:'बड़ा करें',close:'बंद करें',
+ ord:'सही क्रम में tap कीजिए: पहले क्या, फिर क्या?',ordo:'पाठ में पहले क्या आया? क्रम से tap कीजिए',undo:'वापस',ordg:'क्रम बिल्कुल सही!',ordb:'सही क्रम यह है',
+ mem:'किताब बंद है। याद से बताइए।',fill:'खाली जगह में क्या था?',good:['बिल्कुल सही!','याद है!','वाह!'],badq:'सही जवाब हरे रंग में है',kid:'किसी बच्चे को एक line में कैसे समझाएँगे?',kidp:'अपने शब्दों में लिखिए',skip:'छोड़ें',
+ write:'जो 3 बातें याद हैं, लिखिए',thing:'बात',check:'पन्नों से मिलाइए: कितनी बातें सही थीं?',
+ end:['अच्छी शुरुआत!','बहुत बढ़िया!','कमाल कर दिया!'],a:'शब्द पकड़े',b:'समझ',c:'याद',speed:(w,m)=>`पढ़ने की रफ़्तार: करीब ${w} शब्द प्रति मिनट`,rush:'पन्ने पढ़ने से पहले ही पलट गए, इसलिए रफ़्तार नहीं गिनी।',line:'आपकी line',gu:'आपका अंदाज़ा',was:'पाठ था',tom:'इसके सवाल 1, 3 और 7 दिन बाद लौटेंगे।',again:'फिर से',more:(i,n)=>`अगला हिस्सा (${i} / ${n})`,up:n=>`${n} बिंदु से खेलें`,home:'दूसरी किताब',share:'WhatsApp पर भेजें',msg:(a,b,t)=>`मैंने Quantum Speed Reading में "${t}" पढ़ी। समझ ${a}%, याद ${b}%। आप भी आज़माइए।`,
+ due:t=>`"${t}" के 2 सवाल, बिना देखे?`,dueb:'याद करें',dued:n=>`2 में से ${n} याद रहे`,later:d=>`अगली बार ${d} दिन बाद पूछेंगे।`,fin:'तीनों बार पूरा हुआ। यह पाठ अब पक्का है।',
+ file:'PDF, photo या text file',from:'PDF: किस पन्ने से',many:'PDF: कितने पन्ने',paste:'या पाठ यहाँ चिपकाइए',safe:'किताब आपके phone में ही खुलती है, कहीं भेजी नहीं जाती। लंबा पाठ 5-5 पन्नों के हिस्सों में चलेगा।',need:'पहले file चुनिए या पाठ चिपकाइए',busy:(i,n)=>`पन्ने तैयार हो रहे हैं: ${i} / ${n}`,err:'यह file खुल नहीं पाई। दूसरी PDF या पन्नों की photo आज़माइए।',few:'पाठ छोटा है। कम से कम 60 शब्द या 2 photo चाहिए।',best:'अब तक सबसे अच्छा'},
+en:{lv:['Easy','Medium','Hard','Very hard'],lvL:'Level of the book',mem1:'For members',bestS:n=>'Best '+n+'%',wait:'Opening the books…',lead:'Flip it, catch it, read it, keep it.',start:'Start',own:'My own book',ownS:'PDF, photo, text',k0:'With pictures',k1:'Plain text',quit:'Exit',on:'Sound on',off:'Sound off',other:'हिंदी',next:'Next',
+ pts:'Eye points',ptsS:['First steps','Practice','Whole page'],n:n=>n+' points',fl:'Flips at each point',fln:n=>n+' flips',flS:['Quick','Good','Deep'],pace:'Page speed',paceS:['Slow','Medium','Fast'],sec:n=>n/1000+' seconds',tint:'Page colour',tintS:['Calm','Earth','Night'],
+ nm:{flip:'Point flip',calm:'Calm mind',net:'Word net',guess:'Guess the summary',read:'Read to find',ask:'Question and flip',ord:'Put in order',end:'Book closed'},mode:[['Starter','Pages turn slowly'],['Advanced','The whole book riffles']],how:[['<b>Point flip:</b> rest your eyes on one spot while the pages turn. Then the next spot.','<b>Word net:</b> catch the words you saw.','<b>Guess:</b> what is the text about?','<b>Read to find:</b> tap the line with the answer.','<b>Put in order:</b> what came first, what came next?','<b>Book closed:</b> answer from memory. Questions return after 1, 3 and 7 days.'],['<b>Point flip:</b> the whole book riffles past 10 to 20 times, eyes on one point.','<b>Calm mind:</b> eyes closed, then write the words that come back.','<b>Word net:</b> catch the words you saw.','<b>Summary:</b> build the gist from these words.','<b>Question and flip:</b> three questions, one at a time. If you miss one, flip again with only that question in mind.','<b>Book closed:</b> answer from memory. Questions return after 1, 3 and 7 days.']],
+ flA:'Whole-book flips at each point',flAn:n=>n+' times',flAS:['Short','Good','Deep'],spdL:'Flip speed',spdS:['Easy','Medium','Fast'],kw:'Longer text',pg:n=>n+' pages',advHow:['Settle down and slow your breathing.','Rest your attention on the soft light. It is fine if your eyes wander around it. Do not try to read, just keep looking.','The words that keep coming back are the key words of the book.'],moreA:'Would you like more questions?',keyN:(a,b)=>`${a} of the ${b} key points of the book done`,moreN:'The rest are also on the gist of the book. Do them all and you have gone over every main idea.',yesM:n=>n>1?`Yes, ${n} more questions`:'Yes, 1 more question',noM:'No, go on',keyO:(a,b)=>`${a} of ${b} questions picked from across the book done`,allO:'Well done! All the picked questions are finished',allKey:'Well done! Every key point of the book is covered',see:'Show the answer',nextQ:'Next question',wrongF:'Not this one. Keep the question in mind, flip the book and find the answer.',goFlip:'Flip and find it',got:'I found it',showPg:'Show me the page',readPg:'Look on this page. Not here? Flip again.',rest:'Close your eyes and take one deep breath',mins:n=>`9 points, about ${n} minutes`,thin:'a thin book, so its pages come round several times in one flip',warn:'The pages change quickly. Do not use Advanced if you have epilepsy or trouble with flickering light. Stop at once if your eyes tire or you feel dizzy.',slowW:'Slow',fastW:'Fast',press:'Press and hold',thumbM:'Use my thumb',autoM:'Run by itself',nextP:'Next point',inMind:'Keep only this question in mind. When you see the answer, tap the page to stop.',tapo2:'Tap the line with the answer, or flip again',stop:'Stop',again2:'Flip again',show:'Show the answer',ans:'Answer: ',full:'Read the whole text',sum:'Join these words into a 2-line summary',
+ zone:['Top left','Top middle','Top right','Middle left','Exact centre','Middle right','Bottom left','Bottom middle','Bottom right'],stay:'Rest your attention on the light, the pages turn by themselves',go1:(i,n)=>`Point ${i} of ${n}`,rep:(i,n)=>`flip ${i} of ${n}`,calm:'Close your eyes. Breathe slowly. Let the words come back by themselves.',calmN:'Go on',words:'Which words stayed with you?',wordsP:'For example: flower, path, honey',wordsS:'Any order. Even one or two words are fine.',wordsR:(n,m)=>`${n} of your ${m} words are in the book.`,halfA:'What is the full word?',memq:'First, answer from memory',dk:'Not sure, I will flip again',auto:'Turn by itself',man:'I will turn',none:'You remembered all of them! Now read it through once, calmly.',pause:'Pause',play:'Continue',
+ net:'Which 4 words were in the book?',netb:'Check',netr:n=>`${n} of 8 right. ${S.adv?'These words came back most often':'These words passed your eyes'}:`,guess:'From these words, what is the text about?',guessI:'From what you saw, what are these pages about?',guessP:'Write your guess in one line',guessN:'It is fine to be wrong. Now read and see.',
+ hunt:(i,n)=>`Question ${i} of ${n}`,huntown:'Find this line in the pages',tap:'When you find the answer, tap that line',tapo:'When you find the line, tap it',found:['Found it!','That is the one!','Well spotted!'],nope:'Not this one, keep looking',hint:p=>`Hint: look at page ${p}`,all:'All found. Read the remaining pages calmly.',read:'Read calmly, for meaning',back:'Back',fwd:'Flip',done:'Finished',orig:'Real page',zoom:'Enlarge',close:'Close',
+ ord:'Tap in the right order: what first, what next?',ordo:'What came first in the text? Tap in order',undo:'Undo',ordg:'Exactly the right order!',ordb:'This is the right order',
+ mem:'The book is closed. Answer from memory.',fill:'Which word fills the gap?',good:['Exactly right!','You remember!','Well done!'],badq:'The right answer is in green',kid:'How would you explain this to a child in one line?',kidp:'In your own words',skip:'Skip',
+ write:'Write 3 things you remember',thing:'Thing',check:'Compare with the pages: how many were right?',
+ end:['Good start!','Very good!','Brilliant!'],a:'Words caught',b:'Meaning',c:'Memory',speed:w=>`Reading speed: about ${w} words a minute`,rush:'The pages were turned too fast to be read, so no speed is shown.',line:'Your line',gu:'Your guess',was:'It was about',tom:'Questions from this return after 1, 3 and 7 days.',again:'Again',more:(i,n)=>`Next part (${i} of ${n})`,up:n=>`Play with ${n} points`,home:'Another book',share:'Send on WhatsApp',msg:(a,b,t)=>`I read "${t}" in Quantum Speed Reading. Meaning ${a}%, memory ${b}%. Try it too.`,
+ due:t=>`2 questions from "${t}", without looking?`,dueb:'Recall',dued:n=>`${n} of 2 remembered`,later:d=>`We will ask again in ${d} days.`,fin:'All three rounds done. This one is yours now.',
+ file:'PDF, photos or a text file',from:'PDF: from page',many:'PDF: how many pages',paste:'Or paste your text here',safe:'Your book opens on your own device and is not sent anywhere. Long text runs in parts of 5 pages.',need:'Choose a file or paste some text first',busy:(i,n)=>`Getting pages ready: ${i} / ${n}`,err:'This file could not be opened. Try another PDF, or photos of the pages.',few:'This is too short. At least 60 words or 2 photos are needed.',best:'Best so far'}};
+const t=()=>T[lang];
+
+const P={lion:'<circle cx="32" cy="33" r="25" fill="#c98a4a"/><circle cx="32" cy="35" r="17" fill="#f3d9a8"/><circle cx="25" cy="31" r="2.6" fill="#3a2a1c"/><circle cx="39" cy="31" r="2.6" fill="#3a2a1c"/><path d="M28 38h8l-4 5zM32 43v3M25 46q7 5 14 0" fill="#3a2a1c" stroke="#3a2a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',heart:'<path d="M32 56C10 40 6 29 8 21c3-11 18-12 24-1 6-11 21-10 24 1 2 8-2 19-24 35z" fill="#f0c4bd"/><path d="M10 34h12l5-10 8 19 5-9h14" fill="none" stroke="#9a3f4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',pillar:'<path d="M14 54h36v6H14zM18 14h28v7H18zM22 21h20v33H22z" fill="#f1e3c4"/><path d="M28 23v29M36 23v29" stroke="#b99a63" stroke-width="3"/><circle cx="32" cy="8" r="6" fill="#f1e3c4"/>',brain:'<path d="M31 10c-7-6-16 0-15 7-8 2-10 12-4 17-4 8 3 16 10 14 3 7 9 6 9 1zM33 10c7-6 16 0 15 7 8 2 10 12 4 17 4 8-3 16-10 14-3 7-9 6-9 1z" fill="#f2cdd3"/><path d="M22 20q5 1 4 7M17 34q6-3 9 2M42 20q-5 1-4 7M47 34q-6-3-9 2" fill="none" stroke="#a5606f" stroke-width="3" stroke-linecap="round"/>',coin:'<circle cx="32" cy="32" r="25" fill="#ecd08a"/><circle cx="32" cy="32" r="19" fill="none" stroke="#a9812f" stroke-width="3"/><path d="M24 21h17M24 28h17M25 21h6q8 0 8 7t-8 7h-6l12 11" fill="none" stroke="#7a5a18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',scale:'<path d="M32 8v44M20 55h24M12 18h40" stroke="#f1e3c4" stroke-width="5" stroke-linecap="round"/><path d="M12 18L4 38h16zM52 18l-8 20h16z" fill="none" stroke="#f1e3c4" stroke-width="3"/><path d="M3 38h18q-9 13-18 0zM43 38h18q-9 13-18 0z" fill="#f1e3c4"/>',graph:'<path d="M10 6v48h48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 14q10 26 38 32" fill="none" stroke="#f0c4bd" stroke-width="5" stroke-linecap="round"/><path d="M16 46q26-6 38-32" fill="none" stroke="#bfe0c9" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="37" r="5" fill="#fff"/>',mind:'<path d="M18 58V46C6 38 6 8 32 6c20 0 24 16 22 22l5 10-6 2v9H42v9z" fill="#e3d8ee"/><path d="M31 34c-7-5-6-16 2-16 9 0 9 10 2 12-4 1-4 3-4 6" fill="none" stroke="#5c4778" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="42" r="2.8" fill="#5c4778"/>',bee:'<ellipse cx="32" cy="38" rx="20" ry="14" fill="#ffc933"/><path d="M26 25v26M36 25v26" stroke="#1f1440" stroke-width="6"/><ellipse cx="24" cy="18" rx="9" ry="13" fill="#fff" transform="rotate(-25 24 18)"/><ellipse cx="40" cy="18" rx="9" ry="13" fill="#e6ddfb" transform="rotate(25 40 18)"/><circle cx="50" cy="35" r="3" fill="#1f1440"/>',
+hex:'<path d="M32 6l22 13v26L32 58 10 45V19z" fill="#ffc933"/><path d="M32 18l12 7v14l-12 7-12-7V25z" fill="#d98a00"/>',
+crown:'<path d="M8 50V18l13 14L32 10l11 22 13-14v32z" fill="#ffc933"/><path d="M8 44h48v8H8z" fill="#d98a00"/>',
+flower:'<g fill="#ff9ec0"><circle cx="32" cy="16" r="11"/><circle cx="47" cy="27" r="11"/><circle cx="41" cy="45" r="11"/><circle cx="23" cy="45" r="11"/><circle cx="17" cy="27" r="11"/></g><circle cx="32" cy="32" r="9" fill="#ffc933"/>',
+sun:'<g stroke="#ffc933" stroke-width="5" stroke-linecap="round"><path d="M32 4v7M32 53v7M4 32h7M53 32h7M12 12l5 5M47 47l5 5M52 12l-5 5M17 47l-5 5"/></g><circle cx="32" cy="32" r="15" fill="#ffc933"/>',
+eye:'<path d="M4 32q28-32 56 0-28 32-56 0z" fill="#fff"/><circle cx="32" cy="32" r="12" fill="#5427d6"/><circle cx="32" cy="32" r="5" fill="#1f1440"/>',
+drop:'<path d="M32 6q20 26 20 36a20 17 0 01-40 0q0-10 20-36z" fill="#ffc933"/><path d="M22 42q1 9 9 11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+eight:'<path d="M32 32c-12-10-14-24 0-24s12 14 0 24-14 24 0 24 12-14 0-24z" fill="none" stroke="#ffc933" stroke-width="7"/>',
+apple:'<path d="M32 20c-24-10-26 12-19 26 6 12 12 12 19 8 7 4 13 4 19-8 7-14 5-36-19-26z" fill="#ff6f59"/><path d="M32 20q0-10 9-14" stroke="#fff" stroke-width="5" fill="none"/>',
+moon:'<circle cx="32" cy="32" r="25" fill="#f3ecd0"/><circle cx="23" cy="24" r="6" fill="#cfc39a"/><circle cx="41" cy="37" r="8" fill="#cfc39a"/><circle cx="25" cy="44" r="4" fill="#cfc39a"/>',
+half:'<circle cx="32" cy="32" r="25" fill="#111a4d"/><path d="M32 7a25 25 0 010 50 34 34 0 000-50z" fill="#f3ecd0"/>',
+foot:'<path d="M22 6q18-3 20 14 1 9-3 16l-15 2q-9-29-2-32z" fill="#f3ecd0"/><path d="M25 43l14-2q3 14-6 16-8 1-8-14z" fill="#f3ecd0"/><path d="M22 14h18M22 22h20M23 30h18" stroke="#6b5f8f" stroke-width="3"/>',
+rocket:'<path d="M32 4q16 14 12 40H20Q16 18 32 4z" fill="#fff"/><path d="M20 32L8 50l13-4zM44 32l12 18-13-4z" fill="#ff6f59"/><circle cx="32" cy="24" r="6" fill="#2743b8"/><path d="M26 46h12l-6 14z" fill="#ffc933"/>',
+wave:'<path d="M2 26q8-14 16 0t16 0 16 0 14-4v32H2z" fill="#7fd0ff"/><path d="M2 40q8-12 16 0t16 0 16 0 14-4v20H2z" fill="#2f8fe0"/>',
+leap:'<circle cx="32" cy="11" r="8" fill="#fff"/><path d="M32 20v18M32 24L14 14M32 24l18-10M32 38L18 52M32 38l14 14" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+star:'<path d="M32 4l8 19 20 2-15 14 5 20-18-11-18 11 5-20L4 25l20-2z" fill="#ffc933"/>'};
+const svg=(n)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${P[n]}</svg>`;
+
+// ready book 0: illustrated pages  [title, [column, icon, label, text]×3]; "|" splits a text around a middle picture
+const B=[{ic:'bee',col:['#d9441f','#5427d6','#1f1440'],hi:{t:'मधुमक्खी की दुनिया',p:[
+ ['छह कोनों का घर',[0,'hex','6 कोने','मधुमक्खी का छत्ता मोम से बनता है। हर खाने के छह कोने होते हैं, इसलिए बीच में जगह बेकार नहीं जाती।'],[2,'drop','मोम','यह मोम मज़दूर मक्खियों के अपने शरीर से निकलता है। वे इसे चबाकर नरम करती हैं और दीवारें गढ़ती हैं।'],[1,'bee','हज़ारों','एक बड़े छत्ते में|मक्खियाँ साथ रहती हैं']],
+ ['रानी और मज़दूर',[1,'crown','1 रानी','हर छत्ते में आम तौर पर|एक ही रानी होती है'],[0,'bee','मज़दूर मादा','सारा काम करने वाली मज़दूर मक्खियाँ मादा होती हैं। सफ़ाई, पहरा और फूलों की खोज, सब वही करती हैं।'],[2,'eye','नर','नर मक्खियाँ डंक नहीं मार सकतीं। उनके पास डंक होता ही नहीं है।']],
+ ['नाचकर रास्ता बताना',[2,'eight','8 जैसा नाच','फूल मिलते ही मक्खी छत्ते में लौटकर नाचती है। उसका रास्ता अंग्रेज़ी के 8 जैसा दिखता है।'],[1,'sun','सूरज','नाच का कोण बताता है|सूरज से कौन सी दिशा'],[0,'star','1973 नोबेल','यह भाषा कार्ल फ़ॉन फ़्रिश ने समझी। उन्हें 1973 में नोबेल पुरस्कार मिला।']],
+ ['शहद कैसे बनता है',[0,'flower','फूल का रस','मक्खी फूलों का मीठा रस पीकर पेट की एक अलग थैली में भरकर लाती है।'],[2,'drop','पंखों की हवा','रस में बहुत पानी होता है। मक्खियाँ पंखों से हवा करके पानी उड़ाती हैं, तब वह गाढ़ा शहद बनता है।'],[1,'bee','चम्मच भी नहीं','एक मज़दूर पूरे जीवन में|एक छोटी चम्मच से बहुत कम शहद बनाती है']],
+ ['पाँच आँखें',[1,'eye','5 आँखें','दो बड़ी आँखें और|तीन छोटी, माथे पर'],[2,'flower','छिपे निशान','मक्खी पराबैंगनी रोशनी देख लेती है। फूलों पर उसे ऐसे निशान दिखते हैं जो हमें नहीं दिखते।'],[0,'apple','लाल नहीं','लाल रंग उसे अलग से नहीं दिखता। वह उसे गहरा या काला सा लगता है।']],
+ ['हमारी थाली में',[2,'apple','75% फ़सलें','खाने की करीब 75 प्रतिशत फ़सलें कुछ हद तक कीड़ों और दूसरे परागणकर्ताओं पर निर्भर हैं।'],[0,'flower','पराग','मक्खी के रोएँ पर पराग चिपकता है और दूसरे फूल तक पहुँचता है। तभी फल बनता है।'],[1,'sun','फूल लगाइए','बिना ज़हर वाले|फूल लगाना उनकी मदद है']]],
+ q:[['मक्खी फूलों की दिशा कैसे बताती है?','नाचकर',['गाकर','रंग बदलकर','छत्ते पर लिखकर']],['रस गाढ़ा शहद कैसे बनता है?','पंखों से पानी उड़ाकर',['धूप में रखकर','मोम मिलाकर','ज़मीन में दबाकर']],['फूल से फल बनने में मक्खी क्या करती है?','पराग पहुँचाती है',['पानी देती है','पत्ते काटती है','बीज खाती है']],['मधुमक्खी की कितनी आँखें होती हैं?','5',['2','4','8']],['छत्ते की मज़दूर मक्खियाँ कौन होती हैं?','मादा',['नर','सिर्फ़ बच्चे','रानी']]]},
+ en:{t:'The world of bees',p:[
+ ['A six-sided home',[0,'hex','6 sides','A honeycomb is made of wax. Every cell has six sides, so no space between the cells is wasted.'],[2,'drop','Wax','The wax comes from the worker bees\' own bodies. They chew it soft and shape the walls with it.'],[1,'bee','Thousands','In one big hive|bees live together']],
+ ['Queen and workers',[1,'crown','1 queen','Each hive usually|has just one queen'],[0,'bee','Workers: female','All worker bees are female. They clean, stand guard and go looking for flowers.'],[2,'eye','Males','Male bees cannot sting. They do not have a sting at all.']],
+ ['Dancing directions',[2,'eight','Dance of 8','When a bee finds flowers it comes home and dances. Its path looks like the figure 8.'],[1,'sun','The sun','The angle of the dance|shows direction from the sun'],[0,'star','Nobel 1973','Karl von Frisch worked out this language. He shared the Nobel Prize in 1973.']],
+ ['How honey is made',[0,'flower','Nectar','A bee drinks sweet nectar and carries it home in a special stomach pouch.'],[2,'drop','Wing fans','Nectar is mostly water. Bees fan it with their wings until the water dries off and thick honey is left.'],[1,'bee','Not a spoonful','In her whole life a worker|makes far less than one small spoon']],
+ ['Five eyes',[1,'eye','5 eyes','Two large eyes and|three small ones on top'],[2,'flower','Hidden marks','Bees can see ultraviolet light. They see marks on flowers that we cannot see.'],[0,'apple','No red','Red does not stand out for a bee. It looks dark, almost black.']],
+ ['On our plate',[2,'apple','75% of crops','About 75 percent of food crops depend at least partly on insects and other pollinators.'],[0,'flower','Pollen','Pollen sticks to a bee\'s hair and travels to the next flower. Only then can fruit form.'],[1,'sun','Plant flowers','Growing flowers|without poison helps them']]],
+ q:[['How does a bee tell others where flowers are?','By dancing',['By singing','By changing colour','By marking the hive']],['How does nectar turn into thick honey?','Wings dry off the water',['It is left in the sun','Wax is mixed in','It is buried']],['What does a bee do that helps fruit form?','Carries pollen',['Brings water','Cuts leaves','Eats seeds']],['How many eyes does a bee have?','5',['2','4','8']],['Who are the worker bees?','Females',['Males','Only young ones','Queens']]]}},
+null];
+const MORE={hi:{bee:{g:['मधुमक्खियाँ कैसे रहती और काम करती हैं','शहद बेचने का व्यापार','फूलों की सजावट'],o:['मक्खी को फूल मिलते हैं','वह नाचकर साथियों को रास्ता बताती है','साथी फूलों का रस लाती हैं','पंखों की हवा से पानी उड़ता है','गाढ़ा शहद तैयार होता है'],k:[/कोण|नाचती/,/पंखों से हवा/,/पराग चिपकता|तभी फल/,/दो बड़ी/,/मादा होती/]}},
+en:{bee:{g:['How bees live and work together','The business of selling honey','Decorating with flowers'],o:['A bee finds flowers','She dances to show the way','Other bees bring the nectar','Wings fan the water away','Thick honey is ready'],k:[/angle of the dance|comes home and dances/,/fan it/,/Pollen sticks|Only then/,/Two large/,/are female/]}}};
+let LIB=[];
+
+const LV=[0,1,2,3],SHELF=()=>[{id:'bee',lv:0,ic:'bee',hi:{t:B[0].hi.t,k:'चित्र वाली'},en:{t:B[0].en.t,k:'With pictures'},starter:true},...LIB];
+const KIND={hare:['पंचतंत्र की कहानी','Panchatantra story'],body:['विज्ञान','Science'],water:['विज्ञान','Science'],moon:['अंतरिक्ष','Space'],river:['भूगोल','Geography'],ashoka:['इतिहास','History'],brain:['दिमाग','Brain science'],money:['पैसा','Money'],const:['नागरिक शास्त्र','Civics'],econ:['अर्थशास्त्र','Economics'],psych:['मनोविज्ञान','Psychology']};
+const STOP={hi:new Set('और का की के को से में पर है हैं था थी थे यह वह इस उस एक ने भी तो ही कि जो तक या हो होता होती होते लिए साथ अपने अपनी अपना उसे उन्हें इसलिए क्योंकि करता करती करते किया गया गई नहीं बहुत कुछ जब तब फिर वे हम आप कर रहा रही रहे सकते सकता सकती जाता जाती जाते वाला वाली वाले बाद पहले लगभग करीब बना बने दिया लगा लगे इसके उसके उनके जैसा जैसे कभी वहाँ यहाँ उसका इसका उनका दूसरे दिखता दिखती दिखते बनाती बनाता लगाना लगता लगती मिलते मिलता मिला बताता बताती चबाकर करके हमें उसकी इसकी उनकी तरह कोई किसी सिर्फ़ पहली पहला आज अभी सन लाए वही'.split(' ')),en:new Set('the and that this with from have has had were was are for not but they their there then than which when what will would could should can into about over under after before because been being also only some more most very such these those them its his her our your one two who how all any each other may might must does did make made through another between again same until while still where around however therefore called many much every'.split(' '))};
+const DECOY={hi:'रेलगाड़ी बाज़ार पुस्तकालय क्रिकेट बर्तन दरवाज़ा संगीत कंप्यूटर साइकिल अख़बार राजधानी तालाब कपड़े रसोई डाकिया झूला'.split(' '),en:'railway market library cricket kitchen doorway music computer bicycle newspaper blanket teacher garden postman orchestra umbrella'.split(' ')};
+const clean=w=>w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu,''),isHi=s=>(s.match(/[\u0904-\u0939]/g)||[]).length>s.length*.2;
+const content=(w,l)=>{const c=clean(w);return[...c].length>3&&!STOP[l].has(c.toLowerCase())&&!/^\d+$/.test(c)};
+
+// ---- text → pages. Sizes are in cqw, so the same breaks hold on every screen.
+const span=(w,s)=>`<span class="w" data-s="${s}">${esc(w)}</span>`;
+function tokens(blocks){const out=[],sents=[];blocks.forEach(b=>b.text.split(/\n\s*\n/).forEach(p=>{p=p.replace(/\s+/g,' ').trim();if(!p)return;let first=true;p.split(/(?<=[.।?!]["”’)]?)\s+/).forEach(x=>{const s=sents.push(x)-1;x.split(' ').forEach(w=>{out.push({w,s,br:first,src:b.src});first=false})})}));return{out,sents}}
+const pageHtml=(a,n)=>{let h='<div class="pg txt"><p>';a.forEach((k,i)=>{if(k.br&&i)h+='</p><p>';h+=span(k.w,k.s)+' '});return h+`</p><span class="no">${n}</span></div>`};
+function flow(tk){const m=document.createElement('div');m.className='book';m.style.cssText='position:absolute;visibility:hidden;left:0;width:360px';m.innerHTML='<div class="lg"><div class="pg txt"><p></p></div></div>';app.append(m);const p=$('p',m),H=$('.pg',m).clientHeight-360*.075,out=[];let i=0,g=90;
+ const fits=n=>{let h='';for(let j=i;j<i+n;j++)h+=tk[j].w+' ';p.textContent=h;return p.offsetTop+p.offsetHeight<=H};
+ while(i<tk.length){const max=tk.length-i;let lo=1,hi=Math.min(max,g+12);while(hi<max&&fits(hi)){lo=hi;hi=Math.min(max,hi+30)}if(hi===max&&fits(max))lo=max;else{lo=Math.max(1,Math.min(lo,hi-1));while(hi-lo>1){const c=(lo+hi)>>1;fits(c)?lo=c:hi=c}}g=lo;out.push(tk.slice(i,i+lo));i+=lo}m.remove();return out.map(a=>a.map((k,j)=>({...k,br:!j})))}
+function paginate(tk,flat,big){if(flat)tk=tk.map((k,i)=>({...k,br:!i}));const m=document.createElement('div');m.className='book';m.style.cssText='position:absolute;visibility:hidden;left:0;width:360px';m.innerHTML=`<div class="${big?'lg':''}"><div class="pg txt" style="overflow:hidden"></div></div>`;app.append(m);const p=$('.pg',m),H=p.clientHeight,pad=360*.08;
+ const lay=cap=>{const pages=[];let cur=[],box=null;p.innerHTML='';for(const k of tk){for(let a=0;a<2;a++){if(!box||k.br){box=document.createElement('p');p.append(box)}const s=document.createElement('span');s.textContent=k.w+' ';box.append(s);if(cur.length&&(cur.length>=cap||box.offsetTop+box.offsetHeight>H-pad)){pages.push(cur);cur=[];box=null;p.innerHTML='';continue}cur.push(k);break}}if(cur.length)pages.push(cur);return pages};
+ let r=lay(1e9);const n=r.length;if(n>1&&!flat){const c=Math.ceil(tk.length/n);for(const e of [2,6,10,16]){const q=lay(c+e);if(q.length===n&&q[n-1].length>c*.6){r=q;break}}}const fill=Math.max(...r.map(a=>{p.innerHTML='';let b=null;a.forEach((k,i)=>{if(!b||k.br){b=document.createElement('p');p.append(b)}b.append(k.w+' ')});return(b.offsetTop+b.offsetHeight)/H}));m.remove();r.fill=Math.min(.94,fill);if(flat)r.tk=tk;return r}
+function textBook(o){const PER=5,{out,sents}=tokens(o.blocks),pages=adv&&!o.ready?flow(out):paginate(out);let parts=Math.max(1,Math.round(pages.length/PER));if(o.whole||adv)parts=1;const size=Math.ceil(pages.length/parts);
+ const part=i=>{const pg=pages.slice(i*size,(i+1)*size),ids=new Set(pg.flat().map(k=>k.s)),ss=[...ids].map(s=>({s,x:sents[s]}));// the last page is filled up from the beginning, so no line is lost and no page is half empty
+  const whole=pg.flat(),fp=adv?flow([...whole,...whole.slice(0,200)]).slice(0,flow(whole).length):paginate(whole,true),c0=fp[0].length;if(!adv&&fp.length>2&&fp[fp.length-1].length<c0*.55)fp.pop();const l=isHi(ss.map(x=>x.x).join(' '))?'hi':'en';
+  return{...o,part:i,parts,go:part,l,n:pg.length,ss,fill:.94,fn:fp.length,fhtml:k=>pageHtml(fp[k],k+1),html:k=>pageHtml(pg[k],k+1),pageOf:s=>pg.findIndex(a=>a.some(k=>k.s===s)),fpageOf:s=>Math.max(0,fp.findIndex(a=>a.some(k=>k.s===s))),src:k=>pg[k][0].src,words:pg.flat().length,all:pg.flat().map(k=>k.w),...(o.q?{}:auto(ss,l))}};return part(0)}
+// questions made from the text itself: a gap in a real sentence
+function auto(ss,l){const fq=new Map();ss.forEach(x=>x.x.split(' ').forEach(w=>{const c=clean(w);fq.set(c,(fq.get(c)||0)+1)}));const pool=[...new Set(ss.flatMap(x=>x.x.split(' ').filter(w=>content(w,l)).map(clean)))],q=[];
+ let good=ss.filter(x=>{const n=x.x.split(' ').length;return n>5&&n<28});const want=adv?15:6;
+ if(adv){const val=x=>{const w=[...new Set(x.x.split(' ').filter(y=>content(y,l)).map(clean))];return w.reduce((a,y)=>a+Math.min(fq.get(y)||0,12),0)/Math.sqrt(x.x.split(' ').length)},best=[],said=new Set(),step=Math.max(1,good.length/(want+5));for(let a=0;a<good.length;a+=step){const c=good.slice(Math.floor(a),Math.floor(a+step)).filter(x=>!said.has(x.x)).sort((p,r)=>val(r)-val(p))[0];if(c){said.add(c.x);best.push(c)}}
+  // spread: each set of three comes from the start, the middle and the end
+  const n=Math.ceil(best.length/3);good=[];for(let a=0;a<n;a++)for(const b of [0,1,2])if(best[a+b*n])good.push(best[a+b*n])}else good=mix(good);
+ for(const x of good){if(q.length>=want)break;const w=x.x.split(' ').slice(1).filter(y=>content(y,l)).map(clean).sort((a,b)=>Math.min(fq.get(b),6)*3+b.length-Math.min(fq.get(a),6)*3-a.length)[0];if(!w)continue;const o=mix(pool.filter(y=>y.toLowerCase()!==w.toLowerCase()&&!x.x.includes(y))).slice(0,3);if(o.length===3)q.push([x.x.replace(w,'_____'),w,o,x.s])}
+ const st=ss.length>7?[0,1,2,3].map(i=>ss[Math.floor((i+.3)*ss.length/4)].x).map(x=>{const a=x.split(' ');return a.length>9?a.slice(0,9).join(' ')+'…':x}):null;return{q,o:st&&new Set(st).size===4?st:null}}
+function ready(id){const e=LIB.find(x=>x.id===id);if(e){const d=e[lang];return textBook({id,title:d.t,q:d.q.map(q=>[q[0],q[1],q[2],typeof q[3]==='string'?new RegExp(q[3]):q[3]]),o:d.o,g:d.g,whole:true,ready:true,blocks:[{text:d.x}]})}
+ const b=B[0],d=b[lang],m=MORE[lang].bee,col=['#a9625a','#5b4d93','#3f3a5c'],ss=[],pg=d.p.map((p,k)=>{let h=`<div class="pg ill"><h3>${p[0]}</h3><div class="rows">`;p.slice(1).forEach((r,j)=>{const base=ss.length,parts=r[3].split('|');let f;if(parts.length>1){ss.push({s:base,x:parts.join(' '),k});f=x=>x.split(' ').map(w=>span(w,base)).join(' ')}else{r[3].split(/(?<=[.।?!])\s+/).forEach(x=>ss.push({s:ss.length,x,k}));f=()=>ss.slice(base).map(z=>z.x.split(' ').map(w=>span(w,z.s)).join(' ')).join(' ')}
+  const it=`<div class="it" style="background:${col[j]}">${svg(r[1])}<div>${r[2].split(' ').map(w=>span(w,base)).join(' ')}</div></div>`;h+=`<div class="row">${r[0]===0?it+`<p class="big">${f(parts[0])}</p>`:r[0]===2?`<p class="big">${f(parts[0])}</p>`+it:`<p>${f(parts[0])}</p>${it}<p>${f(parts[1])}</p>`}</div>`});return h+`</div><span class="no">${k+1}</span></div>`});
+ const all=ss.flatMap(x=>x.x.split(' '));return{id:'bee',title:d.t,l:lang,n:pg.length,ss,parts:1,part:0,ready:true,words:all.length,all,html:k=>pg[k],fn:pg.length,fhtml:k=>pg[k],pageOf:s=>ss[s].k,q:d.q.map((q,j)=>[...q,m.k[j]]),o:m.o,g:m.g}}
+
+let ac;function tone(f,d=.12,at=0,v=.07){if(!sound)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+at);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+at+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+at);o.stop(ac.currentTime+at+d)}catch{}}
+function swish(){navigator.vibrate?.(6);if(!sound)return;try{ac??=new AudioContext();const n=ac.sampleRate*.2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n)*.2;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;f.type='bandpass';f.frequency.value=2200;s.connect(f).connect(ac.destination);s.start()}catch{}}
+const win=()=>{tone(523,.16);tone(698,.22,.1)},lose=()=>tone(220,.2);
+const swing=(l,a,b,ms)=>{swish();if(calm||!l?.animate)return Promise.resolve();const an=l.animate([{transform:`rotateY(${a}deg)`},{transform:`rotateY(${b}deg)`}],{duration:ms,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'});return Promise.race([an.finished.catch(()=>{}),new Promise(r=>setTimeout(r,ms+250))])};
+
+// ---- a book the reader turns: drag, buttons or arrow keys; a tap reports the word
+function book(el,bk,o){let i=0,busy=false,drag=null;const st=document.createElement('div');st.className='book read';el.append(st);
+ const leaf=k=>`<div class="leaf"><div class="face">${bk.html(k)}</div><div class="back"></div></div>`;
+ const set=()=>{st.innerHTML=`<div class="under">${i+1<bk.n?bk.html(i+1):''}</div>${leaf(i)}`;o.on?.(i)};
+ async function go(d,from=0){if(busy||i+d<0||i+d>=bk.n)return;busy=true;if(d>0){await swing($('.leaf',st),from,-175,440);i++}else{st.innerHTML=`<div class="under">${bk.html(i)}</div>${leaf(i-1)}`;await swing($('.leaf',st),-175,0,440);i--}busy=false;if(st.isConnected)set()}
+ st.onpointerdown=e=>{if(busy)return;drag={x:e.clientX,y:e.clientY,a:0,r:0,w:st.clientWidth};st.setPointerCapture(e.pointerId)};
+ st.onpointermove=e=>{if(!drag)return;drag.r=e.clientX-drag.x;if(i+1<bk.n&&drag.r<-8){drag.a=Math.max(-170,drag.r/drag.w*170);$('.leaf',st).style.transform=`rotateY(${drag.a}deg)`}};
+ st.onpointerup=st.onpointercancel=e=>{if(!drag)return;const g=drag;drag=null;if(g.a<-28)return go(1,g.a);$('.leaf',st).style.transform='';if(g.r>50)return go(-1);if(e.type==='pointerup'&&Math.abs(g.r)<9&&Math.abs(e.clientY-g.y)<9){const w=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.w');if(w&&st.contains(w))o.tap?.(+w.dataset.s)}};
+ set();return{go,st,get i(){return i},turn:k=>{if(!busy){i=k;set()}}}}
+let keys=null;addEventListener('keydown',e=>{if(!keys||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')keys.go(1);if(e.key==='ArrowLeft')keys.go(-1)});
+const PATH=[['flip','net','guess','read','ord','end'],['flip','calm','net','guess','ask','ord','end']];
+const screen=(key,h)=>{keys=null;const L=t(),P=PATH[S?.adv?1:0],n=P.indexOf(key)+1;app.innerHTML=`<section class="play">${n?`<div class="path" aria-hidden="true">${P.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><p class="name">${L.nm[key]}</p>`:''}${h}</section>`;scrollTo(0,0)};
+function chrome(){$('#brand').style.visibility=S?'visible':'hidden';$('#lang').textContent=t().other;$('#snd').textContent=sound?t().on:t().off;$('#quit').textContent=t().quit;$('#quit').hidden=!S;$('#lang').hidden=!!S;document.documentElement.lang=lang}
+$('#lang').onclick=()=>{lang=lang==='hi'?'en':'hi';save('lang',lang);home()};
+$('#snd').onclick=()=>{sound=!sound;save('snd',sound);chrome();if(sound)win()};
+$('#quit').onclick=()=>home();
+
+// ---- questions that come back after 1, 3 and 7 days
+const revs=()=>{const r=load('rev',[]),old=load('due',null);if(old?.q){r.push({id:'old',title:old.title,on:old.on,step:0,q:old.q});save('rev',r);save('due',null)}return r};
+function plan(bk){if(bk.q.length<2)return false;const r=revs().filter(x=>x.id!==bk.id+bk.part);r.push({id:bk.id+bk.part,title:bk.title,on:day(1),step:0,q:bk.q.slice(0,6).map(q=>q.slice(0,3))});save('rev',r.slice(-30));return true}
+
+const RD=()=>adv?[1,3]:[0,1];
+function home(){run++;S=null;keys=null;chrome();const L=t(),due=revs().find(r=>r.on<=day());
+ const seg=(id,vals,cur,a,b)=>`<div class="pick"><b>${L[id]}</b><div class="seg" data-g="${id}">${vals.map((v,i)=>`<button data-v="${v}" aria-pressed="${v===cur}">${a(v,i)}${b?`<small>${b(v,i)}</small>`:''}</button>`).join('')}</div></div>`;
+ app.innerHTML=`<section class="home">${due?`<div class="due wide"><b>${esc(L.due(due.title))}</b><button class="go" id="dueb">${L.dueb}</button></div>`:''}
+ <div><h1>Quantum Speed Reading</h1><p class="lead">${L.lead}</p><div class="two" style="margin-top:16px">${L.mode.map((m,i)=>`<button data-m="${i}" aria-pressed="${adv===!!i}">${m[0]}<small>${m[1]}</small></button>`).join('')}</div></div>
+ <div class="books"><div class="pick"><b>${L.lvL}</b><div class="seg four" id="lvs">${LV.map(v=>`<button data-l="${v}" aria-pressed="${v===lvl}">${L.lv[v]}</button>`).join('')}</div></div><div class="shelf" id="shelf"></div></div>
+ <form class="own wide" id="own" ${pick==='own'?'':'hidden'}><label for="file">${L.file}</label><input type="file" id="file" multiple accept=".pdf,application/pdf,image/*,.txt,text/plain"><div class="pair"><div><label for="from">${L.from}</label><input id="from" type="number" min="1" value="1" inputmode="numeric"></div><div><label for="many">${L.many}</label><input id="many" type="number" min="1" max="${adv?80:15}" value="${adv?25:5}" inputmode="numeric"></div></div><label for="txt">${L.paste}</label><textarea id="txt" rows="5"></textarea><p class="mut">${L.safe}</p></form>
+ <button class="go wide" id="start">${L.start}</button><p class="say wide" id="msg" role="status" hidden></p>
+ <div class="three wide">${adv?seg('flA',[10,15,20],fl,v=>L.flAn(v),(v,i)=>L.flAS[i])+seg('spdL',[0,1,2],spd,v=>L.spdS[v]):seg('pace',[2200,1500,1000],pace,(v,i)=>L.paceS[i],v=>L.sec(v))}${seg('tint',['mist','sand','night'],document.body.className,(v,i)=>L.tintS[i])}</div>
+ <ol class="steps wide">${L.how[+adv].map(x=>`<li>${x}</li>`).join('')}</ol></section>`;
+ const txt=$('#txt');try{txt.value=sessionStorage.getItem('flip.txt')||'';txt.oninput=()=>sessionStorage.setItem('flip.txt',txt.value)}catch{}
+ const OWNP='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10h32l12 12v34H10z" fill="#fff"/><path d="M42 10v12h12z" fill="#d9c8de"/><path d="M32 28v20M22 38h20" stroke="#7a5a86" stroke-width="6" stroke-linecap="round"/></svg>';
+ const shelf=()=>{const all=SHELF(),bk=all.filter(x=>x.lv===lvl&&!(adv&&x.starter)),bs=bests();if(pick!=='own'&&!bk.some(x=>x.id===pick&&!x.locked))pick=(bk.find(x=>!x.locked)||{id:'own'}).id;if(pick==='own'&&HOST.on&&!HOST.pro)pick='';
+  $('#shelf').innerHTML=[...bk.map(x=>[x.id,x[lang].t,x.locked?L.mem1:bs[x.id]!=null?L.bestS(bs[x.id]):x[lang].k||KIND[x.id][+(lang==='en')],svg(x.ic),x.locked,all.indexOf(x)%6]),['own',L.own,HOST.on&&!HOST.pro?L.mem1:L.ownS,OWNP,HOST.on&&!HOST.pro,2]].map(c=>`<button class="cover c${c[5]}${c[4]?' lock':''}" data-b="${c[0]}" aria-pressed="${pick===c[0]}"><span>${esc(c[1])}</span>${c[3]}<small>${c[4]?'🔒 ':''}${c[2]}</small></button>`).join('');
+  $('#own').hidden=pick!=='own';$('#start').disabled=!pick;
+  $$('[data-b]').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock'))return HOST.send({type:'plans'});pick=b.dataset.b;$$('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#own').hidden=pick!=='own';$('#start').disabled=false;swish()})};shelf();
+ $$('[data-l]').forEach(b=>b.onclick=()=>{save('lvl',lvl=+b.dataset.l);$$('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(pick!=='own')pick='';shelf();swish()});
+ $$('[data-m]').forEach(b=>b.onclick=()=>{adv=b.dataset.m==='1';save('adv',adv);home()});
+ $$('[data-g] button').forEach(b=>b.onclick=()=>{const g=b.parentNode.dataset.g,v=b.dataset.v;$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===b));if(g==='pace')save('pace3',pace=+v);if(g==='flA')save('flA',fl=+v);if(g==='spdL')save('spd',spd=+v);if(g==='tint'){save('tint',tint=v);paint()}});
+ $('#own').onsubmit=e=>e.preventDefault();
+ $('#start').onclick=async()=>{const b=$('#start'),me=run;const play=k=>adv?advance(k):begin(k);if(pick!=='own')return play(ready(pick));b.disabled=true;try{const k=await ownBook();if(me===run&&k)play(k)}catch(e){if(me===run)note(L.err)}finally{b.disabled=false}};
+ if(due)$('#dueb').onclick=()=>{S={};chrome();const q=[0,1].map(i=>due.q[(due.step*2+i)%due.q.length]);quiz(q,'',n=>{const gap=[2,4][due.step],r=revs();const i=r.findIndex(x=>x.id===due.id);if(gap){r[i].step++;r[i].on=day(gap)}else r.splice(i,1);save('rev',r);screen('',`<h2>${L.dued(n)}</h2><p>${gap?L.later(gap):L.fin}</p><button class="go" id="h">${L.home}</button>`);$('#h').onclick=home})}}
+const note=s=>{const m=$('#msg');if(m){m.hidden=false;m.textContent=s}};
+
+// ---- own book: opened on this device only
+const PDFJS='/flip-reading/pdfjs/';
+const lib=()=>window.pdfjsLib?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';r()};s.onerror=j;document.head.append(s)});
+const PW=1000,PH=1317;
+function sheet(src,w,h){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');x.fillStyle='#fbfaf6';x.fillRect(0,0,PW,PH);const s=Math.min(PW/w,PH/h);x.drawImage(src,(PW-w*s)/2,(PH-h*s)/2,w*s,h*s);return c.toDataURL('image/jpeg',.85)}
+const readable=s=>(s.match(/[\u0904-\u0939]/g)||[]).length>150||(s.match(/\b(the|and|of|is|in|to)\b/gi)||[]).length>8;
+const photoBook=(title,urls)=>({id:'own',title,photo:true,n:urls.length,parts:1,part:0,q:[],words:0,urls,fn:urls.length,fhtml:k=>`<div class="pg"><img src="${urls[k]}" alt=""></div>`,src:k=>k,html:k=>`<div class="pg"><img src="${urls[k]}" alt="" draggable="false"></div>`});
+async function ownBook(){const L=t(),fs=[...$('#file').files],txt=$('#txt').value.trim(),from=Math.max(1,+$('#from').value||1),many=Math.min(adv?80:15,Math.max(1,+$('#many').value||5));let title=L.own;
+ if(!fs.length&&!txt){note(L.need);return}await document.fonts?.ready;
+ const pdf=fs.find(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)),im=fs.filter(f=>/^image/.test(f.type)).slice(0,adv?40:12),mk=(blocks,urls)=>{const w=blocks.map(b=>b.text).join(' ').split(/\s+/).length;if(w<60){note(L.few);return}let h=0;for(const c of blocks[0].text.slice(0,300))h=(h*31+c.charCodeAt(0))>>>0;return textBook({id:'own'+h,title:title.slice(0,40),blocks,urls})};
+ if(pdf){title=pdf.name.replace(/\.pdf$/i,'');note(L.busy(0,many));await lib();const d=await pdfjsLib.getDocument({data:await pdf.arrayBuffer()}).promise,a=Math.min(from,d.numPages),z=Math.min(d.numPages,a+many-1),urls=[],bl=[],late=[];
+  for(let i=a;i<=z;i++){note(L.busy(i-a+1,z-a+1));const p=await d.getPage(i),draw=async()=>{const v0=p.getViewport({scale:1}),v=p.getViewport({scale:Math.min(PW/v0.width,PH/v0.height)}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;urls.push(sheet(c,c.width,c.height))};if(!adv)await draw();else late.push(draw);
+   // lines → paragraphs: a line that ends a sentence well short of the margin closes its paragraph
+   const lines=[];let l='',x=0;for(const it of (await p.getTextContent()).items){l+=it.str;x=Math.max(x,it.transform[4]+it.width);if(it.hasEOL){lines.push([l.trim(),x]);l='';x=0}}if(l.trim())lines.push([l.trim(),x]);const far=Math.max(...lines.map(q=>q[1]),1);
+   bl.push({src:i-a,text:lines.filter(q=>q[0]&&!/^[\d\s.\-–|]+$/.test(q[0])).map(q=>q[0].replace(/([a-z])-$/,'$1\u0001')+(/[.।?!]["”’)]?$/.test(q[0])&&q[1]<far*.86||(q[1]<far*.5&&q[0].split(' ').length<8)?'\n\n':' ')).join('').replace(/\u0001 /g,'')})}
+  const all=bl.map(b=>b.text).join(' ');if(readable(all))return mk(bl,adv?undefined:urls);for(const f of late.slice(0,40)){note(L.busy(urls.length+1,Math.min(40,late.length)));await f()}if(urls.length<2){note(L.few);return}return photoBook(title.slice(0,40),urls)}
+ if(im.length){if(im.length<2){note(L.few);return}const urls=[];for(let i=0;i<im.length;i++){note(L.busy(i+1,im.length));const u=URL.createObjectURL(im[i]),g=new Image();g.src=u;await g.decode();urls.push(sheet(g,g.naturalWidth,g.naturalHeight));URL.revokeObjectURL(u)}return photoBook(title,urls)}
+ const s=fs.length?await fs[0].text():txt;if(fs.length)title=fs[0].name.replace(/\.\w+$/,'');return mk([{text:s}])}
+
+// ---- 1 point flip: the whole book passes while the eyes stay on one point
+const ORDER={3:[0,4,8],5:[0,2,4,6,8],9:[0,1,2,3,4,5,6,7,8]},CX=[25,52,76],CY=[17,46,74],WW=43,WH=17;
+const glow=(x,y,over)=>`<div class="glow${over?' over':''}" style="left:${x}%;top:${y}%"></div>`;
+async function begin(bk){const me=++run,L=t(),zs=ORDER[pts],seen=new Map();S={bk,seen,t0:performance.now()};chrome();
+ const freq=new Map();(bk.all||[]).forEach(w=>{if(content(w,bk.l)){const c=clean(w);freq.set(c,(freq.get(c)||0)+1)}});S.freq=freq;
+ screen('flip',`<div class="bar"><div class="dots" id="dots" aria-hidden="true"></div><div style="text-align:left"><h2 id="zn"></h2><span class="mut" id="rp"></span></div></div><div class="hold"><div class="book" id="fb"></div></div><p class="mut">${L.stay}</p><button id="pz">${L.pause}</button>`);
+ const fb=$('#fb');let paused=false,wake=null;$('#pz').onclick=()=>{paused=!paused;$('#pz').textContent=paused?L.play:L.pause;if(!paused)wake?.()};
+ const alive=()=>me===run&&fb.isConnected,rest=async ms=>{let left=ms;while(left>0&&alive()){if(paused)await new Promise(r=>{wake=r;setTimeout(r,400)});else{const s=Math.min(left,80);await new Promise(r=>setTimeout(r,s));left-=s}}};
+ for(let r=0;r<zs.length;r++){const z=zs[r],row=Math.floor(z/3),col=z%3,cx=CX[col];let cy=bk.fill?6+[.13,.5,.87][row]*(bk.fill*100-8):CY[row];
+  if(bk.id==='bee'){fb.innerHTML=`<div class="under"><div class="flip">${bk.html(0)}</div></div>`;const a=$$('.row',fb)[row].getBoundingClientRect(),b=$('.under',fb).getBoundingClientRect();cy=(a.top+a.height/2-b.top)/b.height*100}
+  const x0=cx-WW/2,y0=cy-WH/2,over=bk.photo||bk.id==='bee',ring=glow(cx,cy,over);
+  const view=k=>over?`<div class="flip">${bk.photo?bk.html(k):bk.fhtml(k)}</div>${ring}`:`${ring}<div class="flip">${bk.fhtml(k)}</div>`;
+  // words under the light are counted; the rest of the page stays fully clear
+  const light=(root,count)=>{if(bk.photo||!root)return 9;const f=root.getBoundingClientRect(),l=f.left+f.width*x0/100,t0=f.top+f.height*y0/100,rr=l+f.width*WW/100,b=t0+f.height*WH/100;let key=null,best=0,n=0;$$('.w',root).forEach(w=>{const q=w.getBoundingClientRect(),m=q.left+q.width/2,v=q.top+q.height/2;if(m<l||m>rr||v<t0+q.height*.3||v>b-q.height*.3)return;n++;w.classList.add('in');w.closest('.it')?.classList.add('in');if(!content(w.textContent,bk.l))return;const c=clean(w.textContent),g=(freq.get(c)||1)*10+c.length;if(count)seen.set(c,(seen.get(c)||0)+1);if(!w.closest('.it')&&g>best){best=g;key=w}});return n};
+  // a page with nothing at this point is left out of this point's flips
+  const ids=[];for(let k=0;k<bk.fn;k++){fb.innerHTML=`<div class="under">${view(k)}</div>`;if(light($('.under',fb))>1)ids.push(k)}if(!ids.length)continue;
+  $('#zn').textContent=L.zone[z];$('#rp').textContent=L.go1(r+1,zs.length);const fl=ids.length;$('#dots').innerHTML=[...Array(9).keys()].map(d=>`<i class="${d===z?'now':zs.slice(0,r).includes(d)?'was':zs.includes(d)?'':'off'}"></i>`).join('');
+  fb.innerHTML=`<div class="under">${view(ids[0])}</div><div class="leaf"><div class="face">${ring}</div><div class="back"></div></div>`;light($('.under',fb));tone(440,.15);await rest(r?1000:1900);if(!alive())return;await swing($('.leaf',fb),0,-175,300);
+  for(let i=0;i<fl;i++){if(!alive())return;fb.innerHTML=`<div class="under">${view(ids[(i+1)%ids.length])}</div><div class="leaf"><div class="face">${view(ids[i%ids.length])}</div><div class="back"></div></div>`;light($('.under',fb));light($('.leaf .face',fb),true);await rest(pace);if(!alive())return;if(i<fl-1)await swing($('.leaf',fb),0,-175,Math.min(320,pace*.38))}}
+ if(alive())bk.photo?guess(bk):net(bk)}
+
+// ---- Advance 1: the whole book riffles past, again and again, while the eyes stay on one point.
+// The page is shown in full. Speed is never even: it drifts by itself, or follows the thumb.
+function riffler(fb,bk,o){let k=0,acc=0,last=0,flips=0,held=0,stop=false,frozen=false,tickAt=0,phase=Math.random()*6;const N=bk.fn*(o.plain?1:Math.max(1,Math.ceil(40/bk.fn))),html=i=>{const g=o.ring?.()||'',h=`<div class="lg">${bk.fhtml(i%bk.fn)}</div>`;return bk.photo?h+g:g+h};
+ fb.innerHTML=`<div class="under"></div>${'<div class="leaf fly" hidden><div class="face"></div><div class="back"></div></div>'.repeat(3)}`;const base=$('.under',fb),fly=$$('.fly',fb);let f=0;
+ const draw=()=>{base.innerHTML=html(k)};draw();
+ const sheet=v=>{if(calm)return;const l=fly[f=(f+1)%fly.length];l.hidden=false;$('.face',l).innerHTML=html(k);const a=l.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-172deg)'}],{duration:Math.max(120,Math.min(300,2400/v)),easing:'ease-in'});a.onfinish=()=>{l.hidden=true};l.style.zIndex=2};
+ const frame=now=>{if(stop||!fb.isConnected)return;requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(frozen||document.hidden)return;
+  // slow, fast, slow: two waves that never line up the same way
+  const s=now/1000,v=Math.min(calm?4:30,o.thumb?.()?held:o.speed()*(1+.45*Math.sin(s*1.15+phase)+.28*Math.sin(s*2.7)));if(v<=0)return;
+  acc+=v*dt;if(acc<1)return;const n=Math.min(3,Math.floor(acc));acc=0;sheet(v);k+=n;if(now-tickAt>45){tickAt=now;rustle()}
+  if(k>=N){k=0;flips++;draw();frozen=true;swish();o.flip?.(flips);setTimeout(()=>{frozen=o.hold?.()||false},calm?500:380);return}draw()};
+ requestAnimationFrame(t0=>{last=t0;frame(t0)});
+ return{get k(){return k},get frozen(){return frozen},set frozen(x){frozen=x},set held(x){held=x},off(){stop=true},go(i){k=(i+N)%N;draw()},base,reset(){flips=0;k=0;draw()}}}
+let nb=null;function rustle(){if(!sound)return;try{ac??=new AudioContext();if(!nb){const n=ac.sampleRate*.035;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2*.12}const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=nb;s.playbackRate.value=.8+Math.random()*.5;f.type='highpass';f.frequency.value=1400;s.connect(f).connect(ac.destination);s.start()}catch{}}
+// thumb strip: hold anywhere, left is slow, right is fast, let go to stop
+function thumb(el,set){const mv=e=>{const b=el.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));el.style.setProperty('--x',x*100+'%');set(1.5+x*x*28)};el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);el.classList.add('on');mv(e)};el.onpointermove=e=>{if(el.classList.contains('on'))mv(e)};el.onpointerup=el.onpointercancel=()=>{el.classList.remove('on');set(0)};el.oncontextmenu=e=>e.preventDefault()}
+const pps=bk=>Math.max(5,Math.min(28,bk.fn*Math.max(1,Math.ceil(40/bk.fn))/[10,7,4.5][spd]));
+function pointAt(bk,z){return glow(CX[z%3],bk.photo?CY[Math.floor(z/3)]:[17,50,82][Math.floor(z/3)],bk.photo)}
+function advance(bk){const me=++run,L=t(),zs=ORDER[pts];S={bk,seen:new Map(),adv:true,t0:performance.now()};chrome();
+ const fr=new Map();(bk.all||[]).forEach(w=>{if(content(w,bk.l)){const c=clean(w);fr.set(c,(fr.get(c)||0)+1)}});S.freq=fr;[...fr.entries()].filter(x=>x[1]>1).forEach(x=>S.seen.set(...x));if(S.seen.size<12)[...fr.entries()].forEach(x=>S.seen.set(...x));
+ let r=0,rf=null,byThumb=load('thumb',false),busy=false;
+ screen('flip',`<h2>${esc(bk.title)}</h2><p class="mut">${L.pg(bk.fn)}${bk.fn<20?' · '+L.thin:''}</p><p><b>${L.mins(Math.round(9*(fl*(bk.fn*Math.max(1,Math.ceil(40/bk.fn))/pps(bk)+.4)+1.9)/60))}</b></p><ol class="line how">${L.advHow.map(x=>`<li>${x}</li>`).join('')}</ol><p class="mine">${L.warn}</p><button class="go" id="g">${L.start}</button>`);
+ $('#g').onclick=()=>{screen('flip',`<div class="bar"><div class="dots" id="dots" aria-hidden="true"></div><div style="text-align:left"><h2 id="zn"></h2><span class="mut" id="rp"></span></div></div><div class="hold"><div class="book" id="fb"></div></div><div class="strip" id="th"><span>${L.slowW}</span><b>${L.press}</b><span>${L.fastW}</span></div><div class="ctl"><button id="pz">${L.pause}</button><button id="md"></button><button id="np">${L.nextP}</button></div>`);
+  const place=()=>{const z=zs[r];$('#zn').textContent=L.zone[z];const tell=n=>{$('#rp').textContent=L.go1(r+1,zs.length)+' · '+L.rep(n,fl)};tell(0);$('#dots').innerHTML=[...Array(9).keys()].map(d=>`<i class="${d===z?'now':zs.slice(0,r).includes(d)?'was':zs.includes(d)?'':'off'}"></i>`).join('');busy=true;rf.reset();rf.frozen=true;tone(440,.15);setTimeout(()=>{if(me!==run)return;busy=false;if(!paused)rf.frozen=false},1500)};
+  let paused=false;const next=()=>{if(busy)return;r++;if(r>=zs.length){rf.off();calmly(bk);return}if(r%3)return place();busy=true;rf.frozen=true;const q=document.createElement('div');q.className='rest';q.innerHTML=`<p class="ask">${L.rest}</p><div class="breath">10</div><button class="go">${L.calmN}</button>`;$('#fb').append(q);let n=100;const iv=setInterval(()=>{if(me!==run||!q.isConnected)return clearInterval(iv);if(paused)return;$('.breath',q).textContent=Math.ceil(--n/10);if(n<=0)out()},100),out=()=>{clearInterval(iv);q.remove();place()};$('button',q).onclick=out;tone(523,.4)};
+  rf=riffler($('#fb'),bk,{ring:()=>pointAt(bk,zs[Math.min(r,zs.length-1)]),speed:()=>pps(bk),thumb:()=>byThumb,hold:()=>paused||busy,flip:n=>{if(me!==run)return;$('#rp').textContent=L.go1(r+1,zs.length)+' · '+L.rep(n,fl);if(n>=fl)setTimeout(()=>me===run&&$('#fb')&&next(),350)}});
+  const mode=()=>{$('#md').textContent=byThumb?L.autoM:L.thumbM;$('#th').hidden=!byThumb;$('.play').classList.toggle('thumbs',byThumb)};mode();$('#md').onclick=()=>{byThumb=!byThumb;save('thumb',byThumb);mode()};thumb($('#th'),v=>{rf.held=v});
+  $('#pz').onclick=()=>{paused=!paused;rf.frozen=paused||busy;$('#pz').textContent=paused?L.play:L.pause};$('#np').onclick=next;place()}}
+
+// ---- Advance: one question at a time. Choose, see the answer; if it is wrong, flip the
+// book with only that question in mind, come back and choose again. Then the next question.
+function askOne(bk){const L=t(),me=run,qs=bk.q;let i=0,pts0=0,end=Math.min(3,qs.length);
+ const offer=()=>{S.hunt=pts0/i;S.asked=i;const rest=qs.length-i;if(rest<1){screen('ask',`<h2>${bk.ready?L.allKey:L.allO}</h2><p>${(bk.ready?L.keyN:L.keyO)(i,qs.length)}</p><button class="go" id="n">${L.next}</button>`);$('#n').onclick=()=>order(bk);return}
+  screen('ask',`<h2>${L.moreA}</h2><p>${(bk.ready?L.keyN:L.keyO)(i,qs.length)}</p><p class="mut">${L.moreN}</p><div class="choices"><button class="go" id="yes">${L.yesM(Math.min(3,rest))}</button><button id="no">${L.noM}</button></div>`);$('#yes').onclick=()=>{end=Math.min(qs.length,i+3);one()};$('#no').onclick=()=>order(bk)};
+ const one=()=>{if(me!==run)return;if(i>=end)return offer();const x=qs[i],opts=mix([x[1],...x[2]]),out=new Set();let tries=0;
+  const choose=()=>{let sel=null;screen('ask',`<p class="mut">${L.hunt(i+1,end)}</p><p class="ask">${esc(x[0])}</p><div class="choices">${opts.map((w,k)=>`<button data-o="${k}" aria-pressed="false" ${out.has(w)?'disabled':''}>${esc(w)}</button>`).join('')}</div><p class="say" id="say" role="status"></p><div class="ctl" id="cc"><button id="dk">${L.dk}</button><button class="go" id="sh" disabled>${L.see}</button></div>`);
+   $$('[data-o]').forEach(b=>b.onclick=()=>{sel=opts[+b.dataset.o];$$('[data-o]').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#sh').disabled=false;tone(500,.06)});$('#dk').onclick=()=>{tries++;flip()};
+   $('#sh').onclick=()=>{const b=$(`[data-o="${opts.indexOf(sel)}"]`);$$('[data-o]').forEach(y=>y.onclick=null);if(sel===x[1]){b.classList.add('yes');win();pts0+=tries===0?1:tries===1?.7:.4;$('#say').textContent=L.found[i%3];$('#cc').innerHTML=`<button class="go" id="n">${i+1<end?L.nextQ:L.next}</button>`;$('#n').onclick=()=>{i++;one()}}
+    else{tries++;out.add(sel);b.classList.add('no2');lose();$('#say').textContent=L.wrongF;$('#cc').innerHTML=`<button class="go" id="n">${L.goFlip}</button>`;$('#n').onclick=flip}}};
+  const flip=()=>{let stopd=false;const ok=s=>x[3] instanceof RegExp?x[3].test(bk.ss.find(y=>y.s===s)?.x||''):x[3]===s,tg=bk.ss.find(y=>ok(y.s));
+   screen('ask',`<p class="ask">${esc(x[0])}</p><p class="mut" id="qs" role="status">${L.inMind}</p><div class="hold"><div class="book read" id="fb"></div></div><div class="ctl"><button id="pv" hidden>${L.back}</button><button id="nx2" hidden>${L.fwd}</button><button id="st">${L.stop}</button><button class="go" id="got">${L.got}</button>${tries>1&&tg?`<button id="gv">${L.showPg}</button>`:''}</div>`);
+   const rf=riffler($('#fb'),bk,{plain:true,speed:()=>Math.min(9,pps(bk)*.7),hold:()=>stopd}),freeze=y=>{stopd=y;rf.frozen=y;$('#pv').hidden=$('#nx2').hidden=!y;$('#st').textContent=y?L.again2:L.stop;$('#qs').textContent=y?L.readPg:L.inMind};
+   $('#st').onclick=()=>freeze(!stopd);$('#fb').onclick=()=>{if(!stopd)freeze(true)};$('#pv').onclick=()=>rf.go(rf.k-1);$('#nx2').onclick=()=>rf.go(rf.k+1);
+   if($('#gv'))$('#gv').onclick=()=>{freeze(true);rf.go(bk.fpageOf(tg.s));$$('.under .w[data-s="'+tg.s+'"]',$('#fb')).forEach(w=>w.classList.add('hit'))};
+   $('#got').onclick=()=>{rf.off();choose()}};
+  choose()};one()}
+
+// words ranked by how often the text repeats them, then by how often they were seen
+const ranked=()=>[...S.seen.keys()].sort((a,b)=>(S.freq.get(b)||0)*3+S.seen.get(b)/20+b.length/20-(S.freq.get(a)||0)*3-S.seen.get(a)/20-a.length/20);
+
+// ---- 2 calm mind, then free recall of words
+async function calmly(bk){const L=t(),me=run;screen('calm',`<div class="breath" id="br">12</div><p class="ask">${L.calm}</p><button id="cn">${L.calmN}</button>`);let go=false;$('#cn').onclick=()=>{go=true};
+ for(let n=120;n>0&&!go;n--){await new Promise(r=>setTimeout(r,100));if(me!==run)return;const b=$('#br');if(b)b.textContent=Math.ceil(n/10)}if(me!==run)return;tone(523,.4);
+ const nxt=()=>bk.photo?guess(bk):net(bk);
+ screen('calm',`<p class="ask">${L.words}</p><div class="line"><textarea id="fw2" rows="3" maxlength="300" aria-label="${L.words}" placeholder="${L.wordsP}"></textarea><p class="mut">${L.wordsS}</p><p class="say" id="say" role="status"></p><div class="ctl"><button id="sk">${L.skip}</button><button class="go" id="g">${L.next}</button></div></div>`);
+ $('#sk').onclick=nxt;$('#g').onclick=()=>{const v=$('#fw2').value.split(/[\s,،।.]+/).map(clean).filter(w=>[...w].length>1);S.wrote=v;if(!v.length||bk.photo)return nxt();const low=bk.all.map(w=>clean(w).toLowerCase()),n=v.filter(w=>low.some(x=>x===w.toLowerCase()||(w.length>3&&x.startsWith(w.toLowerCase())))).length;$('#say').textContent=L.wordsR(n,v.length);if(n)win();$('#sk').hidden=true;$('#g').onclick=nxt}}
+
+// ---- 3 word net
+function net(bk){const L=t(),low=bk.all.join(' ').toLowerCase();let real=mix(ranked().slice(0,10)).slice(0,4);for(const w of mix(bk.all.filter(w=>content(w,bk.l)).map(clean))){if(real.length>3)break;if(!real.includes(w))real.push(w)}
+ const ws=mix([...real,...mix(DECOY[bk.l].filter(w=>!low.includes(w.toLowerCase()))).slice(0,4)]),on=new Set();
+ screen('net',`<p class="ask">${L.net}</p><div class="net">${ws.map((w,i)=>`<button data-i="${i}" aria-pressed="false">${esc(w)}</button>`).join('')}</div><button class="go" id="ck" disabled>${L.netb}</button>`);
+ $$('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(on.has(i))on.delete(i);else if(on.size<4)on.add(i);b.setAttribute('aria-pressed',on.has(i));$('#ck').disabled=on.size<4;tone(500,.06)});
+ $('#ck').onclick=()=>{let n=0;$$('[data-i]').forEach(b=>{const i=+b.dataset.i,r=real.includes(ws[i]);b.onclick=null;if(r===on.has(i))n++;if(r)b.classList.add('yes');else if(on.has(i))b.classList.add('no2')});S.a=Math.round(n/8*100);S.an=n;n>5?win():lose();const c=$('#ck');c.textContent=L.next;c.onclick=()=>guess(bk)}}
+
+// ---- 3 guess
+const after=bk=>{S.known=0;if(S.adv&&bk.q.length)askOne(bk);else reading(bk,bk.q.slice(0,3))};
+function guess(bk){const L=t(),cl=bk.photo?'':`<p>${L.netr(S.an)}</p><div class="cloud">${ranked().slice(0,13).map(w=>`<span>${esc(w)}</span>`).join('')}</div>`;
+ if(bk.g){screen('guess',`${cl}<p class="ask">${L.guess}</p><div class="choices">${mix(bk.g).map(g=>`<button>${g}</button>`).join('')}</div>`);$$('.choices button').forEach(b=>b.onclick=()=>{S.gu=b.textContent;after(bk)});return}
+ screen('guess',`${cl}<p class="ask">${bk.photo?L.guessI:S.adv?L.sum:L.guess}</p><div class="line"><input id="gu" maxlength="140" aria-label="${L.guessP}" placeholder="${L.guessP}"><p class="mut">${L.guessN}</p><button class="go" id="g">${L.next}</button></div>`);$('#g').onclick=()=>{S.gu=$('#gu').value.trim();after(bk)}}
+
+function reading(bk,qs,then=order){const L=t(),me=run;let auto=false,tick=0;let q=0,miss=0,first=0,hid=0,hs=0,b;const t0=performance.now(),vis=()=>{if(document.hidden)hs=performance.now();else if(hs){hid+=performance.now()-hs;hs=0}};document.addEventListener('visibilitychange',vis);
+ screen('read',`<p class="ask" id="qq"></p><p class="mut" id="qs" role="status"></p><div class="hold" id="bk"></div><div class="ctl"><button id="pv">${L.back}</button>${bk.urls?`<button id="zm">${bk.photo?L.zoom:L.orig}</button>`:''}<button class="go" id="fw">${L.fwd}</button></div>`);
+ const ask=()=>{if(q<qs.length){$('#qq').textContent=qs[q][0];$('#qs').textContent=bk.ready?`${L.hunt(q+1,qs.length)}: ${L.tap}`:`${L.huntown}. ${L.tapo}`}else{$('#qq').textContent=qs.length?L.all:L.read;$('#qs').textContent='';auto=false;if($('#au'))$('#au').hidden=true}if($('#au'))$('#au').textContent=auto?L.man:L.auto};
+ const okay=s=>{const k=qs[q][3];return k instanceof RegExp?k.test(bk.ss.find(x=>x.s===s)?.x||''):k===s};let lock=false;
+ const mark=(s,c)=>$$('.leaf .w[data-s="'+s+'"]',b.st).forEach(w=>w.classList.add(c));
+ b=book($('#bk'),bk,{on:i=>{$('#pv').disabled=i===0;$('#fw').textContent=i===bk.n-1?L.done:L.fwd},tap:s=>{tick=-6;if(lock||q>=qs.length)return;if(okay(s)){lock=true;mark(s,'hit');win();if(!miss)first++;$('#qs').textContent=L.found[q%3];setTimeout(()=>{if(me!==run||!$('#qq'))return;q++;miss=0;lock=false;$$('.w.hit',b.st).forEach(w=>w.classList.remove('hit'));ask()},1300)}else{miss++;lose();mark(s,'miss');setTimeout(()=>$$('.w.miss',b.st).forEach(w=>w.classList.remove('miss')),600);const target=bk.ss.find(x=>okay(x.s));$('#qs').textContent=miss>1&&target?L.hint(bk.pageOf(target.s)+1):L.nope}}});
+ keys=b;ask();$('#pv').onclick=()=>b.go(-1);if($('#au'))$('#au').onclick=()=>{auto=!auto;tick=0;ask()};
+ const hold=$('#bk'),loop=setInterval(()=>{if(me!==run||!hold.isConnected)return clearInterval(loop);if(!auto||lock||document.hidden)return;if(++tick<13)return;tick=0;if(b.i<bk.n-1)b.go(1);else b.turn(0)},200);
+ $('#fw').onclick=()=>{if(b.i<bk.n-1)return b.go(1);document.removeEventListener('visibilitychange',vis);S.min=(performance.now()-t0-hid)/6e4;S.hunt=bk.q.length?(S.known+first)/Math.min(3,bk.q.length):null;then(bk)};
+ if(bk.urls)$('#zm').onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<button>${L.close}</button><img src="${bk.urls[bk.src(b.i)]}" alt="">`;document.body.append(z);$('button',z).focus();$('button',z).onclick=()=>z.remove()}}
+
+// ---- 5 order
+function order(bk){const L=t();if(!bk.o){S.ord=null;return recall(bk)}const its=mix(bk.o.map((x,i)=>({x,i}))),got=[];
+ const show=()=>{screen('ord',`<p class="ask">${bk.ready?L.ord:L.ordo}</p><div class="choices">${its.map((o,k)=>`<button data-k="${k}">${got.includes(k)?`<span class="num">${got.indexOf(k)+1}</span>`:''}<span>${esc(o.x)}</span></button>`).join('')}</div><button id="un" ${got.length?'':'disabled'}>${L.undo}</button>`);
+  $('#un').onclick=()=>{got.pop();show()};$$('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(got.includes(k))return;got.push(k);tone(420+got.length*60,.1);if(got.length<its.length)return show();
+   const n=got.filter((k,p)=>its[k].i===p).length;S.ord=n/its.length;S.ord===1?win():lose();screen('ord',`<h2>${S.ord===1?L.ordg:L.ordb}</h2><div class="choices">${bk.o.map((x,p)=>`<button class="${its[got[p]].i===p?'yes':''}" disabled style="opacity:1"><span class="num">${p+1}</span><span>${esc(x)}</span></button>`).join('')}</div><button class="go" id="g">${L.next}</button>`);$('#g').onclick=()=>recall(bk)})};show()}
+
+// ---- 6 book closed
+function quiz(q,n0,done){const L=t(),me=run;let i=0,n=0;const show=()=>{if(me!==run)return;if(i>=q.length)return done(n);const x=q[i];screen(n0,`<p class="mut">${x[0].includes('_____')?L.fill:L.mem}</p><p class="ask">${esc(x[0])}</p><div class="choices">${mix([x[1],...x[2]]).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><p class="say" id="say" role="status"></p><button class="go" id="nx" hidden>${L.next}</button>`);
+ const bs=$$('[data-w]');bs.forEach(b=>b.onclick=()=>{const g=b.dataset.w===x[1];bs.forEach(y=>{y.onclick=null;if(y.dataset.w===x[1])y.classList.add('yes')});if(g){n++;win()}else{b.classList.add('no2');lose()}$('#say').textContent=g?L.good[i%3]:L.badq;let w=false;const f=()=>{if(w||me!==run)return;w=true;i++;show()};$('#nx').hidden=false;$('#nx').onclick=f;if(g)setTimeout(f,1200)})};show()}
+function recall(bk){const L=t();if(bk.q.length>=3)return quiz(mix(S.adv?(bk.q.length-S.asked>2?bk.q.slice(S.asked):bk.q):bk.q.slice(0,6)).slice(0,3),'end',n=>{S.c=Math.round(n/3*100);screen('end',`<h2>${L.kid}</h2><div class="line"><textarea id="kid" rows="3" maxlength="300" aria-label="${L.kidp}" placeholder="${L.kidp}"></textarea><div class="ctl"><button id="sk">${L.skip}</button><button class="go" id="g">${L.next}</button></div></div>`);$('#sk').onclick=()=>result(bk);$('#g').onclick=()=>{S.kid=$('#kid').value.trim();result(bk)}});
+ screen('end',`<h2>${L.write}</h2><div class="line">${[1,2,3].map(n=>`<input id="m${n}" aria-label="${L.thing} ${n}" placeholder="${L.thing} ${n}">`).join('')}<button class="go" id="g">${L.next}</button></div>`);
+ $('#g').onclick=()=>{const m=[1,2,3].map(n=>$('#m'+n).value.trim()).filter(Boolean);screen('end',`<h2>${L.check}</h2>${m.map(x=>`<p class="mine">${esc(x)}</p>`).join('')}<div class="hold" id="bk"></div><div class="ctl">${[0,1,2,3].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>`);keys=book($('#bk'),bk,{});$$('[data-n]').forEach(b=>b.onclick=()=>{S.c=Math.round(+b.dataset.n/3*100);result(bk)})}}
+
+function result(bk){const L=t(),un=[S.hunt,S.ord].filter(x=>x!=null),me=un.length?Math.round(un.reduce((a,b)=>a+b,0)/un.length*100):null,vals=[S.a,me,S.c].filter(x=>x!=null),avg=vals.reduce((a,b)=>a+b,0)/vals.length,n=avg>=80?3:avg>=50?2:1,wpm=bk.words&&S.min?Math.round(bk.words/Math.max(S.min,.01)/5)*5:0;[523,659,784].slice(0,n).forEach((f,i)=>tone(f,.25,i*.15));
+ const best=load('best2',{}),k=bk.id+bk.part+'-'+pts,old=best[k];if(!(old>=avg)){best[k]=Math.round(avg);save('best2',best)}const later=plan(bk),nextP=pts===3?5:pts===5?9:0,more=bk.part+1<bk.parts,card=(v,l)=>v==null?'':`<div><b>${v}%</b><span>${l}</span></div>`;
+ HOST.send({type:'result',book:/^own/.test(bk.id)?'own':bk.id,score:Math.round(avg),mode:S.adv?'advance':'starter',wpm:wpm>900?0:wpm,lang,ms:Math.round(performance.now()-(S.t0||performance.now()))});
+ screen('',`<div class="stars" role="img" aria-label="${n} / 3">${[1,2,3].map(i=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8 19 20 2-15 14 5 20-18-11-18 11 5-20L4 25l20-2z" fill="${i<=n?'var(--vio)':'var(--soft)'}"/></svg>`).join('')}</div><h2>${L.end[n-1]}</h2><div class="res" style="grid-template-columns:repeat(${vals.length},minmax(0,1fr))">${card(S.a,L.a)}${card(me,L.b)}${card(S.c,L.c)}</div>
+ ${wpm?`<p>${wpm>900?L.rush:L.speed(wpm)}</p>`:''}${S.gu?`<p class="mine"><b>${L.gu}:</b> ${esc(S.gu)}${bk.g?`<br><b>${L.was}:</b> ${bk.g[0]}`:''}</p>`:''}${S.kid?`<p class="mine"><b>${L.line}:</b> ${esc(S.kid)}</p>`:''}${old!==undefined?`<p class="mut">${L.best}: ${Math.round(Math.max(old,avg))}%</p>`:''}${later?`<p>${L.tom}</p>`:''}
+ <div class="ctl">${more?`<button class="go" id="mo">${L.more(bk.part+2,bk.parts)}</button>`:nextP&&n>1?`<button class="go" id="up">${L.up(nextP)}</button>`:''}${S.adv&&!bk.photo?`<button id="fu">${L.full}</button>`:''}<button id="ag" class="${more?'':'go'}">${L.again}</button><button id="hm">${L.home}</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(L.msg(me??S.c,S.c,bk.title))}">${L.share}</a></div>`);
+ if($('#mo'))$('#mo').onclick=()=>begin(bk.go(bk.part+1));if($('#up'))$('#up').onclick=()=>{save('pts',pts=nextP);(S.adv?advance:begin)(bk)};if($('#fu'))$('#fu').onclick=()=>reading(bk,[],home);$('#ag').onclick=()=>(S.adv?advance:begin)(bk);$('#hm').onclick=home}
+if(!APP)home();else if(parent===window)location.replace('/labs/flip-reading');else{app.innerHTML=`<p class="play">${t().wait}</p>`;
+ addEventListener('message',e=>{const m=e.data;if(e.origin!==location.origin||e.source!==parent||m?.source!=='flip-reading-host'||m.type!=='init')return;const first=!HOST.live;HOST.live=true;HOST.pro=m.pro===true;HOST.best=m.best||{};LIB=[...m.books,...m.locked.map(x=>({...x,locked:true}))].sort((a,b)=>a.lv-b.lv);if(first){if(load('lang',null)===null)lang=m.lang==='hi'?'hi':'en';home()}});
+ const ask=()=>{if(!HOST.live){HOST.send({type:'ready'});setTimeout(ask,700)}};ask()}
+}
+</script>
+</body>
+</html>

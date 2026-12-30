@@ -1,5 +1,5 @@
 import type { MessageKey } from '@/lib/app-i18n/translate'
-import { BarChart3, Brain, LayoutDashboard, Lightbulb, Radio, Settings, type LucideIcon } from 'lucide-react'
+import { BarChart3, BookOpen, Brain, LayoutDashboard, Lightbulb, Radio, Settings, type LucideIcon } from 'lucide-react'
 import type { AppDomain } from '@/lib/domains/appDomain'
 import { programs } from '@/config/site.config'
 
@@ -42,6 +42,8 @@ const HABIT_NAV_ITEMS = [
 const QSR_NAV_ITEMS = [
   // Brand name — stays in English in every language.
   { href: '/labs/sharp-brain/thirty-day-curriculum', labelKey: null, label: programs.sharpBrain.shortName, icon: Brain },
+  // The whole-book flip method. Its full name is also Quantum Speed Reading, which the item above already uses.
+  { href: '/labs/flip-reading', labelKey: null, label: 'Flip Reading', icon: BookOpen },
   { href: '/memory-studio', labelKey: 'nav.memoryStudio', icon: Lightbulb },
   { href: '/masterclasses', labelKey: 'nav.liveClasses', icon: Radio },
 ] as const
