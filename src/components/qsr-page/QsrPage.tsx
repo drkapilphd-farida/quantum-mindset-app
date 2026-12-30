@@ -8,10 +8,11 @@ import { Faq } from '@/components/retreat21/Faq'
 import { VideoEmbed } from '@/components/retreat21/ReviewVideo'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
 import { FlipBook } from './FlipBook'
+import { FlipDemo } from './FlipDemo'
 import { JoinBlock, QsrJoinProvider, QsrStickyBar } from './QsrJoin'
 
 // /programs/quantum-speed-reading, redesigned: "wow" first screen, then trust, then join.
-// Order: hero (Harry Potter video + headline) → see for yourself → Flip Reading → daily practice →
+// Order: hero (Harry Potter video + headline) → see for yourself → try it yourself (demo) → Flip Reading → daily practice →
 // pain → 30-day goal → app → trainer + EEG demo + podcast → 7 classes → offer → 2-class refund → FAQ → button.
 // The /4-day-class look (deep blue + gold, same fonts). Wording: src/content/qsrPage.ts.
 
@@ -96,6 +97,10 @@ export default function QsrPage(): React.JSX.Element {
                 <p className="r21-h text-[16px] text-r21-gold sm:text-[22px]" data-hero-line>{qsr.hero.line}</p>
                 <div className="mt-4 sm:mt-6">
                   <JoinBlock location="hero" tone="dark" className="lg:items-start" />
+                  <a href="#qsr-demo" className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-[16px] font-semibold text-r21-gold underline decoration-r21-gold/50 underline-offset-[6px] hover:decoration-r21-gold" data-demo-link>
+                    {qsr.demo.heroLink}
+                    <ArrowRight className="h-4 w-4 rotate-90" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -115,6 +120,11 @@ export default function QsrPage(): React.JSX.Element {
               ))}
             </ul>
             <p className="r21-body mt-8 text-center font-semibold text-r21-gold">{qsr.watch.note}</p>
+          </Section>
+
+          {/* Try it yourself: a one-minute flip of a small book, then the join button */}
+          <Section id="qsr-demo" tone="deep" labelledBy="qsr-demo-title" className="overflow-hidden">
+            <FlipDemo />
           </Section>
 
           {/* 3. Flip Reading */}

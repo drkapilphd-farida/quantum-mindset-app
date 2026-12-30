@@ -121,7 +121,7 @@ function JoinSheet({ location, onClose }: { location: string; onClose: () => voi
   )
 }
 
-/** Mobile-only bottom bar: shows only when no other [data-cta] button is on screen (and not over the footer). */
+/** Mobile-only bottom bar: shows only when no other [data-cta] button and no [data-hide-sticky] block (the demo) is on screen, and not over the footer. */
 export function QsrStickyBar(): React.JSX.Element {
   const { open } = useJoin()
   const [visible, setVisible] = useState(false)
@@ -141,7 +141,7 @@ export function QsrStickyBar(): React.JSX.Element {
       },
       { rootMargin: '0px 0px -76px 0px', threshold: 0 },
     )
-    document.querySelectorAll('[data-cta]').forEach((el) => io.observe(el))
+    document.querySelectorAll('[data-cta], [data-hide-sticky]').forEach((el) => io.observe(el))
     const f = document.getElementById('r21-footer')
     if (f !== null) io.observe(f)
     return () => io.disconnect()

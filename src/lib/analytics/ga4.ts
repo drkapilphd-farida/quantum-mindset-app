@@ -33,6 +33,7 @@ export type GaEventName =
   | 'mind_kundali_cta_click'
   | 'mind_kundali_form_open'
   | 'mind_kundali_form_submit'
+  | 'qsr_flip_demo'
   | 'razorpay_checkout_click'
   // Quantum Speed Reading "Enrol" buttons that lead to the batch picker (#enrol).
   | 'sharp_brain_enrol_click'
