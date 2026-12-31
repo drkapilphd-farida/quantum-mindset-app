@@ -6,7 +6,7 @@ import type { Lang } from '@/lib/i18n'
 import { homeSeat } from '@/content/homeSeat'
 import { BOOK_YOUR_SEAT } from '@/features/site-leads/copy'
 import { openSeatSheet, trackSite, trackVisit } from '@/features/site-leads/client/track'
-import { FOUR_DAY_PATH } from '@/content/fourDayClass'
+import { fourDayHref } from '@/content/fourDayClass'
 
 /** Counts one visit per browser tab (see /admin/seat-leads). Renders nothing. */
 export function HomeVisit({ lang }: { lang: Lang }): null {
@@ -51,7 +51,7 @@ export function HomeStickyBar({ lang }: { lang: Lang }): React.JSX.Element {
       <div className="mx-auto flex max-w-[480px] items-center gap-3">
         <span className="r21-h flex-none text-[19px] text-r21-cream">{homeSeat.sticky.label[lang]}</span>
         <a
-          href={FOUR_DAY_PATH}
+          href={fourDayHref(lang)}
           tabIndex={visible ? 0 : -1}
           data-seat-button="sticky"
           onClick={(e) => {

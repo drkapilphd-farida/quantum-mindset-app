@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Program pages (owner, Nov 2026): the hub, the 15 1-on-1 program pages
   // and the 21-Day Calm Mind batch, each with its Hindi version (?lang=hi) as
   // an alternate.
-  const programUrls: MetadataRoute.Sitemap = ['/personal-sessions', ...PROGRAM_SLUGS.filter((slug) => !LEGACY_REDIRECTS.some((r) => r.source === `/${slug}`)).map((slug) => `/${slug}`), '/14-day-retreat', '/4-day-class'].map((path) => ({
+  const programUrls: MetadataRoute.Sitemap = ['/personal-sessions', ...PROGRAM_SLUGS.filter((slug) => !LEGACY_REDIRECTS.some((r) => r.source === `/${slug}`)).map((slug) => `/${slug}`), '/14-day-retreat'].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified,
     changeFrequency: 'weekly',
@@ -62,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { en: '/offline', hi: '/hi/offline', priority: 0.8 },
     { en: '/mind-kundali', hi: '/hi/mind-kundali', priority: 0.9 },
     { en: '/programs/quantum-speed-reading/en', hi: '/programs/quantum-speed-reading', priority: 1 },
+    { en: '/4-day-class/en', hi: '/4-day-class', priority: 0.9 },
     { en: '/antaryatra', hi: '/hi/antaryatra', priority: 0.9 },
   ].flatMap(({ en, hi, priority }) =>
     [en, hi].map((path) => ({

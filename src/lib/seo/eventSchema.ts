@@ -3,7 +3,7 @@
 // schema never names a batch that has already started. The fee is ₹2,499
 // (src/content/fourDayClass.ts).
 import type { FourDayBatch } from '@/lib/fourDayBatch'
-import { FOUR_DAY_FEE_INR } from '@/content/fourDayClass'
+import { FOUR_DAY_FEE_INR, fourDayHref } from '@/content/fourDayClass'
 import { SITE_URL } from './siteUrl'
 
 const pad = (n: number): string => String(n).padStart(2, '0')
@@ -14,7 +14,7 @@ function istIso(year: number, month: number, day: number, hour: number): string 
 
 export function buildClassEventSchema(batch: FourDayBatch, lang: 'en' | 'hi'): string {
   const hi = lang === 'hi'
-  const page = `${SITE_URL}/4-day-class`
+  const page = `${SITE_URL}${fourDayHref(lang)}`
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Event',

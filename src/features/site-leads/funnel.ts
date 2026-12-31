@@ -24,7 +24,7 @@ function since(period: Period, now: Date): number {
 
 const HOME = ['/', '/hi']
 const OFFLINE = ['/offline', '/hi/offline']
-const CLASS = ['/4-day-class']
+const CLASS = ['/4-day-class', '/4-day-class/en']
 const LONAVALA = ['/retreats/lonavala', '/hi/retreats/lonavala']
 const KUNDALI = ['/mind-kundali', '/hi/mind-kundali']
 export const GROUPS = { home: HOME, class: CLASS, offline: OFFLINE, lonavala: LONAVALA, kundali: KUNDALI } as const

@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowRight } from 'lucide-react'
-import { FOUR_DAY_PATH } from '@/content/fourDayClass'
+import { fourDayHref } from '@/content/fourDayClass'
 import { BOOK_YOUR_SEAT } from '../copy'
 import type { SeatSource } from '../schema'
 import { openSeatSheet, trackSite } from './track'
@@ -13,7 +13,7 @@ export function SeatButton({ source, className = '', label = BOOK_YOUR_SEAT, arr
   const { lang } = useLanguage()
   return (
     <a
-      href={FOUR_DAY_PATH}
+      href={fourDayHref(lang)}
       data-cta
       data-seat-button={source}
       onClick={(e) => {

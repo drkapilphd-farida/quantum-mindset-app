@@ -230,5 +230,5 @@ export const qsr = {
 } as const
 
 /** The shape of the wording, for the other language: same keys, any text. */
-type Widen<T> = T extends string ? string : T extends 1 | 2 | 3 ? 1 | 2 | 3 : T extends boolean ? boolean : T extends readonly (infer U)[] ? readonly Widen<U>[] : { readonly [K in keyof T]: Widen<T[K]> }
+export type Widen<T> = T extends string ? string : T extends 1 | 2 | 3 ? 1 | 2 | 3 : T extends boolean ? boolean : T extends readonly (infer U)[] ? readonly Widen<U>[] : { readonly [K in keyof T]: Widen<T[K]> }
 export type QsrContent = Widen<typeof qsr>

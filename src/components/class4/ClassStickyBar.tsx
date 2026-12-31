@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import { GoldButton } from '@/components/retreat21/ui'
+import { useLanguage } from '@/context/LanguageContext'
 import { openSeatSheet, trackSite } from '@/features/site-leads/client/track'
 
 // Mobile-only bottom button. It shows only when NO other button of the page ([data-cta]) is on
 // screen (and not over the footer), so a visitor never sees two of the same button.
 export function ClassStickyBar({ label, button, href, seat = false }: { label: string; button: string; href: string; seat?: boolean }): React.JSX.Element {
+  const { lang } = useLanguage()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function ClassStickyBar({ label, button, href, seat = false }: { label: s
             tabIndex={visible ? 0 : -1}
             data-seat-button="sticky"
             onClick={() => {
-              trackSite('cta_click', { lang: 'hi', source: 'sticky' })
+              trackSite('cta_click', { lang, source: 'sticky' })
               openSeatSheet('sticky')
             }}
             className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-r21-gold px-4 py-2.5 text-[16px] font-semibold text-r21-deep shadow-[0_10px_30px_-10px_rgba(232,163,61,0.7)]"

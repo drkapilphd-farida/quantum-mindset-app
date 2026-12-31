@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { Check, MessageCircle, Phone } from 'lucide-react'
 import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { whatsappHref } from '@/config/retreat21'
-import { DR_KAPIL_CALL, fourDay, FOUR_DAY_WA_MESSAGE } from '@/content/fourDayClass'
-import { batchLabelHi, nextBatch } from '@/lib/fourDayBatch'
+import { DR_KAPIL_CALL, fourDay, fourDayHref, fourDayWaMessage, type FourDayCopy } from '@/content/fourDayClass'
+import { fourDayEn } from '@/content/fourDayClassEn'
+import { batchLabelEn, batchLabelHi, nextBatch } from '@/lib/fourDayBatch'
 import { buildClassEventSchema } from '@/lib/seo/eventSchema'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
 import { BrainGraph } from './BrainGraph'
@@ -14,20 +15,20 @@ import { LanguageOverride } from '@/context/LanguageContext'
 import SeatSheet from '@/features/site-leads/client/SeatSheet'
 import { ClassVisit } from './ClassVisit'
 
-// /4-day-class: the 4-night live class, Hindi, one purpose (a seat: every button opens the name + WhatsApp form).
+// /4-day-class: the 4-day live workshop, in Hindi (and English at /4-day-class/en), one purpose (a seat: every button opens the name + WhatsApp form).
 // Order: hero (with photo) → 3 reviews → pain → brain graph → 4 nights → "not a demo" box → about →
 // 3 more reviews → fee (and "speak to Dr. Kapil") → FAQ → closing.
 // Same look as /21-day-retreat. No site menu and no program links: the header is
 // the logo + WhatsApp, the footer only has contact and the legal pages.
-export default function FourDayClassPage(): React.JSX.Element {
-  const c = fourDay
-  const wa = whatsappHref(FOUR_DAY_WA_MESSAGE)
-  const batch = batchLabelHi(nextBatch(new Date()))
-  const eventSchema = buildClassEventSchema(nextBatch(new Date()), 'hi')
+export default function FourDayClassPage({ lang = 'hi' }: { lang?: 'en' | 'hi' }): React.JSX.Element {
+  const c: FourDayCopy = lang === 'en' ? fourDayEn : fourDay
+  const wa = whatsappHref(fourDayWaMessage(lang))
+  const batch = (lang === 'en' ? batchLabelEn : batchLabelHi)(nextBatch(new Date()))
+  const eventSchema = buildClassEventSchema(nextBatch(new Date()), lang)
 
   return (
-    <LanguageOverride lang="hi">
-    <div lang="hi" className="r21 min-h-screen">
+    <LanguageOverride lang={lang}>
+    <div lang={lang} className="r21 min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventSchema }} />
       <a href="#c4-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-md focus:bg-r21-gold focus:px-4 focus:py-2 focus:font-semibold focus:text-r21-deep">
         {c.ui.skip}
@@ -40,15 +41,32 @@ export default function FourDayClassPage(): React.JSX.Element {
               <LivingBrainLogo size={28} decorative={false} animated={false} colorMode="light" />
               <span>MIND UR MIND</span>
             </div>
-            <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={c.ui.whatsappLabel} className="flex h-10 w-10 items-center justify-center rounded-full border border-r21-gold/60 text-r21-gold transition-colors hover:bg-r21-gold hover:text-r21-deep">
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            </a>
+            <div className="flex items-center gap-3">
+              <nav aria-label="Language / भाषा" className="flex items-center rounded-full border border-white/20 p-0.5 text-[14px]">
+                {(['en', 'hi'] as const).map((l) => (
+                  <Link
+                    key={l}
+                    href={fourDayHref(l)}
+                    lang={l}
+                    hrefLang={l}
+                    {...(l === lang ? { 'aria-current': 'page' as const } : {})}
+                    className={`flex min-h-[36px] items-center rounded-full px-3 font-semibold transition-colors ${l === lang ? 'bg-r21-gold text-r21-deep' : 'text-r21-cream hover:text-r21-gold'}`}
+                    data-lang-link={l}
+                  >
+                    {l === 'en' ? 'EN' : 'हिंदी'}
+                  </Link>
+                ))}
+              </nav>
+              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={c.ui.whatsappLabel} className="flex h-10 w-10 items-center justify-center rounded-full border border-r21-gold/60 text-r21-gold transition-colors hover:bg-r21-gold hover:text-r21-deep">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </header>
 
       <main id="c4-main">
-        <ClassHero c={c} lang="hi" h1={c.hero.h1} batchInitial={batch} ctaHref={wa} seat />
+        <ClassHero c={c} lang={lang} h1={c.hero.h1} batchInitial={batch} ctaHref={wa} seat />
 
         <ReviewsSection c={c} id="c4-reviews" title={c.reviews.title} videos={c.reviews.first} />
 
@@ -61,7 +79,7 @@ export default function FourDayClassPage(): React.JSX.Element {
             <p className="r21-body mt-3 text-[18px] font-semibold">{c.graph.lead}</p>
           </Reveal>
           <Reveal className="mt-8">
-            <BrainGraph />
+            <BrainGraph g={c.graph} />
           </Reveal>
           <Reveal className="mt-10">
             <CtaBlock href={wa} label={c.hero.cta} seat />
@@ -156,7 +174,7 @@ export default function FourDayClassPage(): React.JSX.Element {
 
       <ClassStickyBar label={c.ui.stickyLabel} button={c.ui.stickyButton} href={wa} seat />
       <SeatSheet />
-      <ClassVisit />
+      <ClassVisit lang={lang} />
     </div>
     </LanguageOverride>
   )

@@ -1,3 +1,4 @@
+import { FOUR_DAY_PATH, fourDayHref } from '@/content/fourDayClass'
 import { qsrHref } from '@/content/qsrPage'
 import { programs, contact } from './site.config'
 import { MIND_KUNDALI_PATH, mindKundali } from '@/content/mindKundali'
@@ -105,7 +106,6 @@ function schoolsUrl(lang: Lang): string {
 }
 
 /** The 4-night live class: what every "Book your seat" button is for. */
-const FOUR_DAY_HREF = '/4-day-class'
 export const OFFLINE_HREF = '/offline'
 /** The Lonavala residential retreat (19–23 January 2027): its own ads page, in English and Hindi. */
 export const LONAVALA_HREF = '/retreats/lonavala'
@@ -129,7 +129,7 @@ export function siteNavLinks(lang: Lang): NavLink[] {
       href: '#',
       children: [
         { label: mindKundali.nav, href: MIND_KUNDALI_PATH[lang] },
-        { label: hi ? '4 दिन की Live Workshop' : '4-Day Live Workshop', href: FOUR_DAY_HREF },
+        { label: hi ? '4 दिन की Live Workshop' : '4-Day Live Workshop', href: fourDayHref(lang) },
       ],
     },
     { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
@@ -143,7 +143,7 @@ export const BOOK_YOUR_SEAT_LABEL = 'Book your seat'
 
 /** The primary (gold) nav button on pages that don't pass their own: "Book your seat" opens the seat form. */
 export function siteNavCta(): NavLink & { seat: true } {
-  return { label: BOOK_YOUR_SEAT_LABEL, href: FOUR_DAY_HREF, seat: true }
+  return { label: BOOK_YOUR_SEAT_LABEL, href: FOUR_DAY_PATH, seat: true }
 }
 
 /** Footer column 1 (programs) and column 2 (more). Hindi column headings only — the English copy has none. */
@@ -155,7 +155,7 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
       links: [
         { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) },
         { label: hi ? '14 दिन का ऑनलाइन रिट्रीट' : '14-Day Online Retreat', href: programs.onlineRetreat.url },
-        { label: hi ? '4 दिन की Live Workshop' : '4-Day Live Workshop', href: FOUR_DAY_HREF },
+        { label: hi ? '4 दिन की Live Workshop' : '4-Day Live Workshop', href: fourDayHref(lang) },
         { label: hi ? 'ऑफ़लाइन वर्कशॉप और रिट्रीट' : 'Offline workshops & retreats', href: offlineHref(lang) },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },

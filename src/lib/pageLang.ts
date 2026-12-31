@@ -7,6 +7,6 @@ const HINDI_ONLY = ['/4-day-class', '/programs/quantum-speed-reading']
 export function pageLangForPath(pathname: string): 'hi' | 'en' {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (path === '/hi' || path.startsWith('/hi/')) return 'hi'
-  if (path === '/programs/quantum-speed-reading/en') return 'en'
+  if (path === '/programs/quantum-speed-reading/en' || path === '/4-day-class/en') return 'en'
   return HINDI_ONLY.some((p) => path === p || path.startsWith(`${p}/`)) ? 'hi' : 'en'
 }

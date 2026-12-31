@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { fourDay } from '@/content/fourDayClass'
+import type { FourDayCopy } from '@/content/fourDayClass'
 
 // Interactive diagram for /4-day-class: the brain and heart in two states, plus
 // the three numbered cards under it, which change with the button.
@@ -19,9 +19,8 @@ const RED = '#d6453d'
 const GREEN = '#2f8f83'
 const GREY = '#a3a3b3'
 
-export function BrainGraph(): React.JSX.Element {
+export function BrainGraph({ g }: { g: FourDayCopy['graph'] }): React.JSX.Element {
   const [mode, setMode] = useState<Mode>('running')
-  const g = fourDay.graph
   const running = mode === 'running'
   const caption = running ? g.captionRunning : g.captionCalm
   const steps = running ? g.stepsRunning : g.stepsCalm
@@ -94,7 +93,7 @@ export function BrainGraph(): React.JSX.Element {
               <circle cx="197" cy="246" r="2.6" fill="#1b1f4a" />
 
               <text x="354" y="322" textAnchor="end">{g.labels.heart}</text>
-              <path d="M326 314L266 303" stroke="#1b1f4a" strokeWidth="1.2" fill="none" />
+              <path d="M312 314L266 303" stroke="#1b1f4a" strokeWidth="1.2" fill="none" />
               <circle cx="266" cy="303" r="2.6" fill="#1b1f4a" />
             </g>
 

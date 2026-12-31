@@ -1,10 +1,14 @@
-// /4-day-class: every word on the page, Hindi only. Owner copy (Dec 2026).
+// /4-day-class: every Hindi word on the page (English, at /4-day-class/en: fourDayClassEn.ts). Owner copy (Dec 2026).
 // Rules the page keeps (guarded by fourDayClass.test.ts): no "free" / "मुफ़्त" /
 // "निःशुल्क" / "demo class", no other program's name, price or link, no
 // invented numbers. One fee (owner, 31 Dec 2026): ₹2,499, full refund after the first 2 days.
 // "Pay later" is offered by the WhatsApp bot only and is never written on the site.
 
+import type { Widen } from './qsrPage'
+
 export const FOUR_DAY_PATH = '/4-day-class'
+export const FOUR_DAY_PATH_EN = '/4-day-class/en'
+export const fourDayHref = (lang: 'en' | 'hi'): string => (lang === 'en' ? FOUR_DAY_PATH_EN : FOUR_DAY_PATH)
 /** The fee, everywhere on the site. */
 export const FOUR_DAY_FEE = '₹2,499'
 export const FOUR_DAY_FEE_INR = 2499
@@ -12,6 +16,9 @@ export const FOUR_DAY_FEE_INR = 2499
 export const DR_KAPIL_CALL = { href: 'tel:+919540123161', label: '+91 95401 23161' } as const
 /** WhatsApp text every button opens with. The bot answers these exact words, so it stays as it is. */
 export const FOUR_DAY_WA_MESSAGE = '4 रातें'
+/** In English, so the bot answers in English. */
+export const FOUR_DAY_WA_MESSAGE_EN = '4-Day Live Workshop'
+export const fourDayWaMessage = (lang: 'en' | 'hi'): string => (lang === 'en' ? FOUR_DAY_WA_MESSAGE_EN : FOUR_DAY_WA_MESSAGE)
 
 export const fourDayMeta = {
   title: 'Overthinking से शांति तक: 4 दिन की Live Workshop | Dr. Kapil',
@@ -139,6 +146,9 @@ export const fourDay = {
   },
   legal: { privacy: 'Privacy', refund: 'Refund policy', terms: 'Terms', copyright: '© Mind Ur Mind · Dr. Kapil Dev Sharma' },
 } as const
+
+/** The whole page's wording, same shape in both languages. */
+export type FourDayCopy = Widen<typeof fourDay>
 
 /** What the shared page sections (hero, pain, 4 nights, reviews, about, FAQ) read: Hindi on /4-day-class and /hi, English on /. */
 export type ClassCopy = {

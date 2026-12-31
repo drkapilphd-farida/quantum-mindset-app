@@ -1,3 +1,4 @@
+import { FOUR_DAY_PATH, fourDayHref } from '@/content/fourDayClass'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Lang } from '@/lib/i18n'
@@ -14,7 +15,7 @@ const card = 'rounded-3xl border border-r21-night/10 bg-white p-6 shadow-[0_10px
 
 export default function AntaryatraPage({ lang }: { lang: Lang }): React.JSX.Element {
   const a = antaryatra
-  const href = (path: string): string => (lang !== 'hi' ? path : path === '/offline' ? '/hi/offline' : `${path}?lang=hi`)
+  const href = (path: string): string => (path === FOUR_DAY_PATH ? fourDayHref(lang) : lang !== 'hi' ? path : path === '/offline' ? '/hi/offline' : `${path}?lang=hi`)
   return (
     <LanguageOverride lang={lang}>
       <div className="warm-light min-h-screen font-sans antialiased" lang={lang}>

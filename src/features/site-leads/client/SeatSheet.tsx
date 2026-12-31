@@ -6,7 +6,7 @@ import { X, Check, MessageCircle } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { readUtmParams } from '@/lib/analytics/utm'
 import { whatsappHref } from '@/config/retreat21'
-import { FOUR_DAY_WA_MESSAGE } from '@/content/fourDayClass'
+import { fourDayWaMessage } from '@/content/fourDayClass'
 import { batchLabelEn, batchLabelHi, nextBatch } from '@/lib/fourDayBatch'
 import { submitSeatLead } from '../actions'
 import { SEAT_COPY } from '../copy'
@@ -129,7 +129,7 @@ export default function SeatSheet(): React.JSX.Element | null {
             </span>
             <h2 id="seat-title" className="mt-4 text-[24px] font-semibold leading-tight">{c.doneTitle}</h2>
             <p className="mt-2 text-[17px] leading-relaxed text-r21-muted">{c.doneText}</p>
-            <a href={whatsappHref(FOUR_DAY_WA_MESSAGE)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-r21-gold px-6 text-[17px] font-semibold text-r21-deep hover:bg-r21-gold-hover">
+            <a href={whatsappHref(fourDayWaMessage(lang))} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-r21-gold px-6 text-[17px] font-semibold text-r21-deep hover:bg-r21-gold-hover">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               {c.doneWhatsApp}
             </a>
