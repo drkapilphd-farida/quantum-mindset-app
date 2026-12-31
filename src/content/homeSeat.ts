@@ -41,7 +41,8 @@ export const homeSeat = {
       } satisfies Bi,
       price: '₹9,999',
       cta: { en: 'See the program', hi: 'प्रोग्राम देखिए' } satisfies Bi,
-      href: '/programs/quantum-speed-reading',
+      href: '/programs/quantum-speed-reading/en',
+      hiHref: '/programs/quantum-speed-reading',
     },
     links: [
       { id: 'retreat', href: '/14-day-retreat', title: { en: 'Online Retreat', hi: 'ऑनलाइन रिट्रीट' } satisfies Bi, line: { en: '14 days live, in two parts, from home', hi: 'घर बैठे 14 दिन Live, दो part में' } satisfies Bi },

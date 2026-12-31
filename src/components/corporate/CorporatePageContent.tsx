@@ -1,5 +1,6 @@
 "use client";
 
+import { qsrHref } from '@/content/qsrPage';
 import { NeuralOrb } from "@/components/fx/NeuralOrb";
 import Image from "next/image";
 import Link from "next/link";
@@ -92,7 +93,7 @@ export default function CorporatePageContent(): React.JSX.Element {
             <Eyebrow color="text-gold">{c.schools.eyebrow}</Eyebrow>
             <h2 className="mt-4 text-[26px] font-extrabold leading-tight sm:text-[34px]">{c.schools.title}</h2>
             <CardGrid items={c.schools.items} cols="md:grid-cols-2" />
-            <Link href={programs.sharpBrain.url} className="mt-6 inline-flex text-[14.5px] font-semibold text-gold hover:underline">
+            <Link href={qsrHref(lang)} className="mt-6 inline-flex text-[14.5px] font-semibold text-gold hover:underline">
               {c.schools.sharpBrainLink}
             </Link>
           </div>

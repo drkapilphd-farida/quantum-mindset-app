@@ -29,7 +29,6 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: '/executive-brain-workshop', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/prefrontal-power-mumbai', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/mind-assessment', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/programs/quantum-speed-reading', changeFrequency: 'weekly', priority: 1 },
   { path: '/reading-memory-test', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/mentoring/overthinking-course', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/assessments', changeFrequency: 'monthly', priority: 0.6 },
@@ -62,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { en: '/', hi: '/hi', priority: 1 },
     { en: '/offline', hi: '/hi/offline', priority: 0.8 },
     { en: '/mind-kundali', hi: '/hi/mind-kundali', priority: 0.9 },
+    { en: '/programs/quantum-speed-reading/en', hi: '/programs/quantum-speed-reading', priority: 1 },
     { en: '/antaryatra', hi: '/hi/antaryatra', priority: 0.9 },
   ].flatMap(({ en, hi, priority }) =>
     [en, hi].map((path) => ({

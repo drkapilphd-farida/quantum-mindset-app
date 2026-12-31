@@ -1,8 +1,9 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
-import { qsr, QSR_CLASS_DATES_ISO } from '@/content/qsrPage'
+import { QSR_CLASS_DATES_ISO, type QsrContent, type QsrLang } from '@/content/qsrPage'
+import { qsrText } from '@/content/qsrText'
 import { startSharpBrainCheckout, type CheckoutResult } from '@/features/sharp-brain-enrol/actions'
 import { trackGaEvent } from '@/lib/analytics/ga4'
 import { trackInitiateCheckout } from '@/lib/analytics/conversions'
@@ -12,10 +13,10 @@ import { readUtmParams } from '@/lib/analytics/utm'
 // (email + name); the server decides the price and creates the Razorpay link (checkout is
 // the existing startSharpBrainCheckout; this page only picks the batch).
 
-type JoinCtx = { open: (location: string) => void }
+type JoinCtx = { open: (location: string) => void; lang: QsrLang; qsr: QsrContent }
 const Ctx = createContext<JoinCtx | null>(null)
 
-function useJoin(): JoinCtx {
+export function useJoin(): JoinCtx {
   const v = useContext(Ctx)
   if (v === null) throw new Error('useJoin must be used inside QsrJoinProvider')
   return v
@@ -24,23 +25,24 @@ function useJoin(): JoinCtx {
 const BUTTON =
   'group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-r21-gold px-7 py-3.5 text-center text-[17px] font-semibold leading-snug text-r21-deep shadow-[0_10px_30px_-10px_rgba(232,163,61,0.7)] transition-all hover:-translate-y-0.5 hover:bg-r21-gold-hover active:translate-y-0'
 
-export function QsrJoinProvider({ children }: { children: React.ReactNode }): React.JSX.Element {
+export function QsrJoinProvider({ lang, children }: { lang: QsrLang; children: React.ReactNode }): React.JSX.Element {
   const [location, setLocation] = useState<string | null>(null)
   const open = useCallback((where: string) => setLocation(where), [])
   const close = useCallback(() => setLocation(null), [])
+  const value = useMemo(() => ({ open, lang, qsr: qsrText(lang) }), [open, lang])
   return (
-    <Ctx.Provider value={{ open }}>
+    <Ctx.Provider value={value}>
       {children}
       {location !== null && <JoinSheet location={location} onClose={close} />}
     </Ctx.Provider>
   )
 }
 
-export function JoinButton({ location, className = '', label = qsr.ui.join }: { location: string; className?: string; label?: string }): React.JSX.Element {
-  const { open } = useJoin()
+export function JoinButton({ location, className = '', label }: { location: string; className?: string; label?: string }): React.JSX.Element {
+  const { open, qsr } = useJoin()
   return (
     <button type="button" data-cta data-join={location} onClick={() => open(location)} className={`${BUTTON} ${className}`}>
-      <span>{label}</span>
+      <span>{label ?? qsr.ui.join}</span>
       <ArrowRight className="h-5 w-5 flex-none transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
     </button>
   )
@@ -48,6 +50,7 @@ export function JoinButton({ location, className = '', label = qsr.ui.join }: { 
 
 /** The button with its one small line under it. */
 export function JoinBlock({ location, tone = 'light', className = '' }: { location: string; tone?: 'light' | 'dark'; className?: string }): React.JSX.Element {
+  const { qsr } = useJoin()
   return (
     <div className={`flex flex-col items-center ${className}`}>
       <JoinButton location={location} className="w-full sm:w-auto sm:min-w-[300px]" />
@@ -57,6 +60,7 @@ export function JoinBlock({ location, tone = 'light', className = '' }: { locati
 }
 
 function JoinSheet({ location, onClose }: { location: string; onClose: () => void }): React.JSX.Element {
+  const { qsr, lang } = useJoin()
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [pending, setPending] = useState(false)
@@ -78,7 +82,7 @@ function JoinSheet({ location, onClose }: { location: string; onClose: () => voi
     setError(null)
     const batch = QSR_CLASS_DATES_ISO[0]
     trackInitiateCheckout('Quantum Speed Reading 30-Day Program', 9999)
-    trackGaEvent('razorpay_checkout_click', { location: `qsr_page_${location}`, offer: 'regular', batch })
+    trackGaEvent('razorpay_checkout_click', { location: `qsr_page_${location}`, offer: 'regular', batch, lang })
     const from = `qsr_page_${location}`.toLowerCase().replace(/[^a-z0-9_-]/g, '_').slice(0, 60)
     const result = await startSharpBrainCheckout({ batch, email, name, utm: readUtmParams(), from })
     if (result.ok) {
@@ -123,7 +127,7 @@ function JoinSheet({ location, onClose }: { location: string; onClose: () => voi
 
 /** Mobile-only bottom bar: shows only when no other [data-cta] button and no [data-hide-sticky] block (the demo) is on screen, and not over the footer. */
 export function QsrStickyBar(): React.JSX.Element {
-  const { open } = useJoin()
+  const { open, qsr } = useJoin()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {

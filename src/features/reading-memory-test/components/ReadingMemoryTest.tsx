@@ -37,7 +37,6 @@ type Stage =
   | { name: 'invalid'; result: MemoryTestResult }
 
 const SEEN_KEY = 'reading-memory-test-seen'
-const PROGRAM_HREF = '/programs/quantum-speed-reading'
 const TEST_PATH = '/reading-memory-test'
 
 function readSeen(): string[] {
@@ -450,7 +449,7 @@ function ResultView({ c, lang, result, resultToken, onBonus }: { c: MemoryTestCo
             </li>
           ))}
         </ul>
-        <Link href={PROGRAM_HREF} className={`${secondary} mt-2`}>
+        <Link href={sharpBrainHref(lang)} className={`${secondary} mt-2`}>
           {c.seeProgram}
         </Link>
       </section>

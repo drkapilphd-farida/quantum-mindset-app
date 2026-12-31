@@ -3,6 +3,7 @@
 // Nov 2026 (owner): the next step is Quantum Speed Reading after the Reading & Memory
 // Test and Personal Sessions after the Overthinking Test — no workshop.
 
+import { qsrHref } from '@/content/qsrPage'
 type Lang = 'en' | 'hi'
 
 export const testLeadCopy = {
@@ -33,7 +34,7 @@ export const testLeadCopy = {
 } as const satisfies Record<Lang, Record<string, string>>
 
 /** After the Reading & Memory Test: Quantum Speed Reading in the visitor's language. */
-export const sharpBrainHref = (lang: Lang): string => (lang === 'hi' ? '/programs/quantum-speed-reading?lang=hi' : '/programs/quantum-speed-reading')
+export const sharpBrainHref = (lang: Lang): string => qsrHref(lang)
 
 /** After the Overthinking Test: Personal Sessions (English page). */
 export const sessionsHref = '/personal-sessions'

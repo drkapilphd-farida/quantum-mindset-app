@@ -1,3 +1,4 @@
+import { qsrHref } from '@/content/qsrPage'
 import { brand, programs, trainer } from '@/config/site.config'
 import { ORGANISATIONS_HREF } from '@/config/navigation'
 
@@ -35,7 +36,7 @@ const en: AboutCopy = {
         name: 'Quantum Speed Reading',
         desc: 'Focus, memory and smart reading — and clear thinking under pressure.',
         links: [
-          { label: 'Quantum Speed Reading programs', href: programs.sharpBrain.url },
+          { label: 'Quantum Speed Reading programs', href: qsrHref('en') },
           { label: programs.executiveWorkshop.name, href: programs.executiveWorkshop.url },
         ],
       },

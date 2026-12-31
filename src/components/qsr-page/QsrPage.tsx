@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { ArrowRight, Check, ChevronDown, Eye, ImageIcon, Layers, MessageCircle, Mic, Repeat, Sparkles } from 'lucide-react'
 import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { whatsappHref } from '@/config/retreat21'
-import { qsr, QSR_WA_MESSAGE, type QsrVideo } from '@/content/qsrPage'
+import { qsrHref, QSR_WA_MESSAGE, type QsrLang, type QsrVideo } from '@/content/qsrPage'
+import { qsrText } from '@/content/qsrText'
 import { Faq } from '@/components/retreat21/Faq'
 import { VideoEmbed } from '@/components/retreat21/ReviewVideo'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
@@ -14,7 +15,7 @@ import { JoinBlock, QsrJoinProvider, QsrStickyBar } from './QsrJoin'
 // /programs/quantum-speed-reading, redesigned: "wow" first screen, then trust, then join.
 // Order: hero (Harry Potter video + headline) → see for yourself → try it yourself (demo) → Flip Reading → daily practice →
 // pain → 30-day goal → app → trainer + EEG demo + podcast → 7 classes → offer → 2-class refund → FAQ → button.
-// The /4-day-class look (deep blue + gold, same fonts). Wording: src/content/qsrPage.ts.
+// The /4-day-class look (deep blue + gold, same fonts). Wording: src/content/qsrPage.ts (Hindi) and qsrPage.en.ts (English).
 
 /** YouTube's own mid-video frame (hq2): no title text; the box crops it to the picture itself. */
 const thumb = (id: string, frame: 1 | 2 | 3 = 2): string => `https://i.ytimg.com/vi/${id}/hq${frame}.jpg`
@@ -28,10 +29,10 @@ function Icon({ name, className = 'h-6 w-6' }: { name: IconKey; className?: stri
 }
 
 /** A video that fills its whole box (no white card, no empty bars), title in small text under it. */
-function Clip({ v, maxWidthClass, className = '' }: { v: QsrVideo; maxWidthClass?: string; className?: string }): React.JSX.Element {
+function Clip({ v, play, maxWidthClass, className = '' }: { v: QsrVideo; play: string; maxWidthClass?: string; className?: string }): React.JSX.Element {
   return (
     <figure className={className}>
-      <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={qsr.ui.play} showLabel={false} thumb={thumb(v.id, v.frame)} zoomTop={v.zoomTop === true} {...(maxWidthClass !== undefined ? { maxWidthClass } : {})} />
+      <VideoEmbed id={v.id} short={v.short} label={v.title} playLabel={play} showLabel={false} thumb={thumb(v.id, v.frame)} zoomTop={v.zoomTop === true} {...(maxWidthClass !== undefined ? { maxWidthClass } : {})} />
       <figcaption className="mx-auto mt-3 max-w-[300px] text-center text-[14px] leading-snug text-r21-cream-dim">{v.title}</figcaption>
     </figure>
   )
@@ -51,13 +52,14 @@ function Phone({ src, alt, caption }: { src: string; alt: string; caption: strin
   )
 }
 
-export default function QsrPage(): React.JSX.Element {
+export default function QsrPage({ lang = 'hi' }: { lang?: QsrLang }): React.JSX.Element {
+  const qsr = qsrText(lang)
   const wa = whatsappHref(QSR_WA_MESSAGE)
   const refundWa = whatsappHref(qsr.guarantee.waMessage)
 
   return (
-    <QsrJoinProvider>
-      <div lang="hi" className="r21 min-h-screen">
+    <QsrJoinProvider lang={lang}>
+      <div lang={lang} className="r21 min-h-screen">
         <a href="#qsr-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-md focus:bg-r21-gold focus:px-4 focus:py-2 focus:font-semibold focus:text-r21-deep">
           {qsr.ui.skip}
         </a>
@@ -69,9 +71,26 @@ export default function QsrPage(): React.JSX.Element {
                 <LivingBrainLogo size={28} decorative={false} animated={false} colorMode="light" />
                 <span>MIND UR MIND</span>
               </Link>
-              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={qsr.ui.whatsappLabel} className="flex h-10 w-10 items-center justify-center rounded-full border border-r21-gold/60 text-r21-gold transition-colors hover:bg-r21-gold hover:text-r21-deep">
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              </a>
+              <div className="flex items-center gap-3">
+                <nav aria-label="Language / भाषा" className="flex items-center rounded-full border border-white/20 p-0.5 text-[14px]">
+                  {(['en', 'hi'] as const).map((l) => (
+                    <Link
+                      key={l}
+                      href={qsrHref(l)}
+                      lang={l}
+                      hrefLang={l}
+                      {...(l === lang ? { 'aria-current': 'page' as const } : {})}
+                      className={`flex min-h-[36px] items-center rounded-full px-3 font-semibold transition-colors ${l === lang ? 'bg-r21-gold text-r21-deep' : 'text-r21-cream hover:text-r21-gold'}`}
+                      data-lang-link={l}
+                    >
+                      {l === 'en' ? 'EN' : 'हिंदी'}
+                    </Link>
+                  ))}
+                </nav>
+                <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={qsr.ui.whatsappLabel} className="flex h-10 w-10 items-center justify-center rounded-full border border-r21-gold/60 text-r21-gold transition-colors hover:bg-r21-gold hover:text-r21-deep">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </header>
@@ -115,7 +134,7 @@ export default function QsrPage(): React.JSX.Element {
             <ul className="-mx-5 mt-8 flex snap-x snap-mandatory items-center gap-5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0" data-watch-rail>
               {[qsr.watch.wide, ...qsr.watch.items].map((v) => (
                 <li key={v.id} className={`flex-none snap-center ${v.short ? 'w-[58%] max-w-[230px] sm:w-[230px]' : 'w-[88%] max-w-[420px] sm:w-[420px]'}`}>
-                  <Clip v={v} maxWidthClass="max-w-[230px]" />
+                  <Clip play={qsr.ui.play} v={v} maxWidthClass="max-w-[230px]" />
                 </li>
               ))}
             </ul>
@@ -270,14 +289,14 @@ export default function QsrPage(): React.JSX.Element {
               <Reveal>
                 <h2 id="qsr-eeg" className="r21-h text-center text-[24px] sm:text-[30px]">{qsr.eeg.title}</h2>
                 <div className="mt-6">
-                  <Clip v={{ id: qsr.eeg.id, title: qsr.eeg.videoTitle, short: qsr.eeg.short }} maxWidthClass="max-w-[280px]" />
+                  <Clip play={qsr.ui.play} v={{ id: qsr.eeg.id, title: qsr.eeg.videoTitle, short: qsr.eeg.short }} maxWidthClass="max-w-[280px]" />
                 </div>
                 <p className="r21-body mt-3 text-center font-semibold text-r21-gold">{qsr.eeg.note}</p>
               </Reveal>
               <Reveal>
                 <h2 className="r21-h text-center text-[24px] sm:text-[30px]">{qsr.podcast.title}</h2>
                 <div className="mt-6">
-                  <Clip v={{ id: qsr.podcast.id, title: qsr.podcast.videoTitle, short: qsr.podcast.short }} />
+                  <Clip play={qsr.ui.play} v={{ id: qsr.podcast.id, title: qsr.podcast.videoTitle, short: qsr.podcast.short }} />
                 </div>
               </Reveal>
             </div>
@@ -294,12 +313,12 @@ export default function QsrPage(): React.JSX.Element {
                 <details key={c.date} className="group rounded-2xl border border-r21-night/10 bg-white shadow-sm open:shadow-md" data-class-row>
                   <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
                     <span>
-                      <span className="text-r21-muted">क्लास {i + 1} · {c.date}, {c.day}</span>
+                      <span className="text-r21-muted">{qsr.ui.classWord} {i + 1} · {c.date}, {c.day}</span>
                       <span className="block r21-h text-[18px]">{c.title}</span>
                     </span>
                     <ChevronDown className="h-5 w-5 flex-none transition-transform group-open:rotate-180" aria-hidden="true" />
                   </summary>
-                  <p className="r21-body px-4 pb-4 text-[16px] text-r21-muted">{c.text} · सुबह 11 बजे</p>
+                  <p className="r21-body px-4 pb-4 text-[16px] text-r21-muted">{c.text} · {qsr.ui.classTime}</p>
                 </details>
               ))}
             </Reveal>

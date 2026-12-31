@@ -88,7 +88,7 @@ export function HomeMore({ lang }: { lang: Lang }): React.JSX.Element {
           <p className="r21-body mt-1.5 text-r21-muted">{m.qsr.line[lang]}</p>
           <p className="r21-h mt-2 text-[22px]">{m.qsr.price}</p>
         </div>
-        <Link href={lang === 'hi' ? `${m.qsr.href}?lang=hi` : m.qsr.href} className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-r21-night/70 px-6 text-[16px] font-semibold text-r21-night transition-colors hover:bg-r21-night hover:text-r21-cream sm:mt-0 sm:flex-none" data-home-qsr-link>
+        <Link href={lang === 'hi' ? m.qsr.hiHref : m.qsr.href} className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-r21-night/70 px-6 text-[16px] font-semibold text-r21-night transition-colors hover:bg-r21-night hover:text-r21-cream sm:mt-0 sm:flex-none" data-home-qsr-link>
           {m.qsr.cta[lang]}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>

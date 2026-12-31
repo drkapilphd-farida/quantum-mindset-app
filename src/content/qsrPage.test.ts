@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { SHARP_BRAIN_PRICES, sharpBrainEnrolment } from '@/config/site.config'
-import { qsr, qsrMeta, QSR_CLASS_DATES_ISO } from './qsrPage'
+import { qsr, qsrMeta, QSR_CLASS_DATES_ISO, qsrHref } from './qsrPage'
+import { qsrEn, qsrMetaEn } from './qsrPage.en'
 
 const all = JSON.stringify([qsr, qsrMeta])
 
@@ -58,5 +59,29 @@ describe('/programs/quantum-speed-reading wording', () => {
     expect(qsr.guarantee.text).toContain('पहली 2 Live classes')
     expect(qsr.guarantee.text).toContain('तीसरी class से पहले')
     expect(qsr.guarantee.text).toContain('पूरे पैसे वापस')
+  })
+})
+
+describe('the English page', () => {
+  const en = JSON.stringify([qsrEn, qsrMetaEn])
+
+  it('is in English all through, at its own address', () => {
+    expect(en).not.toMatch(/[\u0900-\u097F]/)
+    expect(qsrHref('en', '#enrol')).toBe('/programs/quantum-speed-reading/en#enrol')
+    expect(qsrHref('hi')).toBe('/programs/quantum-speed-reading')
+  })
+
+  it('makes the same offer with the same videos, and no other price', () => {
+    expect(en.match(/₹\d[\d,]*\d/g)?.every((p) => p === '₹9,999')).toBe(true)
+    expect(qsrEn.offer.price).toBe(qsr.offer.price)
+    expect([qsrEn.hero.video.id, qsrEn.watch.wide.id, ...qsrEn.watch.items.map((v) => v.id), qsrEn.eeg.id, qsrEn.podcast.id]).toEqual([qsr.hero.video.id, qsr.watch.wide.id, ...qsr.watch.items.map((v) => v.id), qsr.eeg.id, qsr.podcast.id])
+    expect(qsrEn.classes.items.map((c) => parseInt(c.date, 10))).toEqual(QSR_CLASS_DATES_ISO.map((d) => Number(d.slice(8))))
+  })
+
+  it('keeps the same honest rules', () => {
+    for (const bad of ['Sharp Brain', 'upgrade', 'free', 'Free', 'faster', '%', 'proven', 'research', 'science']) expect(en, bad).not.toContain(bad)
+    for (const m of en.matchAll(/guarantee(?!")/g)) expect(en.slice(m.index - 6, m.index)).toMatch(/not a $/)
+    expect(qsrEn.eeg.note).toBe('This is a demo, not a medical test.')
+    expect(qsrEn.guarantee.text).toMatch(/first 2 live classes.*before the third class.*all your money back/)
   })
 })

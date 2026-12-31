@@ -1,10 +1,14 @@
-// /programs/quantum-speed-reading: every word on the page, Hindi only. Owner copy (Dec 2026, redesign).
+// /programs/quantum-speed-reading: every Hindi word on the page (English: qsrPage.en.ts). Owner copy (Dec 2026, redesign).
 // One offer: Quantum Speed Reading · ₹9,999 · 30 दिन · 7 Live classes · 30 दिन app practice.
 // Rules (guarded by qsrPage.test.ts): no other price, no "upgrade", no "Sharp Brain", no "free" /
 // "मुफ़्त" / "निःशुल्क", no invented numbers or results, never "science proved Flip Reading";
 // the EEG video is a demo, not a medical test.
 
 export const QSR_PATH = '/programs/quantum-speed-reading'
+/** The same page in English (wording: qsrPage.en.ts). The Hindi page keeps the main address: ads and WhatsApp links open it. */
+export const QSR_PATH_EN = '/programs/quantum-speed-reading/en'
+export type QsrLang = 'hi' | 'en'
+export const qsrHref = (lang: QsrLang, hash = ''): string => `${lang === 'en' ? QSR_PATH_EN : QSR_PATH}${hash}`
 /** Saturday–Sunday 11 AM, IST. The first date is the batch the checkout books. */
 export const QSR_CLASS_DATES_ISO = ['2027-01-09', '2027-01-10', '2027-01-16', '2027-01-17', '2027-01-23', '2027-01-24', '2027-01-30'] as const
 export const QSR_PRICE_LABEL = '₹9,999'
@@ -28,6 +32,8 @@ export const qsr = {
     stickyLabel: '₹9,999',
     stickyButton: 'जुड़ें',
     payNote: 'सुरक्षित Razorpay भुगतान',
+    classWord: 'क्लास',
+    classTime: 'सुबह 11 बजे',
   },
   hero: {
     h1: 'पन्ने पलटिए। पढ़िए। और अपने शब्दों में सुनाइए।',
@@ -222,3 +228,7 @@ export const qsr = {
     },
   },
 } as const
+
+/** The shape of the wording, for the other language: same keys, any text. */
+type Widen<T> = T extends string ? string : T extends 1 | 2 | 3 ? 1 | 2 | 3 : T extends boolean ? boolean : T extends readonly (infer U)[] ? readonly Widen<U>[] : { readonly [K in keyof T]: Widen<T[K]> }
+export type QsrContent = Widen<typeof qsr>

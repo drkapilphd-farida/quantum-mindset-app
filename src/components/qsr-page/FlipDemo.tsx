@@ -2,20 +2,19 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, Check, ChevronLeft, ChevronRight, Hand, RotateCcw, Volume2, VolumeX, X } from 'lucide-react'
-import { qsr } from '@/content/qsrPage'
-import { QSR_DEMO_BOOK, QSR_DEMO_QUESTION, QSR_DEMO_WORDS } from '@/content/qsrDemoBook'
+import { QSR_DEMO, type Demo } from '@/content/qsrDemoBook'
 import { trackGaEvent } from '@/lib/analytics/ga4'
-import { JoinButton } from './QsrJoin'
+import { JoinButton, useJoin } from './QsrJoin'
 
 // "Try it yourself": the learner flips a whole small book (eyes on one soft light at a time), picks the
 // words that kept returning, then finds one answer by flipping. About a minute, no login, nothing stored.
-// The numbers at the end are only what the visitor really did. Wording: src/content/qsrPage.ts (demo).
+// The numbers at the end are only what the visitor really did. Wording: src/content/qsrPage.ts and qsrPage.en.ts (demo).
 
 type Stage = 'cover' | 'flip' | 'words' | 'question' | 'find' | 'answer' | 'done'
 
-const PAGES = QSR_DEMO_BOOK.pages
-/** The thin book is stacked, so one flip feels like a whole book going by. */
-const SHEETS = PAGES.length * 3
+/** Both books have the same number of pages (see the test). The thin book is stacked, so one flip feels like a whole book going by. */
+const PAGE_COUNT = QSR_DEMO.hi.book.pages.length
+const SHEETS = PAGE_COUNT * 3
 const FLIPS_PER_POINT = 2
 const POINTS = [
   { x: 25, y: 26 },
@@ -29,23 +28,23 @@ const GOLD_BUTTON =
 const QUIET_BUTTON =
   'inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-r21-cream/35 px-4 text-[15px] font-semibold text-r21-cream transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-r21-gold disabled:opacity-35'
 
-function step(name: string, extra: Record<string, string | number> = {}): void {
-  trackGaEvent('qsr_flip_demo', { step: name, ...extra })
+function step(name: string, lang: string, extra: Record<string, string | number> = {}): void {
+  trackGaEvent('qsr_flip_demo', { step: name, lang, ...extra })
 }
 
 /** A page as a plain DOM node: pages are swapped many times a second, outside React. */
-function pageNode(index: number, lit: boolean): HTMLElement {
-  const page = PAGES[index]!
+function pageNode({ book, question }: Demo, index: number, lit: boolean): HTMLElement {
+  const page = book.pages[index]!
   const root = document.createElement('div')
   root.className = 'fd-page'
   const title = document.createElement('h4')
   title.textContent = page.title
   const text = document.createElement('p')
-  const at = lit ? page.text.indexOf(QSR_DEMO_QUESTION.mark) : -1
+  const at = lit ? page.text.indexOf(question.mark) : -1
   if (at >= 0) {
     const mark = document.createElement('mark')
-    mark.textContent = QSR_DEMO_QUESTION.mark
-    text.append(page.text.slice(0, at), mark, page.text.slice(at + QSR_DEMO_QUESTION.mark.length))
+    mark.textContent = question.mark
+    text.append(page.text.slice(0, at), mark, page.text.slice(at + question.mark.length))
   } else {
     text.textContent = page.text
   }
@@ -67,7 +66,10 @@ function shuffled<T>(items: readonly T[]): T[] {
 }
 
 export function FlipDemo(): React.JSX.Element {
+  const { qsr, lang } = useJoin()
   const c = qsr.demo
+  const demo = QSR_DEMO[lang]
+  const { book: small, words: wordList, question } = demo
   const [stage, setStage] = useState<Stage>('cover')
   const [point, setPoint] = useState(0)
   const [flips, setFlips] = useState(0)
@@ -98,12 +100,12 @@ export function FlipDemo(): React.JSX.Element {
   const audio = useRef<AudioContext | null>(null)
   soundOn.current = sound
 
-  const options = useMemo(() => QSR_DEMO_QUESTION.options.map((label, index) => ({ label, index })), [])
+  const options = useMemo(() => question.options.map((label, index) => ({ label, index })), [question])
 
   const draw = useCallback((lit = false) => {
-    under.current?.replaceChildren(pageNode(sheet.current % PAGES.length, lit))
+    under.current?.replaceChildren(pageNode(demo, sheet.current % PAGE_COUNT, lit))
     stackRef.current?.style.setProperty('--left', String(1 - (sheet.current % SHEETS) / SHEETS))
-  }, [])
+  }, [demo])
 
   const rustle = useCallback(() => {
     if (!soundOn.current) return
@@ -145,7 +147,7 @@ export function FlipDemo(): React.JSX.Element {
       if (!calm && leaves.current) {
         const leaf = document.createElement('div')
         leaf.className = 'fd-leaf'
-        leaf.append(pageNode(sheet.current % PAGES.length, false))
+        leaf.append(pageNode(demo, sheet.current % PAGE_COUNT, false))
         leaves.current.append(leaf)
         const turn = leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-60deg) skewY(-2deg)', offset: 0.45 }, { transform: 'rotateY(-168deg)' }], { duration: stage === 'find' ? 300 : 230, easing: 'ease-in' })
         turn.onfinish = () => leaf.remove()
@@ -160,7 +162,7 @@ export function FlipDemo(): React.JSX.Element {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [running, stage, draw, rustle])
+  }, [running, stage, draw, rustle, demo])
 
   // Enough flips here: rest a moment, then the light moves to the next point (or the book closes).
   useEffect(() => {
@@ -175,12 +177,12 @@ export function FlipDemo(): React.JSX.Element {
         setRunning(keepGoing.current)
         return
       }
-      setWords(shuffled([...QSR_DEMO_WORDS.real, ...QSR_DEMO_WORDS.decoy]))
+      setWords(shuffled([...wordList.real, ...wordList.decoy]))
       setStage('words')
-      step('flipped')
+      step('flipped', lang)
     }, 1_100)
     return () => window.clearTimeout(id)
-  }, [flips, point, stage])
+  }, [flips, point, stage, lang, wordList])
 
   useEffect(() => {
     if (stage === 'flip' || stage === 'find') draw()
@@ -215,7 +217,7 @@ export function FlipDemo(): React.JSX.Element {
     setCanShow(false)
     setHelped(false)
     setStage('flip')
-    step('open')
+    step('open', lang)
   }
 
   // Press and hold to flip, like a thumb on the edge of a book. A quick tap keeps it going by itself.
@@ -245,29 +247,29 @@ export function FlipDemo(): React.JSX.Element {
     setRunning(false)
     setStopped(true)
     leaves.current?.replaceChildren()
-    draw(sheet.current % PAGES.length === QSR_DEMO_QUESTION.page)
+    draw(sheet.current % PAGE_COUNT === question.page)
   }
   function turn(by: number): void {
     sheet.current = (sheet.current + by + SHEETS) % SHEETS
-    draw(sheet.current % PAGES.length === QSR_DEMO_QUESTION.page)
+    draw(sheet.current % PAGE_COUNT === question.page)
   }
   function showPage(): void {
-    sheet.current = QSR_DEMO_QUESTION.page
+    sheet.current = question.page
     setHelped(true)
     stop()
     toTop()
   }
 
   function choose(index: number): void {
-    if (index === QSR_DEMO_QUESTION.answer) {
+    if (index === question.answer) {
       setStage('done')
-      step('done', { words: caught })
+      step('done', lang, { words: caught })
       return
     }
     setWrong((prev) => new Set(prev).add(index))
   }
 
-  const real: readonly string[] = QSR_DEMO_WORDS.real
+  const real = wordList.real
   const caught = [...picked].filter((word) => real.includes(word)).length
   const light = POINTS[point]!
   const bookOpen = stage === 'flip' || stage === 'find'
@@ -282,9 +284,9 @@ export function FlipDemo(): React.JSX.Element {
         {stage === 'flip' && <div className="fd-light" style={{ left: `${light.x}%`, top: `${light.y}%` }} aria-hidden="true" />}
         <div className="fd-cover" aria-hidden="true">
           <span className="fd-rule" />
-          <strong className="r21-h">{QSR_DEMO_BOOK.title}</strong>
+          <strong className="r21-h px-[8%]">{small.title}</strong>
           <span className="fd-rule" />
-          <small>{QSR_DEMO_BOOK.author}</small>
+          <small>{small.author}</small>
         </div>
         {/* The whole book is the button: open it, flip it, or stop it. */}
         {stage === 'cover' && <button type="button" className="fd-hit" onClick={open} aria-label={c.open} />}
@@ -418,7 +420,7 @@ export function FlipDemo(): React.JSX.Element {
                   disabled={picked.size < 4}
                   onClick={() => {
                     setChecked(true)
-                    step('words', { words: caught })
+                    step('words', lang, { words: caught })
                   }}
                   className={`${GOLD_BUTTON} w-full`}
                   data-demo-check
@@ -432,7 +434,7 @@ export function FlipDemo(): React.JSX.Element {
           {stage === 'question' && (
             <div className="flex w-full flex-col items-center justify-center gap-5 max-md:min-h-[62svh]">
               <p className="text-[16px] text-r21-cream-dim">{c.findTitle}</p>
-              <h3 className="r21-h text-[25px] leading-snug text-r21-cream sm:text-[30px]">{QSR_DEMO_QUESTION.q}</h3>
+              <h3 className="r21-h text-[25px] leading-snug text-r21-cream sm:text-[30px]">{question.q}</h3>
               <button type="button" onClick={goFind} className={`${GOLD_BUTTON} w-full`} data-demo-find>
                 <BookOpen className="h-5 w-5" aria-hidden="true" />
                 {c.findStart}
@@ -442,7 +444,7 @@ export function FlipDemo(): React.JSX.Element {
 
           {stage === 'find' && (
             <>
-              <h3 className="r21-h text-[20px] leading-snug text-r21-gold sm:text-[25px]">{QSR_DEMO_QUESTION.q}</h3>
+              <h3 className="r21-h text-[20px] leading-snug text-r21-gold sm:text-[25px]">{question.q}</h3>
               <p className="text-[16px] text-r21-cream" role="status">
                 {stopped ? c.findStopped : c.findHint}
               </p>
@@ -481,7 +483,7 @@ export function FlipDemo(): React.JSX.Element {
 
           {stage === 'answer' && (
             <>
-              <h3 className="r21-h text-[23px] leading-snug text-r21-cream sm:text-[28px]">{QSR_DEMO_QUESTION.q}</h3>
+              <h3 className="r21-h text-[23px] leading-snug text-r21-cream sm:text-[28px]">{question.q}</h3>
               <div className="flex w-full flex-col gap-2.5">
                 {options.map(({ label, index }) => (
                   <button
@@ -558,6 +560,9 @@ const CSS = `
 .fd-page h4{font-size:8.4cqw;line-height:1.25;font-weight:700;margin:0 0 3.5cqw;color:#1b1f4a}
 .fd-page p{font-size:7cqw;line-height:1.66;margin:0}
 .fd-page b{position:absolute;left:12%;right:8%;top:70%;padding-top:3.5cqw;border-top:1px solid #d9c9a0;text-align:center;font-size:8.6cqw;line-height:1.3;font-weight:700;color:#1b1f4a}
+.r21[lang='en'] .fd-page h4{font-size:7.7cqw}
+.r21[lang='en'] .fd-page p{font-size:6.2cqw;line-height:1.52}
+.r21[lang='en'] .fd-page b{font-size:7.8cqw;top:72%}
 .fd-page span{position:absolute;bottom:4%;right:8%;font-size:4cqw;color:#7b7263}
 .fd-page mark{background:#f6cf7c;color:inherit;border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .fd-light{position:absolute;width:46%;aspect-ratio:1.5;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(246,186,72,.62),rgba(246,186,72,.26) 62%,transparent);transition:left .7s ease,top .7s ease;pointer-events:none;mix-blend-mode:multiply}

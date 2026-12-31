@@ -1,3 +1,4 @@
+import { qsrHref } from '@/content/qsrPage'
 import { CLARITY_SESSION, EXPERIENCE_LINE, programs } from '@/config/site.config'
 
 // Homepage wording for `/` (English) and `/hi` (Hindi).
@@ -42,8 +43,8 @@ export const homeV2 = {
         title: { hi: 'Quantum Speed Reading', en: 'Quantum Speed Reading' },
         line: { hi: 'फ़ोकस, याददाश्त और पढ़ने की रफ़्तार — 30 दिन में, नाप कर।', en: 'Focus, memory and reading speed — in 30 days, measured.' },
         price: { hi: `${fromPrice} से`, en: `from ${fromPrice}` },
-        hrefEn: '/programs/quantum-speed-reading',
-        hrefHi: '/programs/quantum-speed-reading?lang=hi',
+        hrefEn: '/programs/quantum-speed-reading/en',
+        hrefHi: '/programs/quantum-speed-reading',
       },
       {
         id: 'online-retreat',
@@ -179,7 +180,7 @@ export type HomeLang = 'hi' | 'en'
 
 export const say = (text: Bi, lang: HomeLang): string => text[lang]
 
-/** Quantum Speed Reading in the visitor's language (Hindi version at ?lang=hi). */
+/** Quantum Speed Reading in the visitor's language (Hindi at the main address, English at /en). */
 export function sharpBrainHref(lang: HomeLang, hash = ''): string {
-  return lang === 'hi' ? `/programs/quantum-speed-reading?lang=hi${hash}` : `/programs/quantum-speed-reading${hash}`
+  return qsrHref(lang, hash)
 }

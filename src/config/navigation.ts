@@ -1,3 +1,4 @@
+import { qsrHref } from '@/content/qsrPage'
 import { programs, contact } from './site.config'
 import { MIND_KUNDALI_PATH, mindKundali } from '@/content/mindKundali'
 import { WHATSAPP_GENERAL_INQUIRY_LINK } from './whatsappSupportLink'
@@ -33,7 +34,7 @@ export function programGroups(lang: Lang): NavGroup[] {
     {
       heading: 'Quantum Speed Reading',
       links: [
-        { label: hi ? 'Quantum Speed Reading प्रोग्राम' : 'Quantum Speed Reading Program', href: programs.sharpBrain.url },
+        { label: hi ? 'Quantum Speed Reading प्रोग्राम' : 'Quantum Speed Reading Program', href: sharpBrainUrl(lang) },
         { label: 'Executive Workshop', href: programs.executiveWorkshop.url },
       ],
     },
@@ -93,9 +94,9 @@ export function navLabels(lang: Lang): {
 // Sessions. The telepathy workshop is on hold (heldPages.ts) and is no
 // longer linked from the header or footer.
 
-/** Quantum Speed Reading in the visitor's language (its Hindi version is ?lang=hi). */
+/** Quantum Speed Reading in the visitor's language (Hindi at the main address, English at /en). */
 function sharpBrainUrl(lang: Lang, hash = ''): string {
-  return lang === 'hi' ? `${programs.sharpBrain.url}?lang=hi${hash}` : `${programs.sharpBrain.url}${hash}`
+  return qsrHref(lang, hash)
 }
 
 /** /schools in the visitor's language (its Hindi version is ?lang=hi). */
