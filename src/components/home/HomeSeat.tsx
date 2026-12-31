@@ -10,7 +10,7 @@ import { SeatButton } from '@/features/site-leads/client/SeatButton'
 // Pieces of the home page that are not shared with /4-day-class: the hero, the "Meet Dr. Kapil"
 // block and the plain "more" section at the bottom.
 
-/** Hero: photo, headline, one line (dates · 8–10 PM · Zoom · Pay As You Wish) and ONE button. */
+/** Hero: photo, headline, one line (dates · 8–10 PM · Zoom · fee) and ONE button. */
 export function HomeHero({ lang, batchInitial }: { lang: Lang; batchInitial: string }): React.JSX.Element {
   const h = homeSeat.hero
   return (

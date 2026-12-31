@@ -13,12 +13,15 @@ describe('/4-day-class copy rules', () => {
     expect(fourDay.whole.title).toBe('यह demo या preview class नहीं, पूरी workshop है')
     expect(JSON.stringify({ fourDay, fourDayMeta, classEn }).match(/demo/gi)).toHaveLength(1)
   })
-  it('names no other program, price or link', () => {
-    for (const word of [/21[- ]?day/i, /21 दिन/, /retreat/i, /रिट्रीट/, /workshop(?! )/i, /course/i, /₹\s?\d/, /rzp\.io/, /https?:\/\//]) {
-      const hit = everything.match(word)
-      // "500+ workshops" is part of Dr. Kapil's own bio line and is allowed.
-      if (hit !== null && hit[0].toLowerCase() === 'workshop' && /500\+ workshops/.test(everything)) continue
-      expect(hit, String(word)).toBeNull()
+  it('names no other program or link, and no price but its own ₹2,499', () => {
+    for (const word of [/21[- ]?day/i, /21 दिन/, /retreat/i, /रिट्रीट/, /course/i, /₹\s?(?!2,499)\d/, /rzp\.io/, /https?:\/\//]) {
+      expect(everything.match(word), String(word)).toBeNull()
     }
+  })
+  it('says the fee, the refund and "speak to Dr. Kapil"; "pay later" is for the WhatsApp bot only', () => {
+    expect(fourDay.fee.price).toBe('₹2,499')
+    expect(fourDay.fee.text).toContain('पूरा पैसा वापस')
+    expect(fourDay.fee.helpCta).toBe('Dr. Kapil से बात कीजिए')
+    expect(everything).not.toMatch(/pay as you wish|जितना मन|बाद में (fee|पैसे)|fee बाद में|pay later/i)
   })
 })

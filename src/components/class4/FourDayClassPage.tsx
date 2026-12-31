@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { Check, MessageCircle } from 'lucide-react'
+import { Check, MessageCircle, Phone } from 'lucide-react'
 import { LivingBrainLogo } from '@/components/brand/LivingBrainLogo'
 import { whatsappHref } from '@/config/retreat21'
-import { fourDay, FOUR_DAY_WA_MESSAGE } from '@/content/fourDayClass'
+import { DR_KAPIL_CALL, fourDay, FOUR_DAY_WA_MESSAGE } from '@/content/fourDayClass'
 import { batchLabelHi, nextBatch } from '@/lib/fourDayBatch'
 import { buildClassEventSchema } from '@/lib/seo/eventSchema'
 import { H2, Reveal, Section } from '@/components/retreat21/ui'
@@ -16,7 +16,7 @@ import { ClassVisit } from './ClassVisit'
 
 // /4-day-class: the 4-night live class, Hindi, one purpose (a seat: every button opens the name + WhatsApp form).
 // Order: hero (with photo) → 3 reviews → pain → brain graph → 4 nights → "not a demo" box → about →
-// 3 more reviews → Pay As You Wish → FAQ → closing.
+// 3 more reviews → fee (and "speak to Dr. Kapil") → FAQ → closing.
 // Same look as /21-day-retreat. No site menu and no program links: the header is
 // the logo + WhatsApp, the footer only has contact and the legal pages.
 export default function FourDayClassPage(): React.JSX.Element {
@@ -106,9 +106,20 @@ export default function FourDayClassPage(): React.JSX.Element {
         <Section id="r21-fee" tone="ivory" labelledBy="c4-fee" className="text-center">
           <Reveal className="mx-auto max-w-2xl">
             <H2 id="c4-fee">{c.fee.title}</H2>
+            <p className="r21-h mt-3 text-[46px] leading-none text-r21-night sm:text-[56px]" data-price>{c.fee.price}</p>
             <p className="r21-body mt-4 text-[19px] font-medium">{c.fee.text}</p>
-            <p className="r21-body mt-2 text-r21-muted">{c.fee.note}</p>
             <CtaBlock href={wa} label={c.hero.cta} seat className="mt-7" />
+          </Reveal>
+          <Reveal className="mx-auto mt-10 max-w-xl">
+            <div className="rounded-3xl border border-r21-night/10 bg-white p-6 shadow-sm sm:p-8" data-fee-help>
+              <h3 className="r21-h text-[21px] sm:text-[24px]">{c.fee.helpTitle}</h3>
+              <p className="r21-body mt-3">{c.fee.helpText}</p>
+              <a href={DR_KAPIL_CALL.href} className="mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border-2 border-r21-night/70 px-6 text-[16.5px] font-semibold text-r21-night transition-colors hover:bg-r21-night hover:text-r21-cream sm:w-auto">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                {c.fee.helpCta}
+              </a>
+              <p className="mt-2 text-[15px] text-r21-muted">{DR_KAPIL_CALL.label}</p>
+            </div>
           </Reveal>
         </Section>
 

@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: `Refund and cancellation terms for the ${programs.sharpBrain.name}, retreats, and other Mind Ur Mind programs.`,
 })
 
-const LAST_UPDATED = '28 December 2026'
+const LAST_UPDATED = '31 December 2026'
 
 export default function RefundPolicyPage(): React.JSX.Element {
   return (
@@ -60,6 +60,14 @@ export default function RefundPolicyPage(): React.JSX.Element {
             watched more than 2 recorded classes.
           </li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className={legalStyles.h2}>4-Day Live Workshop (₹2,499)</h2>
+        <p className={legalStyles.p}>
+          Attend the first 2 days. If you feel no difference, message us on WhatsApp before the 3rd day&rsquo;s class and
+          we refund your full fee.
+        </p>
       </section>
 
       <section>

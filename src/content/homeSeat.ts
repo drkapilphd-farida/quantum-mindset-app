@@ -1,18 +1,18 @@
 // Home page (/ in English, /hi in Hindi): every word that is specific to the home page.
 // One purpose: the visitor books a seat in the 4-night live class. The class itself (the 2 AM
 // pain, the 4 nights, the reviews, the FAQ) is read from fourDayClass.ts / fourDayClassEn.ts.
-// Rules (guarded by homeSeat.test.ts): no "free" / "मुफ़्त" / "निःशुल्क"; the only price on the
-// page is Quantum Speed Reading's ₹9,999; no other program's price; no invented numbers.
+// Rules (guarded by homeSeat.test.ts): no "free" / "मुफ़्त" / "निःशुल्क"; the only prices on the
+// page are this workshop's ₹2,499 and Quantum Speed Reading's ₹9,999; no other program's price; no invented numbers.
 
 type Bi<T = string> = { en: T; hi: T }
 
 export const homeSeat = {
   hero: {
-    h1: { en: 'From Overthinking to Calm: 4 Live Nights', hi: 'Overthinking से शांति तक: 4 Live रातें' } satisfies Bi,
+    h1: { en: 'From Overthinking to Calm: a 4-Day Live Workshop', hi: 'Overthinking से शांति तक: 4 दिन की Live Workshop' } satisfies Bi,
     newYear: { en: 'New year, a new you: start with your mind.', hi: 'नए साल में ख़ुद को बदलिए, शुरुआत मन से।' } satisfies Bi,
     time: '8–10 PM',
     zoom: 'Zoom',
-    fee: 'Pay As You Wish',
+    fee: '₹2,499',
     photo: '/gallery/workshop-2026-ws08.jpg',
     photoAlt: {
       en: "Participants meditating together in Dr. Kapil Dev Sharma's live workshop",
@@ -49,5 +49,5 @@ export const homeSeat = {
       { id: 'offline', href: '/offline', hiHref: '/hi/offline', title: { en: 'Offline', hi: 'ऑफ़लाइन' } satisfies Bi, line: { en: 'Workshops in your city, and retreats', hi: 'आपके शहर में workshop, और retreats' } satisfies Bi },
     ],
   },
-  sticky: { label: { en: '4 Live Nights', hi: '4 Live रातें' } satisfies Bi },
+  sticky: { label: { en: '4 days · ₹2,499', hi: '4 दिन · ₹2,499' } satisfies Bi },
 } as const

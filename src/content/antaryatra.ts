@@ -108,7 +108,7 @@ export const antaryatra = {
   whereLabel: { en: 'Where you learn it', hi: 'कहाँ सीखेंगे' },
   startTitle: { en: 'Where to begin', hi: 'शुरुआत कहाँ से करें' },
   doors: [
-    { href: '/4-day-class', title: { en: '4-Day Live Class', hi: '4 दिन की Live Class' }, line: { en: 'Your first step, on Zoom. Pay As You Wish.', hi: 'पहला कदम, Zoom पर। Pay As You Wish.' } },
+    { href: '/4-day-class', title: { en: '4-Day Live Workshop', hi: '4 दिन की Live Workshop' }, line: { en: 'Your first step, on Zoom. ₹2,499.', hi: 'पहला कदम, Zoom पर। ₹2,499।' } },
     { href: '/14-day-retreat', title: { en: '14-Day Online Retreat', hi: '14 दिन Online Retreat' }, line: { en: 'Live, from home, in two parts.', hi: 'घर बैठे, Live, दो parts में।' } },
     { href: '/offline', title: { en: 'Residential retreats', hi: 'Residential Retreats' }, line: { en: 'Rishikesh and Lonavala, in person.', hi: 'ऋषिकेश और लोनावला, आमने-सामने।' } },
     { href: '/personal-sessions', title: { en: '1-on-1 Sessions', hi: '1-on-1 Sessions' }, line: { en: 'Personal guidance, at your pace.', hi: 'आपकी गति से, निजी मार्गदर्शन।' } },

@@ -129,7 +129,7 @@ export function siteNavLinks(lang: Lang): NavLink[] {
       href: '#',
       children: [
         { label: mindKundali.nav, href: MIND_KUNDALI_PATH[lang] },
-        { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
+        { label: hi ? '4 दिन की Live Workshop' : '4-Day Live Workshop', href: FOUR_DAY_HREF },
       ],
     },
     { label: hi ? 'रिव्यू' : 'Reviews', href: '/reviews' },
@@ -155,7 +155,7 @@ export function footerColumns(lang: Lang): { heading: string | null; links: NavL
       links: [
         { label: 'Quantum Speed Reading', href: sharpBrainUrl(lang) },
         { label: hi ? '14 दिन का ऑनलाइन रिट्रीट' : '14-Day Online Retreat', href: programs.onlineRetreat.url },
-        { label: hi ? '4 दिन की Live क्लास' : '4-Day Live Class', href: FOUR_DAY_HREF },
+        { label: hi ? '4 दिन की Live Workshop' : '4-Day Live Workshop', href: FOUR_DAY_HREF },
         { label: hi ? 'ऑफ़लाइन वर्कशॉप और रिट्रीट' : 'Offline workshops & retreats', href: offlineHref(lang) },
         { label: hi ? 'पर्सनल सेशन' : 'Personal Sessions', href: programs.oneOnOneCoaching.url },
         { label: hi ? 'क्लैरिटी सेशन' : 'Clarity Session', href: '/clarity-session' },

@@ -1,8 +1,9 @@
 // schema.org Event JSON-LD for the 4-night live class: an online event on Zoom, 8–10 PM IST on
 // each of 4 nights. Dates come from the same batch rule as the page ("the next batch"), so the
-// schema never names a batch that has already started. No price is stated: the fee is "Pay As
-// You Wish", which has no honest single number.
+// schema never names a batch that has already started. The fee is ₹2,499
+// (src/content/fourDayClass.ts).
 import type { FourDayBatch } from '@/lib/fourDayBatch'
+import { FOUR_DAY_FEE_INR } from '@/content/fourDayClass'
 import { SITE_URL } from './siteUrl'
 
 const pad = (n: number): string => String(n).padStart(2, '0')
@@ -17,10 +18,10 @@ export function buildClassEventSchema(batch: FourDayBatch, lang: 'en' | 'hi'): s
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: hi ? 'Overthinking से शांति तक: 4 Live रातें' : 'From Overthinking to Calm: 4 Live Nights',
+    name: hi ? 'Overthinking से शांति तक: 4 दिन की Live Workshop' : 'From Overthinking to Calm: 4-Day Live Workshop',
     description: hi
-      ? 'Dr. Kapil Dev Sharma के साथ 4 रातों की Live Zoom workshop, रात 8–10। ध्यान, Heart-Brain Coherence, Telepathy और Cosmic Fusion। Pay As You Wish.'
-      : 'A 4-night live Zoom workshop with Dr. Kapil Dev Sharma, 8–10 PM IST: meditation, Heart-Brain Coherence, Telepathy and Cosmic Fusion. Pay As You Wish.',
+      ? 'Dr. Kapil Dev Sharma के साथ 4 दिन की Live Zoom workshop, रात 8–10। ध्यान, Heart-Brain Coherence, Telepathy और Cosmic Fusion। Fee ₹2,499।'
+      : 'A 4-day live Zoom workshop with Dr. Kapil Dev Sharma, 8–10 PM IST: meditation, Heart-Brain Coherence, Telepathy and Cosmic Fusion. Fee ₹2,499.',
     startDate: istIso(batch.year, batch.month, batch.startDay, 20),
     endDate: istIso(batch.year, batch.month, batch.endDay, 22),
     eventStatus: 'https://schema.org/EventScheduled',
@@ -31,6 +32,7 @@ export function buildClassEventSchema(batch: FourDayBatch, lang: 'en' | 'hi'): s
     url: hi ? `${SITE_URL}/hi` : SITE_URL,
     organizer: { '@type': 'Organization', name: 'Mind Ur Mind', url: SITE_URL },
     performer: { '@type': 'Person', name: 'Dr. Kapil Dev Sharma' },
+    offers: { '@type': 'Offer', url: page, price: String(FOUR_DAY_FEE_INR), priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
   }
   return JSON.stringify(schema).replace(/</g, '\\u003c')
 }

@@ -6,8 +6,8 @@ import HomePageContent from '@/components/home/HomePageContent'
 // Phase 4.2: title from copy/meta.md, description from the Phase 4.2
 // prompt (all cities + online, no hotel). Keywords unchanged.
 // Phase 4.3: `/` is the English homepage (English by default); Hindi is /hi.
-const homeTitle = 'From Overthinking to Calm: 4 Live Nights | Dr. Kapil'
-const homeDescription = 'A 4-night live Zoom workshop with Dr. Kapil Dev Sharma, 8–10 PM: calm your overthinking, reconnect in relationships, experience Telepathy. Pay As You Wish.'
+const homeTitle = 'From Overthinking to Calm: 4-Day Live Workshop | Dr. Kapil'
+const homeDescription = 'A 4-day live Zoom workshop with Dr. Kapil Dev Sharma, 8–10 PM: calm your overthinking, reconnect in relationships, experience Telepathy. ₹2,499, full refund if you feel no difference in the first 2 days.'
 
 export const metadata: Metadata = {
   ...withLanguageAlternates(buildPageMetadata({
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     'telepathy workshop',
     'Heart-Brain Coherence',
     'Dr. Kapil Dev Sharma',
-    'pay as you wish workshop',
   ],
 
 }

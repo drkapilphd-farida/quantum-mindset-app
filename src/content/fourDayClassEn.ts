@@ -7,12 +7,12 @@ export const classEn: ClassCopy = {
     time: '8–10 PM',
     zoom: 'Zoom Live',
     photoAlt: 'Dr. Kapil Dev Sharma in his workshop, with participants meditating',
-    h1: 'From overthinking to calm: 4 live nights. Pay As You Wish.',
-    workshop: 'A full 4-night live workshop',
+    h1: 'From overthinking to calm: a 4-day live workshop.',
+    workshop: 'A 4-day live workshop',
     sub: 'Calm your overthinking. Reconnect in your relationships. Experience Telepathy and Cosmic Fusion for yourself.',
     trust: '10,000+ people since 2014 · 300+ video reviews',
     cta: 'Reserve my seat',
-    small: 'Pay As You Wish: after the class, whatever feels right.',
+    small: 'Fee ₹2,499 · If you feel no difference in the first 2 days, get a full refund.',
   },
   pain: {
     title: "It's 2 AM. The house is asleep. Your mind is not.",
@@ -60,7 +60,10 @@ export const classEn: ClassCopy = {
     items: [
       { q: 'Never meditated before?', a: 'Every practice starts from the very first step.' },
       { q: 'Can anyone learn Telepathy?', a: 'An open mind and practice are what you need.' },
-      { q: 'When do I get the Zoom link?', a: 'On WhatsApp, as soon as you reserve your seat.' },
+      { q: 'When do I get the Zoom link?', a: 'On WhatsApp, as soon as your seat is confirmed.' },
+      { q: 'What is the fee?', a: '₹2,499 for all four days, paid once.' },
+      { q: 'What if I feel no difference?', a: 'Attend the first 2 days. If you feel no difference, message us on WhatsApp before the third class and you get a full refund.' },
+      { q: 'Willing to join, but money is tight right now?', a: 'Please speak to Dr. Kapil directly: +91 95401 23161. Money should not keep anyone out.' },
       { q: 'Are all four nights necessary?', a: 'Yes. Each night prepares you for the next.' },
       { q: 'Already on treatment or medication?', a: 'Please continue it. This is not a replacement for treatment.' },
     ],
@@ -69,6 +72,6 @@ export const classEn: ClassCopy = {
 
 /** Home-page headline per language (the class page itself has its own Hindi headline). */
 export const HOME_H1 = {
-  en: 'From overthinking to calm: 4 live nights. Pay As You Wish.',
-  hi: 'Overthinking से शांति तक: 4 Live रातें। Pay As You Wish.',
+  en: 'From overthinking to calm: a 4-day live workshop.',
+  hi: 'Overthinking से शांति तक: 4 दिन की Live Workshop',
 } as const

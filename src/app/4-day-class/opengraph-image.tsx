@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = '4 Live Nights: From Overthinking to Calm · Dr. Kapil Dev Sharma'
+export const alt = '4-Day Live Workshop: From Overthinking to Calm · Dr. Kapil Dev Sharma'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -17,9 +17,9 @@ export default function Image(): ImageResponse {
         }}
       >
         <div style={{ display: 'flex', fontSize: 28, letterSpacing: 6, color: '#E8A33D', fontFamily: 'sans-serif', fontWeight: 700 }}>MIND UR MIND</div>
-        <div style={{ display: 'flex', fontSize: 74, lineHeight: 1.12, marginTop: 28, fontWeight: 700 }}>4 Live Nights: from overthinking to calm</div>
+        <div style={{ display: 'flex', fontSize: 74, lineHeight: 1.12, marginTop: 28, fontWeight: 700 }}>4 days live: from overthinking to calm</div>
         <div style={{ display: 'flex', fontSize: 38, marginTop: 34, color: '#E8A33D' }}>with Dr. Kapil Dev Sharma</div>
-        <div style={{ display: 'flex', fontSize: 30, marginTop: 18, fontFamily: 'sans-serif', color: '#C9C7DC' }}>Live on Zoom · Pay As You Wish</div>
+        <div style={{ display: 'flex', fontSize: 30, marginTop: 18, fontFamily: 'sans-serif', color: '#C9C7DC' }}>Live on Zoom · Rs 2,499 · Full refund if no difference in 2 days</div>
       </div>
     ),
     size,

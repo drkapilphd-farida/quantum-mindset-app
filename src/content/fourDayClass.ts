@@ -1,15 +1,21 @@
 // /4-day-class: every word on the page, Hindi only. Owner copy (Dec 2026).
 // Rules the page keeps (guarded by fourDayClass.test.ts): no "free" / "मुफ़्त" /
 // "निःशुल्क" / "demo class", no other program's name, price or link, no
-// invented numbers.
+// invented numbers. One fee (owner, 31 Dec 2026): ₹2,499, full refund after the first 2 days.
+// "Pay later" is offered by the WhatsApp bot only and is never written on the site.
 
 export const FOUR_DAY_PATH = '/4-day-class'
-/** WhatsApp text every button opens with. */
+/** The fee, everywhere on the site. */
+export const FOUR_DAY_FEE = '₹2,499'
+export const FOUR_DAY_FEE_INR = 2499
+/** Dr. Kapil's own calling number, for anyone the fee would keep away. */
+export const DR_KAPIL_CALL = { href: 'tel:+919540123161', label: '+91 95401 23161' } as const
+/** WhatsApp text every button opens with. The bot answers these exact words, so it stays as it is. */
 export const FOUR_DAY_WA_MESSAGE = '4 रातें'
 
 export const fourDayMeta = {
-  title: '4 रातें: Overthinking से शांति तक | Dr. Kapil',
-  description: 'Dr. Kapil Dev Sharma के साथ 4 रातों की Live Zoom workshop, रात 8–10। Overthinking से शांति, रिश्तों में जुड़ाव, Telepathy का अनुभव। Pay As You Wish.',
+  title: 'Overthinking से शांति तक: 4 दिन की Live Workshop | Dr. Kapil',
+  description: 'Dr. Kapil Dev Sharma के साथ 4 दिन की Live Zoom workshop, रात 8–10। Overthinking से शांति, रिश्तों में जुड़ाव, Telepathy का अनुभव। Fee ₹2,499। पहले 2 दिन में फ़र्क़ महसूस न हो, तो पूरा पैसा वापस।',
 }
 
 export type ClassVideo = { id: string; short: boolean; title: string }
@@ -19,7 +25,7 @@ export const fourDay = {
     skip: 'सीधे पेज पर जाइए',
     whatsappLabel: 'WhatsApp पर बात कीजिए',
     play: 'वीडियो चलाइए',
-    stickyLabel: '4 रातें',
+    stickyLabel: '₹2,499',
     stickyButton: 'Book your seat',
     waNote: 'WhatsApp खुलेगा, बस message भेज दीजिए',
   },
@@ -27,19 +33,19 @@ export const fourDay = {
     time: 'रात 8–10',
     zoom: 'Zoom Live',
     photoAlt: 'Dr. Kapil Dev Sharma अपनी workshop में, ध्यान करते प्रतिभागियों के साथ',
-    h1: 'जिस शांति को आप बाहर ढूँढ रहे हैं, वह 4 रातों में भीतर मिल सकती है।',
-    workshop: 'पूरी 4 रातों की Live workshop',
+    h1: 'जिस शांति को आप बाहर ढूँढ रहे हैं, वह 4 दिन में भीतर मिल सकती है।',
+    workshop: '4 दिन की Live Workshop',
     sub: 'Overthinking को शांत कीजिए। रिश्तों में फिर से जुड़िए। Telepathy और Cosmic Fusion को ख़ुद अनुभव कीजिए।',
     trust: '2014 से 10,000+ लोग · 300+ video reviews',
     cta: 'Book your seat',
-    small: 'Pay As You Wish: क्लास के बाद, जितना मन कहे।',
+    small: 'Fee ₹2,499 · पहले 2 दिन में फ़र्क़ महसूस न हो, तो पूरा पैसा वापस।',
   },
   whole: {
     title: 'यह demo या preview class नहीं, पूरी workshop है',
     items: [
-      '4 रातें × 2 घंटे = 8 घंटे, Live',
+      '4 दिन × 2 घंटे = 8 घंटे, Live',
       'पूरा अभ्यास: ध्यान, Heart-Brain Coherence, Telepathy, Cosmic Fusion',
-      'कुछ भी "अगली paid class" के लिए रोका नहीं जाएगा',
+      'कुछ भी "अगली class" के लिए रोका नहीं जाएगा',
       'आख़िरी रात तक आपके पास अपनी रोज़ की साधना होगी',
     ],
     doing: 'आप सिर्फ़ सुनेंगे नहीं, आँखें बंद करके ख़ुद करेंगे।',
@@ -107,22 +113,28 @@ export const fourDay = {
     ],
   },
   fee: {
-    title: 'Pay As You Wish',
-    text: 'चारों रातें पूरी कीजिए। फिर जितना मन कहे, उतना दीजिए।',
-    note: 'कोई तय रकम नहीं, कोई दबाव नहीं।',
+    title: '4 दिन की Live Workshop',
+    price: FOUR_DAY_FEE,
+    text: 'पहले 2 दिन मेरे साथ अभ्यास कीजिए। फ़र्क़ महसूस न हो, तो पूरा पैसा वापस।',
+    helpTitle: 'मन है, पर अभी पैसे की दिक़्क़त है?',
+    helpText: 'पैसा आपके और आपकी शांति के बीच नहीं आना चाहिए। यह workshop सबके लिए है। मुझसे सीधे बात कीजिए, रास्ता निकालेंगे।',
+    helpCta: 'Dr. Kapil से बात कीजिए',
   },
   faq: {
     title: 'अक्सर पूछे जाने वाले सवाल',
     items: [
       { q: 'पहले कभी ध्यान नहीं किया?', a: 'हर अभ्यास पहले क़दम से शुरू होगा।' },
       { q: 'Telepathy कोई भी सीख सकता है?', a: 'खुला मन और अभ्यास चाहिए।' },
-      { q: 'Zoom link कब मिलेगा?', a: 'जगह रखते ही WhatsApp पर।' },
+      { q: 'Zoom link कब मिलेगा?', a: 'जगह पक्की होते ही WhatsApp पर।' },
+      { q: 'Fee कितनी है?', a: '₹2,499, चारों दिन के लिए। बस एक बार।' },
+      { q: 'फ़र्क़ महसूस न हुआ तो?', a: 'पहले 2 दिन की class कीजिए। फ़र्क़ महसूस न हो, तो तीसरे दिन की class से पहले WhatsApp कर दीजिए। पूरा पैसा वापस।' },
+      { q: 'मन है, पर अभी पैसे की दिक़्क़त है?', a: 'Dr. Kapil से सीधे बात कीजिए: +91 95401 23161। पैसे की वजह से कोई बाहर नहीं रहना चाहिए।' },
       { q: 'चारों रातें ज़रूरी हैं?', a: 'हाँ, हर रात अगली की तैयारी है।' },
       { q: 'इलाज या दवा चल रही है?', a: 'उसे जारी रखें। यह इलाज की जगह नहीं है।' },
     ],
   },
   final: {
-    title: 'एक साल बाद भी मन यहीं हो सकता है। या 4 रातों में नई शुरुआत।',
+    title: 'एक साल बाद भी मन यहीं हो सकता है। या 4 दिन में नई शुरुआत।',
     cta: 'Book your seat',
   },
   legal: { privacy: 'Privacy', refund: 'Refund policy', terms: 'Terms', copyright: '© Mind Ur Mind · Dr. Kapil Dev Sharma' },

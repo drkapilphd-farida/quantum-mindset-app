@@ -12,7 +12,7 @@ export function seatLeadEmail(lead: SeatLead): { subject: string; text: string }
   return {
     subject: `New seat request: ${lead.name}`,
     text: [
-      'New "Book your seat" request (4-night class)',
+      'New "Book your seat" request (4-day workshop, ₹2,499)',
       '',
       `Name: ${lead.name}`,
       `WhatsApp: ${lead.phone}`,
@@ -21,7 +21,7 @@ export function seatLeadEmail(lead: SeatLead): { subject: string; text: string }
       `Page language: ${lead.lang === 'hi' ? 'Hindi' : 'English'}`,
       '',
       'Reply on WhatsApp (one tap):',
-      wa(lead.phone, `Namaste ${lead.name}, your seat for the 4-night live class is reserved. The Zoom link is here. — Dr. Kapil Dev Sharma, Mind Ur Mind`),
+      wa(lead.phone, `Namaste ${lead.name}, thank you for booking the 4-day live workshop (fee ₹2,499). Shall I help you confirm your seat? — Dr. Kapil Dev Sharma, Mind Ur Mind`),
       '',
       'All requests and counts: /admin/seat-leads',
     ].join('\n'),
